@@ -32,7 +32,7 @@ tmp/appraisal-{report-slug}/
 │   ├── debate/<finding-id>.md                            # one verdict file per debated finding
 │   └── (synthesis writes below, not here)
 ├── {report-slug}-appraisal.md               # reader-facing deliverable; ends with <!-- COMPLETE -->
-└── {report-slug}-appraisal-rejections.md    # audit trail of rejected / downgraded findings
+└── {report-slug}-appraisal-rejections.md    # audit trail of rejected / downgraded findings; ends with <!-- COMPLETE -->
 ```
 
 The pipeline has five sequential stages; only Stage 2 fans out in parallel:
@@ -45,7 +45,7 @@ The pipeline has five sequential stages; only Stage 2 fans out in parallel:
 
 - `{report-slug}` follows the global naming rule: lowercase, hyphens, ASCII (transliterate non-ASCII).
 - `run.md` is written once at dispatch and updated with timestamps as stages complete.
-- `prompts/*.md` is the **actual spawn prompt dispatched**: a thin wrapper that (a) tells the sub-agent to read its canonical prompt at `<skill>/agents/<name>/prompt.md` and follow it, and (b) supplies the run-specific inputs (report path, `run_dir`, output path, depth). It does **not** inline the method body — the canonical prompt stays the single source of truth, and its relative links (`../../references/…`) resolve only when read from that skill location. Saving the wrapper guarantees bit-exact reproducibility on restart.
+- `prompts/*.md` is the **actual spawn prompt dispatched**: a thin wrapper that (a) tells the sub-agent to read its canonical prompt at `<skill>/agents/<name>/prompt.md` and follow it, and (b) supplies the run-specific inputs (report path, `run_dir`, output path, depth, and `language`, the language the user wrote the request in). The method body stays in the canonical prompt, the single source of truth, and its relative links (`../../references/…`) resolve only when read from that skill location. A restart dispatches the same saved wrapper; the agent reads the method body from the skill at dispatch.
 - Each output file's **completion marker is the last thing its agent writes**.
 
 ## Completion-marker rule
@@ -91,8 +91,9 @@ DISPATCH to-dispatch triads in batches (≤ 4 concurrent Judges); WAIT
 
 # Stage 5 — Synthesize
 IF prompts/synthesis.md missing: write it
-IF {report-slug}-appraisal.md exists AND ends with "<!-- COMPLETE -->": SKIP
-ELSE: truncate it; DISPATCH synthesis (reads adjudication.md + outputs/debate/*); WAIT
+IF {report-slug}-appraisal.md AND {report-slug}-appraisal-rejections.md both exist
+   AND each ends with "<!-- COMPLETE -->": SKIP
+ELSE: truncate both; DISPATCH synthesis (reads adjudication.md + outputs/debate/*); WAIT
 
 COPY {report-slug}-appraisal.md (and -rejections.md) to the user's cwd
 ```
@@ -100,7 +101,7 @@ COPY {report-slug}-appraisal.md (and -rejections.md) to the user's cwd
 - Stage 2 agents dispatch in batches of 4 (`run_in_background: true`); Stages 1, 3, 5 are single agents; Stage 4 fans out triads.
 - Stages 3, 4, 5 each block on the previous stage's completion markers.
 - A re-invocation with the same report is a no-op for already-complete stages — only incomplete ones re-run.
-- To force a stage to re-run, delete its output file; its saved prompt on disk is preserved for a bit-exact restart.
+- To force a stage to re-run, delete its output file; its saved spawn prompt stays on disk.
 
 ## Agent contract (shared across all agents)
 
@@ -113,7 +114,10 @@ Every agent prompt under `agents/*/prompt.md` follows this structure:
 5. **Verification** — self-checks before writing the marker (every finding has an anchor and a method source; no fabricated citations; empty case handled).
 6. **Gotchas** — method-specific pitfalls.
 
-Every agent has at minimum **Read, Write, Grep**. Retrieval-grounded agents (c02, c04, c05, c06, and both debaters + judge) also have **WebSearch, WebFetch**. The adjudicator and synthesis also have **Glob** to read sibling outputs.
+The tool set of each stage is set by its agent type, both defined in the plugin's `agents/`:
+
+- `evidence-based-authoring:research-stage` — **Read, Grep, Glob, Write** — runs the decomposer, c01, c03, c07, the adjudicator and the synthesis.
+- `evidence-based-authoring:research-stage-web` — **Read, Grep, Glob, Write, WebSearch, WebFetch** — runs the retrieval-grounded c02, c04, c05, c06, the defender, the challenger and the judge.
 
 ## File naming
 
@@ -130,6 +134,7 @@ Every agent has at minimum **Read, Write, Grep**. Retrieval-grounded agents (c02
 | Marker present but output thin / sections missing | Agent stubbed its verification | Delete the output; re-dispatch; fix the prompt if it recurs |
 | `outputs/adjudication.md` lists a `debate: yes` finding with no debate output | Stage 4 interrupted | Re-dispatch only that triad |
 | `claims.md` missing | Dispatcher interrupted before Stage 1 | Re-invoke; dispatcher rebuilds from the report |
+| `{report-slug}-appraisal.md` ends with `<!-- COMPLETE -->`, `{report-slug}-appraisal-rejections.md` does not | Synthesis stopped between its two deliverables | Stage 5 is incomplete: truncate both and re-dispatch synthesis |
 | Two dispatchers in one run directory | Race on `outputs/*` | `run.md` acts as lock — if newer than 10 s with `state: dispatching`, abort |
 
 **Key invariant**: no agent edits another agent's output file. The dispatcher is the only writer of `run.md`; each method agent is the only writer of its own `outputs/cNN-*.md`; each debate triad is the only writer of its `outputs/debate/<finding-id>.md`; synthesis is the only writer of the two deliverables.

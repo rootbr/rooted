@@ -68,6 +68,19 @@ class Bundle(unittest.TestCase):
         self.assertEqual(args["stage"], "verify")
         self.assertEqual(args["findings"], [{"id": "CODE-01.1"}])
 
+    def test_only_is_embedded_as_a_list_and_refused_outside_find_and_verify(self):
+        rc = br.main(["--root", self.repo, "--stage", "find", "--only", "ERR-01:app", "--only", "logic:lib"])
+        self.assertEqual(rc, 0)
+        _, args = self.read_args()
+        self.assertEqual(args["only"], ["ERR-01:app", "logic:lib"])
+        raw = os.path.join(self.repo, "craft", "raw-1.json")
+        with open(raw, "w") as fh:
+            json.dump([], fh)
+        for stage in ("all", "aggregate"):
+            with self.subTest(stage), self.assertRaises(SystemExit) as stopped:
+                br.main(["--root", self.repo, "--stage", stage, "--raw", raw, "--only", "ERR-01:app"])
+            self.assertIn("--only selects job labels", str(stopped.exception.code))
+
     def test_malformed_plan_exits_2(self):
         with open(os.path.join(self.repo, "craft", "plan.json"), "w") as fh:
             fh.write("{}")
@@ -90,10 +103,6 @@ class Bundle(unittest.TestCase):
                 fh.write(wrap(src))
             res = subprocess.run(["node", "--check", path], capture_output=True, text=True)
             self.assertEqual(res.returncode, 0, res.stderr)
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class MergePartsTest(unittest.TestCase):
@@ -126,3 +135,57 @@ class MergePartsTest(unittest.TestCase):
             self.assertEqual(d["tally"]["confirmed"], 1)
             self.assertEqual(d["tally"]["rejected"], 1)
             self.assertEqual(d["agents_run"], 2)
+
+
+class MergeUnfinished(unittest.TestCase):
+    """merge-parts.py on unsettled findings and on the output of a run with `only` laid over the verdicts."""
+
+    def merge(self, outputs):
+        script = os.path.join(SCRIPTS, "merge-parts.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for number, output in enumerate(outputs):
+                paths.append(os.path.join(tmp, f"part-{number}.json"))
+                with open(paths[-1], "w") as fh:
+                    json.dump(output, fh)
+            out = os.path.join(tmp, "verdicts.json")
+            done = subprocess.run([sys.executable, script, "--stage", "verify", "--out", out, *paths], capture_output=True, text=True)
+            merged = None
+            if done.returncode == 0:
+                with open(out) as fh:
+                    merged = json.load(fh)
+        return done, merged
+
+    def test_the_tally_counts_a_finding_without_a_verdict_or_with_a_mark_as_unsettled(self):
+        findings = [{"id": "X-01.1", "verdict": {"verdict": "confirmed"}},
+                    {"id": "X-01.2"},
+                    {"id": "X-01.3", "verdict": {"verdict": "rejected"}, "not_run": {"stage": "defend", "label": "defend:X-01.3"}}]
+        done, merged = self.merge([{"stage": "verify", "part": None, "findings": findings}])
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual((merged["tally"]["confirmed"], merged["tally"]["rejected"], merged["tally"]["unsettled"]), (1, 0, 2))
+        self.assertNotIn("unverified", merged["tally"])
+        self.assertEqual(merged["not_run"], [{"stage": "defend", "label": "defend:X-01.3", "id": "X-01.3"}])
+
+    def test_an_only_rerun_is_laid_over_the_verdicts_it_repairs(self):
+        verdicts = {"stage": "verify", "findings": [{"id": "X-01.1", "verdict": {"verdict": "confirmed"}},
+                                                     {"id": "X-01.2", "not_run": {"stage": "verify", "label": "verify:X-01.2"}}],
+                    "conflicts": [{"file": "a.py"}], "unregistered_types": [], "agents_run": 0}
+        rerun = {"stage": "verify", "part": None, "only": ["X-01.2"], "findings": [{"id": "X-01.2", "verdict": {"verdict": "rejected"}}],
+                 "unregistered_types": ["code-quality:craft-verifier"], "agents_run": 0}
+        done, merged = self.merge([verdicts, rerun])
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual([(f["id"], f["verdict"]["verdict"]) for f in merged["findings"]], [("X-01.1", "confirmed"), ("X-01.2", "rejected")])
+        self.assertEqual(merged["not_run"], [])
+        self.assertEqual((merged["tally"]["rejected"], merged["tally"]["unsettled"]), (1, 0))
+        self.assertEqual(merged["unregistered_types"], ["code-quality:craft-verifier"])
+        self.assertEqual(merged["conflicts"], [{"file": "a.py"}])
+
+    def test_two_inputs_of_one_part_index_without_only_still_stop_the_join(self):
+        part = {"stage": "verify", "part": {"index": 1, "of": 2}, "findings": []}
+        done, _merged = self.merge([part, part])
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn("part 1 appears twice", done.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

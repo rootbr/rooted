@@ -10,7 +10,7 @@ export const meta = {
 // Invoke: Workflow({ scriptPath: "<this file>", args: {
 //   briefPath, checkBriefPath,                       // absolute paths of the two briefs
 //   cases: [ { name, domain, dir } ],                // dir: absolute path of the case directory
-//   writerType: "brief-worker", checkerType: "brief-judge"   // optional; omit to use the default agent
+//   writerType: "agent-runs:brief-worker", checkerType: "agent-runs:brief-judge"   // optional; omit to use the default agent
 // }})
 // The script reads no file: the writer returns its planted sentences without their classes, and the
 // checker receives them in its prompt.

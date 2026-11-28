@@ -13,6 +13,16 @@
 // Phase Refute    : a rejected Critical or Major gets a second skeptic who defends it and,
 //                   when the defense holds, an arbiter who rules.
 //
+// A call that returns nothing — killed, refused, out of usage, or an answer its schema rejects —
+// is dispatched once more with the same prompt and options under the label "<label>:retry". A
+// call still without an answer is never read as a result: a finder job's raw entry holds
+// `findings: null` beside `not_run: { stage: "find", label }`, a finding takes
+// `not_run: { stage: "verify" | "defend" | "arbiter", label }` and counts as unsettled, and every
+// result lists those marks in `not_run`, which the first follow-up names with the calls that run
+// them again (`only`). An agent type the session does not register falls back to the default
+// agent for that call and every later one of its type, logged once and listed in
+// `unregistered_types`.
+//
 // The main agent runs it through a bundle: scripts/bundle-run.py writes craft/run.js, which
 // is this file with the run's arguments embedded as `const EMBEDDED_ARGS = {...}` right after
 // `meta`, so the plan never passes through a hand-typed tool call:
@@ -31,9 +41,17 @@
 //     design_intent:   "<1–2 paragraphs>",
 //     project_context: "<config.md body or empty>",
 //     findings?:       [ ...aggregated findings... ],   // stage "verify" only
+//     only?:           [ "<job label>" | "<finding id>" ],  // stage "find": the job labels to run, stage "verify":
+//                                                        // the finding ids to verify; the rest are skipped
 //     tiers?:          { mechanical?, semantic?, verdict?: { model, effort } },   // overrides
 //     agentTypes?:     { finder?: "code-quality:craft-finder", verifier?: "code-quality:craft-verifier" }
+//                                                        // a type the session does not register falls back
+//                                                        // to the default agent
 //   }
+// Every result carries `stage`, `part`, `only`, `not_run`, `unregistered_types`, `agents_run`,
+// `inventory` and `main_agent_followups`; a find part adds `raw`; stages find, aggregate and all
+// add `findings`, `conflicts` and `raw`, the entries a re-run is joined to through stage
+// aggregate; stages verify and all add `tally`.
 //
 // Canonical definitions of the aggregation (DEFER_TO, DOMAIN_PRIORITY, compatibility of two
 // fixes) live in ../SKILL.md §Aggregation, and the DEFER_TO pairs are tabled in the
@@ -72,6 +90,11 @@ if (STAGE === 'aggregate' && !Array.isArray(A.raw)) throw new Error('craft-revie
 const takePart = arr => PART ? arr.filter((_, i) => i % PART.of === PART.index - 1) : arr
 if (!STAGES.includes(STAGE)) throw new Error(`craft-review-workflow: stage "${STAGE}" (expected one of ${STAGES.join('|')})`)
 if (STAGE === 'verify' && !Array.isArray(A.findings)) throw new Error('craft-review-workflow: stage "verify" needs args.findings (the aggregated findings from stage "find")')
+const ONLY = (A.only === undefined || A.only === null) ? null : A.only
+if (ONLY !== null && (!Array.isArray(ONLY) || ONLY.length === 0 || !ONLY.every(key => typeof key === 'string' && key)))
+  throw new Error(`craft-review-workflow: only = ${JSON.stringify(A.only)} (expected a non-empty array of job labels or finding ids)`)
+if (ONLY !== null && STAGE !== 'find' && STAGE !== 'verify')
+  throw new Error(`craft-review-workflow: only selects job labels in stage "find" or finding ids in stage "verify", never in stage "${STAGE}"`)
 const ROOT = A.root || '.'
 const INV = PLAN.inventory || {}
 const WORKTREE = INV.mode === 'worktree' || INV.head_sha === 'worktree'
@@ -167,6 +190,57 @@ const RULING = {
     note: { type: 'string' },
   },
   required: ['ruling', 'evidence', 'final_severity', 'note'],
+}
+
+// ---- dispatch: one retry for a call that returns nothing; the default agent for a missing type --
+// A finder or skeptic that is killed, refuses or runs out of usage resolves to null or rejects
+// instead of answering. Read as an empty findings list or a missing verdict, it would pass a slice
+// or settle a finding that no agent judged, so answerOf dispatches it once more and otherwise
+// returns null, which its caller records as not run.
+// An agent type the session does not register is refused before any agent runs, and the runtime
+// gives the refusal no code, so its message is the only mark: that call runs at once on the
+// default agent, and every later call of the type goes there directly.
+const TYPE_NOT_FOUND = /agent type\b.*\bnot found/i
+const missingTypes = new Set()
+const messageOf = error => (error && error.message) || String(error)
+async function dispatch(prompt, opts) {
+  const { agentType, ...rest } = opts
+  if (!agentType) return agent(prompt, opts)
+  if (missingTypes.has(agentType)) return agent(prompt, rest)
+  try {
+    return await agent(prompt, opts)
+  } catch (error) {
+    if (!TYPE_NOT_FOUND.test(messageOf(error))) throw error
+    if (!missingTypes.has(agentType)) {
+      missingTypes.add(agentType)
+      log(`agent type ${agentType} is not registered in this session; its calls run on the default agent`)
+    }
+    return agent(prompt, rest)
+  }
+}
+function fitsType(property, value) {
+  if (property.type === 'array') return Array.isArray(value)
+  if (property.type === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value)
+  return typeof value === property.type && (!property.enum || property.enum.includes(value))
+}
+// An answer holds every key its schema requires, of the declared type and inside its enum.
+const fitsSchema = (schema, value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+  && schema.required.every(key => key in value && fitsType(schema.properties[key], value[key]))
+async function attempt(prompt, opts) {
+  try {
+    const answer = await dispatch(prompt, opts)
+    return fitsSchema(opts.schema, answer) ? answer : null
+  } catch (error) {
+    log(`${opts.label}: agent() rejected — ${messageOf(error)}`)
+    return null
+  }
+}
+// The call's answer, or null when neither it nor its one retry answered; never rejects.
+async function answerOf(prompt, opts) {
+  const first = await attempt(prompt, opts)
+  if (first !== null) return first
+  log(`${opts.label}: returned nothing — dispatched once more`)
+  return attempt(prompt, { ...opts, label: `${opts.label}:retry` })
 }
 
 // ---- prompt builders ---------------------------------------------------------------------
@@ -723,10 +797,46 @@ function aggregate(raw) {
   return out
 }
 
-function followups() {
+const INTEGRITY = 'Integrity: `git status` / `git diff --stat` in the repository root against the developer agent\'s reported changes — the workflow runtime grants Write/Edit to sub-agents regardless of their tools: allowlist (claude-code#63762). A tree mutated during the run beyond the diff under review = compromised review: discard the findings, restore the tree, re-run via manual dispatch.'
+
+function persistFollowup() {
+  if (PART) return 'Persist: save this part\'s output for the join of its parts: stage "aggregate" (scripts/bundle-run.py --raw) joins find parts, scripts/merge-parts.py --stage verify joins verify parts.'
+  if (ONLY && STAGE === 'find') return 'Persist: keep this output and join it to the run whose jobs it repeats with `scripts/bundle-run.py <the run\'s options> --stage aggregate --raw <that run\'s output> --raw <this output>`; write the joined result to craft/findings.json.'
+  if (ONLY) return 'Persist: lay this output over craft/verdicts.json with `scripts/merge-parts.py --stage verify --out craft/verdicts.json craft/verdicts.json <this output>`; written in its place, it would drop the findings it did not run.'
+  if (STAGE === 'verify') return 'Persist: write the returned result to craft/verdicts.json; then run scripts/render-reports.py.'
+  if (STAGE === 'all') return 'Persist: write the returned result to craft/findings.json and to craft/verdicts.json; then run scripts/render-reports.py, which reads not_run from craft/findings.json.'
+  return 'Persist: write the returned result to craft/findings.json: its findings go to stage "verify" and its not_run to scripts/render-reports.py.'
+}
+
+function notRunFollowup(notRun) {
+  const jobs = notRun.filter(entry => entry.stage === 'find')
+  const findings = notRun.filter(entry => entry.stage !== 'find')
+  const onlyFlags = keys => keys.map(key => `--only '${key}'`).join(' ')
+  const gaps = []
+  const runs = []
+  if (jobs.length) {
+    gaps.push(`${jobs.length} finder job(s) returned nothing after a retry — ${jobs.map(entry => entry.label).join(', ')}`)
+    runs.push(`run the jobs again with \`scripts/bundle-run.py <the run's options> --stage find ${onlyFlags(jobs.map(entry => entry.label))}\`, join them with \`scripts/bundle-run.py <the run's options> --stage aggregate --raw <this run's output> --raw <that run's output>\` and verify the joined findings`)
+  }
+  if (findings.length) {
+    gaps.push(`${findings.length} finding(s) unsettled after a retry — ${findings.map(entry => `${entry.id} (${entry.stage})`).join(', ')}`)
+    runs.push(`settle the findings with \`scripts/bundle-run.py <the run's options> --stage verify --findings craft/findings.json ${onlyFlags(findings.map(entry => entry.id))}\` and lay that output over the verdicts with \`scripts/merge-parts.py --stage verify --out craft/verdicts.json craft/verdicts.json <that run's output>\``)
+  }
+  return `Not reviewed: ${gaps.join('; ')}. Their review is missing, not clean: persist \`not_run\` with the findings; ${runs.join('; ')}.`
+}
+
+function followups(notRun, unregisteredTypes) {
+  const out = []
+  if (notRun.length) out.push(notRunFollowup(notRun))
+  if (unregisteredTypes.length) out.push(`Degraded: agent type(s) ${unregisteredTypes.join(', ')} are not registered in this session; their calls ran on the default agent, which holds every tool — name that in the report's Passes line.`)
+  return [...out, INTEGRITY, persistFollowup()]
+}
+
+// The not-run list every result carries, read from the marks on the raw entries and the findings.
+function notRunOf(entries, findings) {
   return [
-    'Integrity: `git status` / `git diff --stat` in the repository root against the developer agent\'s reported changes — the workflow runtime grants Write/Edit to sub-agents regardless of their tools: allowlist (claude-code#63762). A tree mutated during the run beyond the diff under review = compromised review: discard the findings, restore the tree, re-run via manual dispatch.',
-    'Persist: write the returned findings to craft/findings.json after stage "find" and to craft/verdicts.json after stage "verify" or "all"; then run scripts/render-reports.py.',
+    ...entries.filter(entry => entry.not_run).map(entry => ({ stage: 'find', label: entry.not_run.label, source: entry.source })),
+    ...findings.filter(f => f.not_run).map(f => ({ stage: f.not_run.stage, label: f.not_run.label, id: f.id })),
   ]
 }
 
@@ -738,99 +848,165 @@ function finderOpts(label, tier, type) {
   return o
 }
 
-let found = A.findings
-let agentsRun = 0
-if (STAGE === 'aggregate') {
-  phase('Aggregate')
-  const raw = []
-  for (const r of A.raw) {
-    for (const f of (r.findings || [])) {
-      if (f.rule_id !== r.source) log(`WARNING: finder for ${r.source} returned a finding tagged "${f.rule_id}" — retagged`)
-      raw.push({ ...f, rule_id: r.source })
-    }
-  }
-  found = aggregate(raw)
-  log(`Aggregate: ${raw.length} raw → ${found.length} finding(s); ${CONFLICTS.length} conflict(s) flagged for the author`)
-  return { stage: 'aggregate', findings: found, conflicts: CONFLICTS, agents_run: 0, inventory: INV, main_agent_followups: followups() }
-}
-if (STAGE !== 'verify') {
-  phase('Find')
-  const allThunks = [
-    ...PLAN.jobs.map(j => () => agent(cardPrompt(j), finderOpts(`${j.rule_id}:${j.slice.name}`, TIERS[cardOf(j).check_kind] || TIERS.semantic, TYPES.finder))
-      .then(r => ({ source: j.rule_id, findings: (r && r.findings) || [] }))),
-    ...PLAN.slices.map(s => () => agent(logicPrompt(s), finderOpts(`logic:${s.name}`, TIERS.semantic, TYPES.finder))
-      .then(r => ({ source: 'LOGIC', findings: (r && r.findings) || [] }))),
-    ...PROJECT_CARDS.flatMap(p => PLAN.slices.map(s => () => agent(projPrompt(p, s), finderOpts(`${p.rule_id}:${s.name}`, TIERS.semantic, TYPES.finder))
-      .then(r => ({ source: p.rule_id, findings: (r && r.findings) || [] })))),
+// Built before any agent runs, so a plan error stops the run first, and every raw entry and
+// not-run record takes its label and source from one row.
+function findJobs() {
+  const row = (label, source, prompt, tier) => ({ label, source, prompt, opts: finderOpts(label, tier, TYPES.finder) })
+  return [
+    ...PLAN.jobs.map(j => row(`${j.rule_id}:${j.slice.name}`, j.rule_id, cardPrompt(j), TIERS[cardOf(j).check_kind] || TIERS.semantic)),
+    ...PLAN.slices.map(s => row(`logic:${s.name}`, 'LOGIC', logicPrompt(s), TIERS.semantic)),
+    ...PROJECT_CARDS.flatMap(p => PLAN.slices.map(s => row(`${p.rule_id}:${s.name}`, p.rule_id, projPrompt(p, s), TIERS.semantic))),
   ]
-  const thunks = takePart(allThunks)
-  log(`Find: ${PLAN.jobs.length} card job(s), ${PLAN.slices.length} logic slice(s), ${PROJECT_CARDS.length * PLAN.slices.length} project-invariant job(s)${PART ? ` — part ${PART.index} of ${PART.of}: ${thunks.length} of ${allThunks.length}` : ''}`)
-  if (thunks.length === 0) log('WARNING: nothing to dispatch — the plan holds no jobs and no slices')
-  // a barrier: deduplication needs every finder's output
-  const results = (await parallel(thunks)).filter(Boolean)
-  agentsRun = thunks.length
-  if (PART) {
-    log(`Find part ${PART.index} of ${PART.of}: ${results.reduce((n, r) => n + r.findings.length, 0)} raw finding(s) from ${results.length} finder(s)`)
-    return { stage: 'find', part: PART, raw: results, agents_run: agentsRun, inventory: INV, main_agent_followups: followups() }
-  }
+}
 
-  phase('Aggregate')
-  // the dispatched source is authoritative for rule_id: a finder that mis-tags its own card is retagged
+// The keys a re-run names must all exist: an unknown one would run nothing and read as done.
+function selectOnly(items, keyOf, noun) {
+  if (!ONLY) return items
+  const known = new Set(items.map(keyOf))
+  const unknown = ONLY.filter(key => !known.has(key))
+  if (unknown.length) throw new Error(`craft-review-workflow: only names ${noun}(s) the stage does not hold: ${unknown.join(', ')}`)
+  const wanted = new Set(ONLY)
+  const kept = items.filter(item => wanted.has(keyOf(item)))
+  log(`only: ${kept.length} of ${items.length} ${noun}(s) selected; the rest are skipped`)
+  return kept
+}
+
+// `findings: null` beside the mark says the job has no answer, as distinct from `[]`, an answer
+// with no findings.
+const rawEntryOf = (job, findings) => Array.isArray(findings)
+  ? { source: job.source, label: job.label, findings }
+  : { source: job.source, label: job.label, findings: null, not_run: { stage: 'find', label: job.label } }
+
+// Stage aggregate reads the find parts' entries, and a re-run's entries after those of the run it
+// repairs: per label, a later entry replaces an earlier one when it holds findings or the earlier
+// one holds none, so a re-run settles its job and a not-run entry never displaces a result.
+function readRaw(entries) {
+  const out = []
+  const slotOf = new Map()
+  entries.forEach((entry, n) => {
+    const notRun = entry && entry.findings === null && entry.not_run && entry.not_run.stage === 'find'
+      && typeof entry.not_run.label === 'string' && entry.not_run.label
+    if (!entry || typeof entry.source !== 'string' || !(Array.isArray(entry.findings) || notRun))
+      throw new Error(`craft-review-workflow: raw entry ${n} (source ${JSON.stringify(entry && entry.source)}) holds neither a findings array nor a not-run record`)
+    const label = entry.label || (entry.not_run && entry.not_run.label)
+    if (!label) { out.push(entry); return }
+    if (!slotOf.has(label)) { slotOf.set(label, out.length); out.push(entry); return }
+    const slot = slotOf.get(label)
+    if (Array.isArray(entry.findings) || !Array.isArray(out[slot].findings)) out[slot] = entry
+  })
+  return out
+}
+
+// The dispatched source is authoritative for rule_id: a finder that mis-tags its own card is retagged.
+function rawFindingsOf(entries) {
   const raw = []
-  for (const r of results) {
+  for (const r of entries.filter(entry => Array.isArray(entry.findings))) {
     for (const f of r.findings) {
       if (f.rule_id !== r.source) log(`WARNING: finder for ${r.source} returned a finding tagged "${f.rule_id}" — retagged`)
       raw.push({ ...f, rule_id: r.source })
     }
   }
+  return raw
+}
+
+let found = A.findings
+let agentsRun = 0
+let rawEntries = []
+function finish(fields, notRun) {
+  const unregisteredTypes = [...missingTypes].sort()
+  return { stage: STAGE, part: PART, only: ONLY, ...fields, not_run: notRun, unregistered_types: unregisteredTypes,
+           agents_run: agentsRun, inventory: INV, main_agent_followups: followups(notRun, unregisteredTypes) }
+}
+
+if (STAGE === 'aggregate') {
+  phase('Aggregate')
+  rawEntries = readRaw(A.raw)
+  const raw = rawFindingsOf(rawEntries)
   found = aggregate(raw)
   log(`Aggregate: ${raw.length} raw → ${found.length} finding(s); ${CONFLICTS.length} conflict(s) flagged for the author`)
-  if (STAGE === 'find') {
-    return { stage: 'find', findings: found, conflicts: CONFLICTS, agents_run: agentsRun, inventory: INV,
-             main_agent_followups: followups() }
+  return finish({ findings: found, conflicts: CONFLICTS, raw: rawEntries }, notRunOf(rawEntries, []))
+}
+if (STAGE !== 'verify') {
+  phase('Find')
+  const selected = selectOnly(findJobs(), job => job.label, 'job label')
+  const jobs = takePart(selected)
+  log(`Find: ${PLAN.jobs.length} card job(s), ${PLAN.slices.length} logic slice(s), ${PROJECT_CARDS.length * PLAN.slices.length} project-invariant job(s)${PART ? ` — part ${PART.index} of ${PART.of}: ${jobs.length} of ${selected.length}` : ''}`)
+  if (jobs.length === 0) log('WARNING: nothing to dispatch — the plan holds no jobs and no slices')
+  // A barrier: deduplication needs every finder's output. parallel() hands a thunk's result back
+  // as a copy through the runtime's journal, so the result names its job by its index in `jobs`,
+  // a value the copy keeps; a slot parallel() leaves empty names no index, and its job is not run.
+  const answers = await parallel(jobs.map((job, index) => async () => {
+    const answer = await answerOf(job.prompt, job.opts)
+    return { index, findings: answer === null ? null : answer.findings }
+  }))
+  agentsRun = jobs.length
+  const findingsByIndex = new Map(answers.filter(Boolean).map(answer => [answer.index, answer.findings]))
+  rawEntries = jobs.map((job, index) => rawEntryOf(job, findingsByIndex.get(index)))
+  const missed = rawEntries.filter(entry => entry.not_run).length
+  if (missed) log(`WARNING: ${missed} of ${jobs.length} finder job(s) returned nothing after a retry — not reviewed; see not_run`)
+  if (PART) {
+    log(`Find part ${PART.index} of ${PART.of}: ${rawEntries.reduce((n, entry) => n + (entry.findings ? entry.findings.length : 0), 0)} raw finding(s) from ${jobs.length - missed} finder(s)`)
+    return finish({ raw: rawEntries }, notRunOf(rawEntries, []))
   }
+
+  phase('Aggregate')
+  const raw = rawFindingsOf(rawEntries)
+  found = aggregate(raw)
+  log(`Aggregate: ${raw.length} raw → ${found.length} finding(s); ${CONFLICTS.length} conflict(s) flagged for the author`)
+  if (STAGE === 'find') return finish({ findings: found, conflicts: CONFLICTS, raw: rawEntries }, notRunOf(rawEntries, []))
 }
 
 // ---- Phase Verify + Refute --------------------------------------------------------------------
 phase('Verify')
-if (PART) { found = takePart(found); log(`Verify part ${PART.index} of ${PART.of}: ${found.length} of ${A.findings.length} finding(s)`) }
-const verified = await pipeline(found,
-  f => {
-    const tier = grave(f) ? TIERS.verdict : TIERS.semantic
-    const o = { label: `verify:${f.id}`, phase: 'Verify', schema: VERDICT, model: tier.model, effort: tier.effort }
-    if (TYPES.verifier) o.agentType = TYPES.verifier
-    return agent(skepticPrompt(f), o).then(v => ({ ...f, verdict: v }))
-  },
-  f => {
-    if (!f.verdict || f.verdict.verdict !== 'rejected' || !grave(f)) return f
-    const o = { label: `defend:${f.id}`, phase: 'Refute', schema: REFUTATION, model: TIERS.verdict.model, effort: TIERS.verdict.effort }
-    if (TYPES.verifier) o.agentType = TYPES.verifier
-    return agent(defendPrompt(f), o).then(d => {
-      if (!d || !d.refuted) return { ...f, defense: d || null }
-      const ao = { label: `arbiter:${f.id}`, phase: 'Refute', schema: RULING, model: TIERS.verdict.model, effort: TIERS.verdict.effort }
-      if (TYPES.verifier) ao.agentType = TYPES.verifier
-      return agent(arbiterPrompt(f, d), ao).then(r => ({ ...f, defense: d, ruling: r }))
-    })
-  },
-)
-const finalFindings = verified.filter(Boolean)
-const tally = { confirmed: 0, rejected: 0, downgraded: 0, upgraded: 0, modified: 0, restored: 0, uncertain: 0, unverified: 0 }
+// A finding's verdict, defense, ruling and not-run mark belong to this run alone, so a finding
+// brought back from an earlier run's output enters without them.
+const OUTCOME_KEYS = ['verdict', 'defense', 'ruling', 'not_run']
+function withoutOutcome(f) {
+  const rest = { ...f }
+  for (const key of OUTCOME_KEYS) delete rest[key]
+  return rest
+}
+const marked = (f, stage) => ({ ...f, not_run: { stage, label: `${stage}:${f.id}` } })
+
+async function verifyOne({ index, finding }) {
+  const tier = grave(finding) ? TIERS.verdict : TIERS.semantic
+  const o = { label: `verify:${finding.id}`, phase: 'Verify', schema: VERDICT, model: tier.model, effort: tier.effort }
+  if (TYPES.verifier) o.agentType = TYPES.verifier
+  const verdict = await answerOf(skepticPrompt(finding), o)
+  return { index, finding: verdict === null ? marked(finding, 'verify') : { ...finding, verdict } }
+}
+async function refuteOne({ index, finding: f }) {
+  if (f.not_run || !f.verdict || f.verdict.verdict !== 'rejected' || !grave(f)) return { index, finding: f }
+  const o = { label: `defend:${f.id}`, phase: 'Refute', schema: REFUTATION, model: TIERS.verdict.model, effort: TIERS.verdict.effort }
+  if (TYPES.verifier) o.agentType = TYPES.verifier
+  const defense = await answerOf(defendPrompt(f), o)
+  if (defense === null) return { index, finding: marked(f, 'defend') }
+  if (!defense.refuted) return { index, finding: { ...f, defense } }
+  const ao = { label: `arbiter:${f.id}`, phase: 'Refute', schema: RULING, model: TIERS.verdict.model, effort: TIERS.verdict.effort }
+  if (TYPES.verifier) ao.agentType = TYPES.verifier
+  const ruling = await answerOf(arbiterPrompt(f, defense), ao)
+  return { index, finding: ruling === null ? { ...marked(f, 'arbiter'), defense } : { ...f, defense, ruling } }
+}
+
+const selectedFindings = selectOnly(found.map(withoutOutcome), f => f.id, 'finding id')
+const toVerify = takePart(selectedFindings)
+if (PART) log(`Verify part ${PART.index} of ${PART.of}: ${toVerify.length} of ${selectedFindings.length} finding(s)`)
+// pipeline() hands an item back as a copy through the runtime's journal, so an item carries its
+// index in toVerify; a slot pipeline() leaves empty names no index, and its finding is unsettled.
+const outputs = await pipeline(toVerify.map((finding, index) => ({ index, finding })), verifyOne, refuteOne)
+const verifiedByIndex = new Map(outputs.filter(Boolean).map(output => [output.index, output.finding]))
+const finalFindings = toVerify.map((f, index) => verifiedByIndex.get(index) || marked(f, 'verify'))
+// An unsettled finding counts in no verdict: no agent judged it to the end.
+const tally = { confirmed: 0, rejected: 0, downgraded: 0, upgraded: 0, modified: 0, restored: 0, uncertain: 0, unsettled: 0 }
+const unsettledAt = { verify: 0, defend: 0, arbiter: 0 }
 for (const f of finalFindings) {
-  if (!f.verdict) { tally.unverified++; continue }
+  if (f.not_run) { tally.unsettled++; unsettledAt[f.not_run.stage]++; continue }
   tally[f.verdict.verdict] = (tally[f.verdict.verdict] || 0) + 1
   if (f.ruling && f.ruling.ruling === 'refuted') tally.restored++
   if (f.ruling && f.ruling.ruling === 'uncertain') tally.uncertain++
 }
-log(`Verify: ${finalFindings.length} finding(s) — ${tally.confirmed} confirmed, ${tally.rejected} rejected (${tally.restored} restored, ${tally.uncertain} uncertain), ${tally.downgraded} downgraded, ${tally.upgraded} upgraded, ${tally.modified} modified, ${tally.unverified} unverified`)
-if (tally.unverified) log(`WARNING: ${tally.unverified} finding(s) have no verdict (skeptic returned null) — they are reported as unverified, not as confirmed`)
+log(`Verify: ${finalFindings.length} finding(s) — ${tally.confirmed} confirmed, ${tally.rejected} rejected (${tally.restored} restored, ${tally.uncertain} uncertain), ${tally.downgraded} downgraded, ${tally.upgraded} upgraded, ${tally.modified} modified, ${tally.unsettled} unsettled`)
+if (tally.unsettled) log(`WARNING: ${tally.unsettled} finding(s) unsettled after a retry (${unsettledAt.verify} without a verdict, ${unsettledAt.defend} without a defense, ${unsettledAt.arbiter} without a ruling) — not judged; see not_run`)
 
-return {
-  stage: STAGE,
-  part: PART,
-  findings: finalFindings,
-  conflicts: CONFLICTS,
-  tally,
-  agents_run: agentsRun,
-  inventory: INV,
-  main_agent_followups: followups(),
-}
+return finish({ findings: finalFindings, conflicts: CONFLICTS, tally, ...(STAGE === 'all' ? { raw: rawEntries } : {}) },
+              notRunOf(rawEntries, finalFindings))

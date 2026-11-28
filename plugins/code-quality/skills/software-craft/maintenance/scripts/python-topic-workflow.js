@@ -61,13 +61,27 @@ const PACK = Number.isInteger(A.pack_size) && A.pack_size > 0 ? A.pack_size : 5
 const ONLY = Array.isArray(A.only_keys) && A.only_keys.length ? new Set(A.only_keys) : null
 const DONE = Object.assign({ spine: null, drafts: {}, verdicts: {}, closing: {} }, A.done || {})
 
-const MODEL = 'claude-opus-5-5'
+const MODEL = 'opus'
 const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max']
-const SKEPTIC_MODEL = (typeof A.skeptic_model === 'string' && A.skeptic_model.trim()) ? A.skeptic_model.trim() : 'claude-fable-5-1'
+const SKEPTIC_MODEL = (typeof A.skeptic_model === 'string' && A.skeptic_model.trim()) ? A.skeptic_model.trim() : 'fable'
 const SKEPTIC_EFFORT = A.skeptic_effort || 'high'
 const CLOSING_EFFORT = A.closing_effort || 'high'
 for (const e of [SKEPTIC_EFFORT, CLOSING_EFFORT]) if (!EFFORTS.includes(e)) throw new Error(`python-topic-workflow: effort ${e} is not one of ${EFFORTS.join(', ')}`)
-const JUDGE = 'brief-judge', WORKER = 'brief-worker'
+const JUDGE = 'agent-runs:brief-judge', WORKER = 'agent-runs:brief-worker'
+// A session without the agent-runs plugin registers neither type; the step then runs on the default agent.
+const missingTypes = new Set()
+async function dispatch(prompt, opts) {
+  const { agentType, ...rest } = opts
+  if (missingTypes.has(agentType)) return agent(prompt, rest)
+  try {
+    return await agent(prompt, opts)
+  } catch (error) {
+    if (!/not found/i.test(String(error && error.message))) throw error
+    missingTypes.add(agentType)
+    log(`agent type ${agentType} is not registered here; its steps run on the default agent`)
+    return agent(prompt, rest)
+  }
+}
 
 const STEPS = ['design', 'implement', 'handle-errors', 'test', 'refactor', 'document', 'review']
 const APPLIES_TO = ['python', 'universal', 'object-oriented', 'functional', 'public-api', 'service-boundary', 'library',
@@ -424,7 +438,7 @@ phase('Spine')
 let spine = DONE.spine
 if (spine && spine.rules) log(`Spine: taken from args.done (${spine.rules.length} rules)`)
 else {
-  spine = await agent(spinePrompt(), { label: 'spine', phase: 'Spine', schema: SPINE, model: MODEL, effort: 'xhigh', agentType: JUDGE })
+  spine = await dispatch(spinePrompt(), { label: 'spine', phase: 'Spine', schema: SPINE, model: MODEL, effort: 'xhigh', agentType: JUDGE })
   agentsSpent.spine = 1
   if (!spine) throw new Error('python-topic-workflow: the spine agent returned nothing; re-run the topic (Opus retry)')
 }
@@ -446,7 +460,7 @@ const packResults = await pipeline(packs,
     const ready = Object.fromEntries(pack.filter(r => DONE.drafts[r.key]).map(r => [r.key, DONE.drafts[r.key]]))
     const todo = pack.filter(r => !ready[r.key])
     if (todo.length) {
-      const res = await agent(draftPrompt(todo, i + 1), { label: `draft:pack${i + 1}`, phase: 'Draft', schema: DRAFT_PACK, model: MODEL, effort: 'xhigh', agentType: JUDGE })
+      const res = await dispatch(draftPrompt(todo, i + 1), { label: `draft:pack${i + 1}`, phase: 'Draft', schema: DRAFT_PACK, model: MODEL, effort: 'xhigh', agentType: JUDGE })
       agentsSpent.draft += 1
       for (const d of (res && res.drafts) || []) if (d && d.key) ready[d.key] = d
     } else log(`Draft pack ${i + 1}: taken from args.done`)
@@ -457,11 +471,11 @@ const packResults = await pipeline(packs,
     const verdicts = Object.fromEntries(cards.filter(r => DONE.verdicts[r.key]).map(r => [r.key, DONE.verdicts[r.key]]))
     const todo = cards.filter(r => !verdicts[r.key])
     if (todo.length) {
-      let res = await agent(verifyPrompt(todo, s.drafts, i + 1), { label: `verify:pack${i + 1}`, phase: 'Verify', schema: VERDICT_PACK, model: SKEPTIC_MODEL, effort: SKEPTIC_EFFORT, agentType: JUDGE })
+      let res = await dispatch(verifyPrompt(todo, s.drafts, i + 1), { label: `verify:pack${i + 1}`, phase: 'Verify', schema: VERDICT_PACK, model: SKEPTIC_MODEL, effort: SKEPTIC_EFFORT, agentType: JUDGE })
       agentsSpent.verify += 1
       if (!res && SKEPTIC_MODEL !== MODEL) {
         log(`verify pack ${i + 1}: ${SKEPTIC_MODEL} returned nothing; retrying on ${MODEL} xhigh`)
-        res = await agent(verifyPrompt(todo, s.drafts, i + 1), { label: `verify:pack${i + 1}:opus`, phase: 'Verify', schema: VERDICT_PACK, model: MODEL, effort: 'xhigh', agentType: JUDGE })
+        res = await dispatch(verifyPrompt(todo, s.drafts, i + 1), { label: `verify:pack${i + 1}:opus`, phase: 'Verify', schema: VERDICT_PACK, model: MODEL, effort: 'xhigh', agentType: JUDGE })
         agentsSpent.verify += 1
       }
       for (const v of (res && res.verdicts) || []) if (v && v.key) verdicts[v.key] = v
@@ -478,7 +492,7 @@ const toClose = drafted.filter(r => drafts[r.key] && drafts[r.key].status === 'c
   .map(r => ({ rule: r, draft: drafts[r.key], verdict: verdicts[r.key] }))
 const closing = Object.assign({}, DONE.closing)
 if (toClose.length) {
-  const res = await agent(closingPrompt(toClose), { label: 'close', phase: 'Close', schema: DRAFT_PACK, model: MODEL, effort: CLOSING_EFFORT, agentType: WORKER })
+  const res = await dispatch(closingPrompt(toClose), { label: 'close', phase: 'Close', schema: DRAFT_PACK, model: MODEL, effort: CLOSING_EFFORT, agentType: WORKER })
   agentsSpent.close = 1
   for (const d of (res && res.drafts) || []) if (d && d.key) closing[d.key] = d
   const missing = toClose.filter(i => !closing[i.rule.key]).map(i => i.rule.key)

@@ -48,7 +48,7 @@ Each stage has its own completion marker contract (below). A restart skips any s
 
 - `{topic-slug}` follows the global naming rule: lowercase, hyphens, date-prefix optional per the shared global agent instructions. Example: `tmp/coverage-map-http-caching/`.
 - `run.md` is written **once** at dispatch and updated with timestamps as each agent completes.
-- `prompts/NN-method.md` is the **actual prompt dispatched** — it equals `agents/method-NN-*/prompt.md` with the topic + inputs substituted. Saving it (not the template) guarantees bit-exact reproducibility on restart.
+- `prompts/NN-method.md` is the **actual spawn prompt dispatched** — the run's values (topic, depth, run directory, output path, language) and the path of the stage's prompt file `{skill_dir}/agents/method-NN-*/prompt.md` (SKILL.md §Spawn prompt). A restart dispatches the same saved spawn prompt; the stage reads its method body from the skill at dispatch.
 - `outputs/NN-method.md` is the agent's own writing. The agent writes a partial file as it works; the **completion marker is the last thing it writes**.
 
 ## Completion-marker rule
@@ -68,10 +68,10 @@ Each stage has its own completion marker contract (below). A restart skips any s
 On every invocation (first run or restart), the dispatcher executes this decision tree for each of the 10 methods:
 
 ```
-# Stage 1 — parallel (dispatch all to-be-run agents in a single batched Agent call)
+# Stage 1 — parallel (one Agent call per to-be-run method, all in one message)
 FOR each method NN in 01..09:
     IF prompts/NN-*.md does not exist:
-        write it (fill the template with topic + inputs + output_path)
+        write it (the spawn prompt: topic + inputs + output_path + language + prompt-file path)
     IF outputs/NN-*.md exists AND last non-blank line == "<!-- COMPLETE -->":
         MARK done
     ELSE:
@@ -102,10 +102,10 @@ ELSE:
 COPY {topic-slug}-questions.md to user's cwd
 ```
 
-- Stage 1 agents dispatch in **parallel** (one batched `Agent` tool call with multiple blocks, `run_in_background: true`).
+- Stage 1 agents dispatch in **parallel** (one `Agent` tool call per method, all in one message, `run_in_background: true`).
 - Stages 2 and 3 each block on the previous stage's completion marker.
 - A second or third invocation with the same topic is a no-op for already-complete stages — only incomplete ones re-run.
-- To force a specific stage to re-run, delete its output file. Its saved prompt on disk is preserved so the restart is bit-exact.
+- To force a specific stage to re-run, delete its output file; its saved spawn prompt stays on disk.
 
 ## Agent contract (shared across all 10 methods)
 
@@ -119,9 +119,12 @@ Every discovering-subtopics agent prompt under `agents/method-NN-*/prompt.md` fo
 6. **Verification** — self-checks the agent runs before writing the completion marker (citations verified, no fabricated sources, minimum row counts met).
 7. **Gotchas** — method-specific pitfalls (e.g. "don't conflate Gentner's relational mapping with surface similarity").
 
-The agent's prompt on disk (`prompts/NN-*.md`) is the same structure with the `{topic}` and `{run_dir}` placeholders already substituted.
+The agent reads the prompt file named in its spawn prompt (§Run directory layout) and follows it.
 
-Every agent has at minimum the tools: **Read, Write, WebSearch, Grep**. Agents that need to re-read other agents' outputs (only agent 10) also use **Glob**.
+The tool set of each stage is set by its agent type, both defined in the plugin's `agents/`:
+
+- `evidence-based-authoring:research-stage-web` — **Read, Grep, Glob, Write, WebSearch, WebFetch** — runs methods 01–09 and the optional coverage-gap auditor.
+- `evidence-based-authoring:research-stage` — **Read, Grep, Glob, Write** — runs method 10 (coverage audit) and Synthesis.
 
 ## File naming
 

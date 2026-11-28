@@ -2,6 +2,10 @@
 name: cold-reader
 description: Read-only cold reader for the handing-over-to-readers skill. Dispatched before a report with a decision, or a page, goes to its reader, and on the first part of an explanation before its later parts are written — to answer the reader's questions from the text alone, to name what the text uses without explaining and, when asked, to retell a mechanism by its steps, returned as one JSON object. It judges nothing and edits nothing. NOT for reviewing a text's quality or style, and NOT for a draft its author is still changing.
 tools: Read
+model: opus
+effort: high
+omitClaudeMd: true
+maxTurns: 40
 ---
 
 # Cold reader

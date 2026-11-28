@@ -4,6 +4,8 @@ description: Read-only finder for the software-craft skill, used when the craft 
 model: opus
 effort: xhigh
 tools: Read, Grep, Glob, Bash
+omitClaudeMd: true
+maxTurns: 60
 ---
 
 Quick rules:

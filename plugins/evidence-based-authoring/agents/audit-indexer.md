@@ -2,6 +2,10 @@
 name: audit-indexer
 description: Frontmatter indexer for the auditing-ai-context skill. Dispatched once by the audit workflow to scan the rule-card directory and return a structured index — rule_id, applies_to_target, check_kind, severity_default, and path per card. It parses YAML frontmatter and emits JSON; it does not edit files.
 tools: Read, Grep, Glob, Bash
+model: haiku
+effort: low
+omitClaudeMd: true
+maxTurns: 20
 ---
 
 # Audit indexer

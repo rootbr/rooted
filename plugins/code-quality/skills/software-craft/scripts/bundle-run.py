@@ -10,7 +10,11 @@ Usage:
   bundle-run.py --root <repo> --plan craft/plan.json --intent <file|-> --context <file|->
                 [--stage all|find|aggregate|verify] [--findings craft/findings.json]
                 [--part <i>/<n>] [--raw <find-part-output.json> ...]
+                [--only <job label | finding id> ...]
                 [--tiers <json-file>] [--agent-types <json-file>] [--out craft/run.js]
+
+--only, repeatable, embeds `only`: the job labels a stage find runs, or the finding ids a stage
+verify runs, with the rest skipped, so a run's `not_run` can be run again alone.
 
 Standard library only. Exit status 2 on a malformed input."""
 import argparse
@@ -51,7 +55,7 @@ def bundle(script, args_obj):
     return "".join(lines[: end + 1]) + "// Embedded by scripts/bundle-run.py — the plan verbatim from craft/plan.json.\n" + embedded + "".join(lines[end + 1:])
 
 
-def main(argv):
+def parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", required=True, help="absolute path of the repository under review")
     ap.add_argument("--plan", default="craft/plan.json")
@@ -61,24 +65,17 @@ def main(argv):
     ap.add_argument("--part", default=None, help="i/n: this bundle runs every n-th finder job (stage find) or finding (stage verify)")
     ap.add_argument("--raw", action="append", default=[], help="stage aggregate: a find part's task output (its result.raw) or a JSON array of {source, findings}")
     ap.add_argument("--findings", default=None, help="craft/findings.json (stage verify)")
+    ap.add_argument("--only", action="append", default=[], help="a job label (stage find) or a finding id (stage verify) to run; repeatable")
     ap.add_argument("--tiers", default=None, help="JSON file overriding the tiers")
     ap.add_argument("--agent-types", default=None, help="JSON file naming the agent types")
     ap.add_argument("--script", default=os.path.join(HERE, "craft-review-workflow.js"))
     ap.add_argument("--out", default="craft/run.js")
-    opts = ap.parse_args(argv)
-    root = os.path.abspath(opts.root)
-    plan_path = opts.plan if os.path.isabs(opts.plan) else os.path.join(root, opts.plan)
-    plan = read_json(plan_path, "plan")
-    for key in ("inventory", "cards", "jobs", "slices"):
-        if key not in plan:
-            sys.exit(f"bundle-run: plan lacks \"{key}\" (the plan is written by scripts/static-craft.py)")
-    args_obj = {
-        "root": root,
-        "stage": opts.stage,
-        "plan": plan,
-        "design_intent": read_text(opts.intent).strip(),
-        "project_context": read_text(opts.context).strip(),
-    }
+    return ap
+
+
+def stage_args(opts, root):
+    """The arguments the stage reads beside the plan: its part, raw entries, findings and selection."""
+    args_obj = {}
     if opts.part:
         try:
             i, n = (int(x) for x in opts.part.split("/"))
@@ -109,6 +106,29 @@ def main(argv):
         if not isinstance(findings, list):
             sys.exit(f"bundle-run: {opts.findings} holds no findings array")
         args_obj["findings"] = findings
+    if opts.only:
+        if opts.stage not in ("find", "verify"):
+            sys.exit("bundle-run: --only selects job labels (stage find) or finding ids (stage verify)")
+        args_obj["only"] = list(opts.only)
+    return args_obj
+
+
+def main(argv):
+    opts = parser().parse_args(argv)
+    root = os.path.abspath(opts.root)
+    plan_path = opts.plan if os.path.isabs(opts.plan) else os.path.join(root, opts.plan)
+    plan = read_json(plan_path, "plan")
+    for key in ("inventory", "cards", "jobs", "slices"):
+        if key not in plan:
+            sys.exit(f"bundle-run: plan lacks \"{key}\" (the plan is written by scripts/static-craft.py)")
+    args_obj = {
+        "root": root,
+        "stage": opts.stage,
+        "plan": plan,
+        "design_intent": read_text(opts.intent).strip(),
+        "project_context": read_text(opts.context).strip(),
+    }
+    args_obj.update(stage_args(opts, root))
     if opts.tiers:
         args_obj["tiers"] = read_json(opts.tiers, "tiers")
     if opts.agent_types:
@@ -120,7 +140,6 @@ def main(argv):
         fh.write(bundle(script, args_obj))
     print(f"{out_path}: {len(plan['jobs'])} job(s), {len(plan['slices'])} slice(s), stage {opts.stage}, {os.path.getsize(out_path)} bytes")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

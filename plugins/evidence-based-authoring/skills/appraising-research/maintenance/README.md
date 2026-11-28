@@ -2,6 +2,8 @@
 
 Nothing under `maintenance/` is read or executed in a run; this file is the maintainer's guide — how the skill is evaluated, iterated and gated before a commit. The run set is `SKILL.md`, `agents/` and `references/`, listed in the skill's `README.md` §Layout. The source behind each claim of the run set stands on its line in `maintenance/appraisal-methodology-provenance.md`, which closes with the record of what the claim rests on; the claims that wait for a test stand in `maintenance/pending-evidence.md` with the published sources found beside them so far, and the quoted words of both files stand in `maintenance/citations.json`, which `python3 -I plugins/evidence-based-authoring/skills/scientific-method/maintenance/scripts/check_quotes.py --cache <dir> plugins/evidence-based-authoring/skills/appraising-research/maintenance/citations.json`, run from the repository root, checks against their sources.
 
+The stages of this skill run on the plugin's two agent definitions `agents/research-stage.md` and `agents/research-stage-web.md`, which change together with the assignment of stages to agent types in `SKILL.md` and `references/checkpointing-protocol.md` of this skill and of `discovering-subtopics`. Their bodies are one text, held equal with the frontmatter of each and the assignment in both skills by `plugins/evidence-based-authoring/skills/discovering-subtopics/maintenance/tests/test_research_agents.py`; the records of the two definitions stand in `plugins/evidence-based-authoring/skills/discovering-subtopics/maintenance/agents-provenance.md`. The records of how this skill dispatches its stages on them stand in `maintenance/agents-provenance.md`.
+
 > The critic is useful only if it finds the flaws that genuinely matter, ranks them so the load-bearing ones surface first, and does not flood the author with false positives. Unlike `discovering-subtopics` there is no expert "reference map" to recall against — a good appraisal is defined by *catching planted defects* and *rejecting unfounded findings*. Success = ≥ 90% recall on seeded load-bearing defects in the top-ranked band, ≤ 0.05 false-positive rate, and 0 fabricated sources.
 
 ## Contents
@@ -78,7 +80,7 @@ Failure modes to watch: false-trigger on #1/#5/#8 (generation/lookup asks) and #
 
 ## Quality gate before commit
 
-Per the repo `CLAUDE.md`:
+Per the repository's `AGENTS.md`:
 - Run `/auditing-ai-context` on `SKILL.md`, every `agents/*/prompt.md`, and every `references/*.md`.
 - MUST pass the self-review checklist and the reliable@10 description eval above.
 - Every method MUST trace to a primary source on its line in `maintenance/appraisal-methodology-provenance.md`, and the run set carries no citation (rule g of the repository's `check-skill-layout.py`); brainstormed-only rules MUST be cut or marked provisional.

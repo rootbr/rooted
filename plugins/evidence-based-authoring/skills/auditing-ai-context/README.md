@@ -29,7 +29,7 @@ This skill's instance of the repository `README.md` §Skill layout:
 | `maintenance/rule-cards-provenance.md` | a maintainer | adding a card or re-verifying its source |
 | `maintenance/skill-provenance.md` | a maintainer | re-verifying a source behind `SKILL.md`, a gotcha or the KB card specification |
 | `maintenance/pending-evidence.md` | a maintainer | registering a claim about the skill's own checks before its test, and recording the result |
-| `maintenance/tests/` | a maintainer | after changing a script of the trace pass or the script that scores its test |
+| `maintenance/tests/` | a maintainer | after changing a script of the trace pass, the script that scores its test or the audit workflow |
 | `maintenance/rule-cards-taxonomy.md` | a maintainer | adding a card or a facet value |
 | `maintenance/maintenance-map.md` | a maintainer, a reviewer | decoding an anchor token, flipping a volatile dependency |
 | `evals/` | a maintainer | a model upgrade, an edit judged against eval results, the test of a hypothesis of `maintenance/pending-evidence.md` |

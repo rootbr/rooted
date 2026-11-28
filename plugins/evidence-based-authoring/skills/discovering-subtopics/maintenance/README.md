@@ -2,6 +2,8 @@
 
 Nothing under `maintenance/` is read or executed in a run; this file is the maintainer's guide — how the skill is evaluated, iterated and gated before a commit. The run set is `SKILL.md`, `agents/` and `references/`, listed in the skill's `README.md` §Layout. The source behind each method stands on its line in `maintenance/methodology-provenance.md`, which closes with the record of what the technique rests on; the claims that wait for a test stand in `maintenance/pending-evidence.md` with the published sources found beside them so far, and the quoted words of both files stand in `maintenance/citations.json`, which `python3 -I plugins/evidence-based-authoring/skills/scientific-method/maintenance/scripts/check_quotes.py --cache <dir> plugins/evidence-based-authoring/skills/discovering-subtopics/maintenance/citations.json`, run from the repository root, checks against their sources.
 
+The plugin's two agent definitions `agents/research-stage.md` and `agents/research-stage-web.md` change together with the assignment of stages to agent types in `SKILL.md` and `references/checkpointing-protocol.md` of this skill and of `appraising-research`. Their bodies are one text, and `maintenance/tests/test_research_agents.py` holds the two bodies equal, the frontmatter of each and the assignment in both skills; `python3 -m unittest discover -s plugins/evidence-based-authoring/skills/discovering-subtopics/maintenance/tests`, run from the repository root, runs it. The records of the two definitions stand in `maintenance/agents-provenance.md`.
+
 > The skill is only useful if it reproduces the breadth of expert-authored reference material. Eval corpus = a mix of in-repo checklists, public syllabi, and domain overviews, chosen to span technical / scientific / regulatory / humanities / practical-craft topics so evaluation is not biased toward one field. Success = ≥ 90 % sub-theme / question / source coverage against a reference, with no fabricated sources.
 
 ## Contents
@@ -42,7 +44,7 @@ For each eval topic:
 
 Reference items not in output → **miss**. Cluster misses by category (non-obvious questions / rules / misconceptions / sources / experts / sub-themes) before iterating the skill.
 
-A dense map that passes recall but thin in §2 (non-obvious questions) is a *partial pass* — note the §2 gap as a skill-edit candidate even if recall crosses 0.90.
+A dense map that passes recall but thin in `## Frontier Questions` is a *partial pass* — note the thin section as a skill-edit candidate even if recall crosses 0.90.
 
 ---
 
@@ -92,7 +94,7 @@ Failure modes to watch: false-trigger on #1/#2/#5/#9 (retrieval-only asks), over
 
 ## Quality gate before commit
 
-Per `/Users/aleksei/projects/claude-skills/CLAUDE.md`:
+Before a commit that touches this skill:
 - Run `/auditing-ai-context` on `SKILL.md` and each reference file.
 - MUST pass the self-review checklist and the reliable@10 description eval.
 - Every rule MUST trace to a primary source (academic / technical standard / verified hands-on) on its line in `maintenance/methodology-provenance.md`, and the run set carries no citation (rule g of the repository's `check-skill-layout.py`). Brainstormed-only rules MUST be cut or marked provisional.

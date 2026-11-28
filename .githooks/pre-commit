@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Runs before a commit is made, on the content that commit will hold: the skill layout when the
-# commit touches plugins/, and the record of every rule line it adds or changes. A record whose
-# review term has come is printed as a DUE line and fails nothing. git points
-# GIT_INDEX_FILE at the index of this commit, so a commit by path is checked as exactly as a commit
-# of the whole index. Enable once per clone: git config core.hooksPath .githooks
+# commit touches plugins/, the record of every rule line it adds or changes, and every line it adds
+# against the private word list that git config rooted.privateWords names outside the repository
+# (check-private-words.py; a clone that names no list passes). A record whose review term has come is
+# printed as a DUE line and fails nothing. git points GIT_INDEX_FILE at the index of this commit, so
+# a commit by path is checked as exactly as a commit of the whole index. Enable once per clone:
+# git config core.hooksPath .githooks
 
 root=$(git rev-parse --show-toplevel) || exit 1
 cd "$root" || exit 1
@@ -14,6 +16,11 @@ if git diff --cached --name-only | grep -q '^plugins/'; then
         printf 'pre-commit: the skill layout check fails\n%s\n' "$layout" >&2
         status=1
     fi
+fi
+
+if ! words=$(python3 check-private-words.py --staged 2>&1); then
+    printf 'pre-commit: the private-word check fails\n%s\n' "$words" >&2
+    status=1
 fi
 
 records=$(python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_record.py --root . --staged 2>&1)

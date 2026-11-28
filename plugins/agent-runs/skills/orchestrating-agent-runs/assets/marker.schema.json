@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "sub-agent completion marker",
+  "description": "Durable, atomic record that one fan-out sub-agent finished. Written last, after the output is fully written. Presence of a done marker certifies the output is complete.",
+  "type": "object",
+  "required": ["task_id", "status"],
+  "additionalProperties": true,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Stable id derived from the task's identity; equals the marker filename minus .json. Same on first dispatch and on re-dispatch so the expected set and idempotent re-run line up."
+    },
+    "phase": {
+      "type": ["string", "null"],
+      "description": "Optional phase tag for the fan-out this task belongs to (e.g. '5-atomize')."
+    },
+    "status": {
+      "enum": ["done", "failed", "partial"],
+      "description": "done = every output fully written (terminal); failed = unrecoverable error, see error (terminal); partial = advisory in-progress checkpoint, rewritten after each fully written artifact — a partial marker found on resume means the task was interrupted and progress lists exactly how far it got. Absence of a marker means never-ran-or-interrupted-before-first-checkpoint, which is distinct from failed and from partial."
+    },
+    "written_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the marker was written (UTC ISO-8601). Advisory: a self-reported timestamp; merging code must validate it against independently held facts (file mtimes, the run's own clock) and on contradiction trust those facts, not this field."
+    },
+    "progress": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "On a partial marker: relative paths of the artifacts fully written so far, in completion order. Each entry is appended only after its artifact is completely written, so a resumed task must redo nothing listed here. Advisory on done markers (outputs is the authoritative full list)."
+    },
+    "inputs_sha256": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+      "description": "For edit-in-place work: relative path of each shared input file mapped to its sha256 as the sub-agent found it, before its first edit. On resume the orchestrator hashes the current files to tell whether they changed at all and to attribute the change."
+    },
+    "outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Relative paths of the artifacts this task wrote, so resume can confirm they exist."
+    },
+    "summary": {
+      "type": "object",
+      "description": "The sub-agent's structured return value — the durable copy of what it would have returned to the orchestrator's context, recovered on resume to feed the next gate.",
+      "additionalProperties": true
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "Error detail when status == failed; null otherwise."
+    }
+  }
+}

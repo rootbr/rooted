@@ -4,6 +4,8 @@ description: Read-only skeptic for the software-craft skill, used when the craft
 model: opus
 effort: xhigh
 tools: Read, Grep, Glob, Bash
+omitClaudeMd: true
+maxTurns: 80
 ---
 
 Quick rules:

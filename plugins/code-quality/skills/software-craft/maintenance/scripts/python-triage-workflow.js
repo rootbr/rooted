@@ -13,13 +13,28 @@
 export const meta = {
   name: 'python-triage-workflow',
   description: 'Triage the harvested Python catalog items into corpus candidates, one judge per batch',
-  phases: [{ title: 'Triage', detail: 'one brief-judge per batch of items' }],
+  phases: [{ title: 'Triage', detail: 'one brief judge per batch of items' }],
 }
 
 const A = args || {}
 if (!A.state_dir || !Array.isArray(A.batches)) throw new Error('python-triage-workflow: args.state_dir and args.batches are required')
 const DONE = new Set(A.done || [])
-const MODEL = 'claude-opus-5-5'
+const MODEL = 'opus'
+const JUDGE = 'agent-runs:brief-judge'
+// A session without the agent-runs plugin registers neither type; the step then runs on the default agent.
+const missingTypes = new Set()
+async function dispatch(prompt, opts) {
+  const { agentType, ...rest } = opts
+  if (missingTypes.has(agentType)) return agent(prompt, rest)
+  try {
+    return await agent(prompt, opts)
+  } catch (error) {
+    if (!/not found/i.test(String(error && error.message))) throw error
+    missingTypes.add(agentType)
+    log(`agent type ${agentType} is not registered here; its steps run on the default agent`)
+    return agent(prompt, rest)
+  }
+}
 
 const VERDICT = {
   type: 'object', additionalProperties: false,
@@ -69,7 +84,7 @@ const results = []
 for (let i = 0; i < todo.length; i += CONCURRENCY) {
   const wave = todo.slice(i, i + CONCURRENCY)
   results.push(...await parallel(wave.map(b => () =>
-    agent(prompt(b), { label: `triage:${b.id}`, phase: 'Triage', schema: VERDICT, model: MODEL, effort: 'xhigh', agentType: 'brief-judge' })
+    dispatch(prompt(b), { label: `triage:${b.id}`, phase: 'Triage', schema: VERDICT, model: MODEL, effort: 'xhigh', agentType: JUDGE })
       .then(r => ({ id: b.id, result: r })))))
 }
 const ran = results.filter(Boolean)

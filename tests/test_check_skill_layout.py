@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Unit tests for check-skill-layout.py: one passing and one failing temporary skill tree per rule
-(a to g), the exemption list, and the command line.
+(a to h), the exemption list, and the command line.
 
 Run:  python3 -m unittest discover -s tests -p 'test_*.py'   (from the repository root)
 """
@@ -188,6 +188,25 @@ class RuleG(Tree):
         self.write(SKILL + "maintenance/rules-provenance.md", "- **R-1** · Rao 2018, arXiv:1805.04655 (fetched) · eval list E1\n")
         self.write(SKILL + "maintenance/README.md", "# M\n")
         self.write(SKILL + "README.md", "## Layout\n")
+        self.assertEqual(self.violations(), [])
+
+
+class RuleH(Tree):
+    def test_a_run_file_that_names_what_its_plugin_ships_passes(self):
+        self.write(SKILL + "SKILL.md", "# S\n\nThe thresholds are defined in `scripts/static.py`.\n")
+        self.write(SKILL + "references/card.md", "good: the dated record lives in research/<date>_<topic>.md\n")
+        self.assertEqual(self.violations(), [])
+
+    def test_a_research_path_in_a_run_file_or_a_plugin_agent_fails(self):
+        self.write(SKILL + "SKILL.md", "# S\n\nSee the design note `research/2026-01-01_note.md`.\n")
+        self.write("plugins/p/agents/dev.md", "The cases are in research/cases/.\n")
+        self.assertEqual(self.violations(), [
+            f"{SKILL}SKILL.md:3: h: a run-set file names a path under the repository's research/",
+            "plugins/p/agents/dev.md:1: h: a run-set file names a path under the repository's research/"])
+
+    def test_the_maintainer_set_and_the_readme_may_name_research(self):
+        self.write(SKILL + "maintenance/README.md", "The design note is `research/2026-01-01_note.md`.\n")
+        self.write(SKILL + "README.md", "## Layout\n\n`research/2026-01-01_note.md`\n")
         self.assertEqual(self.violations(), [])
 
 

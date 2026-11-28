@@ -45,7 +45,9 @@ Worked example: the "one thesis per card" rule was formulated by the Zettelkaste
 
 ## Before you open a PR
 
-Find the smallest change that solves the problem. Then run the three checks of `AGENTS.md` § Quality Gate. Enable the repository's hook once per clone — `git config core.hooksPath .githooks` — and two of them, the layout check and the record check, run on the content of every commit.
+Find the smallest change that solves the problem. Then run the three checks of `AGENTS.md` § Quality Gate. Enable the repository's hooks once per clone — `git config core.hooksPath .githooks` — and two of them, the layout check and the record check, run on the content of every commit.
+
+The hooks also run `check-private-words.py`: it refuses a commit whose added lines or whose message carry an entry of your private word list — a name, a home path, an employer. The list is a file outside the repository, one regular expression a line; name it once per clone with `git config rooted.privateWords <path>`. A clone without the key passes the check.
 
 ## What we accept
 

@@ -2,6 +2,10 @@
 name: audit-subagent
 description: Read-only auditor for the auditing-ai-context skill. Dispatched by the audit workflow — to check a context file, skill, agent prompt, or KB card against a single rule and return schema-validated JSON patches. It proposes edits; it never applies them.
 tools: Read, Grep, Glob
+model: sonnet
+effort: medium
+omitClaudeMd: true
+maxTurns: 40
 ---
 
 # Audit sub-agent

@@ -4,7 +4,7 @@
 
 Independent agent that writes the reader-facing appraisal — the artifact the user reads. It applies each debate verdict to its finding, re-ranks, reassesses the report's main conclusion with a revised confidence, and produces the ranked "re-check these first" deliverable plus a rejection audit trail. The raw method outputs and adjudication are debug material; this is the product.
 
-You have Read, Grep, Glob. Finding shape and priority formula: [../../references/finding-schema.md](../../references/finding-schema.md).
+You have Read, Grep, Glob and Write. Finding shape and priority formula: [../../references/finding-schema.md](../../references/finding-schema.md).
 
 ## Inputs
 

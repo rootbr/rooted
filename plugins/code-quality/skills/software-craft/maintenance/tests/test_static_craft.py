@@ -312,6 +312,15 @@ class Signals(unittest.TestCase):
         sig = sc.hunk_signals(lines, rec["hunks"][0], "java", "source")
         self.assertEqual(sig.get("long_routine"), 47)
 
+    def test_a_brace_routine_ends_at_its_own_brace_when_the_line_past_the_window_closes_a_block(self):
+        # The search for the body's brace reads twelve lines from the signature; line 13 closes the loop.
+        statements = "\n".join(f"  const x{n} = {n}" for n in range(7))
+        text = (f"function lanes(items) {{\n  let next = 0\n{statements}\n  while (next < items.length) {{\n    next++\n    log(next)\n  }}\n"
+                "  return next\n}\n\nfunction after() {\n  return 0\n}\n")
+        lines = text.splitlines()
+        self.assertEqual(lines[12], "  }")
+        self.assertEqual(sc.routines_of(lines, "javascript"), [(0, 14, 0), (16, 18, 16)])
+
     def test_magic_number_skips_tests_constants_and_allowed_values(self):
         rec, lines = whole_file_record("src/t.py", "LIMIT = 42\nx = 0\ny = 1\nz = 100\nw = 2\n", "python")
         self.assertNotIn("magic_number", sc.hunk_signals(lines, rec["hunks"][0], "python", "source"))

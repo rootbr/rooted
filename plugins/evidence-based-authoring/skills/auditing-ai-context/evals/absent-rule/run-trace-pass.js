@@ -11,7 +11,7 @@ export const meta = {
 //   cases: [ { name, list, document } ],   // absolute paths
 //   readings: 3,
 //   model: "sonnet", effort: "medium",
-//   agentType: "brief-worker"          // optional: a type that starts without the session's instruction files
+//   agentType: "agent-runs:brief-worker"   // optional: a type that starts without the session's instruction files
 // }})
 // The script reads no file: every reviewer opens its instruction file, the list and the document
 // itself, and returns its verdicts; the session writes them down and runs scripts/check_trace.py.

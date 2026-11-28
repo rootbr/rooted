@@ -10,8 +10,8 @@ description: >-
   screenshots, a page; keeps a project answer ledger and in user directories reader and exchange
   records, hook state, an opt-in journal. Use when a report, explanation or question list is written
   for an operator, team or client ("write up the results", "explain what you changed"), and before
-  any AskUserQuestion. NOT for sentence-level style, code review (software-craft) or the author's PR
-  gate (preparing-for-review).
+  any AskUserQuestion. NOT for sentence-level style, code review (software-craft) or an author's
+  own gate before a pull request.
 ---
 
 # Reading contract

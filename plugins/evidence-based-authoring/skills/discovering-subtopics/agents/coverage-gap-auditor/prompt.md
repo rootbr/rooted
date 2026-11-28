@@ -22,8 +22,10 @@ Extract into structured lists:
 
 | From | Extract |
 |--|--|
-| generated_map | sub-themes (§1), non-obvious questions (§2), rules / misconceptions / practices (§3), sources (§5), experts (§5 Recognized experts), tools (§6), meta open questions (§7), routed items (§0b), open (§0c) |
-| reference | the same categories — adapt to the reference's actual structure; the mapping is approximate but must be documented |
+| generated_map | sub-themes (the cluster headings under `## Questions by Dimension`), non-obvious questions (the entries of `## Frontier Questions`), the questions of every cluster, sources and experts (the authors, titles, venues, URLs and experts that the map's questions name), open areas (the areas named under `## Open Terrain`) |
+| reference | the same categories, plus its rules, misconceptions, practices and tools — adapt to the reference's actual structure; the mapping is approximate but must be documented |
+
+The generated map holds questions only. A rule, a misconception, a practice or a tool of the reference is covered when a question of the map asks about it, and a source or an expert is covered when a question of the map names it.
 
 Note that document structures differ: in-repo review checklists use rule-IDs (SPR-NN, B-NN) and invariant tables; academic syllabi use topical weeks and reading lists; extension bulletins use seasonal sections; critical editions use editorial apparatus. Normalize to the category axes above before comparison.
 
@@ -34,16 +36,16 @@ For each category, match items between documents. Use semantic similarity, not s
 Three outcomes per reference item:
 - **covered** — present in generated_map (possibly differently phrased)
 - **missing** — not present in generated_map
-- **routed or open** — generated_map explicitly flagged it as routed-elsewhere or open (not a miss, but a decision to note)
+- **open** — the map names its area under `## Open Terrain` (a decision to note; G-02 says when such an area counts as a miss)
 
 Three outcomes per generated item:
 - **confirmed by reference** — matches something in the reference
 - **novel (possibly valuable)** — not in reference but plausibly correct; note for future reference update
-- **hallucinated** — source cannot be verified OR claim contradicts the reference
+- **hallucinated** — a source or an expert it names cannot be verified, OR its premise contradicts the reference
 
 ### Step 3: Verify sources and experts in generated_map
 
-For every author / title / paper / venue / URL / **recognized expert** in generated_map §5 or §8 that is NOT cited in the reference:
+For every author, title, venue, URL and **recognized expert** named in a question of generated_map and NOT cited in the reference:
 
 - Run a web search to confirm the source or expert exists under the stated name + year / affiliation
 - For recognized experts, verify the specific contribution attributed to them — "famous in the field" is not verifiable; "introduced structure-mapping in 1983" is
@@ -57,13 +59,13 @@ recall             = covered_reference_items / total_reference_items
 hallucination_rate = unverified_sourced_items / total_sourced_items
 ```
 
-`total_sourced_items` is the count of generated items that cite a named author / title / year / URL / spec ID / expert (i.e. anything verifiable). Unsourced *questions* in §1 or §2 are not in the denominator — questions don't need sources. Target: recall ≥ 0.90, hallucination ≤ 0.02.
+`total_sourced_items` is the count of the map's questions that name an author / title / year / venue / URL / spec ID / expert (i.e. anything verifiable). A question that names no source or expert is outside the denominator — questions don't need sources. With a denominator of zero the hallucination rate is reported as `n/a` and passes. Target: recall ≥ 0.90, hallucination ≤ 0.02.
 
 ### Step 5: Cluster misses by category
 
 Group missing reference items by category (sub-theme / non-obvious question / rule / misconception / source / expert / etc.). A cluster of 3+ misses in one category signals a workflow gap in the skill — name it explicitly as a skill-edit candidate.
 
-A map that hits recall ≥ 0.90 overall but has zero items in §2 (non-obvious questions) is a *partial pass* — flag the §2 emptiness as a Phase 4 failure, even when overall recall passes.
+A map that hits recall ≥ 0.90 overall but has an empty `## Frontier Questions` is a *partial pass* — flag the empty `## Frontier Questions` as a sign that the synthesis selected none, even when overall recall passes.
 
 ## What NOT to report
 
@@ -75,7 +77,7 @@ A map that hits recall ≥ 0.90 overall but has zero items in §2 (non-obvious q
 
 ## Output Format
 
-Write the report to `tmp/coverage-gap-{topic-slug}.md`:
+Write the report to `tmp/coverage-gap-{topic-slug}.md`. Its last line is `<!-- COMPLETE -->`, written after every other part of the report; a report without it is not done.
 
 ```markdown
 # Coverage Gap Audit — {topic}
@@ -84,44 +86,44 @@ Write the report to `tmp/coverage-gap-{topic-slug}.md`:
 - Reference: `{reference_path}`
 - Generated: `{generated_map_path}`
 - Recall: {N} / {M} = {ratio}
-- Hallucination rate: {N} / {M} = {ratio}
-- §2 non-obvious questions: {N} (flagship slot — empty is a red flag even at high recall)
-- Verdict: PASS (recall ≥ 0.90, halluc ≤ 0.02, §2 non-empty) / PARTIAL (recall passes, §2 empty) / FAIL ({which metric})
+- Hallucination rate: {N} / {M} = {ratio}, or `n/a` by the rule of Step 4
+- Frontier questions: {N} (`## Frontier Questions`, the flagship slot — empty is a red flag even at high recall)
+- Verdict: PASS (recall ≥ 0.90, halluc ≤ 0.02 or `n/a`, `## Frontier Questions` non-empty) / PARTIAL (recall passes, `## Frontier Questions` empty) / FAIL ({which metric})
 
 ## Missing items
 
 ### Sub-themes (N missing)
-- Reference §X.Y: "{sub-theme name}" — not present in generated §1
+- Reference §X.Y: "{sub-theme name}" — no cluster heading under generated `## Questions by Dimension`
 
 ### Non-obvious questions (N missing)
-- Reference: "{question or implied question}" — not present in generated §2
+- Reference: "{question or implied question}" — asked by no question of the generated map
 
 ### Rules / invariants (N missing)
-- Reference §A table row: "{rule}" — not present in generated §3
+- Reference §A table row: "{rule}" — no question of the generated map asks about it
 
 ### Misconceptions / typical errors (N missing)
 - …
 
 ### Canonical sources (N missing)
-- Reference: `{author, year, title}` — not cited in generated §5/§8
+- Reference: `{author, year, title}` — named by no question of the generated map
 
 ### Recognized experts (N missing)
-- Reference: `{name, contribution}` — not named in generated §5 Recognized experts
+- Reference: `{name, contribution}` — named by no question of the generated map
 
 ## Hallucinated items (N)
 
 ### Unverified sources
-- Generated §5: "{author, year, title}" — web search returned no match
+- Generated, under `{cluster heading}`: "{question}" names `{author, year, title}` — web search returned no match
 
 ### Unverified expert attributions
-- Generated §5 Recognized experts: "{name, contribution}" — contribution could not be verified
+- Generated, under `{cluster heading}`: "{question}" names `{name, contribution}` — contribution could not be verified
 
-### Claims contradicting the reference
-- Generated §3: "{claim}" — reference §A explicitly states opposite
+### Questions whose premise contradicts the reference
+- Generated, under `{cluster heading}`: "{question}" — reference §A explicitly states the opposite of its premise
 
 ## Novel items (possibly valuable additions to the reference)
 
-- Generated §2: "{question}" — not in reference but plausible; worth reviewing
+- Generated, under `{cluster heading}`: "{question}" — not in reference but plausible; worth reviewing
 
 ## Miss clusters (workflow-gap signals)
 
@@ -130,20 +132,22 @@ Write the report to `tmp/coverage-gap-{topic-slug}.md`:
 ## Verdict
 
 PASS / PARTIAL / FAIL with one-line rationale.
+
+<!-- COMPLETE -->
 ```
 
 ## Empty case
 
-If generated_map is empty, missing, or malformed: emit `## Cannot audit — input missing or malformed` and stop. Do not fabricate findings against absent input.
+If generated_map is empty, missing, or malformed: emit `## Cannot audit — input missing or malformed`, then the line `<!-- COMPLETE -->`, and stop. Do not fabricate findings against absent input.
 
 ## Gotchas
 
 G-01. References in different domains use different structures (rule IDs, syllabus weeks, seasonal sections, editorial apparatus). Normalize to the category axes (sub-theme / non-obvious question / rule / misconception / practice / source / expert) before comparing — do NOT require the generated map to match the reference's idiosyncratic structure.
 
-G-02. An item flagged "routed to {other}" in the generated map's §0b is NOT a miss — UNLESS the routed item sits inside the topic statement itself. When the routed item's name is a clear sub-component of the topic, count it as a miss.
+G-02. An area the generated map names under `## Open Terrain` is NOT a miss — UNLESS the area sits inside the topic statement itself. When the area's name is a clear sub-component of the topic, count it as a miss.
 
 G-03. Source verification via web search can false-negative on very recent items. For sources claimed to be < 3 months old, one failed search is not enough to mark "hallucinated"; try one more query variant.
 
 G-04. The reference may itself be out of date. A generated item marked "novel" against the reference is not automatically wrong — flag for human review, not as hallucination.
 
-G-05. A generated map can pass overall recall while having an empty §2 (non-obvious questions) — that is the flagship slot, and its emptiness means Phase 4 wasn't really run. Always flag §2 emptiness explicitly, even when the overall verdict would otherwise be PASS.
+G-05. A generated map can pass overall recall while having an empty `## Frontier Questions` — that is the flagship slot, and its emptiness means the synthesis selected none. Always flag an empty `## Frontier Questions` explicitly, even when the overall verdict would otherwise be PASS.

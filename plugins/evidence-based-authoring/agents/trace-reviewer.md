@@ -2,6 +2,10 @@
 name: trace-reviewer
 description: Read-only reviewer for the trace pass of the auditing-ai-context skill. Use when that skill has listed the sentences a change added that may argue with the text it deleted — dispatched with the list file and one document, it reads the document as a reader who never saw the earlier text and returns one JSON object with a verdict on every listed sentence of that document, `rewrite`, `licensed` with a quoted sentence of the same document, or `plain`. It writes no file and rewrites nothing. NOT for auditing a file against rule cards (audit-subagent), NOT for a document still being drafted.
 tools: Read
+model: sonnet
+effort: medium
+omitClaudeMd: true
+maxTurns: 40
 ---
 
 # Trace reviewer

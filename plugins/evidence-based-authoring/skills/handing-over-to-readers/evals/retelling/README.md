@@ -8,7 +8,7 @@ Does a step-by-step retelling of the first part of an explanation mark a step th
 
 ## The arms
 
-A fresh reader reads one text and one questions file. A reader is an agent of the type `brief-worker` that takes the instructions of the plugin's cold reader, copied to `runs/<iteration>/prompt.md`, as its own, opens the text and the questions file and nothing else, and writes its object to a file, where those instructions deliver it as the message. `runs/README.md` names the reader's model, its effort and the Claude Code version of every iteration. A rerun elsewhere gives `runs/<iteration>/prompt.md` to any agent that can read the two files and write `cold.json`.
+A fresh reader reads one text and one questions file. A reader is an agent of the type `agent-runs:brief-worker` that takes the instructions of the plugin's cold reader, copied to `runs/<iteration>/prompt.md`, as its own, opens the text and the questions file and nothing else, and writes its object to a file, where those instructions deliver it as the message. `runs/README.md` names the reader's model, its effort and the Claude Code version of every iteration. A rerun elsewhere gives `runs/<iteration>/prompt.md` to any agent that can read the two files and write `cold.json`.
 
 - `retell`: `questions-retell.json`, four questions and the request to retell the mechanism by its steps;
 - `questions`: `questions.json`, the same four questions alone.

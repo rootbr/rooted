@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs after the commit message is written and before the commit is made, on the message file git
+# passes as $1: the message must carry no entry of the private word list that git config
+# rooted.privateWords names outside the repository (check-private-words.py; a clone that names no
+# list passes). Enable once per clone: git config core.hooksPath .githooks
+
+root=$(git rev-parse --show-toplevel) || exit 1
+
+if ! words=$(python3 "$root/check-private-words.py" --message "$1" 2>&1); then
+    printf 'commit-msg: the private-word check fails\n%s\n' "$words" >&2
+    exit 1
+fi

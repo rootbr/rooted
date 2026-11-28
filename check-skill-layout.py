@@ -19,6 +19,8 @@ holds a SKILL.md. Rules:
      expectation or evidence verdict), an eval expectation tag `eval <name> E<n>`, or a fetch
      marker such as (fetched) or **unfetched**; the source behind a rule stands on its line in
      maintenance/<name>-provenance.md, and a URL a run must open is written as code
+  h  no run-set file names a path under the repository's research/: a plugin install copies the
+     plugin directory alone, so a run reads only what its plugin ships
 
 Usage:  python3 check-skill-layout.py [--root <repository>] [--table]
 --table prints, per skill, the layout the check derives: each top-level entry and its set.
@@ -39,6 +41,9 @@ MAINTAINER_NAMES = ("*provenance*", "*taxonomy*", "pending-evidence*", "maintena
 AUTHORING_PHRASES = ("authoring time only", "never part of a build or a review")
 CORPUS = "*-cards*"
 LAYOUT_HEADING = re.compile(r"^## Layout\s*$", re.M)
+# Rule h. A path under the repository's research/ opens with a letter or a digit; a placeholder such as
+# research/<date>_<topic>.md in an example names no file and passes.
+RESEARCH_PATH = re.compile(r"\bresearch/[0-9A-Za-z]")
 
 # Rule g. A locator in prose is a source reference; a bracket is a citation when it holds a locator,
 # an eval expectation, an evidence verdict or two author-year pairs; a Markdown link, a footnote and a
@@ -127,7 +132,7 @@ def check_provenance(key, number, prose, out):
 
 
 def check_names(root, path, out):
-    """Rules a, c and g over one run-set file."""
+    """Rules a, c, g and h over one run-set file."""
     text = read_text(path)
     key = rel(root, path)
     is_skill_md = os.path.basename(path) == "SKILL.md"
@@ -141,6 +146,8 @@ def check_names(root, path, out):
         for needle in FORBIDDEN:
             if needle in line:
                 out.append(f"{key}:{number}: a: a run-set file names \"{needle}\"")
+        if RESEARCH_PATH.search(line):
+            out.append(f"{key}:{number}: h: a run-set file names a path under the repository's research/")
         lowered = line.lower()
         for phrase in AUTHORING_PHRASES:
             if phrase in lowered:

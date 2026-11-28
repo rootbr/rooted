@@ -4,7 +4,11 @@
 Inputs:
   --verdicts craft/verdicts.json    the workflow's `findings` array after Verify: each
                                     finding carries `verdict` and, for a rejected Critical
-                                    or Major, a `ruling`
+                                    or Major, a `ruling`, or a `not_run` mark
+  --findings craft/findings.json    the find stage's checkpoint, whose `not_run` entries of
+                                    stage "find" name the finder jobs that did not run; a
+                                    file that cannot be read stops the render, since a
+                                    report without them could read as complete
   --plan     craft/plan.json        the inventory (diff, files, languages, size) and the
                                     card index; a card's path names its cards directory, whose
                                     provenance map (cardlib.provenance_map_path) holds the line that supplies the
@@ -21,11 +25,18 @@ Writes exactly the two Markdown files; standard library only.
 A finding reaches the review report when its verdict is confirmed, upgraded or
 modified, or when a ruling restored it (`refuted`) or left it uncertain (flagged
 for the author). A rejected or downgraded finding goes to the rejection report;
-a downgraded finding also stays in the review report at its new severity. Critical and
-major findings are shown in full, minor findings and suggestions in a table; the
-recommendation follows the gravest severity shown: Block for a critical finding, Fix
-before merge for a major one, Merge with fixes for a minor one, else Merge.
+a downgraded finding also stays in the review report at its new severity. A finding
+with a `not_run` mark, or without a verdict, is unsettled: its skeptic, second
+skeptic or arbiter returned nothing, so it sits in neither list and both reports name
+it under its own heading, beside the finder jobs that were not reviewed. Critical and
+major findings are shown in full, minor findings and suggestions in a table. The
+recommendation of a complete review follows the gravest severity shown: Block for a
+critical finding, Fix before merge for a major one, Merge with fixes for a minor one,
+else Merge. An incomplete review, one with a finder job not reviewed or a finding
+unsettled, says so and names the bundle-run calls that run that part again; it keeps
+Block or Fix before merge beside that note and otherwise names no merge verdict.
 """
+import collections
 import functools
 import json
 import os
@@ -36,7 +47,7 @@ from cardlib import SEVERITIES, provenance_map_path, read_provenance, source_poi
 
 SEV_ORDER = {severity: rank for rank, severity in enumerate(SEVERITIES)}
 GRAVE = ("critical", "major")   # shown in full; the rest sit in the table
-# The recommendation the gravest severity among the shown findings sets; none of these shown → Merge.
+# The recommendation the gravest severity among the shown findings sets in a complete review; none of these shown → Merge.
 RECOMMENDATIONS = (("critical", "Block"), ("major", "Fix before merge"), ("minor", "Merge with fixes"))
 
 
@@ -58,8 +69,14 @@ def final_severity(f):
     return (r.get("final_severity") or v.get("final_severity") or f.get("severity") or "minor").lower()
 
 
+# The side that returned nothing, by the stage of a finding's not-run mark.
+UNANSWERED = {"verify": "the skeptic (verify)", "defend": "the second skeptic (defend)", "arbiter": "the arbiter (arbiter)"}
+
+
 def disposition(f):
-    """One of: report, flagged, rejected, downgraded."""
+    """One of: report, flagged, rejected, downgraded, unsettled."""
+    if f.get("not_run") or not f.get("verdict"):
+        return "unsettled"
     r = f.get("ruling") or {}
     v = f.get("verdict") or {}
     verdict = (v.get("verdict") or "confirmed").lower()
@@ -93,42 +110,95 @@ def lang_of(plan, path):
     return ""
 
 
-def render(findings, plan, title, passes, built, fix_round):
-    cards = {c["rule_id"]: c for c in plan.get("cards", [])}
-    inv = plan.get("inventory", {})
-    report, flagged, rejected, downgraded = [], [], [], []
+# The header strings of a report: its title, the passes line, the developer's report, the fix-round line.
+ReportText = collections.namedtuple("ReportText", "title passes built fix_round")
+# What both reports are built from: the findings, grouped by disposition, with the shown ones sorted;
+# not_reviewed holds the `not_run` entries of stage "find", the finder jobs that did not run.
+Review = collections.namedtuple("Review", "findings groups shown plan cards not_reviewed")
+DISPOSITIONS = ("report", "flagged", "rejected", "downgraded", "unsettled")
+
+
+def review_of(findings, plan, not_reviewed):
+    groups = {name: [] for name in DISPOSITIONS}
     for f in findings:
-        d = disposition(f)
-        {"report": report, "flagged": flagged, "rejected": rejected, "downgraded": downgraded}[d].append(f)
-    shown = report + [f for f in downgraded]
+        groups[disposition(f)].append(f)
+    shown = groups["report"] + groups["downgraded"]
     shown.sort(key=lambda f: (SEV_ORDER.get(final_severity(f), 9), body_of(f)["file"]))
-    counts = {s: sum(1 for f in shown if final_severity(f) == s) for s in SEV_ORDER}
-    grave = [f for f in shown if final_severity(f) in GRAVE]
-    light = [f for f in shown if final_severity(f) in ("minor", "suggestion")]
-    rec = recommendation(counts)
+    cards = {c["rule_id"]: c for c in plan.get("cards", [])}
+    return Review(findings, groups, shown, plan, cards, list(not_reviewed))
+
+
+def unanswered(f):
+    return UNANSWERED[(f.get("not_run") or {}).get("stage") or "verify"]
+
+
+def job_line(entry, review):
+    """One finder job that did not run: its label, its rule and what the rule is."""
+    source = entry.get("source") or ""
+    if source == "LOGIC":
+        what = "logic and correctness pass"
+    else:
+        what = title_of({"rule_id": source, "problem": ""}, review.cards, review.plan) or "project invariant"
+    return f"- `{entry.get('label', '?')}` — `{source}` · {what}"
+
+
+def incomplete(review):
+    return bool(review.not_reviewed or review.groups["unsettled"])
+
+
+def only_flags(keys):
+    return " ".join(f"--only '{key}'" for key in keys)
+
+
+def incomplete_note(review):
+    """What an incomplete review misses and the bundle-run calls that run that part again."""
+    unsettled = review.groups["unsettled"]
+    runs = []
+    if review.not_reviewed:
+        runs.append("run the jobs again with `scripts/bundle-run.py <the run's options> --stage find "
+                    f"{only_flags(entry.get('label', '?') for entry in review.not_reviewed)}` and verify what they find")
+    if unsettled:
+        runs.append("settle the findings with `scripts/bundle-run.py <the run's options> --stage verify --findings craft/findings.json "
+                    f"{only_flags(f.get('id', f['rule_id']) for f in unsettled)}`")
+    return f"review incomplete: {len(review.not_reviewed)} finder job(s) not reviewed, {len(unsettled)} finding(s) unsettled; {'; '.join(runs)}"
+
+
+def recommendation_line(review, counts):
+    """A merge verdict for a complete review; an incomplete one keeps only the verdict a critical or
+    major finding sets, beside the note of what to run."""
+    if not incomplete(review):
+        return f"- Recommendation: {recommendation(counts)}"
+    if any(counts[severity] for severity in GRAVE):
+        return f"- Recommendation: {recommendation(counts)} — {incomplete_note(review)}"
+    return f"- Recommendation: No merge verdict — {incomplete_note(review)}"
+
+
+def executive_summary(review, text):
+    g = review.groups
+    inv = review.plan.get("inventory", {})
+    counts = {s: sum(1 for f in review.shown if final_severity(f) == s) for s in SEV_ORDER}
     languages = ", ".join(f"{k} {v}" for k, v in sorted((inv.get("languages") or {}).items())) or "n/a"
+    lines = ["## Executive Summary",
+             f"- Reviewed: `{inv.get('diff_ref', '?')}` ({inv.get('mode', '?')}) — {inv.get('file_count', 0)} files ({inv.get('size_class') or 'n/a'}); languages: {languages}",
+             f"- Passes: {text.passes or default_passes(review.plan)}",
+             f"- Findings: {len(review.shown)} ({', '.join(f'{counts[s]} {s}' for s in SEVERITIES)})",
+             f"- Verification: {len(review.findings)} raw findings → {len(g['report'])} confirmed, {len(g['downgraded'])} downgraded, {len(g['rejected'])} rejected, {len(g['flagged'])} flagged for the author, {len(g['unsettled'])} unsettled"]
+    if incomplete(review):
+        lines.append(f"- Not reviewed: {len(review.not_reviewed)} finder job(s); {len(g['unsettled'])} finding(s) unsettled")
+    return lines + [f"- Fix round: {text.fix_round or 'none'}", recommendation_line(review, counts)]
 
-    out = [f"# {title} Craft Review", "", "## Executive Summary",
-           f"- Reviewed: `{inv.get('diff_ref', '?')}` ({inv.get('mode', '?')}) — {inv.get('file_count', 0)} files ({inv.get('size_class') or 'n/a'}); languages: {languages}",
-           f"- Passes: {passes or default_passes(plan)}",
-           f"- Findings: {len(shown)} ({', '.join(f'{counts[s]} {s}' for s in SEVERITIES)})",
-           f"- Verification: {len(findings)} raw findings → {len(report)} confirmed, {len(downgraded)} downgraded, {len(rejected)} rejected, {len(flagged)} flagged for the author",
-           f"- Fix round: {fix_round or 'none'}",
-           f"- Recommendation: {rec}", ""]
-    if built:
-        out += ["## What was built", "", built.strip(), ""]
 
-    out.append("## Critical & Major Findings")
-    out.append("")
+def grave_lines(review):
+    grave = [f for f in review.shown if final_severity(f) in GRAVE]
+    out = ["## Critical & Major Findings", ""]
     if not grave:
-        out.append("None.")
-        out.append("")
+        out += ["None.", ""]
     for f in grave:
         b = body_of(f)
-        lang = lang_of(plan, b["file"])
-        out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, cards, plan)}",
-                f"- **Severity**: {final_severity(f).capitalize()}" + (f" _(downgraded from {f.get('severity')})_" if f in downgraded else ""),
-                f"- **Rule**: {rule_line(f, cards)}",
+        lang = lang_of(review.plan, b["file"])
+        out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, review.cards, review.plan)}",
+                f"- **Severity**: {final_severity(f).capitalize()}" + (f" _(downgraded from {f.get('severity')})_" if f in review.groups["downgraded"] else ""),
+                f"- **Rule**: {rule_line(f, review.cards)}",
                 f"- **Location**: `{b['file']}` · `{b['symbol']}`",
                 "- **Code**:", f"  ```{lang}", indent(b["code"]), "  ```",
                 f"- **Problem**: {b['problem']}",
@@ -140,42 +210,102 @@ def render(findings, plan, title, passes, built, fix_round):
         if f.get("also"):
             out.append(f"- **Also flagged by**: {', '.join(f['also'])}")
         out.append("")
+    return out
 
-    out += ["## Minor & Suggestions", "", "| # | Severity | Rule | Location | Finding | Suggested fix |", "|---|---|---|---|---|---|"]
+
+def light_lines(review):
+    light = [f for f in review.shown if final_severity(f) in ("minor", "suggestion")]
+    out = ["## Minor & Suggestions", "", "| # | Severity | Rule | Location | Finding | Suggested fix |", "|---|---|---|---|---|---|"]
     for f in light:
         b = body_of(f)
         out.append(f"| {f.get('id', f['rule_id'])} | {final_severity(f).capitalize()} | `{f['rule_id']}` | `{esc(b['file'])}` · `{esc(b['symbol'])}` | {esc(b['problem'])} | {esc(b['fix'])} |")
     if not light:
         out.append("| — | — | — | — | none | — |")
-    out.append("")
+    return out + [""]
 
-    if flagged:
-        out += ["## Needs the author's decision", "",
-                "A skeptic rejected each of these, a second skeptic defended it, and the arbiter could not settle it from the evidence.", ""]
-        for f in flagged:
-            b = body_of(f)
-            r = f.get("ruling") or {}
-            out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, cards, plan)}",
-                    f"- **Severity**: {final_severity(f).capitalize()}",
-                    f"- **Location**: `{b['file']}` · `{b['symbol']}`",
-                    f"- **Problem**: {b['problem']}",
-                    f"- **Rejection**: {(f.get('verdict') or {}).get('evidence', '')}",
-                    f"- **Defense**: {(f.get('defense') or {}).get('evidence', '')}",
-                    f"- **Arbiter**: {r.get('note', '')}", ""]
 
-    rej = [f"# {title} — Rejection Report", "", "## Summary",
-           f"- Raw findings submitted to verification: {len(findings)}",
-           f"- Confirmed (in review report): {len(report)}",
-           f"- Rejected: {len(rejected)}", f"- Downgraded: {len(downgraded)}",
-           f"- Modified: {sum(1 for f in findings if (f.get('verdict') or {}).get('verdict') == 'modified')}",
-           f"- Flagged for the author: {len(flagged)}", "", "## Rejected Findings", ""]
-    if not rejected:
-        rej.append("None.")
-        rej.append("")
-    for f in rejected:
+def flagged_lines(review):
+    flagged = review.groups["flagged"]
+    if not flagged:
+        return []
+    out = ["## Needs the author's decision", "",
+           "A skeptic rejected each of these, a second skeptic defended it, and the arbiter could not settle it from the evidence.", ""]
+    for f in flagged:
         b = body_of(f)
         r = f.get("ruling") or {}
-        rej += [f"### ~~{f.get('id', f['rule_id'])}: {title_of(f, cards, plan)}~~",
+        out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, review.cards, review.plan)}",
+                f"- **Severity**: {final_severity(f).capitalize()}",
+                f"- **Location**: `{b['file']}` · `{b['symbol']}`",
+                f"- **Problem**: {b['problem']}",
+                f"- **Rejection**: {(f.get('verdict') or {}).get('evidence', '')}",
+                f"- **Defense**: {(f.get('defense') or {}).get('evidence', '')}",
+                f"- **Arbiter**: {r.get('note', '')}", ""]
+    return out
+
+
+def rejection_evidence(f):
+    """The first skeptic's rejection of an unsettled finding, where it gave one."""
+    v = f.get("verdict") or {}
+    return [f"- **Rejection**: {v.get('evidence', '')}"] if v.get("verdict") == "rejected" else []
+
+
+def unsettled_section(review):
+    """The review report's account of each unsettled finding, in full."""
+    if not review.groups["unsettled"]:
+        return []
+    out = ["## Unsettled findings", "",
+           "No agent judged these to the end: the side named for each returned nothing after a retry, so each is neither confirmed nor rejected.", ""]
+    for f in review.groups["unsettled"]:
+        b = body_of(f)
+        out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, review.cards, review.plan)}",
+                f"- **Severity as found**: {str(f.get('severity', '')).capitalize()}",
+                f"- **Rule**: {rule_line(f, review.cards)}",
+                f"- **Location**: `{b['file']}` · `{b['symbol']}`",
+                f"- **Problem**: {b['problem']}",
+                f"- **Not answered**: {unanswered(f)}"] + rejection_evidence(f)
+        if f.get("defense"):
+            out.append(f"- **Defense**: {f['defense'].get('evidence', '')}")
+        out.append("")
+    return out
+
+
+def unsettled_rejections(review):
+    """The rejection report's short account of each unsettled finding."""
+    if not review.groups["unsettled"]:
+        return []
+    out = ["## Unsettled Findings", "",
+           "Neither rejected nor confirmed: the side named for each returned nothing after a retry; the review report shows each in full.", ""]
+    for f in review.groups["unsettled"]:
+        b = body_of(f)
+        out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, review.cards, review.plan)}",
+                f"- **Rule**: `{f['rule_id']}`",
+                f"- **Location**: `{b['file']}` · `{b['symbol']}`",
+                f"- **Not answered**: {unanswered(f)}"] + rejection_evidence(f) + [""]
+    return out
+
+
+def not_reviewed_section(heading, intro, review):
+    if not review.not_reviewed:
+        return []
+    return [heading, "", intro, ""] + [job_line(entry, review) for entry in review.not_reviewed] + [""]
+
+
+def rejection_report(review, title):
+    g = review.groups
+    out = [f"# {title} — Rejection Report", "", "## Summary",
+           f"- Raw findings submitted to verification: {len(review.findings)}",
+           f"- Confirmed (in review report): {len(g['report'])}",
+           f"- Rejected: {len(g['rejected'])}", f"- Downgraded: {len(g['downgraded'])}",
+           f"- Modified: {sum(1 for f in review.findings if (f.get('verdict') or {}).get('verdict') == 'modified')}",
+           f"- Flagged for the author: {len(g['flagged'])}",
+           f"- Unsettled (not judged): {len(g['unsettled'])}",
+           f"- Finder jobs not reviewed: {len(review.not_reviewed)}", "", "## Rejected Findings", ""]
+    if not g["rejected"]:
+        out += ["None.", ""]
+    for f in g["rejected"]:
+        b = body_of(f)
+        r = f.get("ruling") or {}
+        out += [f"### ~~{f.get('id', f['rule_id'])}: {title_of(f, review.cards, review.plan)}~~",
                 f"- **Original severity**: {f.get('severity', '').capitalize()}",
                 f"- **Rule**: `{f['rule_id']}`",
                 f"- **Location**: `{b['file']}` · `{b['symbol']}`",
@@ -183,20 +313,33 @@ def render(findings, plan, title, passes, built, fix_round):
                 "- **Verdict**: Rejected" + (" (upheld by the arbiter)" if r else ""),
                 f"- **Evidence**: {(f.get('verdict') or {}).get('evidence', '')}"]
         if r:
-            rej.append(f"- **Arbiter**: {r.get('evidence', '')} {r.get('note', '')}".rstrip())
-        rej.append("")
-    rej += ["## Downgraded Findings", ""]
-    if not downgraded:
-        rej.append("None.")
-        rej.append("")
-    for f in downgraded:
+            out.append(f"- **Arbiter**: {r.get('evidence', '')} {r.get('note', '')}".rstrip())
+        out.append("")
+    out += ["## Downgraded Findings", ""]
+    if not g["downgraded"]:
+        out += ["None.", ""]
+    for f in g["downgraded"]:
         v = f.get("verdict") or {}
-        rej += [f"### {f.get('id', f['rule_id'])}: {title_of(f, cards, plan)} _({f.get('severity')} → {final_severity(f)})_",
+        out += [f"### {f.get('id', f['rule_id'])}: {title_of(f, review.cards, review.plan)} _({f.get('severity')} → {final_severity(f)})_",
                 f"- **Original severity**: {f.get('severity', '').capitalize()}",
                 f"- **Rule**: `{f['rule_id']}`",
                 "- **Verdict**: Downgraded",
                 f"- **Evidence**: {v.get('evidence', '')}", ""]
-    return "\n".join(out), "\n".join(rej), out[2:10]
+    return out + unsettled_rejections(review) + not_reviewed_section(
+        "## Not Reviewed", "Finder jobs that returned nothing after a retry; nothing they would have found was submitted to verification.", review)
+
+
+def render(findings, plan, text, not_reviewed=()):
+    """The review report, the rejection report and the executive summary's lines."""
+    review = review_of(findings, plan, not_reviewed)
+    summary = executive_summary(review, text)
+    out = [f"# {text.title} Craft Review", ""] + summary + [""]
+    if text.built:
+        out += ["## What was built", "", text.built.strip(), ""]
+    out += grave_lines(review) + light_lines(review) + flagged_lines(review) + unsettled_section(review)
+    out += not_reviewed_section(
+        "## Not reviewed", "These finder jobs returned nothing after a retry, so their rule did not review the slice named after the colon.", review)
+    return "\n".join(out), "\n".join(rejection_report(review, text.title)), summary
 
 
 def recommendation(counts):
@@ -237,9 +380,25 @@ def indent(code):
     return "\n".join("  " + l for l in str(code or "").split("\n"))
 
 
+def read_checkpoint(path):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError) as error:
+        sys.exit(f"render-reports: --findings {path}: {error}")
+    return data.get("result", data) if isinstance(data, dict) else data
+
+
+def find_gaps(checkpoint):
+    """The `not_run` entries of stage "find" in the find stage's checkpoint; a bare findings array names none."""
+    if not isinstance(checkpoint, dict):
+        return []
+    return [entry for entry in checkpoint.get("not_run") or [] if isinstance(entry, dict) and entry.get("stage") == "find"]
+
+
 def main(argv):
-    opts = {"verdicts": "craft/verdicts.json", "plan": "craft/plan.json", "out": None, "title": "Review", "passes": "",
-            "built": None, "fix_round": ""}
+    opts = {"verdicts": "craft/verdicts.json", "findings": "craft/findings.json", "plan": "craft/plan.json", "out": None,
+            "title": "Review", "passes": "", "built": None, "fix_round": ""}
     i = 0
     while i < len(argv):
         k = argv[i][2:].replace("-", "_")
@@ -254,11 +413,13 @@ def main(argv):
     findings = data["findings"] if isinstance(data, dict) else data
     with open(opts["plan"], encoding="utf-8") as handle:
         plan = json.load(handle)
+    not_reviewed = find_gaps(read_checkpoint(opts["findings"]))
     built = ""
     if opts["built"]:
         with open(opts["built"], encoding="utf-8") as handle:
             built = handle.read()
-    report, rejections, summary = render(findings, plan, opts["title"], opts["passes"], built, opts["fix_round"])
+    text = ReportText(opts["title"], opts["passes"], built, opts["fix_round"])
+    report, rejections, summary = render(findings, plan, text, not_reviewed)
     root, ext = os.path.splitext(opts["out"])
     rej_path = f"{root}-rejections{ext or '.md'}"
     os.makedirs(os.path.dirname(os.path.abspath(opts["out"])), exist_ok=True)

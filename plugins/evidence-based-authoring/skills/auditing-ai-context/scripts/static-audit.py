@@ -6,8 +6,10 @@ R-01 (name platform spec), R-02 (description platform spec), R-10 (line budget),
 R-20 (heading depth), R-27 (emphasis-density trigger — judging the flagged spans
 rides the needs_human review), R-42 (absolute / backslash paths), R-62 (ALL-CAPS
 marker count). Findings that need judgment carry needs_human=true; the LLM
-dispatch omits R-20 / R-27 / R-42 / R-62 when this pre-pass has run, and still
-runs R-01 / R-02 / R-10 for their semantic halves.
+dispatch may skip R-20 and R-27 when this pre-pass has run, and still runs
+R-01 / R-02 / R-10 / R-42 / R-62 for the halves of their validators that need
+reading: R-42's home-relative paths and the question where a path belongs, and
+R-62's class and rationale of each marker.
 
 It also fills the Phase 0 marker inventory: D-01 temporal / contrast markers,
 D-05 deliberation markers, D-03 identifier smells, D-04 commented-out code, and

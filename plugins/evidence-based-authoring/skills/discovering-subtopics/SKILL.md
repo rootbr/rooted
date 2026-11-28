@@ -24,50 +24,52 @@ Produce a maximum-breadth map of questions across a topic — covering all dimen
 ```
 Step 1  Extract topic from user message; compute {topic-slug} (lowercase, hyphens, ASCII)
 Step 2  Create run directory tmp/coverage-map-{topic-slug}/ with prompts/ and outputs/
-Step 3  Fill shared scaffold + method body into prompts/NN-*.md for each method 01..10
-Step 4  Dispatch agents 01–09 in parallel (one Task per agent, run_in_background: true)
-Step 5  After 01–09 complete (all show <!-- COMPLETE -->), dispatch agent 10 (Coverage Audit)
-Step 6  After 10 completes, dispatch Synthesis agent
+Step 3  Write the spawn prompt of each stage into prompts/NN-*.md (01..10) and prompts/synthesis.md
+Step 4  Dispatch agents 01–09 in parallel (one Agent call per method, each on its agent type, run_in_background: true)
+Step 5  After 01–09 complete (all show <!-- COMPLETE -->), dispatch agent 10 (Coverage Audit) on its agent type
+Step 6  After 10 completes, dispatch Synthesis agent on its agent type
 Step 7  Synthesis writes {run_dir}/{topic-slug}-questions.md; dispatcher copies to cwd
 Step 8  Report to user with ASCII-box headline stats
 ```
 
 Steps 4 is parallel; steps 5, 6, 7 are sequential. Restart skips any stage whose output already shows the completion marker.
 
-## Shared task-prompt scaffold
+## Spawn prompt
 
-Every agent's `prompts/NN-*.md` begins with this wrapper. The agent reads it from disk; the body below the wrapper is method-specific and lives in the corresponding `agents/method-NN-*/prompt.md` template.
+Every stage's `prompts/NN-*.md` and `prompts/synthesis.md` holds the run's values and the path of the stage's prompt file:
 
 ```
 Topic: {topic}
 Depth: {depth_budget}
 Run directory: {run_dir}
 Output path: {output_path}
+Language: {language}
+Prompt file: {skill_dir}/agents/{stage directory}/prompt.md
 
-Format: flat numbered list of questions only.
-Tag each question with the sub-technique that produced it: "N. [Tag] Question text?"
-No answers, no explanations, no markdown sub-sections beyond the single top-level heading.
-The last non-blank line of your output MUST be exactly: <!-- COMPLETE -->
-Do not write the completion marker until every other check in the method's Verification section has passed.
+Read the prompt file and follow it. The values above fill its placeholders.
 ```
+
+`{language}` is the language the user wrote the request in; `{skill_dir}` is this skill's directory as an absolute path. Read at its own path, the prompt file's relative links to `references/` resolve, and the method body stands in one place. The format lines — the flat numbered list, the tag, the completion marker — stay in each method's prompt file, where its own scaffold block carries them.
 
 The `{output_path}` for agents 01–10 is `{run_dir}/outputs/NN-*.md`. Synthesis writes to `{run_dir}/{topic-slug}-questions.md`.
 
 ## The methods
 
-| # | Method | Agent prompt template | Dispatches in |
-|--|--|--|--|
-| 1 | Structural decomposition (5W1H / Zwicky / SCAMPER) | [agents/method-01-structural-decomposition/prompt.md](agents/method-01-structural-decomposition/prompt.md) | Step 4 (parallel) |
-| 2 | Perspective shifting (Six Hats / Stakeholder / Rolestorming) | [agents/method-02-perspective-shifting/prompt.md](agents/method-02-perspective-shifting/prompt.md) | Step 4 (parallel) |
-| 3 | Inversion (Munger-Jacobi / Pre-mortem / Reverse) | [agents/method-03-inversion/prompt.md](agents/method-03-inversion/prompt.md) | Step 4 (parallel) |
-| 4 | Causal chains (5 Whys / Systems / TRIZ) | [agents/method-04-causal-chains/prompt.md](agents/method-04-causal-chains/prompt.md) | Step 4 (parallel) |
-| 5 | Temporal & scale | [agents/method-05-temporal-scale/prompt.md](agents/method-05-temporal-scale/prompt.md) | Step 4 (parallel) |
-| 6 | Hidden assumptions (First principles / Assumption / Blind-spot) | [agents/method-06-assumptions/prompt.md](agents/method-06-assumptions/prompt.md) | Step 4 (parallel) |
-| 7 | Field intelligence | [agents/method-07-field-intelligence/prompt.md](agents/method-07-field-intelligence/prompt.md) | Step 4 (parallel) |
-| 8 | Adjacent-discipline sweep | [agents/method-08-adjacent-sweep/prompt.md](agents/method-08-adjacent-sweep/prompt.md) | Step 4 (parallel) |
-| 9 | Meta-questions | [agents/method-09-meta-questions/prompt.md](agents/method-09-meta-questions/prompt.md) | Step 4 (parallel) |
-| 10 | Coverage audit (post-run) | [agents/method-10-coverage-audit/prompt.md](agents/method-10-coverage-audit/prompt.md) | Step 5 |
-| — | Synthesis (reader-facing report) | [agents/synthesis/prompt.md](agents/synthesis/prompt.md) | Step 6 |
+| # | Method | Prompt file | Agent type | Dispatches in |
+|--|--|--|--|--|
+| 1 | Structural decomposition (5W1H / Zwicky / SCAMPER) | [agents/method-01-structural-decomposition/prompt.md](agents/method-01-structural-decomposition/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 2 | Perspective shifting (Six Hats / Stakeholder / Rolestorming) | [agents/method-02-perspective-shifting/prompt.md](agents/method-02-perspective-shifting/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 3 | Inversion (Munger-Jacobi / Pre-mortem / Reverse) | [agents/method-03-inversion/prompt.md](agents/method-03-inversion/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 4 | Causal chains (5 Whys / Systems / TRIZ) | [agents/method-04-causal-chains/prompt.md](agents/method-04-causal-chains/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 5 | Temporal & scale | [agents/method-05-temporal-scale/prompt.md](agents/method-05-temporal-scale/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 6 | Hidden assumptions (First principles / Assumption / Blind-spot) | [agents/method-06-assumptions/prompt.md](agents/method-06-assumptions/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 7 | Field intelligence | [agents/method-07-field-intelligence/prompt.md](agents/method-07-field-intelligence/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 8 | Adjacent-discipline sweep | [agents/method-08-adjacent-sweep/prompt.md](agents/method-08-adjacent-sweep/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 9 | Meta-questions | [agents/method-09-meta-questions/prompt.md](agents/method-09-meta-questions/prompt.md) | `evidence-based-authoring:research-stage-web` | Step 4 (parallel) |
+| 10 | Coverage audit (post-run) | [agents/method-10-coverage-audit/prompt.md](agents/method-10-coverage-audit/prompt.md) | `evidence-based-authoring:research-stage` | Step 5 |
+| — | Synthesis (reader-facing report) | [agents/synthesis/prompt.md](agents/synthesis/prompt.md) | `evidence-based-authoring:research-stage` | Step 6 |
+
+Two agent types of this plugin, both defined in the plugin's `agents/`, run the stages: `evidence-based-authoring:research-stage` reads, searches and writes files, and `evidence-based-authoring:research-stage-web` also searches the web and fetches pages. A session that does not register a type dispatches the stage on the built-in `general-purpose` agent with the model `opus` and the effort `xhigh` named in the call, and adds to the spawn prompt the tool list of the stage's type as the only tools the stage may use; that agent starts with the CLAUDE.md files and has every tool available to a subagent, so that line of the spawn prompt is then the only limit on its tools.
 
 Theory and primary sources: [references/methodology-inventory.md](references/methodology-inventory.md). On-disk layout and restart logic: [references/checkpointing-protocol.md](references/checkpointing-protocol.md). Output shapes: [references/output-template.md](references/output-template.md).
 
@@ -77,7 +79,7 @@ Theory and primary sources: [references/methodology-inventory.md](references/met
 tmp/coverage-map-{topic-slug}/
 ├── run.md                                   # topic, inputs, dispatcher state
 ├── prompts/
-│   ├── 01-structural-decomposition.md       # actual prompt dispatched (scaffold + method body)
+│   ├── 01-structural-decomposition.md       # spawn prompt dispatched (run's values + prompt-file path)
 │   ├── 02-perspective-shifting.md
 │   ├── 03-inversion.md
 │   ├── 04-causal-chains.md
@@ -105,7 +107,7 @@ The skill is idempotent. Re-invoking with the same topic:
 - Re-dispatches every incomplete stage from the saved prompt on disk
 - Continues through Steps 4–8 as if from scratch for the incomplete ones
 
-To force a specific agent to re-run, delete its output file. The saved prompt is preserved — restart uses the exact same dispatched prompt.
+To force a specific agent to re-run, delete its output file. The saved spawn prompt is preserved — restart dispatches it again, and the stage reads its method body from the skill at dispatch.
 
 ## Error handling
 
@@ -138,7 +140,7 @@ G-05. Synthesis must see **all ten** outputs (01–10). It drops surfaced-by att
 
 G-06. When re-dispatching a partial agent, the dispatcher MUST truncate or remove the stale partial output before restart — otherwise the agent may append to the old draft.
 
-G-07. `reference_sources` (if provided) are for **validation only**. After Synthesis completes, the dispatcher may optionally run `coverage-gap-auditor` against the reference — orthogonal to the main pipeline.
+G-07. `reference_sources` (if provided) are for **validation only**. After Synthesis completes, the dispatcher may optionally run the coverage-gap auditor ([agents/coverage-gap-auditor/prompt.md](agents/coverage-gap-auditor/prompt.md)) against the reference — orthogonal to the main pipeline. It runs on `evidence-based-authoring:research-stage-web`, and its spawn prompt adds the map's path and the reference's path to the values.
 
 ## Final message to user
 

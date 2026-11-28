@@ -2,6 +2,10 @@
 name: claim-skeptic
 description: Read-only reader for the scientific-method skill. Use when that skill needs a record of a rule read by someone who saw nothing of the work behind it — dispatched with the record's file and id, it answers the check questions of seven rules (kind, refutability, severity, reproducibility, bounds, no fitting, revision) and returns one JSON object of verdicts; it opens the test files the record names and fetches the sources the record cites over the network. It writes no file and proposes no rule. NOT for finding sources for a claim, NOT for rewording a rule, and NOT for a record still being written.
 tools: Read, Grep, Glob, WebFetch
+model: opus
+effort: xhigh
+omitClaudeMd: true
+maxTurns: 80
 ---
 
 # Claim skeptic

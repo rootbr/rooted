@@ -16,3 +16,5 @@ Builds a maximum-breadth question map across any topic: ten complementary method
 | `maintenance/methodology-provenance.md` | a maintainer | adding a method or re-verifying the source behind one; never in a run |
 | `maintenance/pending-evidence.md` | a maintainer | to see which claims about a technique wait for a test and which tests were found; never in a run |
 | `maintenance/citations.json` | a maintainer | to check that the quoted words of the two files stand in their sources; never in a run |
+| `maintenance/agents-provenance.md` | a maintainer | changing the plugin's agent definitions `research-stage` and `research-stage-web` or the stages they run; never in a run |
+| `maintenance/tests/` | a maintainer | before a commit that touches those definitions or the assignment of stages to them; never in a run |

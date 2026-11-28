@@ -430,7 +430,8 @@ def routines_brace(lines):
             if not opened:
                 i += 1
                 continue
-            end = j
+            # A window that ran out leaves j on its first uncounted line; the count resumes there.
+            end = j if depth <= 0 else j - 1
             while end < n and depth > 0:
                 end += 1
                 if end < n:
