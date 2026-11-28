@@ -20,6 +20,8 @@ makes those three facts visible, and this check holds the card to its form. Per 
 The words WHY-ASKED matches are English; a lexicon adds those of another language: `--lexicon
 FILE`, or the file `$XDG_CONFIG_HOME/handing-over-to-readers/lexicon.json` when it exists — a
 JSON object with a section per script: {"check_question": {"WHY_ASKED": [...extra regex alternatives...]}}.
+A WHY-ASKED problem line lists every alternative the check reads, the lexicon's included, so the
+rewritten card can name its reason in a word the check accepts.
 
 Output without --hook: one problem per line on stdout. Exit: 0 pass; 1 problems; 2 unreadable
 input or lexicon.
@@ -70,7 +72,10 @@ from pathlib import Path
 from typing import Mapping
 
 WORDS: dict[str, list[str]] = {
-    "WHY_ASKED": ["irreversib", "reversib", "by default", r"cost of (?:an |the )?error", "only you", "you alone"],
+    # Stems, not phrases: the reasons GUIDANCE names ("irreversible", "costly", "known only to the
+    # addressee") and their usual wordings must each contain one, or the hint blocks its own advice.
+    "WHY_ASKED": ["irreversib", "reversib", "by default", "cost", "expens", "undo", "roll back", "rollback",
+                  "only you", "you alone", "known only", "depends on you"],
 }
 LEXICON_FILE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "handing-over-to-readers" / "lexicon.json"
 
@@ -102,8 +107,9 @@ def read_lexicon(path: Path, required: bool) -> dict[str, list[str]]:
 
 def build_patterns(extra: dict[str, list[str]] | None = None) -> None:
     """Compile the language-bound pattern from WORDS plus the lexicon's alternatives."""
-    global WHY_ASKED
+    global WHY_ASKED, WHY_ASKED_WORDS
     words = {k: v + (extra or {}).get(k, []) for k, v in WORDS.items()}
+    WHY_ASKED_WORDS = words["WHY_ASKED"]
     try:
         WHY_ASKED = re.compile("(" + "|".join(words["WHY_ASKED"]) + ")", re.IGNORECASE)
     except re.error as e:
@@ -160,7 +166,8 @@ def problems(questions: list[dict]) -> list[str]:
             out.append(f"{label} FACT: no statement before the question; open with the fact and what the answer changes (rules 2, 11, 17)")
         haystack = " ".join([text] + [str(o.get("description") or "") for o in options])
         if not WHY_ASKED.search(haystack):
-            out.append(f"{label} WHY-ASKED: say why this is not decided by default: irreversible, costly, or known only to the addressee (rule 6)")
+            out.append(f"{label} WHY-ASKED: say why this is not decided by default: irreversible, costly, or known only to the addressee (rule 6); "
+                       f"the check reads the reason by one of: {', '.join(WHY_ASKED_WORDS)}")
         for o in options:
             desc = str(o.get("description") or "").strip()
             if len(desc) < MIN_DESCRIPTION:

@@ -32,6 +32,9 @@ GOOD = {
         {"label": "400 ms", "description": "Almost no retries; the acknowledgement arrives 150 ms later, cost of error: a missed update."},
     ],
 }
+# Options whose descriptions name no reason, so WHY-ASKED reads the question text alone.
+PLAIN_OPTIONS = [{"label": "250 ms", "description": "Fewer retries; a p99 spike sends some orders to retry."},
+                 {"label": "400 ms", "description": "Almost no retries; the acknowledgement arrives 150 ms later."}]
 
 
 def codes(questions):
@@ -50,6 +53,23 @@ class CardForm(unittest.TestCase):
     def test_bare_question_fails_on_fact_and_why(self):
         q = {"question": "Which timeout?", "options": [{"label": "250", "description": "keep the current timeout value"}]}
         self.assertEqual(set(codes([q])), {"FACT", "WHY-ASKED"})
+
+    def test_the_reasons_the_guidance_names_pass_why_asked(self):
+        """The hint must not block its own advice, nor the usual wordings of the same three reasons."""
+        reasons = ["The decision is irreversible.", "This is costly to change later.", "This is known only to the addressee.",
+                   "This is known only to you.", "Only you know the traffic profile.", "It cannot be undone after release.",
+                   "A wrong choice is expensive.", "The choice depends on your priorities.", "A roll back takes a day."]
+        for reason in reasons:
+            with self.subTest(reason=reason):
+                q = dict(GOOD, question=f"The acknowledgement timeout is 250 ms. {reason} Keep 250 ms?", options=PLAIN_OPTIONS)
+                self.assertNotIn("WHY-ASKED", codes([q]))
+
+    def test_each_word_the_why_asked_line_lists_passes_as_written(self):
+        """A word copied from the problem line into the card satisfies the check, so the line shows no regex syntax."""
+        for word in cq.WORDS["WHY_ASKED"]:
+            with self.subTest(word=word):
+                q = dict(GOOD, question=f"The acknowledgement timeout is 250 ms; {word}. Keep 250 ms?", options=PLAIN_OPTIONS)
+                self.assertNotIn("WHY-ASKED", codes([q]))
 
     def test_two_questions_or_question_not_last(self):
         two = dict(GOOD, question="Timeout 250 ms. Keep it? Or raise it, the decision is irreversible?")
@@ -215,8 +235,7 @@ class Lexicon(unittest.TestCase):
     """A lexicon adds a language's WHY-ASKED words; the hook reads the default file under XDG_CONFIG_HOME."""
 
     CARD = dict(GOOD, question="The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. After rollout there is no way back. Keep 250 ms?",
-                options=[{"label": "250 ms", "description": "Fewer retries; a p99 spike sends some orders to retry."},
-                         {"label": "400 ms", "description": "Almost no retries; the acknowledgement arrives 150 ms later."}])
+                options=PLAIN_OPTIONS)
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -238,6 +257,13 @@ class Lexicon(unittest.TestCase):
         self.assertEqual(named.returncode, 0, named.stdout)
         hook = run_script("--hook", stdin=json.dumps({"tool_name": "AskUserQuestion", "tool_input": {"questions": [self.CARD]}}), env=self.env)
         self.assertEqual(hook.returncode, 0, hook.stderr)
+
+    def test_the_why_asked_line_lists_every_word_the_check_reads(self):
+        card = dict(self.CARD, question="The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. Keep 250 ms?")
+        run = run_script("--lexicon", str(self.lexicon), stdin=json.dumps({"questions": [card]}))
+        line = next(line for line in run.stdout.splitlines() if "WHY-ASKED" in line)
+        for word in cq.WORDS["WHY_ASKED"] + ["no way back"]:
+            self.assertIn(word, line)
 
     def test_hook_reads_utf8_under_another_stream_encoding(self):
         """A lexicon word outside ASCII matches the payload although the process's streams are cp1252."""
