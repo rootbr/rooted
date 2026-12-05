@@ -12894,5 +12894,293 @@
   "quote": "We built 40 small Python projects, each with three to eight working modules, a passing test suite",
   "source": "https://arxiv.org/pdf/2610.30571v1",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/1",
+  "quote": "arXiv:2612.02442v1 [cs.AI] 1 Dec 2026",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/2",
+  "quote": "Claude Code leads by 6.7 pp on Claude Sonnet 5.5 (41.6% vs. 34.9%)",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/3",
+  "quote": "7.0 pp on Claude Opus 5.5 (61.9% vs. 54.9%)",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/4",
+  "quote": "Freehand − Claude Code (Claude Sonnet 5.5) TB4 −6.7 [−13.7, +0.3] [−12.4, −1.0] 0.023",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/5",
+  "quote": "Claude family (Sonnet 5.5 → Opus 5.5; Claude Code) −6.7 +7.0 +13.7 [+4.1, +23.5] <0.001 0.001 <0.001 0.001",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/6",
+  "quote": "GPT-6 family (GPT-6 Sol → GPT-6-astra; Codex) −5.7 +2.5 +8.3 [−1.6, +18.1] 0.052 0.052 0.044 0.055",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/7",
+  "quote": "95% CIs from two-level cluster bootstrap (20,000 replicates); pperm from two-sided paired sign-flip permutation (50,000 replicates)",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/8",
+  "quote": "Bench 4 (63 paired tasks, 5 rounds per arm)",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/9",
+  "quote": "Claude Code ∼8.5K Read-before-edit, tool priority & reminders 22 Auto-summarization + output clearing",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/10",
+  "quote": "Freehand ∼0.35K No preset rules 1 (bash) Direct model-side context self-management",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/11",
+  "quote": "GPT-6 Sol and Claude Sonnet 5.5 at high reasoning effort",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/12",
+  "quote": "settings, all at high reasoning effort): Terminal-Bench 4 (63 systems/security tasks",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/13",
+  "quote": "Table 12 Task-level paired significance tests for controlled ablations (GPT-6-astra) and registered lower-tier models on Terminal-Bench 4",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/14",
+  "quote": "Terminal-Bench 4 63 5 Codex 0.156.1; Claude Code … 2.1.299; Gemini CLI 0.66.0",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/15",
+  "quote": "Table 7 Lower-tier models on Terminal-Bench 4 (63 tasks, 5 rounds)",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/1",
+  "quote": "Sculpting provides advantages on gpt-4o (97% vs. 93% for standard CoT)",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/2",
+  "quote": "The Scaffolding approach implements a standard Zero-Shot Chain-of-Thought prompt",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/3",
+  "quote": "model generations (gpt-4o-mini, gpt-4o, gpt-5) using the GSM8K mathematical reasoning benchmark (1,317 problems)",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/4",
+  "quote": "accuracy compared to 93% for standard CoT on a 100-sample test",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/16",
+  "quote": "Table 6 Controlled factor ablations on Terminal-Bench 4 and Agents’ Last Exam (GPT-6-astra)",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/17",
+  "quote": "unchanged while swapping in only Codex’s system prompt",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/18",
+  "quote": "triggers Turn-1 refusals in 10/10 runs vs. 10/10 passes in unmodified Freehand",
+  "source": "https://arxiv.org/pdf/2612.02442v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/5",
+  "quote": "from a cohort of 300 individuals who had completed require- … ments engineering coursework within the last five years",
+  "source": "https://arxiv.org/pdf/2611.20195",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/6",
+  "quote": "Of the 76 respondents, 72",
+  "source": "https://arxiv.org/pdf/2611.20195",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/7",
+  "quote": "Constraints 1.36× [0.68, 2.72] 0.384",
+  "source": "https://arxiv.org/pdf/2611.20195",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/8",
+  "quote": "B. Requirement elements that predict correctness (RQ2)",
+  "source": "https://arxiv.org/pdf/2611.20195",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/19",
+  "quote": "The Sculpting approach is our proposed method, which combines step-by-step reasoning with explicit constraints",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/20",
+  "quote": "All experiments used deterministic sampling (temperature = 0)",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/21",
+  "quote": "Independent Researcher",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/22",
+  "quote": "5 How Fixed Strategies Change Roles",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/23",
+  "quote": "CoD improves Phi … by 15 correct answers and reduces Qwen by 32.",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/24",
+  "quote": "37 to 45 matches at 2,048 tokens (+13.3 pp; Ta- … ble 9)",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/25",
+  "quote": "runs Qwen 2.5 7B Instruct, Gemma 3 4B, Llama",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/26",
+  "quote": "Exact paired McNemar tests",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/27",
+  "quote": "6.2 Additional questions and two budgets",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/28",
+  "quote": "Sculpting advantage grew from +2% on gpt-4o-mini to +4% on gpt-4o",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/29",
+  "quote": "Table 1: Phase 2: Baseline Performance on gpt-4o-mini (100 problems)",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/30",
+  "quote": "Scaffolding 91 9 91.0% Sculpting 93 7 93.0%",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/31",
+  "quote": "We evaluated three generations of OpenAI models, representing distinct capability tiers",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/32",
+  "quote": "A smaller, more efficient variant of the GPT-4 family",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/33",
+  "quote": "in the GPT-4 family at the time of our experiments",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/34",
+  "quote": "put caps are 2,048 tokens for Qwen/Gemma, 1,024 … for Llama/Mistral, and 4,096 for Phi",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-G-10/35",
+  "quote": "MATH500 evaluates six candidates on Qwen, … Gemma, and Llama at a common 2,048-token cap",
+  "source": "https://arxiv.org/pdf/2610.19872v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/9",
+  "quote": "Sculpting advantage grew from +2% on gpt-4o-mini to +4% on gpt-4o",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/10",
+  "quote": "Scaffolding 91 9 91.0% Sculpting 93 7 93.0%",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/11",
+  "quote": "We evaluated three generations of OpenAI models, representing distinct capability tiers",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/12",
+  "quote": "The most advanced model available, representing the frontier of",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-60/13",
+  "quote": "A smaller, more efficient variant of the GPT-4 family",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
  }
 ]
