@@ -353,18 +353,95 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     });
   });
 
+  /* ---------- the source of the voice: an audio that can be moved to every sentence, found before the voice first starts ---------- */
+  /* source: what the page knows of the audio its element holds, one of the five states below; this section alone writes
+     it. The voice starts on a READY source alone (playVoice), so the address and the copy are both assigned before the
+     first start, when no part is being spoken, and every seek of the page lands where it is sent.
+     PROBING_ADDRESS: the address DATA.voice is assigned; its metadata or its error is awaited.
+     FETCHING_COPY: the address cannot be moved to the last sentence, as on a server that ignores byte ranges, or it did
+       not load; the page requests the file whole, once, and tries nothing a second time.
+     PROBING_COPY: the copy of the file is assigned as an object URL; its metadata or its error is awaited.
+     READY: the source can be moved to every sentence. Its one way on is to FAILED, at an error of the element.
+     FAILED: no source can be moved to them, and the button the reader presses says so. It is final.
+     An event that a state does not answer below has no effect in that state. */
+  var PROBING_ADDRESS = "probing-address", FETCHING_COPY = "fetching-copy", PROBING_COPY = "probing-copy", READY = "ready", FAILED = "failed";
+  var source = PROBING_ADDRESS;
+  /* The start of the last sentence: the furthest second a seek of the page goes to. */
+  var FURTHEST = CUES.length ? CUES[CUES.length - 1].start : 0;
+  /* True when the element can be moved to the last sentence; the element knows it from its metadata on. */
+  function sourceReaches() {
+    var seekable = voice.seekable;
+    return seekable.length > 0 && seekable.end(seekable.length - 1) >= FURTHEST;
+  }
+  function settleSource(state) { source = state; answerSettledSource(); }
+  /* Requests the file whole and assigns the copy. Every error on the way ends in FAILED. The request expects one,
+     `refused`: a request the browser refuses, as for a file address or for another origin that does not let this page
+     read the file, an answer outside 200-299, or a body that cannot be read. Any other error is a defect of the page and
+     is thrown on, so the browser reports it with its stack.
+     The page plays from the object URL as long as it is open; the browser releases the URL with the document. */
+  function fetchCopy() {
+    var refused = new Error("the audio could not be fetched whole");
+    function refuse() { throw refused; }
+    source = FETCHING_COPY;
+    Promise.resolve().then(function () { return fetch(DATA.voice).then(null, refuse); }).then(function (response) {
+      if (!response.ok) { refuse(); }
+      return response.blob().then(null, refuse);
+    }).then(function (blob) {
+      var copy = URL.createObjectURL(blob);
+      source = PROBING_COPY;
+      voice.src = copy;
+    }).catch(function (error) {
+      settleSource(FAILED);
+      if (error !== refused) { throw error; }
+    });
+  }
+  /* Called once, on a page with a voice. An assignment of src discards the events of the element that are still queued,
+     so no event of the address arrives once the copy is assigned. */
+  function openSource() {
+    voice.addEventListener("loadedmetadata", function () {
+      if (source === PROBING_ADDRESS) {
+        if (sourceReaches()) { settleSource(READY); } else { fetchCopy(); }
+      } else if (source === PROBING_COPY) {
+        settleSource(sourceReaches() ? READY : FAILED);
+      }
+    });
+    voice.addEventListener("error", function () {
+      if (source === PROBING_ADDRESS) {
+        fetchCopy();
+      } else if (source === PROBING_COPY || source === READY) {
+        settleSource(FAILED);
+      }
+    });
+    voice.src = DATA.voice;
+  }
+  /* Asks the browser, inside the press that has to wait, to load the audio now. The attribute starts a load the browser
+     put off until the reader acts; load() starts one in a browser that loads media only on a command given inside a
+     user's action, and is called only on an element that holds nothing and loads nothing. load() discards the events
+     of the element that are still queued, so the address is then probed once more. In FETCHING_COPY the page's own
+     request is under way, and the element is left as it is: a raised preload would have it read the address again. */
+  function hurrySource() {
+    if (source === FETCHING_COPY) { return; }
+    voice.preload = "auto";
+    if (voice.readyState === voice.HAVE_NOTHING && voice.networkState !== voice.NETWORK_LOADING) { voice.load(); }
+  }
+
   /* ---------- the voice by part: the button at a part's heading speaks that part, and the voice stops at its end ---------- */
   /* speaking: the index of the part the voice is in, running or paused by the reader; -1 before the first start and after
      a stop. waiting: the index of the part after a stop at a part's end, its button marked as the way on; -1 otherwise.
-     stopAt: the time at which the part being spoken ends. */
-  var speaking = -1, waiting = -1, stopAt = Infinity, partButtons = [];
+     stopAt: the time at which the part being spoken ends.
+     asked: the index of the part whose button the reader pressed while the source could not start it; -1 otherwise. Its
+     button says that the voice is loading, or on a FAILED source that it cannot be played; asked is 0 or more only
+     while the source is not READY. */
+  var speaking = -1, waiting = -1, stopAt = Infinity, asked = -1, partButtons = [];
   function partIndexAt(t) {
     var found = 0;
     for (var i = 0; i < PARTS.length; i++) { if (t >= PARTS[i].start - LEAD) { found = i; } else { break; } }
     return found;
   }
   function endOf(n) { return n + 1 < PARTS.length ? PARTS[n + 1].start : (isFinite(voice.duration) ? voice.duration : Infinity); }
-  /* Every way of starting the voice passes through its play event, so the stop is set here, from the time it starts at. */
+  /* Sets the part being spoken and its stop from the position of the voice. Every start of a paused voice passes
+     through its play event, which calls this; a voice that speaks fires no play event when it is moved, so pressPart
+     calls it for that move. */
   function startPart() {
     played = true;
     speaking = partIndexAt(voice.currentTime);
@@ -380,24 +457,69 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     if (isFinite(at)) { voice.currentTime = at; }
     paintParts();
   }
+  function partLabel(n) {
+    if (n === asked) { return source === FAILED ? S.voiceFailed : S.voiceLoading; }
+    if (n === speaking) { return voice.paused ? S.resume : S.pause; }
+    return n === waiting ? S.playNext : S.playPart;
+  }
   function paintParts() {
     partButtons.forEach(function (b, n) {
-      var label = n === speaking ? (voice.paused ? S.resume : S.pause) : n === waiting ? S.playNext : S.playPart;
+      var label = partLabel(n);
       b.setAttribute("data-label", label);
       b.setAttribute("aria-label", label + ": " + PARTS[n].title);
       b.classList.toggle("is-playing", n === speaking && !voice.paused);
       b.classList.toggle("is-next", n === waiting);
     });
   }
+  /* The one caller of voice.play(): every start passes here, and the voice starts on a READY source alone. */
   function playVoice() {
+    if (source !== READY) { return; }
     var started = voice.play();
     if (started && started.catch) { started.catch(function () { /* a refused start leaves the voice paused: the reader presses again */ }); }
   }
   function toggleVoice() { if (voice.paused) { playVoice(); } else { voice.pause(); } }
+  /* Moves the voice to the sentence that starts at `start` seconds. */
+  function moveVoice(start) { voice.currentTime = Math.max(0, start - BEFORE); }
+  /* A press the source cannot answer yet is kept in asked and answered when the source is settled. A press on another
+     part while the voice speaks sets that part here, before the next frame compares the new position with the stop of
+     the part left. */
   function pressPart(n) {
+    if (source !== READY) {
+      asked = n;
+      if (source !== FAILED) { hurrySource(); }
+      paintParts();
+      return;
+    }
     if (n === speaking) { toggleVoice(); return; }
-    voice.currentTime = Math.max(0, PARTS[n].start - BEFORE);
-    playVoice();
+    moveVoice(PARTS[n].start);
+    if (voice.paused) {
+      playVoice();
+    } else {
+      startPart();
+      paintParts();
+    }
+  }
+  /* True while a comment window is open or the focus stands in a field: the reader writes or dictates there. */
+  function readerIsWriting() {
+    var focused = document.activeElement;
+    return !!draft || (!!focused && focused.matches("textarea, input, select, [contenteditable]"));
+  }
+  /* The source section calls this once when the source becomes READY and once if it becomes FAILED. READY starts the
+     asked part; that start happens outside a press, so it is dropped while the reader writes, and the button offers its
+     part again. FAILED stops a running voice and moves the words of the failure to the button of the part that was
+     being spoken. */
+  function answerSettledSource() {
+    var n = asked;
+    if (source === READY) {
+      asked = -1;
+      if (n >= 0 && !readerIsWriting()) { moveVoice(PARTS[n].start); playVoice(); }
+    } else {
+      if (speaking >= 0) { asked = speaking; }
+      speaking = -1;
+      waiting = -1;
+      if (!voice.paused) { voice.pause(); }
+    }
+    paintParts();
   }
   /* Each part's button stands at the end of its heading; an opening without an h1 takes a line of its own before it. */
   function addPartButton(n) {
@@ -414,9 +536,9 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     partButtons.push(b);
   }
   if (DATA.voice) {
-    voice.src = DATA.voice;
     PARTS.forEach(function (part, n) { addPartButton(n); });
     paintParts();
+    openSource();
   } else {
     $("no-audio").hidden = false;
   }
@@ -813,7 +935,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     var selection = window.getSelection();
     if (selection) { selection.removeAllRanges(); }
     if (d && d.wasPlaying) {
-      if (d.cue) { voice.currentTime = Math.max(0, d.cue.start - 0.05); }
+      if (d.cue) { moveVoice(d.cue.start); }
       playVoice();
     }
   }
@@ -1345,9 +1467,10 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     var hit = noteAt(e.clientX, e.clientY);
     if (hit) { editNote(hit); }
   });
-  /* Space is the browser's until the reader has started the voice once; from then on it pauses and resumes the voice. */
+  /* Space is the browser's until the reader has started the voice once; from then on it pauses and resumes the voice.
+     Once the source has failed, Space is the browser's again. */
   document.addEventListener("keydown", function (e) {
-    if (e.code !== "Space" || !DATA.voice || !played || draft || e.defaultPrevented) { return; }
+    if (e.code !== "Space" || !DATA.voice || !played || source !== READY || draft || e.defaultPrevented) { return; }
     if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.repeat) { return; }
     if (e.target && e.target.closest && e.target.closest("a, button, textarea, input, select, summary, audio, [contenteditable], [role=button]")) { return; }
     e.preventDefault();

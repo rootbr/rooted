@@ -6,12 +6,12 @@ description: >-
   figure, a choice or a team's explanation, as a page with voice; questions are cut to those only he
   can answer, in a card form a hook checks; a long deliverable's reader is studied, asked and sent
   the opening first. Runs check scripts and a read-only cold reader; for a page runs the synthesiser
-  on its command line (may use the network) and a headless browser, writing audio, timings,
-  screenshots, a page; keeps a project answer ledger and in user directories reader and exchange
+  (may use the network) and a headless browser, writing audio, timings, screenshots, a page it may
+  serve on the loopback; keeps a project answer ledger and in user directories reader and exchange
   records, hook state, an opt-in journal. Use when a report, explanation or question list is written
-  for an operator, team or client ("write up the results", "explain what you changed"), and before
-  any AskUserQuestion. NOT for sentence-level style, code review (software-craft) or an author's
-  own gate before a pull request.
+  for an operator, team or client ("explain what you changed"), and before any AskUserQuestion. NOT
+  for sentence-level style, code review (software-craft) or an author's own gate before a pull
+  request.
 ---
 
 # Reading contract
@@ -52,12 +52,19 @@ and references name; it writes the files its options name (the page, the story f
 page's text) and refuses a body that breaks the form, holds a barred word of the list of terms or
 a reference that does not resolve, or, for an explanation, breaks the order of its blocks; with
 `--editor-url` it writes into the page the absolute path of every referenced file; it opens no
-network connection.
+network connection. The page it builds requests its audio from the address of `--voice`, and
+requests that address once more where the audio does not load from it or cannot be moved to a
+part there: at load and without a press in a browser that loads media by itself, after the
+reader's first press in one that loads media only at his action; the page keeps that copy in
+memory while it is open.
 `scripts/check_page.py` runs the Chrome or Chromium binary it finds on the machine, without a
 window and with no host name it could reach, on a temporary copy of the built page; it writes
 screenshots to the directory named on its command line and reports script errors and text outside
 a figure's frame; without a browser it says that the page was not checked. All three use the
-Python standard library alone. `scripts/check_cold_read.py` reads the
+Python standard library alone. For a reader who cannot open the page's path, step 6 of
+`references/page.md` has the session run Python's own `http.server` on 127.0.0.1: a listening
+socket that every account of the machine reaches until the session stops it; no script of the
+skill opens one. `scripts/check_cold_read.py` reads the
 report, the questions and a cold reader's answers named on its command line and prints which
 questions the report leaves without an answer and, for a retelling, which of its steps no
 sentence of the text carries; it writes nothing, opens no network connection and uses the Python

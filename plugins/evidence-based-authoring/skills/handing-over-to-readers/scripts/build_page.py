@@ -122,9 +122,13 @@ and the part's number.
 The page with --voice has a button at the end of each part's heading, the opening's in the h1, or
 on a line of its own before an opening without one. The button speaks its part and the voice stops
 where the next part starts, whose button then offers the next part. The button of the part being
-spoken pauses and resumes it; another part's button moves the voice to that part. Once the reader
-has started the voice, the Space key pauses and resumes it; before that, Space is the browser's.
-A click on the text leaves the voice as it is. A page without --voice says that it has no audio.
+spoken pauses and resumes it; another part's button moves the voice to that part. A press that
+comes before the audio is ready shows the string "voiceLoading" on its button, and the part starts
+when the audio is ready, unless the reader writes by then. Where neither the address of the audio
+nor the copy the page then loads whole can be moved to a part, the pressed button shows the string
+"voiceFailed" and the voice does not start. Once the reader has started the voice, the Space key
+pauses and resumes it; before that, Space is the browser's. A click on the text leaves the voice
+as it is. A page without --voice says that it has no audio.
 
 Selecting text does nothing by itself: beside a selection in the article the page shows two
 buttons, one copying the selected text and one opening a comment window on it, and a click on a
@@ -229,6 +233,8 @@ STRINGS = {
     "playNext": "Play the next part",
     "pause": "Pause",
     "resume": "Resume",
+    "voiceLoading": "Loading the voice",
+    "voiceFailed": "The voice cannot be played here",
     "selectionTools": "The selected text",
     "copySelection": "Copy",
     "copiedSelection": "Copied.",

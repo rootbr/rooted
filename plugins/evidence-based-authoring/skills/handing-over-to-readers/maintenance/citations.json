@@ -32303,5 +32303,35 @@
   "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29620401&resultType=core&format=json",
   "quote": "If anything, perspective taking decreased accuracy overall while occasionally increasing confidence in judgment.",
   "note": "a JSON record: the quote stands in a string of the record, read with its markup tags as spaces"
+ },
+ {
+  "id": "Page: a reader who cannot open the page's path gets it from a static server on the loopback/1",
+  "source": "https://www.rfc-editor.org/rfc/rfc1122.txt",
+  "quote": "Internal host loopback address. Addresses of this form MUST NOT appear outside a host."
+ },
+ {
+  "id": "H-Page-a-reader-who-cannot-open-the-pages-path-gets-it-from-a-static-server-on-the-loopback/1",
+  "source": "https://www.rfc-editor.org/rfc/rfc1122.txt",
+  "quote": "Internal host loopback address. Addresses of this form MUST NOT appear outside a host."
+ },
+ {
+  "id": "H-Page-a-reader-who-cannot-open-the-pages-path-gets-it-from-a-static-server-on-the-loopback/2",
+  "source": "https://docs.python.org/3/library/http.server.html",
+  "quote": "causes the server to bind to localhost only"
+ },
+ {
+  "id": "H-Page-a-reader-who-cannot-open-the-pages-path-gets-it-from-a-static-server-on-the-loopback/3",
+  "source": "https://docs.python.org/3/library/http.server.html",
+  "quote": "serves files from the directory directory and below"
+ },
+ {
+  "id": "H-Page-a-reader-who-cannot-open-the-pages-path-gets-it-from-a-static-server-on-the-loopback/4",
+  "source": "https://docs.python.org/3/library/http.server.html",
+  "quote": "will follow symbolic links when handling requests which makes it possible for files outside of the specified directory to be served"
+ },
+ {
+  "id": "H-Page-a-reader-who-cannot-open-the-pages-path-gets-it-from-a-static-server-on-the-loopback/5",
+  "source": "https://docs.python.org/3/library/http.server.html",
+  "quote": "only implements basic security checks"
  }
 ]

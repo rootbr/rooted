@@ -2,8 +2,9 @@
 made from them, the questions after a part, the map of an explanation and the references that open in place.
 
 Each class builds one standalone page, adds the scripted reader fixtures/page/behaviour.js to it with the name of
-the scenario it plays, and runs it once in headless Chrome; each test checks one thing the reader saw. Without a
-Chrome binary the tests are skipped with the reason.
+the scenario it plays, and runs it once in headless Chrome; each test checks one thing the reader saw. A page with
+voice gets a silent audio file beside it, which its audio element reads before the scripted reader takes the
+element's place. Without a Chrome binary the tests are skipped with the reason.
 """
 import contextlib
 import html
@@ -18,17 +19,25 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import ModuleType
 from unittest import mock
 from urllib.parse import quote
 
 SKILL = Path(__file__).resolve().parents[2]
-SCRIPT = SKILL / "scripts/build_page.py"
-spec = importlib.util.spec_from_file_location("build_page", SCRIPT)
-bp = importlib.util.module_from_spec(spec)
-sys.modules["build_page"] = bp
-spec.loader.exec_module(bp)
-
 FIXTURES = Path(__file__).resolve().parent / "fixtures/page"
+
+
+def load(name: str, path: Path) -> ModuleType:
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+bp = load("build_page", SKILL / "scripts/build_page.py")
+silence = load("page_silence", FIXTURES / "silence.py")
+markup = load("page_voice_markup", FIXTURES / "voice_markup.py")
 EXAMPLE_BODY = SKILL / "assets/page-body-example.html"
 MAC_CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 CHROME_NAMES = ("google-chrome", "chromium", "chromium-browser")
@@ -94,10 +103,15 @@ CHROME = find_chrome()
 @unittest.skipIf(CHROME is None, "no Chrome: set $CHROME or install google-chrome, chromium or chromium-browser")
 class Reader(unittest.TestCase):
     """Builds BODY into a standalone page, runs the SCENARIO of behaviour.js on it once in a window of WINDOW pixels, and
-    keeps what it saw in `seen`. CUES None builds a silent page."""
+    keeps what it saw in `seen`. CUES None builds a silent page. A page built with --voice gets a silent audio of that
+    name beside it, as long as its cues; AUDIO False leaves the address without a file. PRELOAD: the value the page's
+    audio element carries in place of its preload="metadata"; "none" stands for a browser that puts the load off until
+    the reader acts."""
     BODY = ""
     CUES: tuple[dict, ...] | None = None
     ARGS: tuple[str, ...] = ()
+    AUDIO = True
+    PRELOAD = "metadata"
     SCENARIO = ""
     WINDOW = (1000, 1400)
 
@@ -119,9 +133,13 @@ class Reader(unittest.TestCase):
             code = bp.main(argv, {"XDG_CONFIG_HOME": str(config), "HOME": str(folder)})
         if code != 0:
             raise AssertionError(f"build_page exit {code}: {err.getvalue()}")
+        if cls.AUDIO and "--voice" in cls.ARGS:
+            silence.write_silence(folder / cls.ARGS[cls.ARGS.index("--voice") + 1], silence.length_of(cls.CUES))
         harness = (FIXTURES / "behaviour.js").read_text(encoding="utf-8")
-        reader = f"<script>window.behaviourScenario = {json.dumps(cls.SCENARIO)};</script>\n<script>{harness}</script>\n</body>"
-        page.write_text(page.read_text(encoding="utf-8").replace("</body>", reader), encoding="utf-8")
+        reader = (f"<script>window.behaviourScenario = {json.dumps(cls.SCENARIO)};</script>\n<script>{markup.SEEN_SCRIPT}</script>\n"
+                  f"<script>{harness}</script>\n</body>")
+        text = markup.with_preload(page.read_text(encoding="utf-8"), cls.PRELOAD)
+        page.write_text(text.replace("</body>", reader), encoding="utf-8")
         width, height = cls.WINDOW
         done = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                                f"--user-data-dir={folder / 'profile'}", f"--window-size={width},{height}", "--virtual-time-budget=8000",
@@ -139,15 +157,14 @@ class Reader(unittest.TestCase):
         prefix = self.strings["noteLine"].split("{quote}")[0]
         return [line for line in self.seen["composed"].splitlines() if line.startswith(prefix)]
 
+    button = staticmethod(markup.button)
+
 
 class VoiceByPart(Reader):
     BODY = EXAMPLE_BODY.read_text(encoding="utf-8")
     CUES = ALL_CUES
     ARGS = ("--voice", "story.wav", "--root", str(FIXTURES / "repo"))
     SCENARIO = "voice"
-
-    def button(self, label, *, playing=False, marked_next=False):
-        return {"label": label, "playing": playing, "next": marked_next}
 
     def test_each_part_has_its_button_at_the_end_of_its_heading_labelled_from_the_strings(self):
         titles = ("Opening", "How it broke", "What is left", "What to decide")
@@ -199,6 +216,75 @@ class VoiceByPart(Reader):
 
     def test_focusing_a_part_words_field_pauses_the_voice(self):
         self.assertTrue(self.seen["pausedByField"])
+
+    def test_while_a_part_is_spoken_a_later_parts_button_moves_the_voice_and_the_words_there_and_it_goes_on(self):
+        self.assertTrue(self.seen["speakingBeforeLater"])
+        self.assertAlmostEqual(64.45, self.seen["timeAfterLater"], places=3)  # sentence 4.1 starts at 64.5
+        self.assertTrue(self.seen["speakingAfterLater"])
+        self.assertAlmostEqual(65.45, self.seen["timeWhileLater"], places=3)  # a second on, past the end of the part left
+        self.assertEqual((self.button(self.strings["playPart"]), self.button(self.strings["pause"], playing=True)),
+                         (self.seen["secondAfterLater"], self.seen["fourthAfterLater"]))
+
+
+class VoiceLostWhileItSpeaks(Reader):
+    BODY = EXAMPLE_BODY.read_text(encoding="utf-8")
+    CUES = ALL_CUES
+    ARGS = ("--voice", "story.wav")
+    SCENARIO = "voiceLost"
+
+    def test_the_voice_stops_and_the_button_of_its_part_says_that_it_cannot_be_played(self):
+        self.assertEqual((True, True), (self.seen["playingBeforeLoss"], self.seen["pausedAfterLoss"]))
+        self.assertEqual(self.button(self.strings["voiceFailed"]), self.seen["secondAfterLoss"])
+
+    def test_space_is_left_to_the_browser_and_starts_nothing(self):
+        self.assertEqual((False, 1), (self.seen["spacePrevented"], self.seen["playsAfterSpace"]))
+
+    def test_a_press_on_another_part_moves_the_words_to_its_button(self):
+        self.assertEqual((self.button(self.strings["playPart"]), self.button(self.strings["voiceFailed"]), 1),
+                         (self.seen["secondAfterOther"], self.seen["thirdAfterOther"], self.seen["playsAfterOther"]))
+
+
+class VoiceThatDoesNotLoad(Reader):
+    BODY = EXAMPLE_BODY.read_text(encoding="utf-8")
+    CUES = ALL_CUES
+    ARGS = ("--voice", "story.wav")
+    AUDIO = False
+    SCENARIO = "noSource"
+
+    def test_at_rest_every_button_offers_its_part(self):
+        self.assertEqual([self.button(self.strings["playPart"])] * 4, self.seen["labelsAtRest"])
+
+    def test_a_press_says_that_the_voice_cannot_be_played_and_starts_nothing(self):
+        self.assertEqual((self.button(self.strings["voiceFailed"]), 0, True),
+                         (self.seen["secondAfterPress"], self.seen["playsAfterPress"], self.seen["pausedAfterPress"]))
+
+
+class VoicePressedBeforeItLoads(Reader):
+    """The audio element carries preload="none" and so holds nothing and loads nothing; the scripted reader takes the
+    place of its load state and counts what each press asks of it."""
+    BODY = EXAMPLE_BODY.read_text(encoding="utf-8")
+    CUES = ALL_CUES
+    ARGS = ("--voice", "story.wav")
+    PRELOAD = "none"
+    SCENARIO = "beforeLoad"
+
+    def asked(self, *, loads, preload):
+        return {"loads": loads, "preload": preload, "label": self.strings["voiceLoading"]}
+
+    def test_a_press_on_an_element_that_holds_nothing_and_loads_nothing_asks_for_the_load_in_both_ways(self):
+        self.assertEqual(self.asked(loads=1, preload="auto"), self.seen["pressOnIdle"])
+
+    def test_a_press_while_the_element_loads_starts_no_second_load(self):
+        self.assertEqual(self.asked(loads=0, preload="auto"), self.seen["pressWhileLoading"])
+
+    def test_a_press_on_an_element_that_holds_its_metadata_starts_no_load(self):
+        self.assertEqual(self.asked(loads=0, preload="auto"), self.seen["pressOnMetadata"])
+
+    def test_a_press_while_the_page_requests_the_file_whole_leaves_the_element_as_it_is(self):
+        self.assertEqual(self.asked(loads=0, preload="none"), self.seen["pressWhileFetching"])
+
+    def test_no_press_starts_the_voice(self):
+        self.assertEqual(0, self.seen["plays"])
 
 
 class SelectionTools(Reader):

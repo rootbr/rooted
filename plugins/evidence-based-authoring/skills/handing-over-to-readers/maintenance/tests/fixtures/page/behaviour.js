@@ -1,15 +1,28 @@
 /* The scripted reader of test_page_behaviour.py: it acts on a built page in headless Chrome and writes what it saw as JSON
    into a pre element of the id behaviour-out, appended to the body.
    Real audio does not advance under virtual time, so the audio element's paused, ended, currentTime, play and pause are
-   stubbed; the stubs fire the same events a real element fires, and the page's listeners answer them synchronously.
+   stubbed; the stubs fire the events a real element fires, a play event at a start of a paused element alone and a
+   pause event at a stop of a running one alone, and the page's listeners answer them synchronously.
    The clipboard is stubbed as well: it records every text written to it and, when told to, refuses.
    The asynchronous steps of the page are the tools a mouseup shows on a timer, the toggle event of an opened answer, the
    current place of the map, which follows a scroll on the next frame, and the preview a pointer leaves: the reader polls
    for them. Under virtual time headless Chrome draws no frame after the first, so it runs no requestAnimationFrame
    callback, dispatches no scroll event and advances no CSS animation; the map scenarios give the page a frame clock on
    timers, dispatch the scroll event themselves and finish the panel's animation before measuring it.
-   window.behaviourScenario, set by the test before this script, names the scenario: "silent", "voice", "selection",
-   "quiz", "pseudocode", "map", "narrowMap", "refs", "refsOver" or "refsPlain". */
+   A page whose audio address has no file requests the file whole, and no event of the page shows the end of that
+   request: from the moment this script is read, requestsEnded counts the requests of the page that have ended.
+   window.partButtonSeen, read before this script, is what a part's button shows (fixtures/page/voice_markup.py).
+   window.behaviourScenario, set by the test before this script, names the scenario: "silent", "voice", "voiceLost",
+   "noSource", "beforeLoad", "selection", "quiz", "pseudocode", "map", "narrowMap", "refs", "refsOver" or "refsPlain". */
+var requestsEnded = 0;
+window.fetch = (function (request) {
+  return function () {
+    var asked = request.apply(window, arguments);
+    function ended() { requestsEnded += 1; }
+    asked.then(ended, ended);
+    return asked;
+  };
+})(window.fetch);
 window.addEventListener("load", async function () {
   var out = {};
   function tick() { return new Promise(function (resolve) { setTimeout(resolve, 10); }); }
@@ -60,7 +73,8 @@ window.addEventListener("load", async function () {
       document.querySelector(".answer-bar .primary").click();
       return document.querySelector(".answer-text").textContent;
     }
-    /* The stubbed audio element; state.paused and state.t are what the page set last, state.plays counts the starts. */
+    /* The stubbed audio element; state.paused and state.t are what the page set last, state.plays counts the calls of
+       play(). As on a real element, play() on a running voice and pause() on a paused one fire no event. */
     function stubVoice() {
       var state = { paused: true, t: 0, plays: 0 };
       Object.defineProperty(voice, "paused", { get: function () { return state.paused; } });
@@ -69,10 +83,28 @@ window.addEventListener("load", async function () {
         get: function () { return state.t; },
         set: function (v) { state.t = v; voice.dispatchEvent(new Event("seeked")); }
       });
-      voice.play = function () { state.paused = false; state.plays += 1; voice.dispatchEvent(new Event("play")); return Promise.resolve(); };
-      voice.pause = function () { state.paused = true; voice.dispatchEvent(new Event("pause")); };
+      voice.play = function () {
+        state.plays += 1;
+        if (state.paused) { state.paused = false; voice.dispatchEvent(new Event("play")); }
+        return Promise.resolve();
+      };
+      voice.pause = function () {
+        if (!state.paused) { state.paused = true; voice.dispatchEvent(new Event("pause")); }
+      };
       return state;
     }
+    /* The stubbed load state of the audio element: held.readyState and held.networkState are what the element reports,
+       held.preload is what the page set last, held.loads counts the calls of load(), which loads nothing. The element
+       starts as one that holds nothing and loads nothing. */
+    function stubLoad() {
+      var held = { readyState: voice.HAVE_NOTHING, networkState: voice.NETWORK_IDLE, preload: voice.preload, loads: 0 };
+      Object.defineProperty(voice, "readyState", { get: function () { return held.readyState; } });
+      Object.defineProperty(voice, "networkState", { get: function () { return held.networkState; } });
+      Object.defineProperty(voice, "preload", { get: function () { return held.preload; }, set: function (v) { held.preload = v; } });
+      voice.load = function () { held.loads += 1; };
+      return held;
+    }
+    var seen = window.partButtonSeen;
     /* The stubbed clipboard: writes holds every text the page wrote, execs counts the copy commands; refuse makes both fail. */
     function stubClipboard() {
       var clip = { writes: [], execs: 0, refuse: false }, exec = document.execCommand.bind(document);
@@ -122,7 +154,6 @@ window.addEventListener("load", async function () {
     /* The example page with its voice: the buttons at the parts' headings, the stop at a part's end, Space, a comment. */
     async function voiceByPart() {
       var state = stubVoice(), buttons = article.querySelectorAll(".part-voice");
-      function seen(b) { return { label: b.getAttribute("data-label"), playing: b.classList.contains("is-playing"), next: b.classList.contains("is-next") }; }
 
       // 1. nothing starts the voice at load, and Space before the first start is left to the browser
       out.playsAtLoad = state.plays;
@@ -188,7 +219,91 @@ window.addEventListener("load", async function () {
       field.focus();
       out.pausedByField = state.paused;
       field.blur();
+
+      // 10. while a part is spoken, the button of a later part moves the voice and the words to that part, and the voice
+      //     goes on there
+      buttons[1].click();
+      out.speakingBeforeLater = !state.paused;
+      buttons[3].click();
+      out.timeAfterLater = state.t;
+      state.t += 1;
+      voice.dispatchEvent(new Event("timeupdate"));
+      out.speakingAfterLater = !state.paused;
+      out.timeWhileLater = state.t;
+      out.secondAfterLater = seen(buttons[1]);
+      out.fourthAfterLater = seen(buttons[3]);
       out.playsAtEnd = state.plays;
+    }
+
+    /* The example page with its voice, whose audio element reports an error while the part "How it broke" is spoken. */
+    async function voiceLost() {
+      var state = stubVoice(), buttons = article.querySelectorAll(".part-voice");
+      buttons[1].click();
+      out.playingBeforeLoss = !state.paused;
+
+      // 1. the voice stops, and the button of its part says that it cannot be played
+      voice.dispatchEvent(new Event("error"));
+      out.pausedAfterLoss = state.paused;
+      out.secondAfterLoss = seen(buttons[1]);
+
+      // 2. Space is left to the browser and starts nothing
+      out.spacePrevented = key("Space").defaultPrevented;
+      out.playsAfterSpace = state.plays;
+
+      // 3. a press on another part moves the words to its button
+      buttons[2].click();
+      out.secondAfterOther = seen(buttons[1]);
+      out.thirdAfterOther = seen(buttons[2]);
+      out.playsAfterOther = state.plays;
+    }
+
+    /* The example page whose audio address has no file: the element reports an error, the page requests the file whole,
+       and the browser refuses that request of a file address. */
+    async function noSource() {
+      var state = stubVoice(), buttons = article.querySelectorAll(".part-voice");
+
+      // 1. once the page's request has ended, every button still offers its part
+      await until(function () { return requestsEnded > 0; });
+      out.labelsAtRest = Array.prototype.map.call(buttons, function (b) { return seen(b); });
+
+      // 2. a press says on its button that the voice cannot be played, and nothing starts
+      buttons[1].click();
+      out.secondAfterPress = seen(buttons[1]);
+      out.playsAfterPress = state.plays;
+      out.pausedAfterPress = state.paused;
+    }
+
+    /* The example page whose audio element holds nothing and loads nothing, as in a browser that puts the load off until
+       the reader acts: what a press asks of the element in each state of the element and of the page's own request. */
+    async function beforeLoad() {
+      var state = stubVoice(), held = stubLoad(), buttons = article.querySelectorAll(".part-voice");
+      /* What the press of part n asked of the element: the calls of load() and the preload it left, "none" before it. */
+      function press(n) {
+        var loads = held.loads;
+        held.preload = "none";
+        buttons[n].click();
+        return { loads: held.loads - loads, preload: held.preload, label: buttons[n].getAttribute("data-label") };
+      }
+
+      // 1. the element holds nothing and loads nothing: the press asks for the load, in both ways a browser may need
+      out.pressOnIdle = press(1);
+
+      // 2. the element is loading: the press starts no second load
+      held.networkState = voice.NETWORK_LOADING;
+      out.pressWhileLoading = press(2);
+
+      // 3. the element holds its metadata: the press starts no load that would discard them
+      held.networkState = voice.NETWORK_IDLE;
+      held.readyState = voice.HAVE_METADATA;
+      out.pressOnMetadata = press(1);
+
+      // 4. the address did not load and the page's request for the whole file is under way: the press leaves the element
+      //    as it is
+      window.fetch = function () { return new Promise(function () {}); };
+      voice.dispatchEvent(new Event("error"));
+      held.readyState = voice.HAVE_NOTHING;
+      out.pressWhileFetching = press(2);
+      out.plays = state.plays;
     }
 
     /* The example page: the tools of a selection, the clipboard, the comments made from the tools. */
@@ -563,8 +678,8 @@ window.addEventListener("load", async function () {
       out.panelLinks = all(document.querySelector(".ref-panel"), "a").length;
     }
 
-    var scenarios = { silent: silent, voice: voiceByPart, selection: selection, quiz: quiz, pseudocode: pseudocode, map: map,
-                      narrowMap: narrowMap, refs: refs, refsOver: refsOver, refsPlain: refsPlain };
+    var scenarios = { silent: silent, voice: voiceByPart, voiceLost: voiceLost, noSource: noSource, beforeLoad: beforeLoad, selection: selection, quiz: quiz,
+                      pseudocode: pseudocode, map: map, narrowMap: narrowMap, refs: refs, refsOver: refsOver, refsPlain: refsPlain };
     await scenarios[window.behaviourScenario]();
   } catch (e) { out.error = String(e && e.stack || e); }
   var pre = document.createElement("pre");
