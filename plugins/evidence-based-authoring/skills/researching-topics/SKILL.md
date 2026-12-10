@@ -102,7 +102,7 @@ When presenting findings:
 
 ### Phase 6: Response & Synthesis
 
-**Direct path** (Phase 2 skipped discovery): think step-by-step. Structure by finding, not by source. Lead with the answer, then supporting evidence. When evidence is mixed: strongest position first, then counterarguments with their weight.
+**Direct path** (Phase 2 skipped discovery): structure by finding, each finding gathering the sources that bear on it. Lead with the answer, then supporting evidence.
 
 **Discovery path** (Phase 2 ran `/discovering-subtopics`): research each question — or each cluster, when the synthesis groups related questions — through Phases 3–5 independently. Then merge into one report:
 

@@ -238,7 +238,7 @@ When you are a sub-agent in a deferring group, scan the rule and let the owning 
 | Focused over comprehensive (≤3 skills optimal) | G2, G7 |
 | Progressive disclosure (hot / warm / cold) | G2 R-10, R-13 |
 | Name the function, not the topic | G1 R-01 |
-| Positive framing in body; negatives in description triggers and safety | G6 R-61 |
+| Positive framing in prose a person reads | G6 R-61 |
 | Match constraint density to model tier | G6 R-60 |
 | Reliable@10 testing with cousin prompts | G6 R-66 |
 | KB card = one self-contained proposition, faceted for retrieval; title carries the full claim | G9 |

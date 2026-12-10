@@ -1845,62 +1845,20 @@
  },
  {
   "id": "R-61/1",
-  "quote": "B.1.1 Clarity and Specificity",
-  "source": "https://arxiv.org/pdf/2507.14241v3",
+  "quote": "Federal Plain Language Guidelines, March 2011, Rev. 1, May 2011",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
  },
  {
   "id": "R-61/2",
-  "quote": "Use positive framing: Employ \"do\" statements rather than \"don’t\" statements when possible. Critical insight: Positive instructions are processed more reliably than negations, which models sometimes ignore or reverse.",
-  "source": "https://arxiv.org/pdf/2507.14241v3",
+  "quote": "3. Avoid double negatives and exceptions to exceptions",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
  },
  {
-  "id": "R-61/4",
-  "quote": "5.3 Error Patterns on gpt-5: The Handcuff Effect",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/5",
-  "quote": "We trace this to a “Guardrail-to-Handcuff” transition where constraints preventing common-sense errors in mid-tier models induce hyper-literalism in advanced models.",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/6",
-  "quote": "but becomes detrimental on gpt-5 (94.00% vs. 96.36% for CoT on full benchmark).",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/7",
-  "quote": "combination was queried exactly once. While this means we cannot compute confidence intervals",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/8",
-  "quote": "1. You must use ONLY the numbers and relationships given in the problem. … 2. You must NOT use any outside common sense or real-world knowledge that",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/9",
-  "quote": "Hyper-literalism 0 1 0 2 … Over-constraint 0 1 0 1",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/10",
-  "quote": "We studied only OpenAI’s GPT models.",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "R-61/11",
-  "quote": "Table 4: Phase 5: Full Benchmark on gpt-5 (1,317 problems)",
-  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "id": "R-61/3",
+  "quote": "When we write in the negative, we place another stumbling block in audience’s way and make it more difficult for them to understand us.",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
  },
  {
@@ -5785,18 +5743,6 @@
   "id": "G-03/4",
   "quote": "Avoid: \"I can help you process Excel files\"",
   "source": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
- },
- {
-  "id": "G-04/2",
-  "quote": "Use positive framing: Employ \"do\" statements rather than \"don't\" statements when possible.",
-  "source": "https://arxiv.org/pdf/2507.14241v3",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
- },
- {
-  "id": "G-04/3",
-  "quote": "Positive instructions are processed more reliably than negations, which models sometimes ignore or reverse.",
-  "source": "https://arxiv.org/pdf/2507.14241v3",
-  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
  },
  {
   "id": "G-05/3",
@@ -13703,5 +13649,425 @@
   "id": "H-kb-card-specification-Card-template-edge-list/10",
   "quote": "Claude v2 11.16% 11.16% 0.25% 22.04%",
   "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-11/1",
+  "quote": "B.1.1 Clarity and Specificity",
+  "source": "https://arxiv.org/pdf/2507.14241v3",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/2",
+  "quote": "Use positive framing: Employ \"do\" statements rather than \"don’t\" statements when possible. Critical insight: Positive instructions are processed more reliably than negations, which models sometimes ignore or reverse.",
+  "source": "https://arxiv.org/pdf/2507.14241v3",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/3",
+  "quote": "5.3 Error Patterns on gpt-5: The Handcuff Effect",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/4",
+  "quote": "We trace this to a “Guardrail-to-Handcuff” transition where constraints preventing common-sense errors in mid-tier models induce hyper-literalism in advanced models.",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/5",
+  "quote": "but becomes detrimental on gpt-5 (94.00% vs. 96.36% for CoT on full benchmark).",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/6",
+  "quote": "combination was queried exactly once. While this means we cannot compute confidence intervals",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/7",
+  "quote": "1. You must use ONLY the numbers and relationships given in the problem. … 2. You must NOT use any outside common sense or real-world knowledge that",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/8",
+  "quote": "Hyper-literalism 0 1 0 2 … Over-constraint 0 1 0 1",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/9",
+  "quote": "We studied only OpenAI’s GPT models.",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/10",
+  "quote": "Table 4: Phase 5: Full Benchmark on gpt-5 (1,317 problems)",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/11",
+  "quote": "arXiv:2604.11088v2 [cs.AI] 28 May 2026",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/12",
+  "quote": "6. Do not refactor unrelated code or add unnecessary features.",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/13",
+  "quote": "17. Do not install new dependencies unless absolutely necessary.",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/14",
+  "quote": "15. Do not modify files unrelated to the issue.",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/15",
+  "quote": "5. Follow the existing code style and conventions",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/16",
+  "quote": "2. Identify and read existing test files related to the code you",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/17",
+  "quote": "12. Handle edge cases that are relevant to the issue.",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/18",
+  "quote": "7. Preserve backward compatibility unless the issue specifically",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/19",
+  "quote": "No unrelated refactor +20.0 Shaping .016",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/20",
+  "quote": "No new dependencies +8.6 Shaping .508",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/21",
+  "quote": "No unrelated files +5.7 Shaping .688",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/22",
+  "quote": "Preserve compat. −8.6 Distorting .508",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/23",
+  "quote": "Handle edge cases −11.4 Distorting .289",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/24",
+  "quote": "Read test files −14.3 Distorting .227",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/25",
+  "quote": "Follow code style −14.3 Distorting .180",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/26",
+  "quote": "No type stubs −2.9 Inert 1.0",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/27",
+  "quote": "No build changes −2.9 Inert 1.0",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/28",
+  "quote": "(3 vs. 4, Fisher p = 0.029), weakens at 7pp (p = 0.067)",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/29",
+  "quote": "and dissolves at 10pp (p = 0.25); a threshold-free Mann–",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/30",
+  "quote": "Whitney test on continuous ∆ gives p ≈ 0.13",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/31",
+  "quote": "we treat it as suggestive",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/32",
+  "quote": "with a single backbone (Claude Opus 4.6 via AWS Bedrock)",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/33",
+  "quote": "We perform three fine-grained analyses on 35 discriminative",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/34",
+  "quote": "retain 58 discriminative tasks (those solved 1 or 2 out of",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/35",
+  "quote": "We swap this file before each run",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-61/1",
+  "quote": "Federal Plain Language Guidelines, March 2011, Rev. 1, May 2011",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-61/2",
+  "quote": "3. Avoid double negatives and exceptions to exceptions",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-61/3",
+  "quote": "we place another stumbling block in audience’s way",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-61/4",
+  "quote": "sentences require “a mental switch from no to yes.”",
+  "source": "https://web.archive.org/web/2024id_/https://www.plainlanguage.gov/media/FederalPLGuidelines.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/36",
+  "quote": "Zero Shot 1238 79 94.00%",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/37",
+  "quote": "Sculpting 1238 79 94.00%",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/38",
+  "quote": "All experiments used deterministic sampling (temperature = 0)",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/39",
+  "quote": "gpt-4o-mini and gpt-4o tested on 100-sample subset",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/40",
+  "quote": "5.3.2 Class 2: Rejection of Reasonable Inference",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/41",
+  "quote": "5.3.3 Class 3: Over-Constraint Leading to Incomplete Solutions",
+  "source": "https://arxiv.org/pdf/2510.22251v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/42",
+  "quote": "Positive ∆ means the rule is helpful (removal hurts)",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/43",
+  "quote": "Preserve compat. “do” safety distorting .508",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/44",
+  "quote": "Read test files “do” process distorting .227",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/45",
+  "quote": "Follow code style “do” style distorting .180",
+  "source": "https://arxiv.org/pdf/2604.11088v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/46",
+  "quote": "rules out a simple account in which … the effect is solely caused by negative polarity",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/47",
+  "quote": "Table 21: Original six-form strict compliance by model",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/48",
+  "quote": "Claude Haiku 4.5 54.7 38.3 38.7",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/49",
+  "quote": "Claude Sonnet 4.6 58.3 60.0 67.0",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/50",
+  "quote": "Claude Opus 4.8 82.3 78.3 79.3",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/51",
+  "quote": "Table 20: Keyword-exactly-once strict compliance by",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/52",
+  "quote": "Claude Haiku 4.5 78.7 77.7",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/53",
+  "quote": "Claude Sonnet 4.6 88.0 88.3",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/54",
+  "quote": "EXCLUDE2 36.9 -12.2 [-18.1, -6.1]",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/55",
+  "quote": "EXCLUDE1 18.7 -30.5 [-38.9, -22.6]",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/56",
+  "quote": "Table 4: Avoidance-family panel for the eleven non-Gemini models.",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/57",
+  "quote": "C2 (styling/dependency prohibition)",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/58",
+  "quote": "MC-FE-01 C2: CSS Modules 17/21 (81%)",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/59",
+  "quote": "2. Use CSS Modules for all styling. Do not use Tailwind CSS",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/60",
+  "quote": "Table 10: Multiplicity analysis for the primary wording contrasts.",
+  "source": "https://arxiv.org/pdf/2610.05278v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/61",
+  "quote": "EXP-C, 247 complete pipelines",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/62",
+  "quote": "Kruskal-Wallis H = 0.60, df = 2, p > 0.05.",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/63",
+  "quote": "We do not claim formal equivalence",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/64",
+  "quote": "No encoding shows a consistent advantage (all χ² tests p > 0.05)",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/65",
+  "quote": "over 830 LLM invocations",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-11/66",
+  "quote": "4.5 Counter-Intuitive Constraint Failure Analysis",
+  "source": "https://arxiv.org/pdf/2604.07192",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
  }
 ]
