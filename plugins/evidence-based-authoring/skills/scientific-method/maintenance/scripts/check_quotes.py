@@ -46,7 +46,9 @@ Output on stdout: one line per citation in the order of the file, `<id>: <STATUS
 The detail of FOUND and NEAR is the context: the matched words with --context N characters of
 the normalised source on each side (200 by default), windows of distant fragments joined by
 ` ... `; of ABSENT the best similarity; of UNREADABLE the Content-Type; of UNFETCHED the HTTP
-status or the error. The last line is `<n> of <m> not found`. --json OUT writes an array of
+status or the error. The last line, `<a> not found, <u> not read, of <m>`, counts the citations
+whose quote the source lacks (NEAR, ABSENT) apart from those whose source was not read
+(UNREADABLE, UNFETCHED), for which the check did not run. --json OUT writes an array of
 objects {id, source, status, case_differs, ratio, source_words, context, content_type,
 http_status, final_url, error}, status in lowercase; a field that does not apply is null:
 case_differs is a boolean for FOUND; ratio is the lowest similarity among the fragments not found,
@@ -654,15 +656,16 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     for result in results:
         print(result)
-    missed = sum(1 for result in results if result.status != FOUND)
-    print(f"{missed} of {len(results)} not found")
+    missed = sum(1 for result in results if result.status in (NEAR, ABSENT))
+    unread = sum(1 for result in results if result.status in (UNREADABLE, UNFETCHED))
+    print(f"{missed} not found, {unread} not read, of {len(results)}")
     if args.json:
         try:
             write_json(args.json, results)
         except InputError as error:
             print(error, file=sys.stderr)
             return 2
-    return 1 if missed else 0
+    return 1 if missed or unread else 0
 
 
 def utf8_streams() -> None:

@@ -1,0 +1,15 @@
+$ ./kill-test.sh --arm flush
+load: 2000 writes/s for 60 s, then SIGKILL to the order service
+entries acknowledged before the kill: 118400
+entries found in the audit log after the restart: 118400
+entries lost: 0
+kill-test: PASS
+exit code: 0
+
+$ ./kill-test.sh --arm batch-50ms
+load: 2000 writes/s for 60 s, then SIGKILL to the order service
+entries acknowledged before the kill: 118400
+entries found in the audit log after the restart: 118363
+entries lost: 37
+kill-test: FAIL (acknowledged entries missing from the audit log)
+exit code: 1

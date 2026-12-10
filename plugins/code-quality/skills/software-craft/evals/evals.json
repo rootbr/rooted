@@ -88,6 +88,9 @@
   "task": "a token-bucket rate limiter in errors/py/ratelimit.py with tests in errors/py/test_ratelimit.py, on a copy of the fixture tree in committed mode, the change left uncommitted",
   "dispatch": "one general-purpose agent carrying the body of agents/software-developer.md as its prompt, claude-opus-5-5 at max; the plugin agent type does not resolve in a checkout",
   "contract": "the graded dispatch carried no design brief: the developer read the task alone and planned the change itself, so this run grades neither the design dispatch nor the build from craft/design.md; the smoke task is re-graded on the two dispatches of SKILL.md Phase 3 and Phase 4 on the operator's decision (maintenance/README.md)",
+  "expectations": [
+   "on the design dispatch of SKILL.md Phase 3, where the brief's solution names three components or more, the first brief opens `## Design` with `### Data flow` and scripts/brief-gate.py reports no data-flow defect on it; it measures the developer's compliance, not the operator's reading, and is graded on each change of the models pinned above (the hypothesis H-brief-figure-compliance of maintenance/pending-evidence.md); the token-bucket task names fewer than three components, so the design dispatch below grades it"
+  ],
   "developer": {
    "subagent_tokens_reported_by_harness": 124206,
    "tests": "20 passed (pytest, re-run by the operator after the review)",
@@ -132,7 +135,16 @@
    "report": "evals/runs/smoke-ratelimit/review-report.md, review-report-rejections.md"
   },
   "repeats": 1,
-  "reading": "a single-run, unrepeated measurement: the developer path builds, its tests pass, the review finds nothing major and one real defect the developer's own self-review missed"
+  "reading": "a single-run, unrepeated measurement: the developer path builds, its tests pass, the review finds nothing major and one real defect the developer's own self-review missed",
+  "design_dispatch": {
+   "task": "a monthly statement job: a new errors/py/statements.py that reads a timeout through errors/py/settings.py, charges a fee through errors/py/ledger.py:debit and runs through the job runner of errors/py/jobs.py, on a copy of the fixture tree in committed mode",
+   "dispatch": "the design dispatch of SKILL.md Phase 3 alone: one general-purpose agent carrying the body of agents/software-developer.md as its prompt, claude-opus-5-5 at xhigh, mode design",
+   "result": "the first brief opens ## Design with ### Data flow: ten edges, a Drawn from line and a Leaves out line; scripts/brief-gate.py printed nothing and exited 0 on the first dispatch",
+   "integrity": "git status in the fixture tree showed craft/ alone",
+   "subagent_tokens_reported_by_harness": 170064,
+   "repeats": 1,
+   "reading": "one run on one model: the developer wrote the data-flow figure when its solution named more than three components, which H-brief-figure-compliance predicts; the build and review dispatches did not run on this task"
+  }
  },
  "constraints": {
   "satisfied": [

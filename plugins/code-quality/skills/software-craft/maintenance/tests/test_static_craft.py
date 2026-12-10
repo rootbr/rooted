@@ -527,6 +527,17 @@ class SlicesAndCap(unittest.TestCase):
                          ["cap 2 (craft-cards): merged 3 jobs of PRF-01 back into one",
                           "cap 2 (craft-cards): dropped job CODE-01:all (suggestion, 2 lines)"])
 
+    def test_a_dropped_job_is_recorded_for_the_report(self):
+        files = [fake_file("src/d.py", 1, "bar();")]
+        sc.assign_groups(files, [])
+        cards = [card("CODE-01", "code", [r"bar\("], "suggestion"), card("CODE-02", "code", [r"bar\("], "minor"),
+                 card("ERR-01", "errors", [r"bar\("], "major")]
+        dropped = []
+        jobs = sc.build_jobs(cards, files, [], 400, 2, sc.Log(), dropped=dropped)
+        self.assertEqual([j["id"] for j in jobs], ["CODE-02:all", "ERR-01:all"])
+        self.assertEqual(dropped, [{"id": "CODE-01:all", "rule_id": "CODE-01", "severity": "suggestion",
+                                    "added_lines": 1, "group": "craft-cards"}])
+
     def test_an_overflowing_corpus_keeps_every_meta_job_on_a_changed_config(self):
         files = [fake_file(f"src/{d}/f.py", 300, "foo();") for d in ["a", "b", "c"]] + [fake_file("src/d.py", 1, "bar();")]
         sc.assign_groups(files, [])

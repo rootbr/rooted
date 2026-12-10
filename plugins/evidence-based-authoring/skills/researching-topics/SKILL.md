@@ -94,6 +94,9 @@ Verify every factual claim before presenting:
 When presenting findings:
 - Lead with the strongest-supported position, then counterarguments with evidence weight.
 - Use concrete detail — numbers, dates, versions, prices, names. Generic phrasing signals a weak source.
+- Give a relative change with the absolute values it was taken from: "from 12 % to 8 % (−33 %)".
+- State a study's result in one sentence with its number, its interval — what the interval is, and its n — and the comparison's verdict; give a benchmark's run count with its smallest and largest result.
+- Put the numeric range or the source's number beside a probability word: "likely (about 70 %)".
 - State the contradiction openly when the user's premise is evidence-refuted; don't soften it into hedging that preserves face at the cost of accuracy.
 - Match the level of certainty the sources support — avoid both over-confident claims and reflexive hedging.
 
@@ -121,6 +124,8 @@ The critic runs in a clean context and must not be told which conclusion is hope
 
 Default: conversational with inline citations and source links.
 When the user requests a document, or when the discovery path was taken: produce an `.md` file with structured sections, source links, and a summary.
+
+A comparison of named options carries a table of the options against the criteria the question names, with the exact values printed. A figure in the answer or the report is either evidence, carrying the link to the data it was drawn from, or an aid that states nothing the text lacks.
 
 ## Gotchas
 

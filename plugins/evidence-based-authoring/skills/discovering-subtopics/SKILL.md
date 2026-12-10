@@ -29,7 +29,7 @@ Step 4  Dispatch agents 01–09 in parallel (one Agent call per method, each on 
 Step 5  After 01–09 complete (all show <!-- COMPLETE -->), dispatch agent 10 (Coverage Audit) on its agent type
 Step 6  After 10 completes, dispatch Synthesis agent on its agent type
 Step 7  Synthesis writes {run_dir}/{topic-slug}-questions.md; dispatcher copies to cwd
-Step 8  Report to user with ASCII-box headline stats
+Step 8  Report to user with the label: value block of § Final message to user
 ```
 
 Steps 4 is parallel; steps 5, 6, 7 are sequential. Restart skips any stage whose output already shows the completion marker.
@@ -150,11 +150,11 @@ When Synthesis completes, print:
 ✓ Question map complete
 
   Topic:    {topic}
-  Agents:   9 parallel + coverage audit + synthesis
+  Agents:   {k} of 9 parallel + coverage audit + synthesis
   Raw:      ~{n} questions across all agents
   Final:    {n} deduplicated, {n} clusters
 
   Saved to: ./{topic-slug}-questions.md
 ```
 
-Fill in the counts from the Synthesis report's Overview paragraph.
+The first line reads `✓ Question map complete` only when every stage's output ends with `<!-- COMPLETE -->`. When `run.md` records a stage as failed, it reads `Question map partial: {failed stages} failed`, with no `✓`. `{k}` counts the method stages 01–09 whose output carries the marker. Fill in the other counts from the Synthesis report's Overview paragraph.

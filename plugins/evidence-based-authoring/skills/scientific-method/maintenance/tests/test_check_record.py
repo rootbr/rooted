@@ -884,6 +884,66 @@ class GitModes(Root):
         self.assertIn("no-such-revision is not a revision", err)
 
 
+SAID = ("said", '"Every rule rests on something; my word only as the last resort", 2026-12-10, in a working session')
+
+
+class Said(GitModes):
+    def decision(self, rid: str, *extra: tuple[str, str], free: str = "free text") -> str:
+        return line(rid, ("kind", "decision"), ("owner", "the repository owner"), ("goal", "calm figures"), *extra, free=free)
+
+    def said_codes(self, *rules: str) -> list[tuple[str, str]]:
+        """The (line, code) findings of the staged map holding NORM, UNRECORDED and the rules."""
+        self.write("rules-provenance.md", NORM, UNRECORDED, *rules)
+        self.git("add", "-A")
+        return [(f["line"], f["code"]) for f in self.findings("--staged")]
+
+    def test_a_new_decision_without_said_is_said(self):
+        self.assertEqual(self.said_codes(self.decision("C-2")), [("5", "SAID")])
+
+    def test_said_without_a_date_or_without_quoted_text_is_said(self):
+        cases = {
+            "no date": '"my word", in a working session',
+            "no calendar date": '"my word", 2026-02-30, in a working session',
+            "no quoted text": "my word, 2026-12-10, in a working session",
+            "empty quotes": '"  ", 2026-12-10, in a working session',
+        }
+        for name, said in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.said_codes(self.decision("C-2", ("said", said))), [("5", "SAID")])
+
+    def test_said_with_quoted_words_and_a_date_passes(self):
+        for said in (SAID[1], "«Должно быть основание», 2026-12-10, spoken in a session", "“my word”, 2026-12-10, by mail"):
+            with self.subTest(said):
+                self.assertEqual(self.said_codes(self.decision("C-2", ("said", said))), [])
+
+    def test_the_session_s_design_without_said_is_said_with_its_own_message(self):
+        self.write("rules-provenance.md", NORM, UNRECORDED, self.decision("C-2", free="the session's design"))
+        self.git("add", "-A")
+        found = self.findings("--staged")
+        self.assertEqual([f["code"] for f in found], ["SAID"])
+        self.assertIn("the session's design", found[0]["message"])
+        self.assertEqual(self.said_codes(self.decision("C-2", SAID, free="the session's design")), [])
+
+    def test_an_edited_old_decision_is_held_to_said(self):
+        old = self.decision("C-2")
+        self.write("rules-provenance.md", NORM, UNRECORDED, old)
+        self.commit("a decision before the field")
+        self.assertEqual(self.codes("--changed"), [])
+        self.assertEqual(self.said_codes(replace_line(old, "goal", "calmer figures")), [("5", "SAID")])
+
+    def test_an_unchanged_old_decision_passes_require(self):
+        self.write("rules-provenance.md", NORM, self.decision("C-2"))
+        self.commit("a decision before the field")
+        self.assertEqual(self.codes("--require"), [])
+        self.assertEqual(self.codes("--changed"), [])
+        self.write("rules-provenance.md", NORM, self.decision("C-2"), self.decision("C-3"))
+        self.assertEqual(self.codes("--require"), [])
+        self.assertEqual(self.codes("--changed"), ["SAID"])
+
+    def test_only_a_decision_takes_said(self):
+        self.assertEqual(self.check_lines(DEFINITION + f" · said: {SAID[1]}"), ["FIELD"])
+
+
 class OutsideGit(Root):
     def test_a_comparing_mode_outside_a_repository_exits_2(self):
         self.write("rules-provenance.md", NORM)

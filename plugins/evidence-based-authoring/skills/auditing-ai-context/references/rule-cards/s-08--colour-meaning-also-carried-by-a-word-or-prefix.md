@@ -1,7 +1,7 @@
 ---
 title: Meaning that colour carries is also carried by a word or a prefix
 rule_id: S-08
-applies_to_target: [answer]
+applies_to_target: [answer, doc]
 check_kind: mechanical
 severity_default: medium
 ---
@@ -24,7 +24,7 @@ good: "FAIL" and "PASS" printed on each row, with colour added on top
 Covers colour used as the sole carrier of a distinction. Colour layered on top of a word, prefix, or symbol is in scope to keep — the criterion governs information carried, not decoration. The second reason reaches shading and saturation only, and only as a hypothesis: colour hue is excluded from that ordering as a categorical encoding, saturation was ranked but never shown to a subject, and neither may be cited for hue or as a measured result.
 
 ## Validator
-Find every place a distinction rides on colour alone: a diff-style block whose lines carry no `+`/`-` prefix, a status token that is coloured but unlabelled, a legend keyed by colour name, a series identified only by its colour. For each, check whether a word, prefix, or symbol repeats the distinction as text on the same row, and propose the missing token where it is absent.
+Find every place a distinction rides on colour alone: a diff-style block whose lines carry no `+`/`-` prefix, a status token that is coloured but unlabelled — a coloured dot or square standing for pass or fail in a table among them — a legend keyed by colour name, a series identified only by its colour. For each, check whether a word, prefix, or symbol repeats the distinction as text on the same row, and propose the missing token where it is absent.
 
 ## Patch output
-When auditing an answer where colour is the only carrier of a distinction, emit one patch (`rule_id: S-08`, `location` set to the block and line hint, `current` = the colour-only row, `proposed` = the same row with the word, prefix, or symbol added, severity medium). Presence or absence of a text token is decidable from the answer itself, so no `needs_human` flag in the clear case.
+When auditing an answer or a document where colour is the only carrier of a distinction, emit one patch (`rule_id: S-08`, `location` set to the block and line hint, `current` = the colour-only row, `proposed` = the same row with the word, prefix, or symbol added, severity medium). Presence or absence of a text token is decidable from the target itself, so no `needs_human` flag in the clear case.

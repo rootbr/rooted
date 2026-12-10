@@ -1,14 +1,16 @@
 # What published sources say for each rule of the agent-runs skill
 
-The rules of the skill `orchestrating-agent-runs` come from their owner's own runs of agents, which are not published. This note holds what was found for each rule in published sources: the documentation of Claude Code and of the Claude API, engineering texts of named issuers, and papers. Every source was fetched, saved as text and read first-hand, and every quotation below was found again in the saved text by a script.
+The rules of the skill `orchestrating-agent-runs` come from their owner's own runs of agents, which are not published. This note holds what was found for each rule in published sources: the documentation of Claude Code, of the Claude API and of GitHub Actions, engineering texts and a standard of named issuers, and papers. Every source was fetched, saved as text and read first-hand, and every quotation below was found again in the saved text by a script, apart from the sources of X-16, G-07 and L-17.
 
 The search ran in two passes. The first opened the twenty sources an earlier draft of the rules cited, statement by statement: of 79 attributions, 18 stood as worded, 60 said less than the statement attributed to them, and one was not found. The second searched for the rules no source had been named for. No source states a rule of the skill whole except the one recorded as a norm; the others say part of a rule, say it under narrower conditions, or test a neighbouring question. So a rule stands in the skill as its owner's decision, and what a source shows stands beside the rule's hypothesis, where it supports nothing.
 
 A later comparison of the skill with its owner's own found practices the first table lacked: the handover layer of a long run and twenty-two further rules. For these no new search of papers was run. The documentation of Claude Code was read again as served in November 2026, and a rule whose source card the two passes had covered keeps what they found.
 
-The table has 121 rules, 99 of them with a hypothesis, and 98 distinct source addresses. For 6 rules a published test comes near the rule; each is named under its rule with the difference between its conditions and the rule's.
+For three rules, X-16, G-07 and L-17, the sources are reader studies, norms and one benchmark of models that the research report `research/2026-12-10_pictures-and-colour-evidence.md` gathered, and each stands under its rule with the report's row, class and fit. This note saved no text of them: their quotations are as that report's run read them, by the full text or the abstract each entry names, and an entry without a quotation gives that report's reading of its figures.
 
-The pages of product documentation carry no date of their own; they are quoted as served in November 2026.
+The table has 123 rules, 102 of them with a hypothesis, and 107 distinct source addresses. For 6 rules a published test comes near the rule; each is named under its rule with the difference between its conditions and the rule's.
+
+The pages of product documentation carry no date of their own; they are quoted as served in November 2026, and GitHub's page under G-07 as served in December 2026.
 
 ## Code or agent
 
@@ -616,6 +618,23 @@ Where no pilot has set a role's effort, the owner's working start is `xhigh` for
 
   The abstract reports that although higher effort can raise accuracy in aggregate, it frequently fails on tasks that lower effort solved; that on easy tasks every level solves, higher effort is generally more costly, the highest level up to 42× the lowest; that at higher effort agents verify their own work more heavily, lengthening trajectories without necessarily altering the outcome; and that starting at the lowest effort and escalating only after a verified failure matches or improves on fixed top effort across all models and benchmarks, at lower cost for most proprietary models. It bears on the claim both ways. On the judging half, the aggregate rise in accuracy points its way, and the frequent failures on tasks lower effort solved cut against a fixed higher level. On the executing half, the higher cost of higher effort on easy tasks points the token measure's way. Its comparison is of effort levels and policies per benchmark task, not of judging and executing roles of a multi-agent run, and it counts no findings or brief items. Conditions: A preprint with no venue, arXiv:2610.34491v1; proprietary and open-weight models on four benchmarks, single-call reasoning and long-horizon agentic tasks; its discussion states the escalation result where a reliable correctness check exists.
 
+### X-16
+
+Record a measured comparison of two arms, a pilot of X-03 or X-10 or a verdict of F-06, with each arm's tokens and seconds beside any percentage, the number of runs with the smallest and largest result of each arm, and the verdict in one sentence with its interval and its n.
+
+- **E. A. Akl, A. D. Oxman, J. Herrin et al., systematic review: Using alternative statistical formats for presenting risks and risk reductions, Cochrane Database of Systematic Reviews 2011** — `doi:10.1002/14651858.CD006776.pub2`, Abstract; row R31 of the research report (`meta-analysis`, fit transfer)
+  > Overall there were no differences between health professionals and consumers.
+
+  Over 35 studies, a relative risk reduction was understood no better than the same absolute reduction, SMD 0.02 [−0.39, 0.43], but was perceived as larger, 0.41 [0.03, 0.79], and was more persuasive, 0.66 [0.51, 0.81], and health professionals were affected as much as consumers. It bears on the claim's percentage half and points its way: a percentage given alone makes a difference look larger and persuade more without adding understanding, experts included. It compares formats of a health risk, not records of two arms of a run, and measures understanding, perceived size and persuasion, not a choice between arms. Conditions: health professionals and consumers; risk reductions in health; the abstract alone.
+
+- **S. Zhang, P. R. Heck, M. N. Meyer, C. F. Chabris, D. G. Goldstein, J. M. Hofman, paper: An illusion of predictability in scientific results: Even experts confuse inferential uncertainty and outcome variability, PNAS 120(33), 2023** — `doi:10.1073/pnas.2302491120`, Experiments 1 and 2, read in the full text of the preprint; row R30 of the research report (`experiment`, fit transfer)
+
+  For a drug whose true probability of superiority was 72 %, participants who were mostly medical doctors estimated 88.5 % from bars of the standard error and 65.9 % from bars of the standard deviation; data scientists at a large software company estimated 76.4 % from standard-error bars alone and 60.6 % with the individual outcomes drawn as well, against a true 59 %. It bears on the claim's spread half and points its way: a reader shown only the precision of a mean overestimated the effect, and the spread of the individual results corrected the estimate. It compares chart encodings of a treatment effect, not records of runs, and measures an estimated probability, not a choice between arms. Conditions: three preregistered experiments with 163 participants, mostly medical doctors, 175 data scientists and 368 tenure-track faculty; the report's run read the preprint, not the PNAS version.
+
+- **S. Belia, F. Fidler, J. Williams, G. Cumming, paper: Researchers misunderstand confidence intervals and standard error bars, Psychological Methods 10(4), 2005** — `doi:10.1037/1082-989X.10.4.389`, Results, read in full; row R29 of the research report (`experiment`, fit transfer)
+
+  473 published researchers in psychology, behavioural neuroscience and medicine moved a second mean until the difference was just significant at p < .05; with bars of a 95 % confidence interval their mean response corresponded to p ≈ .009, with bars of the standard error to p ≈ .109, though the caption named the bar. A neighbouring question on the claim's verdict half: experts misread an interval drawn without its verdict, which points toward stating the verdict in a sentence, a remedy the report marks untested. It tests the reading of error bars, not a written record of two arms. Conditions: published researchers outside computing; figures with error bars and a named bar type.
+
 ## What a run spends and how the spend is read
 
 ### S-01
@@ -977,9 +996,24 @@ After parts are built in parallel, each builder in its own write zone under one 
 
 ### G-07
 
-After the agents finish, the orchestrator runs the deterministic checks itself, such as the write-zone check, the schema check and the tests, and accepts the run on their exit codes.
+After the agents finish, the orchestrator runs the deterministic checks itself, such as the write-zone check, the schema check and the tests, accepts the run on their exit codes, and in its account of the run names each check with its command and exit status and each check that did not run as not run.
 
-No published source was found that bears on this rule's own point.
+No published source was found that bears on accepting the run on the exit codes of the checks the orchestrator ran; the sources below bear on its account, which names each check and each check that did not run.
+
+- **Drew, Cunningham and Wolfe, paper: When and why might a CAD system interfere with visual search?, 2012** — `doi:10.1016/j.acra.2012.05.013`, Abstract; row R18 of the research report (`experiment`, fit transfer)
+  > do not combine with observers' unaided performance in a straightforward manner
+
+  With a computer-aided detection system that marked 75 % of targets and 10 % of distractors, 47 naive observers searching noise images missed unmarked targets more often and searched less of the display; the quoted words are the authors' on the system's signals. A neighbouring question pointing the claim's way: an item left unmarked beside marked ones drew less search, as a check missing from an account of passing checks would. It tests visual search, not an operator reading a run's account. Conditions: naive observers and noise images; the abstract alone.
+
+- **GitHub, product documentation: Using conditions to control job execution, as served in December 2026** — `https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/using-conditions-to-control-job-execution`; row R38 of the research report (`norm`, fit transfer)
+  > A job that is skipped will report its status as "Success". ... It will not prevent a pull request from merging, even if it is a required check.
+
+  The page says a skipped job reports its status as Success and does not block a merge even as a required check. It documents the hazard that naming each check not run guards against, a check that did not run read as a pass; it is no test of an account. Conditions: GitHub Actions as served in December 2026.
+
+- **OPC Foundation, standard: OPC UA Part 4: Services, v1.05, § 7.38 StatusCode** — `https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38`, read in full; row R38 of the research report (`norm`, fit transfer)
+  > the associated results may be used
+
+  The severity of a StatusCode takes three values: Good, whose associated results may be used; Uncertain, whose results might not be suitable for some purposes; and Bad, whose associated results cannot be used. A norm that keeps a result that may be used apart from one that is uncertain or bad, which bears on naming a check not run apart from a check that passed; it governs the status of process data, not an orchestrator's account to its operator. Conditions: OPC UA Part 4, version 1.05.
 
 ### G-08
 
@@ -1567,7 +1601,7 @@ No published source was found that bears on this rule's own point.
 
 ### L-06
 
-Keep each unit in `queue.json` as pending, running, cut, failed or done; launch exactly what `queue.py next` prints, the first pending units the cap leaves free beside the running ones; the user sets the cap, and a cap of 0 pauses the run.
+Keep each unit in `queue.json` as pending, running, cut, failed or done; launch exactly what `queue.py next` prints, the first pending units whose units waited for are done, as many as the cap leaves free beside the running ones; the user sets the cap, and a cap of 0 pauses the run.
 
 No published source was found that bears on this rule's own point.
 
@@ -1732,6 +1766,23 @@ Read a run's state from its run directory alone: transcripts and a workflow run'
   > Tasks only fire while Claude Code is running and idle. Closing the terminal or letting the session exit stops them firing.
 
   The page says session-scoped tasks only fire while Claude Code is running and idle, and that closing the terminal or letting the session exit stops them firing; it bears on the rule by tying a scheduled heartbeat to its session; the section ends by pointing unattended scheduling to cloud scheduled tasks, GitHub Actions and Desktop scheduled tasks. Conditions: Claude Code as served in November 2026; backgrounding a session carries its /loop tasks to a background session; claude --resume restores unexpired tasks scheduled with CronCreate, none after Exit and stop tasks; with feature-flag fetching off, Claude Code stores a task the user asked to keep across sessions in the project's .claude/scheduled_tasks.json, and a saved task runs only in the project folder where it was created.
+
+### L-17
+
+When a unit consumes the product of another, queue it with `queue.py add <id> --after <id>`, so `queue.json` keeps the dependency as an edge, and read which unit waits for which from the figure the checkpoint draws in the state block.
+
+- **M. Ghoniem, J.-D. Fekete, P. Castagliola, paper: On the readability of graphs using node-link and matrix-based representations: a controlled experiment and statistical analysis, Information Visualization 2005** — `doi:10.1057/palgrave.ivs.9500092`, Abstract; row R1 of the research report (`experiment`, fit transfer)
+  > When graphs are bigger than twenty vertices, the matrix-based visualization outperforms node-link diagrams on most tasks. Only path finding is consistently in favor of node-link diagrams.
+
+  On seven generic tasks a matrix beat node-link diagrams past twenty vertices on most of them, and path finding stayed with node-link. A neighbouring question: the reading of a drawn graph in two forms, not an edge list against prose. Finding which unit waits for which follows a path, the one task node-link kept, and the checkpoint's edge list with its arrows is the text form of a node-link figure. Conditions: random graphs and generic tasks; the abstract alone.
+
+- **S. M. Hurley, L. R. Novick, paper: Solving problems using matrix, network, and hierarchy diagrams: the consequences of violating construction conventions, Quarterly Journal of Experimental Psychology 63(2), 2010** — `doi:10.1080/17470210902888908`, Abstract; row R4 of the research report (`experiment`, fit transfer)
+
+  Matrix and network diagrams drawn against their construction conventions slowed inference and made it less accurate, and hierarchies showed no such effect. A neighbouring question: the cost of a figure that breaks its form's conventions, which bears on drawing a dependency as nodes joined by one relation rather than as a list or a tree; it does not compare a figure with prose. Conditions: students; the abstract alone.
+
+- **R. Xiao et al., paper: FlowBench: revisiting and benchmarking workflow-guided planning for LLM-based agents, EMNLP 2024** — `arXiv:2406.14884`, Table 4, read in full; row R35 of the research report (`experiment·models`, fit transfer)
+
+  Over 51 scenarios in 6 domains, workflow knowledge given as text, code or a Mermaid flowchart raised single-scenario success over none, for GPT-4o from 35.1 to 41.7–43.2 and for GPT-4-Turbo from 31.9 to 37.8–41.5, and the formats differed by a few points, with no significance test reported in the parts the report's run read. A neighbouring question: an agent planning from a workflow it is given, not a session or an operator reading in a handover which unit waits for which. It points the claim's way only on giving the dependencies in an explicit form against none; with text, code and flowchart a few points apart, it does not favour a figure over prose. Conditions: GPT-4o, GPT-4-Turbo and GPT-3.5-Turbo, models older than the session that continues a run.
 
 ## The completion-marker protocol
 

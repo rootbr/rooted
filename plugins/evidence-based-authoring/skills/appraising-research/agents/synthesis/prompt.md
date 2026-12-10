@@ -24,7 +24,10 @@ For each debated finding, apply its judge verdict:
 Recompute priority for any finding whose confidence changed, and re-sort.
 
 ### Step 2 — Reassess the main conclusion
-Given the surviving confirmed findings, judge each main conclusion / recommendation from `claims.md` as one of: **strengthened** (survived scrutiny, weaknesses were refuted), **unchanged** (findings are peripheral), **weakened** (load-bearing findings stand but the conclusion may hold with caveats), **unsupported** (a critical load-bearing finding stands and the conclusion is not established). State a revised confidence and the one or two findings that drive the verdict.
+Given the surviving confirmed findings, judge each main conclusion / recommendation from `claims.md` as one of: **strengthened** (survived scrutiny, weaknesses were refuted), **unchanged** (findings are peripheral), **weakened** (load-bearing findings stand but the conclusion may hold with caveats), **unsupported** (a critical load-bearing finding stands and the conclusion is not established). State a revised confidence and the one or two findings that set it. The revised confidence takes one of three levels, each defined by the check behind it:
+- **high** — every load-bearing claim of the conclusion was confirmed against an external source or upheld in debate, and no load-bearing finding of severity major or critical stands;
+- **med** — the load-bearing claims were examined but not all confirmed externally, or a load-bearing major finding stands, or a debate on one ended uncertain;
+- **low** — a load-bearing critical finding stands, or a load-bearing claim rests on nothing the critic could check.
 
 ### Step 3 — Write the appraisal
 Organize the ranked findings by axis for readability, but lead with the overall verdict and the top re-checks (priority order across all axes). Each finding: the flaw, the evidence, and the concrete re-check action. Confirm genuinely strong parts (`info`) so the appraisal is calibrated, not only negative.
@@ -38,14 +41,14 @@ Every finding rejected at adjudication or refuted in debate, with the evidence f
 # Appraisal: {report title}
 
 ## Verdict
-- **Main conclusion(s)**: {strengthened | unchanged | weakened | unsupported} — revised confidence {level}
+- **Main conclusion(s)**: {strengthened | unchanged | weakened | unsupported} — revised confidence {high | med | low}
 - **Why**: {the 1–2 findings driving the verdict}
 - **Re-check first**: {top 3 findings by priority, one line each}
 
 ## Top re-checks (priority order)
-| # | Finding | Axis | Load-bearing | Severity | Confidence | Re-check action |
-|--|--|--|--|--|--|--|
-| 1 | … | … | yes | critical | high | … |
+| # | Finding | Axis | Load-bearing | Severity | Confidence | Priority | Re-check action |
+|--|--|--|--|--|--|--|--|
+| 1 | … | … | yes | critical | high | 8 | … |
 …
 
 ## Findings by axis
@@ -100,8 +103,8 @@ Every finding rejected at adjudication or refuted in debate, with the evidence f
 ## Verification
 
 1. Every debate verdict was applied (refuted → rejections; upheld → confidence raised; uncertain → open question).
-2. Every main conclusion has a reassessment verdict and a revised confidence with named drivers.
-3. The Top re-checks table is sorted by priority and matches the per-axis findings.
+2. Every main conclusion has a reassessment verdict and a revised confidence of high, med or low, with the findings that set it.
+3. The Top re-checks table is sorted by priority, its Priority column prints each finding's 0–8 score by `../../references/finding-schema.md` § Priority ranking, and it matches the per-axis findings.
 4. Strengths confirmed and "could not resolve" sections are present (calibration, not only faults).
 5. Both files end with exactly `<!-- COMPLETE -->`.
 

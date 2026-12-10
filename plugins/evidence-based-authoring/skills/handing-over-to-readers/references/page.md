@@ -132,9 +132,9 @@ Group the shapes and the label of one thing in a `<g data-lit="…">`, so they l
 </figure>
 ```
 
-- A figure states one thing, in the palette of the page; green and red appear only where they carry a verdict.
+- A figure states one thing, in the palette of the page; green and red appear only where they carry a verdict, and the verdict stands beside them as a word (`references/explaining.md` § The pictures).
 - Sizes are computed: one scale for every span of a time line, text of 14 px that fits its box with room on both sides.
-- The opening has no figure.
+- The overall picture stands after the opening's paragraph and before the first `data-part` heading: an HTML table inside `<figure>`, one row a part, each row lit by the opening sentence that names its matter.
 - Nothing in a figure moves by itself: a path through a mechanism is a still line with its arrowheads.
 - A figure of an explanation carries its name for the map of the page (§ The blocks of an explanation).
 - A mechanism that switches states is drawn as one `rect.box` a state and one `line.arr` a switch, the condition of the switch as a label on its arrow.

@@ -204,10 +204,12 @@ a separate internal block that stays in our source and reaches no addressee (rul
   whole matter (the task in his words, how it ended, the problem with its cause, what is needed
   from him), then what happened in the order of cause and effect, each new thing introduced
   before it is used, no path or identifier, under part headings, a picture for each part that
-  has something to show (the mechanism with its values, the failure, the options), what is
-  unverified where it matters, and last the decision that is his, with what each option gives and
-  costs. The list "Where to look" follows: at most five lines of plain name, anchor and fragment,
-  with the checks that ran and their exit codes. A fenced block inside a part keeps the paths
+  has something to show (the mechanism with its values, the failure, the options, the plan, the
+  measured result, the comparison, the structure, the state of several things), and in a report
+  of two parts or more the overall picture of its parts and where each stands, right after the
+  opening paragraph, what is unverified where it matters, and last the decision that is his, with
+  what each option gives and costs. The list "Where to look" follows: at most five lines of plain
+  name, anchor and fragment, with the checks that ran and their exit codes. A fenced block inside a part keeps the paths
   and identifiers its source has: a picture, or load-bearing text in full (§ What a report
   carries). Nothing else
   goes into the report: a decision taken by default that he may want to overturn is one sentence
@@ -258,15 +260,21 @@ identifier; a missing "Where to look" list) and warnings (an opening paragraph o
 three sentences, a story sentence of more than twenty words, three numbers in one sentence, a
 vague word of quantity or likelihood with no number in its sentence, a self-report while no exit
 code stands under "Where to look", more than 300 words of prose, more than five lines under
-"Where to look"). On a client list it lists errors (a path, a section
-reference, a date or deadline, an effort estimate, a contract reference, an identifier, an item
-without its one question at the end) and warnings (three numbers in one sentence, a vague word
-with no number in its sentence, two items on one topic). Each finding carries its line; fix the errors, weigh the warnings, deliver. An anchor
+"Where to look", a report of two parts or more with no picture above its first part, a part with
+three numbers or more and no picture, a line of a picture past 100 columns, an emoji or a wide
+character in a picture or a table, a terminal escape). On a client list it lists errors (a path,
+a section reference, a date or deadline, an effort estimate, a contract reference, an
+identifier, an item without its one question at the end) and warnings (three numbers in one
+sentence, a vague word with no number in its sentence, two items on one topic, a terminal
+escape). Each finding carries its line; fix the errors, weigh the warnings, deliver. An anchor
 whose fragment the script does not find on its line is a claim about code that is not where the
 report says: fix the anchor or the claim, never the check. The scripts match English headings
 and words; a lexicon file (`--lexicon`, or `$XDG_CONFIG_HOME/handing-over-to-readers/lexicon.json`)
 adds those of another language, the key `WHERE_TO_LOOK` the heading of the closing list. An agent
 definition that returns reports runs the operator check on its own report before returning it.
+
+Before the cold read, read each picture against its text: the one thing it shows most strongly is
+the claim its part's sentence and its caption state (`references/explaining.md` § The pictures).
 
 **The cold read.** A report to the operator that carries a decision, and the text of every page
 with voice, is read once before delivery by a reader that saw nothing of the work. Write the

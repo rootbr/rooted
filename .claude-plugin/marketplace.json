@@ -8,19 +8,19 @@
     {
       "name": "agent-runs",
       "description": "A skill that designs, launches and continues a run of several agents — script or agent per step, the brief, the executor with its model and effort, batches, concurrency, quality guards, results on disk, completion markers and, for a long run, a committed run directory with a queue and checkpoints that the plugin's hooks keep current — and two agent types that start without the user, project and local CLAUDE.md files and work from a brief alone: a judge for a step whose result depends on the thinking and a worker for a step that executes a finished brief",
-      "version": "1.0.0-alpha",
+      "version": "1.0.1-alpha",
       "source": "./plugins/agent-runs"
     },
     {
       "name": "code-quality",
       "description": "Software-craft build-and-review from corpora of sourced rule cards — universal, Python and Java — a deterministic pre-pass, a finder per triggered card, a skeptic per finding, a developer agent that designs and builds by the cards",
-      "version": "8.2.0",
+      "version": "8.2.1",
       "source": "./plugins/code-quality"
     },
     {
       "name": "evidence-based-authoring",
       "description": "Evidence-based authoring: web research with source verification, AI context files whose rules name what they rest on, rules admitted by the scientific method with a record of the test each rests on, diagnoses weighed against their named rival explanations, and reports and explanations told as a story with pictures and a checkable list, sent as text or as a page with voice, with questions as decision cards",
-      "version": "12.2.3",
+      "version": "12.2.5",
       "source": "./plugins/evidence-based-authoring"
     }
   ]

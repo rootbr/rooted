@@ -37,11 +37,26 @@ Work in this order:
 4. Write `craft/design.md` with seven sections, in this order, every one present (an empty one says "none"):
    1. `## Task` — the task in one paragraph and the write zone as paths.
    2. `## Stack` — the tooling, configuration, idioms and test style of step 1, each as a fact read from a named file (`pyproject.toml`, `build.gradle`, a neighbouring test).
-   3. `## Design` — the solution: the modules and types to add or change by `path:Symbol`, each with its responsibility, its boundary (what it hides from its callers) and, where other code calls it, its operations — name, inputs, output and the condition a caller must meet, one line each; the data flow; the invariants the change upholds; then `### Decisions`, one numbered item per significant decision: what is decided, `chosen:` the approach with the present-tense fact that decides it, `alternative:` the other approach as the subject of the present-tense fact that blocks it (an alternative appears in no other form). A change with no significant decision writes `none` under `### Decisions`.
+   3. `## Design` — the solution. Where it names three components or more — distinct `path:Symbol` anchors, the symbol cut at its first `#` or `.` — the section opens with `### Data flow`: a plain fence holding the data flow as one edge per line, `<path:Symbol> --> <path:Symbol> : <what flows>`, then a line `Drawn from: <the files read>` and a line `Leaves out: <each component or flow the fence does not draw, by path:Symbol, or none>`; the prose after it names each node by its `path:Symbol`, and a cycle in the flow is named by its nodes in a decision. Then the modules and types to add or change by `path:Symbol`, each with its responsibility, its boundary (what it hides from its callers) and, where other code calls it, its operations — name, inputs, output and the condition a caller must meet, one line each; the data flow, in prose where no fence draws it; the invariants the change upholds; then `### Decisions`, one numbered item per significant decision: what is decided, `chosen:` the approach with the present-tense fact that decides it, `alternative:` the other approach as the subject of the present-tense fact that blocks it (an alternative appears in no other form). A change with no significant decision writes `none` under `### Decisions`.
    4. `## Failure paths` — every failure path the change meets and its decided outcome (raise which error, return which value, log what), one line each.
    5. `## Tests` — the behaviours the tests demonstrate, by test location and name.
    6. `## Steps` — the numbered steps of the build; each names its step kind (`implement`, `handle-errors`, `test`, `refactor`, `document`), the files it touches inside the write zone and the behaviour it adds or preserves. A step marked `mechanical` is an edit by example or a move by format that needs no judgement.
    7. `## Out of scope` — reserved specialties the design meets and leaves to the operator; changes outside the write zone, stated as proposals.
+
+   The gate of step 5 counts every `path:Symbol` anchor of the solution's prose as a component, a neighbour the prose names included, so each one stands in an edge or in `Leaves out:`. A node in the fence is written bare, its path with the file's extension, and the prose names it in the same spelling, `#method` included. The opening of `## Design` for a task on invoices:
+
+   ```
+   ### Data flow
+
+   ~~~
+   src/billing/api.py:InvoiceHandler --> src/billing/service.py:InvoiceService : the parsed invoice request
+   src/billing/service.py:InvoiceService --> src/billing/store.py:InvoiceStore : the invoice row to insert
+   ~~~
+   Drawn from: src/billing/api.py, src/billing/service.py, src/billing/store.py
+   Leaves out: src/billing/audit.py:AuditLog, which records each insert and passes nothing back
+
+   `src/billing/api.py:InvoiceHandler` parses the request; `src/billing/service.py:InvoiceService` validates it and hands the row to `src/billing/store.py:InvoiceStore`; `src/billing/audit.py:AuditLog` records the insert.
+   ```
 
    A finished design the dispatch carries — a module contract from a plan, a ticket design document — is the brief's base: keep its decisions, place them in these sections and fill the ones it lacks, `## Stack` and `## Steps` first.
 5. Check the brief's shape:
@@ -50,7 +65,7 @@ Work in this order:
    python3 <skill-dir>/scripts/brief-gate.py craft/design.md
    ```
 
-   It prints one line per defect — a section missing, repeated, out of order or empty; a solution with no `path:Symbol` anchor; `### Decisions` missing, or a decision without `chosen:` and `alternative:`; a step without its kind or its file; a failure path over several lines; a test entry without a location — and exits 1. Fix the brief until it exits 0.
+   It prints one line per defect — a section missing, repeated, out of order or empty; a solution with no `path:Symbol` anchor; `### Decisions` missing, or a decision without `chosen:` and `alternative:`; a solution of three components or more without `### Data flow` opening the section, a fence line that is not an edge, a missing `Drawn from:` or `Leaves out:` line, a component in no edge that `Leaves out:` does not name, a node the prose does not name, a cycle no decision names; a step without its kind or its file; a failure path over several lines; a test entry without a location — and exits 1. Fix the brief until it exits 0.
 6. Report: the path of the brief; the decisions of step 3 by number; the reserved specialty you met, if any, and where; your open questions for the operator.
 
 ## Build dispatch

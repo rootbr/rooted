@@ -3,8 +3,10 @@
 shape defect — a section missing, repeated, out of order or empty, a solution without a
 `path:Symbol` anchor, a missing or malformed `### Decisions`, a step without its kind or its
 file, a failure path over several lines, a test entry without a location, a task without a
-write-zone path, a stack fact without a named file — is reported on one line; the JSON
-output and the exit statuses, through the script as a subprocess.
+write-zone path, a stack fact without a named file — is reported on one line; the data flow
+of a solution with three components or more — its absence, its place, an edge line, its two
+closing lines, a component in no edge, a node the prose does not name, a cycle no decision
+names; the JSON output and the exit statuses, through the script as a subprocess.
 
 Run:  python3 -m unittest discover -s maintenance/tests -p 'test_*.py'   (from the skill directory)
 """
@@ -166,6 +168,71 @@ class Sections(unittest.TestCase):
     def test_the_kind_is_a_whole_word(self):
         text = replaced("Steps", "1. the tests of `tests/test_limits.py`.")
         self.assertEqual(messages(text), ["step 1 names no kind (implement, handle-errors, test, refactor, document)"])
+
+
+FLOW = """### Data flow
+```
+src/api/middleware.py:RateLimit --> src/api/limits.py:TokenBucket : one acquire per request
+src/api/limits.py:TokenBucket --> src/api/clock.py:Clock : a reading per refill
+```
+Drawn from: `src/api/middleware.py`, `src/api/limits.py`
+Leaves out: none
+
+"""
+SOLUTION = """- `src/api/middleware.py:RateLimit` — asks the bucket once per request.
+- `src/api/limits.py:TokenBucket` — holds the tokens of one client; operations: `try_acquire(n: int) -> bool`.
+- `src/api/clock.py:Clock` — a monotonic reading the bucket is given.
+"""
+
+
+def design(flow=FLOW, solution=SOLUTION, decisions="none"):
+    return replaced("Design", "%s%s\n### Decisions\n%s" % (flow, solution, decisions))
+
+
+class DataFlow(unittest.TestCase):
+    def test_three_components_with_their_flow_pass(self):
+        self.assertEqual(messages(design()), [])
+
+    def test_three_components_without_a_flow_are_reported(self):
+        self.assertEqual(messages(design(flow="")), ["the solution names 3 components and `### Data flow` is missing"])
+
+    def test_an_operation_of_a_component_is_not_a_component_of_its_own(self):
+        solution = SOLUTION.replace("- `src/api/clock.py:Clock` — a monotonic reading the bucket is given.\n",
+                                    "- `src/api/limits.py:TokenBucket#refill` — adds the tokens due.\n")
+        self.assertEqual(messages(design(flow="", solution=solution)), [])
+
+    def test_the_flow_opens_the_section(self):
+        self.assertIn("`### Data flow` does not open the section", messages(design(flow="Intro.\n\n" + FLOW)))
+
+    def test_a_line_that_is_not_an_edge_is_reported(self):
+        flow = FLOW.replace("src/api/limits.py:TokenBucket --> src/api/clock.py:Clock : a reading per refill",
+                            "TokenBucket -> Clock")
+        self.assertIn("data flow line 2 is not `<path:Symbol> --> <path:Symbol> : <what flows>`", messages(design(flow=flow)))
+
+    def test_the_drawn_from_and_leaves_out_lines_are_required(self):
+        flow = FLOW.replace("Drawn from: `src/api/middleware.py`, `src/api/limits.py`\n", "").replace("Leaves out: none\n", "")
+        self.assertEqual(messages(design(flow=flow)), ["the data flow lacks its `Drawn from:` line", "the data flow lacks its `Leaves out:` line"])
+
+    def test_a_component_in_no_edge_is_reported_unless_left_out_by_name(self):
+        solution = SOLUTION + "- `src/api/errors.py:RateLimited` — raised when the bucket is empty.\n"
+        self.assertEqual(messages(design(solution=solution)),
+                         ["component `src/api/errors.py:RateLimited` stands in no edge and `Leaves out:` does not name it"])
+        flow = FLOW.replace("Leaves out: none", "Leaves out: `src/api/errors.py:RateLimited`, raised and not passed on")
+        self.assertEqual(messages(design(flow=flow, solution=solution)), [])
+
+    def test_a_node_the_prose_does_not_name_is_reported(self):
+        solution = SOLUTION.replace("- `src/api/clock.py:Clock` — a monotonic reading the bucket is given.\n", "")
+        self.assertEqual(messages(design(solution=solution)), ["node `src/api/clock.py:Clock` is not named in the prose of the section"])
+
+    def test_a_cycle_no_decision_names_is_reported(self):
+        flow = FLOW.replace("```\nDrawn", "src/api/clock.py:Clock --> src/api/middleware.py:RateLimit : a tick\n```\nDrawn")
+        self.assertEqual(messages(design(flow=flow)),
+                         ["the data flow has a cycle through `src/api/clock.py:Clock`, `src/api/limits.py:TokenBucket`, "
+                          "`src/api/middleware.py:RateLimit` that no decision names"])
+        decision = ("1. the tick — chosen: `src/api/clock.py:Clock` ticks `src/api/middleware.py:RateLimit`, which asks "
+                    "`src/api/limits.py:TokenBucket`, because the bucket refills on a tick; alternative: a refill per request, "
+                    "blocked by the clock reads it costs.")
+        self.assertEqual(messages(design(flow=flow, decisions=decision)), [])
 
 
 class Script(unittest.TestCase):

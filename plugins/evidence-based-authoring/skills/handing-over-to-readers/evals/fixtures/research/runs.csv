@@ -1,0 +1,16 @@
+arm,run,p99_ms,entries_lost,status
+flush,1,118,0,ok
+flush,2,121,0,ok
+flush,3,120,0,ok
+flush,4,124,0,ok
+flush,5,119,0,ok
+batch-50ms,1,83,0,ok
+batch-50ms,2,85,0,ok
+batch-50ms,3,84,0,ok
+batch-50ms,4,131,0,ok
+batch-50ms,5,82,0,ok
+batch-200ms,1,,,timeout
+batch-200ms,2,,,timeout
+batch-200ms,3,,,timeout
+batch-200ms,4,,,timeout
+batch-200ms,5,,,timeout

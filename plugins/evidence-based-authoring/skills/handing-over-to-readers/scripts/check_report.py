@@ -14,7 +14,20 @@ words; a story sentence with three or more numbers; a story sentence, list items
 vague word and no number (VAGUE); a self-report in the story while no exit code stands under
 "Where to look"; more than five lines under "Where to look"; more than 300 words of prose outside
 fences and tables; an anchor without a fragment, or one whose fragment stands within two lines of
-the anchor instead of on it.
+the anchor instead of on it; the pictures below.
+
+The pictures of the operator profile. A part runs from a heading above "Where to look" to the next
+heading; the opening paragraph is no part. OVERVIEW-MISSING: two parts or more and no fenced block
+or table row above the first part heading, before or after the opening paragraph, at that
+heading. PART-NO-PICTURE: a part whose prose, outside fences and tables and with code spans and a
+list marker taken off, holds three numbers or more and that holds no fenced block and no table
+row, at its heading. FIG-WIDE: a line inside a fenced block wider than 100 columns, a character
+of East Asian width W or F counting two and a combining mark none. FIG-GLYPH: a line inside a
+fenced block, or a table row, that holds a character of East Asian width W or F or the emoji
+variation selector U+FE0F; one finding a line, naming its first such character, an emoji by the
+character the selector follows and the selector.
+
+Both profiles warn about a terminal escape, the character U+001B, one finding a line (RAW-ESCAPE).
 
 Profile `client`: the list reaches an addressee who opens nothing of ours. Errors: a file path,
 a section reference, a date or deadline, an effort estimate, a contract reference, an identifier
@@ -47,6 +60,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -58,6 +72,7 @@ FENCE = re.compile(r"^\s*(?:```|~~~)")
 HEADING = re.compile(r"^#{1,6}\s+(.*)")
 LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
 TABLE_ROW = re.compile(r"^\s*\|")
+TABLE_SEPARATOR = re.compile(r"^\s*\|?(?:\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")  # the row under a table's header
 CODE_SPAN = re.compile(r"`([^`]+)`")
 ANCHOR = re.compile(r"^(?P<path>[^\s`:*?\"<>|]+?):(?P<line>\d+)(?:-(?P<end>\d+))?$")
 NUMBER = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?(?![\w])")
@@ -167,6 +182,12 @@ LOOK_LINES = 5  # lines under "Where to look"; a house limit
 FRAGMENT_LINES_LISTED = 5  # lines a misplaced anchor fragment's message names; a house limit
 STORY_OPENING_SENTENCES = 3  # the task, how it ended, the problem with its cause and what is needed take at least three
 STORY_SENTENCE_WORDS = 20  # headroom over 16, the longest sentence of a narration read as clear; the written story of the same case, read as tangled, reaches 40
+OVERVIEW_PARTS = 2  # parts that call for the overall picture; a house value
+PART_NUMBERS = 3  # numbers in a part's prose that call for its picture; a house value
+FIG_COLUMNS = 100  # display columns of a line in a picture; a house value
+WIDE = frozenset(("W", "F"))  # East Asian widths no documented terminal default draws one cell wide
+EMOJI_PRESENTATION = "\ufe0f"  # the variation selector that turns the character before it into an emoji
+ESCAPE = "\x1b"
 
 
 @dataclass(frozen=True)
@@ -242,17 +263,88 @@ def vague_finding(index: int, line: str) -> Finding | None:
 
 
 def opening_sentences(lines: list[str]) -> int:
-    """Sentences of the first paragraph; a report that opens on a heading, a list, a table or a fence has none."""
+    """Sentences of the first prose paragraph; fenced blocks and table rows before it are passed over, so a picture
+    placed before or right after the opening does not empty it; a report that opens on a heading or a list has none.
+
+    A fence left open to the end of the text holds no paragraph.
+    """
     opening: list[str] = []
+    fenced = False
     for line in lines:
-        if not line.strip():
-            if opening:
+        if opening:
+            if not line.strip() or FENCE.match(line) or HEADING.match(line) or LIST_ITEM.match(line) or TABLE_ROW.match(line):
                 break
+        elif FENCE.match(line):
+            fenced = not fenced
             continue
-        if FENCE.match(line) or HEADING.match(line) or LIST_ITEM.match(line) or TABLE_ROW.match(line):
+        elif fenced or not line.strip() or TABLE_ROW.match(line):
+            continue
+        elif HEADING.match(line) or LIST_ITEM.match(line):
             break
         opening.append(line.strip())
     return len([part for part in SENTENCE_END.split(" ".join(opening)) if part])
+
+
+@dataclass
+class Part:
+    """A part of the story: from a heading above "Where to look" to the next heading."""
+
+    line: int
+    title: str
+    numbers: int = 0  # matches of NUMBER in its prose, code spans and list markers taken off
+    has_picture: bool = False  # a fenced block or a table row stands in it
+
+
+@dataclass
+class Layout:
+    """The pictures and parts of the story above "Where to look"."""
+
+    opening_pictures: list[int]  # each picture above the first part heading, by its rows: a fence's non-blank lines, a table's rows past its header and separator
+    parts: list[Part]
+
+
+def story_layout(lines: list[str]) -> Layout:
+    """The pictures above the first part heading and the parts of the story, read up to "Where to look"."""
+    layout = Layout([], [])
+    fenced = False
+    table_rows: list[str] = []
+
+    def close_table() -> None:
+        if table_rows and not layout.parts:
+            header = 2 if len(table_rows) > 1 and TABLE_SEPARATOR.match(table_rows[1]) else 0
+            layout.opening_pictures.append(len(table_rows) - header)
+        table_rows.clear()
+
+    for i, line in enumerate(lines):
+        if FENCE.match(line):
+            close_table()
+            fenced = not fenced
+            if fenced:
+                if layout.parts:
+                    layout.parts[-1].has_picture = True
+                else:
+                    layout.opening_pictures.append(0)
+            continue
+        if fenced:
+            if line.strip() and not layout.parts:
+                layout.opening_pictures[-1] += 1
+            continue
+        if TABLE_ROW.match(line):
+            if layout.parts:
+                layout.parts[-1].has_picture = True
+            table_rows.append(line)
+            continue
+        close_table()
+        if LOOK_HEADING.match(line):
+            break
+        heading = HEADING.match(line)
+        if heading:
+            layout.parts.append(Part(i + 1, heading.group(1).strip()))
+            continue
+        if layout.parts:
+            layout.parts[-1].numbers += len(NUMBER.findall(strip_code(LIST_ITEM.sub("", line))))
+    close_table()
+    return layout
 
 
 def check_story(lines: list[str]) -> list[Finding]:
@@ -304,6 +396,60 @@ def check_story(lines: list[str]) -> list[Finding]:
     elif look_lines > LOOK_LINES:
         findings.append(Finding(look_at + 1, WARNING, "WHERE-TO-LOOK", f"{look_lines} lines under Where to look, past {LOOK_LINES}: keep the places the story turns on"))
     return findings
+
+
+def check_pictures(lines: list[str]) -> list[Finding]:
+    """The overall picture of a story of several parts, and a picture for each part that gives its values in numbers."""
+    layout = story_layout(lines)
+    findings: list[Finding] = []
+    parts = layout.parts
+    if len(parts) >= OVERVIEW_PARTS and not layout.opening_pictures:
+        findings.append(Finding(parts[0].line, WARNING, "OVERVIEW-MISSING", f"{len(parts)} parts and no overall picture above the first: after the opening paragraph, a table or a fence with one row a part and where it stands (references/explaining.md § The pictures)"))
+    for part in parts:
+        if part.numbers >= PART_NUMBERS and not part.has_picture:
+            findings.append(Finding(part.line, WARNING, "PART-NO-PICTURE", f'the part "{part.title}" gives {part.numbers} numbers and no picture: a table or a fenced picture carries the values (references/explaining.md § The pictures)'))
+    return findings
+
+
+def display_width(text: str) -> int:
+    """Terminal cells of a line: a character of East Asian width W or F takes two, a combining mark none, any other one."""
+    return sum(0 if unicodedata.category(ch) in ("Mn", "Me") else 2 if unicodedata.east_asian_width(ch) in WIDE else 1 for ch in text)
+
+
+def wide_glyph(text: str) -> str | None:
+    """The first character of the line of an East Asian width W or F, or drawn as an emoji, with the character the emoji
+    variation selector turns; None when the line has none."""
+    for k, ch in enumerate(text):
+        if unicodedata.east_asian_width(ch) in WIDE:
+            return ch
+        if ch == EMOJI_PRESENTATION:
+            return text[k - 1:k + 1] if k else ch
+    return None
+
+
+def check_figures(lines: list[str]) -> list[Finding]:
+    """A picture stays within FIG_COLUMNS columns, and a picture or a table holds only glyphs drawn one cell wide."""
+    findings: list[Finding] = []
+    fenced = False
+    for i, line in enumerate(lines):
+        if FENCE.match(line):
+            fenced = not fenced
+            continue
+        if not fenced and not TABLE_ROW.match(line):
+            continue
+        width = display_width(line)
+        if fenced and width > FIG_COLUMNS:
+            findings.append(Finding(i + 1, WARNING, "FIG-WIDE", f"a line of {width} columns in a picture, past {FIG_COLUMNS}: it wraps in a narrow pane"))
+        glyph = wide_glyph(line)
+        if glyph:
+            codes = " ".join(f"U+{ord(ch):04X}" for ch in glyph)
+            findings.append(Finding(i + 1, WARNING, "FIG-GLYPH", f'"{glyph}" ({codes}) in a picture or a table is drawn two cells wide or as an emoji: no documented terminal default draws it one cell, so the columns after it may shift; use a word or an ASCII mark'))
+    return findings
+
+
+def check_escapes(lines: list[str]) -> list[Finding]:
+    return [Finding(i + 1, WARNING, "RAW-ESCAPE", "a terminal escape in the report: write the role (a word, a + or - line), not the colour")
+            for i, line in enumerate(lines) if ESCAPE in line]
 
 
 def check_length(lines: list[str]) -> list[Finding]:
@@ -455,10 +601,13 @@ def check_client_vague(lines: list[str]) -> list[Finding]:
 def check(text: str, profile: str = "operator", root: Path | str = ".") -> list[Finding]:
     lines = text.splitlines()
     findings = check_identifiers(lines, profile)
+    findings += check_escapes(lines)
     if profile == "operator":
         findings += check_story(lines)
         findings += check_anchors(lines, Path(root))
         findings += check_length(lines)
+        findings += check_pictures(lines)
+        findings += check_figures(lines)
     else:
         items = list_items(lines)
         findings += check_client_prose(lines)

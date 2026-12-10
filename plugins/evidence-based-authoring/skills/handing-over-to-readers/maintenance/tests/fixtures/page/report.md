@@ -1,5 +1,11 @@
 The task was to stop a re-uploaded picture from showing its old thumbnail. That is fixed: a re-uploaded picture now gets a fresh thumbnail, and the tests pass. One thing is left. Thumbnails cached before the change stay wrong until they expire, for up to a day. You decide whether we purge the cache now or let them expire.
 
+```
+how it broke     passes   a re-upload gets a fresh thumbnail; 9 of 9 tests
+what is left     open     old thumbnails stay wrong for up to a day
+what to decide   yours    purge the cache now, or let the old entries expire
+```
+
 ## How it broke
 
 A thumbnail is stored in the cache under a key. The key was the picture's number alone. A re-uploaded picture keeps its number. So the cache answered with the thumbnail of the old file. Now the key also carries a version, and the version grows with every upload.

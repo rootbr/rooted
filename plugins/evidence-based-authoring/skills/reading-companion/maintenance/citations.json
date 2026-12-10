@@ -10991,5 +10991,35 @@
   "id": "§13.7 Stop re-explaining/34",
   "source": "https://eric.ed.gov/?id=EJ880293",
   "quote": "learned more from the interacting elements format."
+ },
+ {
+  "id": "§13 Walk: the book's own figure by its label/1",
+  "source": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
+  "quote": "Instructions provided for understanding and operating content do not rely solely on sensory characteristics of components such as shape, color, size, visual location, orientation, or sound"
+ },
+ {
+  "id": "§13 Walk: the book's own figure by its label/2",
+  "source": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
+  "quote": "Describe controls by name, not just by appearance or location"
+ },
+ {
+  "id": "§13 Walk: the book's own figure by its label/3",
+  "source": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics.html",
+  "quote": "if the content being referenced is in the appropriate place in the reading order and the references are unambiguous"
+ },
+ {
+  "id": "§13 Walk: a small figure of the parts/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19440931&rettype=abstract&retmode=text",
+  "quote": "participants took longer to draw inferences from convention-violating matrix and network diagrams than from their convention-following counterparts, and these inferences were less accurate"
+ },
+ {
+  "id": "§13 Walk: the case's values in a small table/1",
+  "source": "https://arxiv.org/abs/1709.08546",
+  "quote": "significantly varies across task and data attribute types"
+ },
+ {
+  "id": "§13 Walk: the case's values in a small table/2",
+  "source": "https://arxiv.org/abs/1709.08546",
+  "quote": "Table, Line Chart, Bar Chart, Scatterplot, and Pie Chart --- across ten common data analysis tasks"
  }
 ]

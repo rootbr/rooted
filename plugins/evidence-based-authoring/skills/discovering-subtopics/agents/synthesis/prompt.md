@@ -54,9 +54,9 @@ Pick 10 questions whose answers would most change how someone understands the to
 
 Dimensions still underexplored **after** Agent 10's Gap-fills were integrated. These are the remaining gaps — the frontier beyond the frontier. For each, give a one-sentence reason it is hard to question.
 
-### Step S.5 — Write the Overview paragraph
+### Step S.5 — Write the Overview
 
-One paragraph covering:
+The Overview opens with a table of the clusters in the order of their sections, each with its count of questions. Then one paragraph covering:
 - Total questions generated across all agents (raw count from 01–09)
 - Total deduplicated questions in this report
 - Number of clusters
@@ -69,6 +69,12 @@ One paragraph covering:
 # Question Map: {Topic}
 
 ## Overview
+| Cluster | Questions |
+|--|--|
+| {Cluster 1 name} | {n} |
+| {Cluster 2 name} | {n} |
+…
+
 {One paragraph per Step S.5.}
 
 ## Questions by Dimension
@@ -123,7 +129,7 @@ Deduplication ratio of ~2:1 from raw → Synthesis is expected.
 4. **Frontier Questions** has exactly 10 entries, each with a one-sentence rationale.
 5. **Open Terrain** names the remaining gaps and explains why each is hard.
 6. No `[Tag]` or `(Agent N)` attribution anywhere in the report (they live in raw outputs).
-7. Overview paragraph names totals, cluster count, and the 3 most unexpected clusters.
+7. The Overview table lists every cluster in section order with its question count, and the paragraph names totals, cluster count, and the 3 most unexpected clusters.
 8. Last non-blank line is exactly `<!-- COMPLETE -->`.
 
 ## Gotchas

@@ -139,12 +139,12 @@ When synthesis completes, print:
 ✓ Appraisal complete
 
   Report:   {report path}
-  Methods:  7 parallel + adjudication + {n} debates + synthesis
+  Methods:  {ran} of 7 parallel + adjudication + {n} debates + synthesis
   Findings: {n} raw → {m} confirmed ({k} rejected)
-  Verdict:  main conclusion {strengthened | unchanged | weakened | unsupported} (confidence {level})
+  Verdict:  main conclusion {strengthened | unchanged | weakened | unsupported} (confidence {high | med | low})
   Top re-checks: {top 3 finding titles}
 
   Saved to: ./{report-slug}-appraisal.md
 ```
 
-Fill the counts from the synthesis report's summary block.
+The first line reads `✓ Appraisal complete` only when every stage's output ends with `<!-- COMPLETE -->`. When `run.md` records a stage as failed, it reads `Appraisal partial: {failed stages} failed`, with no `✓`. `{ran}` counts the method stages c01–c07 whose output carries the marker. Fill the other counts from the synthesis report's summary block.

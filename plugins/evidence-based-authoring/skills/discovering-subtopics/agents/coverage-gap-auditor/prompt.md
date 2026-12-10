@@ -88,7 +88,7 @@ Write the report to `tmp/coverage-gap-{topic-slug}.md`. Its last line is `<!-- C
 - Recall: {N} / {M} = {ratio}
 - Hallucination rate: {N} / {M} = {ratio}, or `n/a` by the rule of Step 4
 - Frontier questions: {N} (`## Frontier Questions`, the flagship slot — empty is a red flag even at high recall)
-- Verdict: PASS (recall ≥ 0.90, halluc ≤ 0.02 or `n/a`, `## Frontier Questions` non-empty) / PARTIAL (recall passes, `## Frontier Questions` empty) / FAIL ({which metric})
+- Verdict: PASS (recall ≥ 0.90, halluc ≤ 0.02 or `n/a`, `## Frontier Questions` non-empty) / PARTIAL (recall passes, `## Frontier Questions` empty) / FAIL ({which metric}); with the rate `n/a`, the verdict closes with "hallucination check not run"
 
 ## Missing items
 
@@ -131,7 +131,7 @@ Write the report to `tmp/coverage-gap-{topic-slug}.md`. Its last line is `<!-- C
 
 ## Verdict
 
-PASS / PARTIAL / FAIL with one-line rationale.
+PASS / PARTIAL / FAIL with one-line rationale; with the hallucination rate `n/a`, "hallucination check not run".
 
 <!-- COMPLETE -->
 ```

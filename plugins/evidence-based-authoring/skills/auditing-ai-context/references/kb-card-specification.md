@@ -82,6 +82,8 @@ clause, the reviewing agent populates the `risks[]` section of the assessment re
 
 Frontmatter carries only the fields above (rule C-A5); service metadata lives in the provenance map.
 
+A structure that the source draws — dependencies, a process, a state machine, a hierarchy — enters the card as an edge list in words, one `<node> → <node>: <relation>` per line, inside the block that uses it. The consumer reads the card as text: in benchmarks of 2024 models, a model planned from a structure written as text about as well as from a flowchart notation, and recognised pictures drawn in characters poorly.
+
 ---
 
 ## Frontmatter reference

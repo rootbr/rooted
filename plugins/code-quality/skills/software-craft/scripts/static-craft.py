@@ -33,6 +33,7 @@ plan.json carries:
                 applies_to, triggers, scope, check_kind, severity_default, corpus
   jobs          one per (card x slice): the files whose added lines matched the card's
                 patterns or whose hunks carry its signal, with the matching hunks only
+  dropped_jobs  the jobs the job cap dropped: id, rule_id, severity, added_lines, group
   slices        three to eight file groups for the always-on logic pass
   candidates    mechanical hits named outright, tagged needs_verification
   project_cards PROJ-N cards parsed from config.md, plus project card files
@@ -694,11 +695,11 @@ def hunk_matches(card, f, h):
     return pats, sigs
 
 
-def build_jobs(cards, files, modules, max_job_lines, max_jobs, log, *, config_files=()):
+def build_jobs(cards, files, modules, max_job_lines, max_jobs, log, *, config_files=(), dropped=None):
     """One job per (card x slice). A META card audits config.md, so its slice is drawn from
     `config_files`; every other card's from `files`. A job names its card by rule_id and each
     file's matching hunks by their index in the inventory record, so no hunk text repeats.
-    The job cap holds per cap group (cap_jobs)."""
+    The job cap holds per cap group (cap_jobs); each job it drops is appended to `dropped`."""
     jobs = []
     for card in cards:
         card["_compiled"] = {t: re.compile(t) for t in card["triggers"] if not is_signal(t)}
@@ -729,7 +730,7 @@ def build_jobs(cards, files, modules, max_job_lines, max_jobs, log, *, config_fi
         log(f"{card['rule_id']}: {total} matching added lines exceed {max_job_lines}; split into {len(groups)} job(s) by {'module' if modules else 'directory'}")
         for name, sfs in sorted(groups.items()):
             jobs.append(make_job(card["rule_id"], name, sfs))
-    return cap_jobs(jobs, cards, max_jobs, log)
+    return cap_jobs(jobs, cards, max_jobs, log, dropped)
 
 
 def cap_group_of(card):
@@ -738,7 +739,7 @@ def cap_group_of(card):
     return META_DOMAIN if card["domain"] == META_DOMAIN else card["corpus"]
 
 
-def cap_jobs(jobs, cards, max_jobs, log):
+def cap_jobs(jobs, cards, max_jobs, log, dropped=None):
     """Hold the jobs of each cap group (cap_group_of) within max_jobs on their own (cap_group);
     the result keeps the order the cards were loaded in."""
     by_id = {c["rule_id"]: c for c in cards}
@@ -746,14 +747,15 @@ def cap_jobs(jobs, cards, max_jobs, log):
     for i, j in enumerate(jobs):
         first_at.setdefault(j["rule_id"], i)
         by_group.setdefault(cap_group_of(by_id[j["rule_id"]]), []).append(j)
-    capped = [j for group, members in by_group.items() for j in cap_group(members, by_id, max_jobs, group, log)]
+    capped = [j for group, members in by_group.items() for j in cap_group(members, by_id, max_jobs, group, log, dropped)]
     return sorted(capped, key=lambda j: first_at[j["rule_id"]])
 
 
-def cap_group(jobs, by_id, max_jobs, group, log):
+def cap_group(jobs, by_id, max_jobs, group, log, dropped_jobs=None):
     """One cap group's jobs within max_jobs: merge the split jobs of one card back first, then
     drop the smallest suggestion job, then the smallest minor one; a major or critical job is
-    never dropped, so a group left over the cap keeps every job and the log says so."""
+    never dropped, so a group left over the cap keeps every job and the log says so. A dropped
+    job is also appended to `dropped_jobs` as a record the review report counts as not searched."""
     jobs = list(jobs)
     while len(jobs) > max_jobs:
         per_card = {}
@@ -772,6 +774,9 @@ def cap_group(jobs, by_id, max_jobs, group, log):
             if cands:
                 jobs.remove(cands[0])
                 log(f"cap {max_jobs} ({group}): dropped job {cands[0]['id']} ({sev}, {cands[0]['slice']['added_lines']} lines)")
+                if dropped_jobs is not None:
+                    dropped_jobs.append({"id": cands[0]["id"], "rule_id": cands[0]["rule_id"], "severity": sev,
+                                    "added_lines": cands[0]["slice"]["added_lines"], "group": group})
                 dropped = True
                 break
         if not dropped:
@@ -1116,8 +1121,9 @@ def build_plan(opts, log):
     active = cards if meta_run else drop_meta_cards(
         cards, "no config.md" if config is None else "config.md unchanged and --meta not passed", log)
     config_files = [config_file_record(config_rel, config_text, config_diff)] if meta_run else []
+    dropped_jobs = []
     jobs = build_jobs(active, files, modules, opts["max_job_lines"], opts["max_jobs"], log,
-                      config_files=config_files) if (files or config_files) else []
+                      config_files=config_files, dropped=dropped_jobs) if (files or config_files) else []
     slices = build_slices(files, log) if files else []
     candidates = find_candidates(files, head_lines, log)
     dispatched = {j["rule_id"] for j in jobs} | {c["rule_id"] for c in candidates if c.get("rule_id")}
@@ -1140,6 +1146,7 @@ def build_plan(opts, log):
         },
         "cards": [{k: v for k, v in c.items() if not k.startswith("_")} for c in cards if c["rule_id"] in dispatched],
         "jobs": jobs,
+        "dropped_jobs": dropped_jobs,
         "slices": slices,
         "candidates": candidates,
         "project_cards": {"cards": invariants, "card_paths": card_paths},

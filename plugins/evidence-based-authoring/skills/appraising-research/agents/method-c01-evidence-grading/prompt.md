@@ -19,6 +19,7 @@ You obey the four critic invariants: adversarial framing (grade honestly, expect
    - **GRADE certainty** — High / Moderate / Low / Very Low. Start evidence from randomized trials High, observational Low, then apply the five downgrade factors: risk of bias, inconsistency, indirectness, imprecision, publication bias. Note upgrades (large effect, dose-response) where they apply.
    - **Hierarchy position** — where does the support sit: systematic review → RCT → cohort → case-control / case series → mechanism-based reasoning, with single expert opinion / single blog post below it as a house heuristic?
    - **Quality-of-Information** — is the pivotal source complete, reliable, current? Would the claim overturn if it proved wrong?
+   - **Magnitude charts** — where a chart behind the claim has its data or its axis values written out in the report, check its axis: one set just beyond the data makes a difference look large. Check its spread: SE or a CI of the mean shown as the only spread hides how much single outcomes vary. Either one under a load-bearing claim is imprecision presented as size.
 3. Adapt the vocabulary to the topic type from `claims.md`: on consumer/technical/craft topics, grade relative to the *best obtainable* evidence for that field; keep the logic (design strength, consistency, directness, precision, bias) but express it as a calibrated confidence band, not a clinical grade.
 4. A claim graded far weaker than the report's confidence in it is a finding. State the grade, the downgrade factors, and what stronger evidence would look like.
 

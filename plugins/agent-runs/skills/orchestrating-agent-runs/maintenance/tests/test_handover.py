@@ -188,6 +188,30 @@ class QueueTests(unittest.TestCase):
         run("queue.py", self.q, "init", "--cap", "1")
         self.assertEqual(run("queue.py", self.q, "set", "zz", "done").returncode, 2)
 
+    def test_next_waits_for_the_units_a_unit_is_queued_after(self):
+        run("queue.py", self.q, "init", "--cap", "3")
+        run("queue.py", self.q, "add", "a", "b")
+        self.assertEqual(run("queue.py", self.q, "add", "c", "--after", "a", "--after", "b").returncode, 0)
+        run("queue.py", self.q, "add", "d")
+        self.assertEqual(queue_mod.find(queue_mod.load(self.q), "c")["after"], ["a", "b"])
+        self.assertEqual(run("queue.py", self.q, "next").stdout.split(), ["a", "b", "d"])
+        run("queue.py", self.q, "set", "a", "done")
+        run("queue.py", self.q, "set", "b", "cut")
+        self.assertEqual(run("queue.py", self.q, "next").stdout.split(), ["d"])
+        run("queue.py", self.q, "set", "b", "done")
+        self.assertEqual(run("queue.py", self.q, "next").stdout.split(), ["c", "d"])
+
+    def test_after_a_unit_not_yet_queued_fails_and_writes_nothing(self):
+        run("queue.py", self.q, "init", "--cap", "1")
+        run("queue.py", self.q, "add", "a")
+        before = read(self.q)
+        for args in (("b", "--after", "zz"), ("b", "--after", "b")):
+            with self.subTest(args=args):
+                r = run("queue.py", self.q, "add", *args)
+                self.assertEqual(r.returncode, 2)
+                self.assertIn("not queued before this command", r.stderr)
+                self.assertEqual(read(self.q), before)
+
     def test_show_json(self):
         run("queue.py", self.q, "init", "--cap", "1")
         run("queue.py", self.q, "add", "a")
@@ -356,6 +380,27 @@ class CheckpointTests(RunDirCase):
         text = read(self.handover)
         self.assertIn("Launch topic-b.", text)
         self.assertIn("| `topic-b` | running | t9 |", text)
+
+    def test_the_state_block_draws_the_dependencies_with_each_state(self):
+        self.queue_py("add", "topic-c", "--after", "topic-a", "--after", "topic-b")
+        self.checkpoint()
+        text = read(self.handover)
+        self.assertIn("Dependencies (`A --> B`: B starts once A is done):\n\n```\n"
+                      "topic-a [running] --> topic-c [pending]\ntopic-b [pending] --> topic-c [pending]\n```", text)
+
+    def test_a_hand_edited_cycle_or_unknown_unit_is_named_in_place_of_the_figure(self):
+        q = json.loads(read(self.queue))
+        q["units"][0]["after"] = ["topic-b"]
+        q["units"][1]["after"] = ["topic-a", "topic-z"]
+        with open(self.queue, "w", encoding="utf-8") as fh:
+            json.dump(q, fh)
+        r = self.checkpoint()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        text = read(self.handover)
+        self.assertNotIn("Dependencies (`A --> B`", text)
+        self.assertIn("- `topic-b` waits for `topic-z`, which the queue does not hold", text)
+        self.assertIn("- `topic-a` waits for itself through a cycle", text)
+        self.assertEqual(self.commits(), "2")
 
     def test_markers_appear_in_the_state_block(self):
         status = os.path.join(self.run_dir, "_status")

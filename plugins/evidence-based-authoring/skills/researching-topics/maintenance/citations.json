@@ -3897,5 +3897,150 @@
   "source": "https://arxiv.org/abs/2608.02097",
   "quote": "all released on the next open",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "SKILL.md § Phase 5 relative change/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "We included 35 studies reporting 83 comparisons"
+ },
+ {
+  "id": "SKILL.md § Phase 5 relative change/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "Compared with ARR, RRR had little or no difference in understanding (SMD 0.02 (95% CI -0.39 to 0.43)) but was perceived to be larger (SMD 0.41 (95% CI 0.03 to 0.79)) and more persuasive (SMD 0.66 (95% CI 0.51 to 0.81))"
+ },
+ {
+  "id": "SKILL.md § Phase 5 relative change/3",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "Overall there were no differences between health professionals and consumers"
+ },
+ {
+  "id": "SKILL.md § Phase 5 relative change/4",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "The overall quality of evidence was rated down to moderate"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16392994&rettype=abstract&retmode=text",
+  "quote": "Authors of journal articles in psychology, behavioral neuroscience, and medicine"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16392994&rettype=abstract&retmode=text",
+  "quote": "Results from 473 respondents"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/3",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16392994&rettype=abstract&retmode=text",
+  "quote": "do not adequately distinguish CIs and SE bars"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/4",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "three preregistered, randomized experiments"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/5",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "medical professionals, professional data scientists, and tenure-track faculty"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/6",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "can lead to significant overestimates of treatment effects, even among highly trained experts"
+ },
+ {
+  "id": "SKILL.md § Phase 5 result with its interval/7",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "depicting both inferential uncertainty and outcome variability leads to more accurate perceptions of results"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/1",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "A total of 924 participants were recruited from a pool of 4,122 members of the general public"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/2",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Participants were mainly from Australia"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/3",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Control, n = 236; Tooltip, n = 225; Table, n = 231; Brackets, n = 232"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/4",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Participants in the control group specified ranges with, on average, 32% overlap (29, 35)"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/5",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Consistency was highest when numbers were bracketed in text (66% overlap, (62, 70))"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/6",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "within the ICD 203 guidelines 59% (56, 62) of the time"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/7",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Brackets 82% (79, 86)"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/8",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "the only condition showing a statistically significant and substantial improvement over the average percentage overlap was the Brackets condition"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/9",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "There was little improvement over the control for the Tooltip (40% overlap, (36, 43)) and Table conditions (39% overlap (35, 43))"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/10",
+  "source": "https://doi.org/10.1073/pnas.1913678117",
+  "quote": "total n = 5,780"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/11",
+  "source": "https://doi.org/10.1073/pnas.1913678117",
+  "quote": "mostly for verbal uncertainty communication"
+ },
+ {
+  "id": "H-SKILL-md-Phase-5-probability-word/12",
+  "source": "https://link.springer.com/article/10.1007/s10584-011-0330-3",
+  "quote": "using a dual (verbal—numerical) scale would be superior to the current mode of communication"
+ },
+ {
+  "id": "SKILL.md § Output comparison table/1",
+  "source": "https://arxiv.org/abs/1709.08546",
+  "quote": "significantly varies across task and data attribute types"
+ },
+ {
+  "id": "SKILL.md § Output comparison table/2",
+  "source": "https://arxiv.org/abs/1709.08546",
+  "quote": "Table, Line Chart, Bar Chart, Scatterplot, and Pie Chart --- across ten common data analysis tasks"
+ },
+ {
+  "id": "SKILL.md § Output figures/1",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_107",
+  "quote": "An illustrative aid is not evidence and must not be provided to the jury during deliberations unless"
+ },
+ {
+  "id": "SKILL.md § Output figures/2",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_1006",
+  "quote": "may admit as evidence a summary, chart, or calculation offered to prove the content of voluminous admissible writings"
+ },
+ {
+  "id": "SKILL.md § Output figures/3",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_1006",
+  "quote": "The proponent must make the underlying originals or duplicates available for examination"
+ },
+ {
+  "id": "SKILL.md § Output figures/4",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_1006",
+  "quote": "Apr. 2, 2024, eff. Dec. 1, 2024"
  }
 ]

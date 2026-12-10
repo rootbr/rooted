@@ -47,12 +47,12 @@ Two facts carry the protocol, given that the tool which writes an output reports
 ## The handover scripts
 
 ```
-python3 scripts/queue.py <run directory>/queue.json init --cap N | add ID ... | set ID STATE [--wf RUN] [--task TASK] [--note TEXT] | cap N | next | show [--json]
+python3 scripts/queue.py <run directory>/queue.json init --cap N | add ID ... [--after ID ...] | set ID STATE [--wf RUN] [--task TASK] [--note TEXT] | cap N | next | show [--json]
 python3 scripts/checkpoint.py --run-dir <run directory> [--commit] [--min-interval SECONDS] [--workflows-dir DIR ...]
 python3 scripts/journal_done.py JOURNAL ... [--drop-strings] [--drop LABEL] [--phase PHASE] [--wrap KEY]
 ```
 
-`queue.py` keeps the units of a long run, their states and the cap in `queue.json`, and `next` prints the units to launch. `checkpoint.py` copies the workflow journals of the running and cut units into the run directory, counts their agents, rewrites the state block of `HANDOVER.md`, appends to `events.jsonl` and with `--commit` commits the run directory alone; it pushes nothing. `journal_done.py` prints the results of a journal's finished agents as the arguments a continuation skips. The layout of a workflow journal is internal to Claude Code, so both scripts report a journal they cannot read: `journal_done.py` by exit status 2, `checkpoint.py` by the words `journal unreadable` in the state block.
+`queue.py` keeps the units of a long run, their states, the units each waits for and the cap in `queue.json`, and `next` prints the units to launch, none before the units it waits for are done. `checkpoint.py` copies the workflow journals of the running and cut units into the run directory, counts their agents, rewrites the state block of `HANDOVER.md` with the run's dependency figure, appends to `events.jsonl` and with `--commit` commits the run directory alone; it pushes nothing. `journal_done.py` prints the results of a journal's finished agents as the arguments a continuation skips. The layout of a workflow journal is internal to Claude Code, so both scripts report a journal they cannot read: `journal_done.py` by exit status 2, `checkpoint.py` by the words `journal unreadable` in the state block.
 
 The plugin's `hooks/hooks.json` registers `scripts/hook_checkpoint.py` for the events `SubagentStop`, `TaskCompleted`, `PreCompact` and `SessionEnd`. The entry acts only in a directory that holds `HANDOVER.md` beside a `queue.json` of the format `queue.py` writes. All four scripts use the Python standard library alone and open no network connection.
 

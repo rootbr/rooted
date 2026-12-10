@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs before a commit is made, on the content that commit will hold: the skill layout when the
-# commit touches plugins/, the record of every rule line it adds or changes, and every line it adds
-# against the private word list that git config rooted.privateWords names outside the repository
+# commit touches plugins/, the record of every rule line it adds or changes, the basis of every
+# sentence it adds to a skill's run-set file (check_coverage.py), and every line it adds against
+# the private word list that git config rooted.privateWords names outside the repository
 # (check-private-words.py; a clone that names no list passes). A record whose review term has come is
 # printed as a DUE line and fails nothing. git points GIT_INDEX_FILE at the index of this commit, so
 # a commit by path is checked as exactly as a commit of the whole index. Enable once per clone:
@@ -29,5 +30,10 @@ case $? in
     *) printf 'pre-commit: the record check fails (references/record-format.md of the scientific-method skill names each code)\n%s\n' "$records" >&2
        status=1 ;;
 esac
+
+if ! coverage=$(python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_coverage.py --root . --staged 2>&1); then
+    printf '%s\n%s\n' "pre-commit: the coverage check fails: a sentence added to a run-set file rests on a line of its skill's provenance map that quotes five consecutive words of it (AGENTS.md § Quality Gate)" "$coverage" >&2
+    status=1
+fi
 
 exit $status

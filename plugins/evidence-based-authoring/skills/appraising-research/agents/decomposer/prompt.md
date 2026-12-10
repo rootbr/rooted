@@ -20,6 +20,8 @@ Independent agent that reads the report under appraisal and writes `claims.md` �
    - a verbatim **anchor** quote (≤ 25 words) from the report;
    - **load-bearing: yes/no** — yes if the main conclusion would not hold were this claim false. Be strict: most claims are *not* load-bearing. The keystones are.
 
+   A figure or table of the report that carries a claim is decomposed too: the anchor quotes the figure's label, caption or cell, and a claim that only the figure or table carries, with no sentence of the text stating it, opens its Claim cell with `(figure only)`.
+
 4. **List cited sources.** Enumerate every source the report cites (author/title/URL as given). For each, note what claim(s) it backs. This is the work list for c02 (source integrity) and c06 (funding).
 
 5. **Classify the topic type** — consumer/product · factual/scientific · technical · local/bureaucratic · mixed (the `researching-topics` classifier). One line naming the type and which appraisal axes it makes most important (e.g. consumer → beneficiaries & source integrity; scientific → evidence grading & assumptions; technical → source integrity & competing approaches).

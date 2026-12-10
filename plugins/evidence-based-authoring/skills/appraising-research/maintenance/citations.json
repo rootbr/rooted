@@ -9501,5 +9501,155 @@
   "source": "https://arxiv.org/pdf/2611.17052",
   "quote": "Quoted uncertainties are paper-level bootstrap 95 % confidence intervals",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/1",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "Indicates that the operation was successful and the associated results may be used"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/2",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "Indicates that the operation was partially successful and that associated results might not be suitable for some purposes"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/3",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "Indicates that the operation failed and any associated results cannot be used"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/4",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "v1.05.07"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/5",
+  "source": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/using-conditions-to-control-job-execution",
+  "quote": "A job that is skipped will report its status as \"Success\"."
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/6",
+  "source": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/using-conditions-to-control-job-execution",
+  "quote": "It will not prevent a pull request from merging, even if it is a required check"
+ },
+ {
+  "id": "synthesis § Top re-checks, the Priority column/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34907835&rettype=abstract&retmode=text",
+  "quote": "Extracting global statistics is fast, but comparing between subsets of values is slow"
+ },
+ {
+  "id": "synthesis § Top re-checks, the Priority column/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34907835&rettype=abstract&retmode=text",
+  "quote": "communicating data to students, coworkers, and the general public"
+ },
+ {
+  "id": "decomposer § step 3, claims a figure carries/1",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_1006",
+  "quote": "may admit as evidence a summary, chart, or calculation offered to prove the content of voluminous admissible writings"
+ },
+ {
+  "id": "decomposer § step 3, claims a figure carries/2",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_1006",
+  "quote": "The proponent must make the underlying originals or duplicates available for examination"
+ },
+ {
+  "id": "decomposer § step 3, claims a figure carries/3",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_107",
+  "quote": "An illustrative aid is not evidence"
+ },
+ {
+  "id": "decomposer § step 3, claims a figure carries/4",
+  "source": "https://www.law.cornell.edu/rules/fre/rule_1006",
+  "quote": "Apr. 2, 2024, eff. Dec. 1, 2024"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-appraisal-s-fixed-sections/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "residents, with 16 in the control group and 18 in the intervention group"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-appraisal-s-fixed-sections/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "reviewed the same set of 25 brain MR imaging cases"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-appraisal-s-fixed-sections/3",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "Decreases in accuracy (91.5 to 88.7) and completeness (68.7 to 54.3) scores for phase 2 compared with phase 1 for the intervention group were found"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-appraisal-s-fixed-sections/4",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "all P values < .001"
+ },
+ {
+  "id": "H-synthesis-Step-2-the-revised-confidence/1",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Participants in the control group specified ranges with, on average, 32% overlap (29, 35)"
+ },
+ {
+  "id": "H-synthesis-Step-2-the-revised-confidence/2",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "Consistency was highest when numbers were bracketed in text (66% overlap, (62, 70))"
+ },
+ {
+  "id": "H-synthesis-Step-2-the-revised-confidence/3",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522",
+  "quote": "A total of 924 participants were recruited from a pool of 4,122 members of the general public"
+ },
+ {
+  "id": "H-synthesis-Step-2-the-revised-confidence/4",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32205438&rettype=abstract&retmode=text",
+  "quote": "five experiments-including one preregistered replication with a national sample and one field experiment on the BBC News website (total n = 5,780)"
+ },
+ {
+  "id": "H-synthesis-Step-2-the-revised-confidence/5",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32205438&rettype=abstract&retmode=text",
+  "quote": "we observed only a small decrease in trust in numbers and trustworthiness of the source, and mostly for verbal uncertainty communication"
+ },
+ {
+  "id": "appraisal-methodology § c07 Fallacy sweep — a relative change without its absolute values/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "We included 35 studies reporting 83 comparisons"
+ },
+ {
+  "id": "appraisal-methodology § c07 Fallacy sweep — a relative change without its absolute values/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "Compared with ARR, RRR had little or no difference in understanding (SMD 0.02 (95% CI -0.39 to 0.43)) but was perceived to be larger (SMD 0.41 (95% CI 0.03 to 0.79)) and more persuasive (SMD 0.66 (95% CI 0.51 to 0.81))"
+ },
+ {
+  "id": "appraisal-methodology § c07 Fallacy sweep — a relative change without its absolute values/3",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "Overall there were no differences between health professionals and consumers"
+ },
+ {
+  "id": "appraisal-methodology § c01 Magnitude charts/1",
+  "source": "https://open.lnu.se/index.php/metapsychology/article/view/895",
+  "quote": "A range set just beyond the data will bias readers to see all effects as big"
+ },
+ {
+  "id": "appraisal-methodology § c01 Magnitude charts/2",
+  "source": "https://open.lnu.se/index.php/metapsychology/article/view/895",
+  "quote": "participants' sensitivity to the effect depicted in the graph was better when the y-axis range was between one to two standard deviations than with either the minimum range or the full range"
+ },
+ {
+  "id": "appraisal-methodology § c01 Magnitude charts/3",
+  "source": "https://open.lnu.se/index.php/metapsychology/article/view/895",
+  "quote": "bias was also smaller with the standardized axis range than the minimum or full axis ranges"
+ },
+ {
+  "id": "appraisal-methodology § c01 Magnitude charts/4",
+  "source": "https://arxiv.org/abs/1907.02035",
+  "quote": "even for designs with explicit visual cues that indicate truncation has taken place"
+ },
+ {
+  "id": "appraisal-methodology § c01 Magnitude charts/5",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "can lead to significant overestimates of treatment effects, even among highly trained experts"
+ },
+ {
+  "id": "appraisal-methodology § c01 Magnitude charts/6",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "medical professionals, professional data scientists, and tenure-track faculty"
  }
 ]

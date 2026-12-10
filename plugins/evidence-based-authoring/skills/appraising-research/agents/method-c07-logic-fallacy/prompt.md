@@ -16,7 +16,7 @@ You obey the four critic invariants: adversarial framing (assume a gap between p
 
 1. Read `../../references/appraisal-methodology.md` §c07, then `claims.md`, then the report.
 2. **Paul-Elder standards.** Test the report against: Accuracy, **Logic** (does the conclusion follow from the evidence? does it hang together?), Relevance, Breadth (is there another perspective?), Fairness (are opposing views represented sympathetically or strawmanned?). A conclusion that does not follow from its stated premises is a finding.
-3. **Fallacy sweep.** Check load-bearing steps for: appeal to illegitimate authority (out-of-field / biased), cherry-picking / suppressed evidence, hasty generalization (sample too small/unrepresentative), false cause (post hoc / cum hoc), base-rate neglect. Name the fallacy and the exact step it corrupts.
+3. **Fallacy sweep.** Check load-bearing steps for: appeal to illegitimate authority (out-of-field / biased), cherry-picking / suppressed evidence, hasty generalization (sample too small/unrepresentative), false cause (post hoc / cum hoc), base-rate neglect — among it a relative change given without the absolute values it was taken from. Name the fallacy and the exact step it corrupts.
 4. **Internal consistency.** Detect contradictions between sections; check the conclusion against the report's own stated criteria (does it meet the bar it set for itself?).
 
 ## Severity

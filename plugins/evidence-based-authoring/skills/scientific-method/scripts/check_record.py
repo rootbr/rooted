@@ -64,10 +64,13 @@ changed when its id stands on no rule line of its directory's base state or its 
 from every base line of that id there. A changed line without a record is NORECORD, a changed
 line that lacks the `review` its scope calls for is REVIEW, a changed hypothesis whose `test`
 holds an `external` entry and a changed claim at another standing whose `test` holds a `relay`
-entry are BESIDE, and every recorded line still passes the plain-mode codes. A map that git reports as renamed since the
-base (`git diff -M`: the earlier name is gone and the text is alike by half or more) has, as its
-base state, its text under the earlier name, so a directory that moves keeps the history of its
-records; the earlier name is not checked as a deleted map. A map git no longer pairs, its text
+entry are BESIDE, a changed decision whose `said` is absent or holds no quoted text (in "", “” or «»)
+or no calendar date YYYY-MM-DD is SAID, and every recorded line still passes the plain-mode codes.
+SAID reads changed lines alone, so --require on a whole file reports none, and a decision whose
+`said` is absent and whose line names the session's design as its basis gets a message of its own.
+A map that git reports as renamed since the base (`git diff -M`: the earlier name is gone and the
+text is alike by half or more) has, as its base state, its text under the earlier name, so a
+directory that moves keeps the history of its records; the earlier name is not checked as a deleted map. A map git no longer pairs, its text
 having changed by more than half, is paired through its directory: when the files beside it
 were renamed from one earlier directory, its base is the map of the same name there, gone from
 the current state. The base state of PREDICTION and
@@ -140,7 +143,7 @@ REQUIRED = {
     "claim": ("standing", "measure", "against", "refuter"),
 }
 OPTIONAL = {
-    "decision": ("hypothesis",),
+    "decision": ("hypothesis", "said"),
     "definition": (),
     "norm": (),
     "claim": ("scope", "event", "threshold", "runs", "test", "transfer", "validity", "review",
@@ -185,6 +188,10 @@ REVIEWED = ("supported", "law")
 BESIDE = "beside"
 BESIDE_DETAILS = ("beside-result", "beside-bounds")
 EXTERNAL_READINGS = (FIRST_HAND, ABSTRACT, RELAY)
+SAID = "said"
+QUOTED = re.compile(r'"[^"]*\w[^"]*"|“[^”]*\w[^”]*”|«[^»]*\w[^»]*»')
+SAID_DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+SESSION_DESIGN = re.compile(r"\bthe session['’]s design\b", re.IGNORECASE)
 VERSIONS = Path(__file__).resolve().parents[1] / "references" / "model-versions.md"
 VERSION_LINE = re.compile(r"^- \*\*(?P<name>[^*]+)\*\*(?P<rest>.*)$")
 VERSION_KEYS = ("id", "retired", "source")
@@ -499,6 +506,29 @@ def misplaced_in_test(rule: RuleLine) -> Finding | None:
                                                    "a source read about and not yet opened is a lead, and it stands in beside")
 
 
+def unsaid(rule: RuleLine) -> Finding | None:
+    """SAID at a decision whose said does not hold the owner's quoted words and the date he said them."""
+    fields = rule.record.fields if rule.record else {}
+    if fields.get("kind") != "decision":
+        return None
+    said = fields.get(SAID)
+    if said is None and SESSION_DESIGN.search(rule.text):
+        message = ("the record calls its basis the session's design and quotes no word of the owner; "
+                   "a decision rests on his words in said, or its rule waits for them or for a test")
+    elif said is None:
+        message = "a decision without said; it quotes the owner's words with the date and the place he said them"
+    else:
+        lacking = []
+        if not QUOTED.search(said):
+            lacking.append("quoted text")
+        if not any(calendar_date(day) for day in SAID_DATE.findall(said)):
+            lacking.append("date YYYY-MM-DD")
+        if not lacking:
+            return None
+        message = f"said holds no {' and no '.join(lacking)}; it quotes the owner's words with the date and the place he said them"
+    return Finding(rule.path, rule.line, "SAID", message)
+
+
 def due(rules: list[RuleLine], versions: Versions, today: date) -> list[Finding]:
     """DUE at each claim whose review date, or the retirement of whose review version, is today or earlier."""
     found = []
@@ -598,7 +628,8 @@ def check(current: list[RuleLine], root: Path, versions: Versions, require: bool
         if rule.record:
             found += check_record(rule, root, versions)
     found += duplicates(current)
-    changed = {(rule.path, rule.line) for rule in changed_lines(current, base)} if base is not None else set()
+    changed_rules = changed_lines(current, base) if base is not None else []
+    changed = {(rule.path, rule.line) for rule in changed_rules}
     held = [rule for rule in current if require or (rule.path, rule.line) in changed]
     found += [Finding(r.path, r.line, "NORECORD",
                       "a changed rule line without a record" if base is not None and not require else "a rule line without a record")
@@ -606,6 +637,7 @@ def check(current: list[RuleLine], root: Path, versions: Versions, require: bool
     found += [finding for rule in held if (finding := missing_review(rule, versions))]
     found += [finding for rule in held if (finding := misplaced_in_test(rule))]
     if base is not None:
+        found += [finding for rule in changed_rules if (finding := unsaid(rule))]
         found += predictions(current, base, base_name)
         found += erasures(current, base, base_name)
     return sorted(found)

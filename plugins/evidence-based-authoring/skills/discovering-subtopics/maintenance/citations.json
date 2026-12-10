@@ -4391,5 +4391,75 @@
   "id": "method-08 Adjacent-discipline sweep/a10",
   "source": "arXiv:2603.19087v3",
   "quote": "the benefit of cross-domain mapping scales with semantic distance for both humans and LLMs"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/1",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "Indicates that the operation was successful and the associated results may be used"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/2",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "Indicates that the operation was partially successful and that associated results might not be suitable for some purposes"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/3",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "Indicates that the operation failed and any associated results cannot be used"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/4",
+  "source": "https://reference.opcfoundation.org/Core/Part4/v105/docs/7.38",
+  "quote": "v1.05.07"
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/5",
+  "source": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/using-conditions-to-control-job-execution",
+  "quote": "A job that is skipped will report its status as \"Success\"."
+ },
+ {
+  "id": "SKILL.md § Final message to user, a partial run/6",
+  "source": "https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/using-conditions-to-control-job-execution",
+  "quote": "It will not prevent a pull request from merging, even if it is a required check"
+ },
+ {
+  "id": "synthesis § Step S.5, the cluster table/1",
+  "source": "https://arxiv.org/abs/1709.08546",
+  "quote": "significantly varies across task and data attribute types"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-map-s-fixed-sections/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "residents, with 16 in the control group and 18 in the intervention group"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-map-s-fixed-sections/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "reviewed the same set of 25 brain MR imaging cases"
+ },
+ {
+  "id": "H-synthesis-Output-shape-the-map-s-fixed-sections/3",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19709993&rettype=abstract&retmode=text",
+  "quote": "Decreases in accuracy (91.5 to 88.7) and completeness (68.7 to 54.3) scores for phase 2 compared with phase 1 for the intervention group were found; increases in accuracy (91.4 to 92.4) and completeness (67.8 to 71.7) scores for phase 2 compared with phase 1 for the control group were found (all P values < .001)"
+ },
+ {
+  "id": "H-R50-aligned-trees/1",
+  "source": "https://www.unicode.org/reports/tr11/",
+  "quote": "All characters that can be sometimes wide and sometimes narrow"
+ },
+ {
+  "id": "H-R50-aligned-trees/2",
+  "source": "https://www.unicode.org/reports/tr11/",
+  "quote": "Ambiguous characters occur in East Asian legacy character sets as wide characters, but as narrow (i.e., normal-width) characters in non"
+ },
+ {
+  "id": "H-R50-aligned-trees/3",
+  "source": "https://www.unicode.org/reports/tr11/",
+  "quote": "Revision 46"
+ },
+ {
+  "id": "H-R50-aligned-trees/4",
+  "source": "https://www.unicode.org/reports/tr11/",
+  "quote": "Unicode 18.0.0"
  }
 ]

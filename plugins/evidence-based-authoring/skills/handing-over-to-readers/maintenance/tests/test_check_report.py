@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -136,6 +137,187 @@ class StoryForm(unittest.TestCase):
         long_report = STORY.replace("It now sends once.", "It now sends once.\n\n" + filler * 30)
         self.assertIn("LENGTH", self.codes(long_report, cr.WARNING))
         self.assertNotIn("LENGTH", self.codes(STORY))
+
+    def test_the_opening_is_the_first_prose_paragraph_past_a_picture(self):
+        paragraph = "One. Two. Three."
+        fence = "```\na   b\n```"
+        cases = {
+            "fence, blank, paragraph, heading": (f"{fence}\n\n{paragraph}\n\n## Part\n", 3),
+            "table of two rows, paragraph": (f"| a | b |\n| c | d |\n{paragraph}\n", 3),
+            "paragraph, fence on the next line": (f"{paragraph}\n{fence}\n", 3),
+            "paragraph, blank, fence": (f"{paragraph}\n\n{fence}\n", 3),
+            "heading first, then the paragraph": (f"## Part\n\n{paragraph}\n", 0),
+            "fence opened and never closed, then text": (f"```\na   b\n\n{paragraph}\n", 0),
+            "list item first": (f"- {paragraph}\n", 0),
+        }
+        for case, (text, count) in cases.items():
+            with self.subTest(case=case):
+                self.assertEqual(count, cr.opening_sentences(text.splitlines()))
+
+    def test_a_picture_before_the_opening_leaves_it_whole(self):
+        overview = "```\nhow it works   done\n```\n\n"
+        self.assertNotIn("OPENING-SHORT", self.codes(overview + STORY))
+
+
+OVERVIEW_MESSAGE = "2 parts and no overall picture above the first: after the opening paragraph, a table or a fence with one row a part and where it stands (references/explaining.md § The pictures)"
+# STORY with a second part; its first part heading stands on line 3.
+TWO_PARTS = STORY.replace("## Where to look", "## What is left\n\nThe old orders stay as they are.\n\n## Where to look")
+OVERVIEW_FENCE = "```\nhow it works   done   an order goes out once\nwhat is left   open   the old orders\n```\n"
+OVERVIEW_TABLE = "| part | state |\n|--|--|\n| how it works | done |\n| what is left | open |\n"
+OPENING_END = "Nothing is needed from you.\n"
+# STORY whose part shows no picture: its fence is gone.
+NO_FENCE = re.sub(r"```\n.*?```\n\n", "", STORY, flags=re.S)
+
+
+class Pictures(unittest.TestCase):
+    """OVERVIEW-MISSING and PART-NO-PICTURE: the overall picture of a story of several parts, a picture for a part's numbers."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "src").mkdir()
+        (self.root / "src" / "Router.java").write_text(SOURCE, encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def findings(self, text, code, profile="operator"):
+        return [(f.line, f.level, f.message) for f in cr.check(text, profile, self.root) if f.code == code]
+
+    def test_two_parts_and_no_picture_above_them_is_a_warning_at_the_first_heading(self):
+        self.assertEqual([(3, cr.WARNING, OVERVIEW_MESSAGE)], self.findings(TWO_PARTS, "OVERVIEW-MISSING"))
+
+    def test_a_picture_after_or_before_the_opening_clears_it(self):
+        cases = {
+            "fence after the opening": TWO_PARTS.replace(OPENING_END, OPENING_END + "\n" + OVERVIEW_FENCE),
+            "fence before the opening": OVERVIEW_FENCE + "\n" + TWO_PARTS,
+            "table after the opening": TWO_PARTS.replace(OPENING_END, OPENING_END + "\n" + OVERVIEW_TABLE),
+        }
+        for case, text in cases.items():
+            with self.subTest(case=case):
+                self.assertNotEqual(TWO_PARTS, text)
+                self.assertEqual([], self.findings(text, "OVERVIEW-MISSING"))
+                self.assertNotIn("OPENING-SHORT", [f.code for f in cr.check(text, "operator", self.root)])
+
+    def test_one_part_takes_no_overall_picture(self):
+        self.assertEqual([], self.findings(STORY, "OVERVIEW-MISSING"))
+
+    def test_a_heading_inside_a_fence_is_no_part(self):
+        text = STORY.replace("attempt 2   no resend", "## attempt 2   no resend")
+        self.assertNotEqual(STORY, text)
+        self.assertEqual([], self.findings(text, "OVERVIEW-MISSING"))
+
+    def test_a_heading_under_where_to_look_is_no_part(self):
+        self.assertEqual([], self.findings(STORY + "\n## Notes\n\n- a note\n", "OVERVIEW-MISSING"))
+
+    def test_the_client_profile_never_asks_for_it(self):
+        self.assertEqual([], self.findings(TWO_PARTS, "OVERVIEW-MISSING", "client"))
+
+    def test_a_part_with_three_numbers_and_no_picture_is_a_warning_at_its_heading(self):
+        text = NO_FENCE.replace("It now sends once.", "It waited 200 ms, then 400 ms, then 800 ms.")
+        message = 'the part "How it works" gives 3 numbers and no picture: a table or a fenced picture carries the values (references/explaining.md § The pictures)'
+        self.assertEqual([(3, cr.WARNING, message)], self.findings(text, "PART-NO-PICTURE"))
+
+    def test_a_fence_or_a_table_in_the_part_clears_it(self):
+        sentence = "It waited 200 ms, then 400 ms, then 800 ms."
+        table = "\n\n| attempt | wait |\n|--|--|\n| 1 | 200 ms |\n"
+        for case, text in {"fence": STORY.replace("It now sends once.", sentence),
+                           "table": NO_FENCE.replace("It now sends once.", sentence + table)}.items():
+            with self.subTest(case=case):
+                self.assertEqual([], self.findings(text, "PART-NO-PICTURE"))
+
+    def test_two_numbers_are_no_warning(self):
+        text = NO_FENCE.replace("It now sends once.", "It waited 200 ms, then 400 ms.")
+        self.assertEqual([], self.findings(text, "PART-NO-PICTURE"))
+
+    def test_what_is_counted_in_a_part(self):
+        cases = {
+            "numbers inside its fence": (STORY.replace("attempt 2   no resend", "attempt 2   200 400 800"), 0),
+            "the markers of a numbered list": (NO_FENCE.replace("It now sends once.", "\n1. one order\n2. one reply\n3. one log line"), 0),
+            "a number in a code span": (NO_FENCE.replace("It now sends once.", "It reads `limit = 3` and `retry = 2` and `wait = 9`."), 0),
+            "a number in each of three lines": (NO_FENCE.replace("It now sends once.", "It sent 2.\n\nIt waited 4.\n\nIt stopped at 6."), 3),
+        }
+        for case, (text, count) in cases.items():
+            with self.subTest(case=case):
+                self.assertEqual([count], [part.numbers for part in cr.story_layout(text.splitlines()).parts])
+
+    def test_numbers_of_the_opening_are_no_part(self):
+        text = NO_FENCE.replace("Nothing is needed from you.", "It sent 200, then 400, then 800 orders.")
+        self.assertEqual([], self.findings(text, "PART-NO-PICTURE"))
+
+    def test_the_layout_counts_the_rows_of_the_overall_picture(self):
+        cases = {"fence": (OVERVIEW_FENCE, [2]), "table": (OVERVIEW_TABLE, [2]), "none": ("", [])}
+        for case, (picture, rows) in cases.items():
+            with self.subTest(case=case):
+                layout = cr.story_layout(TWO_PARTS.replace(OPENING_END, OPENING_END + "\n" + picture).splitlines())
+                self.assertEqual(rows, layout.opening_pictures)
+                self.assertEqual(["How it works", "What is left"], [part.title for part in layout.parts])
+
+
+def fenced(*lines):
+    return STORY.replace("## Where to look", "```\n" + "\n".join(lines) + "\n```\n\n## Where to look")
+
+
+GLYPH_TAIL = " in a picture or a table is drawn two cells wide or as an emoji: no documented terminal default draws it one cell, so the columns after it may shift; use a word or an ASCII mark"
+
+
+class Figures(unittest.TestCase):
+    """FIG-WIDE, FIG-GLYPH and RAW-ESCAPE: what a terminal draws of a picture and a table."""
+
+    def messages(self, text, code, profile="operator"):
+        return [f.message for f in cr.check(text, profile, ".") if f.code == code]
+
+    def test_a_picture_line_past_100_columns_is_a_warning(self):
+        self.assertEqual(["a line of 101 columns in a picture, past 100: it wraps in a narrow pane"], self.messages(fenced("x" * 101), "FIG-WIDE"))
+        self.assertEqual([], self.messages(fenced("x" * 100), "FIG-WIDE"))
+
+    def test_a_wide_character_counts_two_columns_and_a_combining_mark_none(self):
+        self.assertEqual(["a line of 102 columns in a picture, past 100: it wraps in a narrow pane"], self.messages(fenced("中" * 51), "FIG-WIDE"))
+        self.assertEqual([], self.messages(fenced("e\u0301" * 100), "FIG-WIDE"))
+
+    def test_prose_past_100_columns_is_no_picture(self):
+        self.assertEqual([], self.messages(STORY.replace("It now sends once.", "It now sends once. " * 6), "FIG-WIDE"))
+
+    def test_an_emoji_in_a_fence_or_a_table_row_is_a_warning_naming_it(self):
+        self.assertEqual(['"✅" (U+2705)' + GLYPH_TAIL], self.messages(fenced("tests   ✅ passes"), "FIG-GLYPH"))
+        table = STORY.replace("## Where to look", "| check | state |\n|--|--|\n| load | \u26a0\ufe0f not run |\n\n## Where to look")
+        self.assertEqual(['"\u26a0\ufe0f" (U+26A0 U+FE0F)' + GLYPH_TAIL], self.messages(table, "FIG-GLYPH"))
+
+    def test_one_finding_a_line(self):
+        self.assertEqual(1, len(self.messages(fenced("✅ ✅ 中"), "FIG-GLYPH")))
+
+    def test_box_and_block_glyphs_and_cyrillic_letters_are_one_cell(self):
+        for line in ("─ │ ├ ▏ ▉ └──>", "проверка   прошла"):
+            with self.subTest(line=line):
+                self.assertEqual([], self.messages(fenced(line), "FIG-GLYPH"))
+
+    def test_an_emoji_in_prose_is_no_picture(self):
+        self.assertEqual([], self.messages(STORY.replace("It now sends once.", "It now sends once ✅."), "FIG-GLYPH"))
+
+    def test_the_client_profile_checks_no_picture(self):
+        text = GOOD_CLIENT + "\n```\n" + "✅" * 60 + "\n```\n"
+        self.assertEqual([], self.messages(text, "FIG-GLYPH", "client") + self.messages(text, "FIG-WIDE", "client"))
+
+    def test_a_terminal_escape_is_a_warning_in_both_profiles(self):
+        message = "a terminal escape in the report: write the role (a word, a + or - line), not the colour"
+        escaped = "\x1b[31mfails\x1b[0m"
+        self.assertEqual([message], self.messages(fenced(escaped), "RAW-ESCAPE"))
+        self.assertEqual([message], self.messages(GOOD_CLIENT + f"3. The check {escaped}. Do you need it?\n", "RAW-ESCAPE", "client"))
+        self.assertEqual([], self.messages(fenced("fails"), "RAW-ESCAPE"))
+
+
+WORKED_REPORT = re.compile(r"^````markdown\n(.*?)^````$", re.M | re.S)
+
+
+class WorkedReport(unittest.TestCase):
+    """The worked report of references/report-template.md passes the check it teaches."""
+
+    def test_the_worked_report_has_no_finding(self):
+        template = (SCRIPTS.parent / "references" / "report-template.md").read_text(encoding="utf-8")
+        report = WORKED_REPORT.search(template).group(1)
+        root = Path(__file__).resolve().parent / "fixtures" / "page" / "repo"
+        self.assertEqual([], [(f.line, f.code, f.message) for f in cr.check(report, "operator", root)])
+        self.assertEqual(report, (root.parent / "report.md").read_text(encoding="utf-8"))
 
 
 class Anchors(unittest.TestCase):
@@ -337,6 +519,18 @@ class CommandLine(unittest.TestCase):
             self.assertEqual(bad.returncode, 1)
             self.assertIn('"WHERE-TO-LOOK"', bad.stdout)
             self.assertEqual(run_script("--root", d, str(root / "missing.md")).returncode, 2)
+
+    def test_the_picture_warnings_fail_only_under_strict(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "src").mkdir()
+            (Path(d) / "src" / "Router.java").write_text(SOURCE, encoding="utf-8")
+            report = Path(d) / "report.md"
+            report.write_text(TWO_PARTS.replace("attempt 2   no resend", "attempt 2   ✅ \x1b[32mno resend\x1b[0m" + "x" * 100), encoding="utf-8")
+            loose = run_script("--root", d, str(report))
+            self.assertEqual(loose.returncode, 0, loose.stdout)
+            for code in ("OVERVIEW-MISSING", "FIG-WIDE", "FIG-GLYPH", "RAW-ESCAPE"):
+                self.assertIn(f"warning {code}", loose.stdout)
+            self.assertEqual(run_script("--root", d, "--strict", str(report)).returncode, 1)
 
     def test_strict_fails_on_a_warning(self):
         with tempfile.TemporaryDirectory() as d:

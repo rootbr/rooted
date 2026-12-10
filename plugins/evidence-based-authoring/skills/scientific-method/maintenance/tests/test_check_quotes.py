@@ -123,7 +123,9 @@ class Base(unittest.TestCase):
         self.assertIn(code, (0, 1), err)
         entries = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual(code, 0 if all(e["status"] == "found" for e in entries) else 1)
-        self.assertEqual(lines[-1], f"{sum(e['status'] != 'found' for e in entries)} of {len(entries)} not found")
+        missed = sum(e["status"] in ("near", "absent") for e in entries)
+        unread = sum(e["status"] in ("unreadable", "unfetched") for e in entries)
+        self.assertEqual(lines[-1], f"{missed} not found, {unread} not read, of {len(entries)}")
         return code, lines, entries
 
     def result(self, source: str, quote: str, *args: str) -> dict:
@@ -291,7 +293,14 @@ class CommandLine(Base):
         self.assertEqual(code, 1)
         self.assertEqual(lines[0], "Q-1: FOUND: é - the rule holds - f")
         self.assertRegex(lines[1], r"^Q-2: ABSENT: no window of the source reaches 0\.9; the best similarity is 0\.\d{3}$")
-        self.assertEqual(lines[2:], ["1 of 2 not found"])
+        self.assertEqual(lines[2:], ["1 not found, 0 not read, of 2"])
+
+    def test_the_last_line_counts_a_source_not_read_apart_from_a_quote_not_found(self):
+        source = self.write("plain.txt", THIRTY_WORDS)
+        code, lines, entries = self.check(citation(source, "Bananas ripen faster"),
+                                          citation(str(self.dir / "missing.txt"), "a claim", "Q-2"))
+        self.assertEqual([e["status"] for e in entries], ["absent", "unfetched"])
+        self.assertEqual((code, lines[-1]), (1, "1 not found, 1 not read, of 2"))
 
     def test_every_citation_found_exits_0(self):
         source = self.write("plain.txt", THIRTY_WORDS)
@@ -353,7 +362,7 @@ class CommandLine(Base):
         run = subprocess.run([sys.executable, "-I", str(SCRIPT), "--context", "0", path],
                              capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertEqual(run.stdout.splitlines(), ["Q-1: FOUND: a claim with no test yet", "0 of 1 not found"])
+        self.assertEqual(run.stdout.splitlines(), ["Q-1: FOUND: a claim with no test yet", "0 not found, 0 not read, of 1"])
 
 
 if __name__ == "__main__":

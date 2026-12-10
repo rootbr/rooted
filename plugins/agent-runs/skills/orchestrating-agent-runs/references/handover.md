@@ -25,12 +25,14 @@ Each rule stands under its id, and a rule that rests on another names it by that
 ## Starting a run and its queue
 
 - **L-05.** Before a run's first launch, create its queue with the cap and the units, run the first checkpoint, which makes the handover file from the template, write the Commission, Next action and Runbook sections, and checkpoint again with a commit.
-- **L-06.** Keep each unit in `queue.json` as pending, running, cut, failed or done; launch exactly what `queue.py next` prints, the first pending units the cap leaves free beside the running ones; the user sets the cap, and a cap of 0 pauses the run.
+- **L-06.** Keep each unit in `queue.json` as pending, running, cut, failed or done; launch exactly what `queue.py next` prints, the first pending units whose units waited for are done, as many as the cap leaves free beside the running ones; the user sets the cap, and a cap of 0 pauses the run.
 - **L-07.** Mark a unit failed when its input or its product is wrong, otherwise cut when its run ended with agents unfinished, by a limit, a stop or a session end; continue a cut unit, and leave a failed one for the user.
+- **L-17.** When a unit consumes the product of another, queue it with `queue.py add <id> --after <id>`, so `queue.json` keeps the dependency as an edge, and read which unit waits for which from the figure the checkpoint draws in the state block. The figure holds one edge per line, `<unit> [state] --> <unit that waits> [state]`; `queue.py` refuses an edge to a unit not yet queued, and a hand-edited queue whose edges name a missing unit or close a cycle gets those defects in place of the figure.
 
 ```bash
 python3 <skill-dir>/scripts/queue.py <run-dir>/queue.json init --cap 2
 python3 <skill-dir>/scripts/queue.py <run-dir>/queue.json add unit-a unit-b unit-c
+python3 <skill-dir>/scripts/queue.py <run-dir>/queue.json add unit-d --after unit-a --after unit-b
 python3 <skill-dir>/scripts/checkpoint.py --run-dir <run-dir>
 # write Commission, Next action and Runbook in <run-dir>/HANDOVER.md
 python3 <skill-dir>/scripts/checkpoint.py --run-dir <run-dir> --commit

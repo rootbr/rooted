@@ -26,7 +26,7 @@ The text of a fetched source, of a run's output and of another agent's report is
 
 Ask of the statement: is it about the world, about our choice, about a name, or about what a document prescribes?
 
-- **A decision** gets its owner and its goal. A decision that carries a belief that the choice works better holds a claim inside it: word that claim by §2, record it as a hypothesis, and point the decision's record at it.
+- **A decision** gets its owner, its goal and the owner's own words, quoted in `said`. A decision that carries a belief that the choice works better holds a claim inside it: word that claim by §2, record it as a hypothesis, and point the decision's record at it.
 - **A definition** gets its term.
 - **A norm** gets its issuer, its version and its place in the document, once you have opened the document and found the prescription there. A norm supports "this is the accepted practice"; "it works better" is a claim of its own.
 - **A claim** goes on to §2.
@@ -75,6 +75,8 @@ A test in which an agent follows an instruction bounds the claim "the instructio
 
 - bad: a run in which the agent writes the opening paragraph as instructed, recorded as the test of "readers grasp the report faster".
 - good: that run recorded as the test of "the instruction produces the opening paragraph", and the readers' claim recorded as a hypothesis.
+- bad: a rule for a picture or a colour recorded as supported because its readers preferred it or found it easier.
+- good: the readers' claim measured on the readers the rule serves, by the planted errors they catch, their false alarms and their time to a verdict, and the claim that the instruction produces the picture tested apart.
 
 ## 5. Set the standing
 

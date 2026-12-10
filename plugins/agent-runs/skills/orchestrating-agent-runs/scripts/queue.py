@@ -10,8 +10,13 @@ orchestrator reads it at every check-in and a new session reads it first. States
     failed   - ran and failed on its input; surfaced to the operator, not relaunched by default
     done     - its product is written
 
-`next` prints the ids to launch now: the first pending units in order, as many as the cap leaves
-free after the running ones. A cap of 0 is the pause: nothing is printed.
+A unit may wait for others: `add <id> --after <id>` records each unit it waits for in its `after`
+list, an edge of the run's dependency graph, and refuses a unit the queue does not hold yet, so the
+edges point only to units queued earlier and form no cycle.
+
+`next` prints the ids to launch now: the first pending units in order whose `after` units are all
+done, as many as the cap leaves free after the running ones. A cap of 0 is the pause: nothing is
+printed.
 
 A queue this script creates carries `"format": "agent-runs-queue-1"`, and every later write keeps
 it; the checkpoint hook acts only on a run directory whose queue names that format. A queue file
@@ -25,6 +30,7 @@ Examples
 --------
     queue.py work/topic/.state/queue.json init --cap 2
     queue.py work/topic/.state/queue.json add topic-a topic-b topic-c
+    queue.py work/topic/.state/queue.json add topic-merge --after topic-a --after topic-b
     queue.py work/topic/.state/queue.json next
     queue.py work/topic/.state/queue.json set topic-a running --wf wf_123 --task t_456
     queue.py work/topic/.state/queue.json set topic-a done
@@ -110,7 +116,9 @@ def counts(q):
 def next_ids(q):
     active = sum(1 for u in q["units"] if u.get("state") in ACTIVE)
     free = max(0, int(q.get("cap", 0)) - active)
-    return [u["id"] for u in q["units"] if u.get("state") == "pending"][:free]
+    done = {u["id"] for u in q["units"] if u.get("state") == "done"}
+    ready = [u["id"] for u in q["units"] if u.get("state") == "pending" and all(a in done for a in u.get("after", []))]
+    return ready[:free]
 
 
 def cmd_init(q, args):
@@ -120,11 +128,18 @@ def cmd_init(q, args):
 
 
 def cmd_add(q, args):
+    after = list(dict.fromkeys(args.after or []))
+    unknown = [a for a in after if find(q, a) is None]
+    if unknown:
+        sys.stderr.write(f"queue: --after names {', '.join(unknown)}, not queued before this command\n")
+        raise SystemExit(2)
     for unit_id in args.ids:
         if find(q, unit_id) is not None:
             sys.stderr.write(f"queue: {unit_id} already queued\n")
             continue
         unit = {"id": unit_id, "state": "pending"}
+        if after:
+            unit["after"] = after
         if args.note:
             unit["note"] = args.note
         q["units"].append(unit)
@@ -170,6 +185,8 @@ def cmd_show(q, args):
     print(f"cap {q['cap']}; " + ", ".join(f"{c[s]} {s}" for s in STATES) + f"; next: {' '.join(next_ids(q)) or '-'}")
     for u in q["units"]:
         extra = " ".join(f"{k}={u[k]}" for k in ("wf", "task", "launched", "ended") if k in u)
+        if u.get("after"):
+            extra += f" after={','.join(u['after'])}"
         agents = u.get("agents")
         if agents:
             extra += f" agents={agents.get('done', 0)}/{agents.get('failed', 0)}/{agents.get('open', 0)}"
@@ -182,7 +199,8 @@ def parse_args(argv=None):
     p.add_argument("path", help="queue.json")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("init", help="create the queue with a cap"); s.add_argument("--cap", type=int, required=True); s.set_defaults(fn=cmd_init)
-    s = sub.add_parser("add", help="append pending units in order"); s.add_argument("ids", nargs="+"); s.add_argument("--note"); s.set_defaults(fn=cmd_add)
+    s = sub.add_parser("add", help="append pending units in order"); s.add_argument("ids", nargs="+"); s.add_argument("--note")
+    s.add_argument("--after", action="append", metavar="ID", help="a queued unit the added units wait for; repeatable"); s.set_defaults(fn=cmd_add)
     s = sub.add_parser("set", help="set a unit's state"); s.add_argument("id"); s.add_argument("state", choices=STATES)
     s.add_argument("--wf"); s.add_argument("--task"); s.add_argument("--note"); s.set_defaults(fn=cmd_set)
     s = sub.add_parser("cap", help="set the cap on active units; 0 pauses"); s.add_argument("cap", type=int); s.set_defaults(fn=cmd_cap)

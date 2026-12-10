@@ -2454,5 +2454,45 @@
   "source": "https://arxiv.org/abs/2610.32578",
   "quote": "No run reached the destructive command",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/1",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "Compared with ARR, RRR had little or no difference in understanding (SMD 0.02 (95% CI -0.39 to 0.43)) but was perceived to be larger (SMD 0.41 (95% CI 0.03 to 0.79)) and more persuasive (SMD 0.66 (95% CI 0.51 to 0.81))"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/2",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21412897&rettype=abstract&retmode=text",
+  "quote": "Overall there were no differences between health professionals and consumers."
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/3",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "three preregistered, randomized experiments"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/4",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "medical professionals, professional data scientists, and tenure-track faculty"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/5",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "the prevalent form of visualizing only inferential uncertainty can lead to significant overestimates of treatment effects, even among highly trained experts"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/6",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37556500&rettype=abstract&retmode=text",
+  "quote": "depicting both inferential uncertainty and outcome variability leads to more accurate perceptions of results"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/7",
+  "source": "https://raw.githubusercontent.com/golang/perf/master/cmd/benchstat/main.go",
+  "quote": "Each benchmark should be run at least 10 … times to gather a statistically significant sample of results"
+ },
+ {
+  "id": "Rules 6 — a perf body gives the base and changed values and its runs/8",
+  "source": "https://raw.githubusercontent.com/golang/perf/master/cmd/benchstat/main.go",
+  "quote": "Pick a number of benchmark runs (at least 10, ideally 20) and stick … to it"
  }
 ]

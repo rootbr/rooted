@@ -95,6 +95,12 @@ Written by the Synthesis agent to `{run_dir}/{topic-slug}-questions.md`, then co
 # Question Map: {Topic}
 
 ## Overview
+| Cluster | Questions |
+|--|--|
+| {Cluster name 1} | {n} |
+| {Cluster name 2} | {n} |
+…
+
 {One paragraph: total questions generated across agents, approximate deduplication ratio, number of thematic clusters, the 3 most unexpected question clusters, and any dimensions Agent 10 flagged as under-covered.}
 
 ## Questions by Dimension

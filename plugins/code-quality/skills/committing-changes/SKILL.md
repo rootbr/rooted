@@ -49,6 +49,7 @@ Version bumps: `feat`→MINOR, `fix`→PATCH, `!` or `BREAKING CHANGE:` footer�
 - SHOULD: subject ≤50 chars, body wrap at 72
 - Body explains WHAT and WHY, not HOW
 - Footer references issues: `Fixes #123`, `Refs #456`
+- A `perf` body that claims a gain gives the base and changed values beside any percentage or factor, and the run count with the smallest and largest result: `p99 120 ms → 84 ms (−30 %), 10 runs each, after 81–88 ms`
 
 ## Grouping
 

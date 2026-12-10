@@ -15,7 +15,7 @@ One call does, in order: copy the journal of every running or cut unit that name
 bytes; count each journal's agents (done, failed = null result, open = started without result) into
 the unit; classify every `_status/<phase>.expected` set with scan_markers; rewrite the block between
 `<!-- state:begin -->` and `<!-- state:end -->` in HANDOVER.md (created from the template when
-missing); append an event to events.jsonl when anything changed; and with `--commit`, stage the run
+missing), the dependency figure drawn from the units' `after` lists included; append an event to events.jsonl when anything changed; and with `--commit`, stage the run
 directory and commit it alone, leaving the rest of the index as it was. Nothing is pushed.
 
 The checkpoint takes the run directory's lock, the one scripts/queue.py holds while it writes, only
@@ -276,6 +276,39 @@ def state_counts(queue):
     return c
 
 
+def dependency_defects(units):
+    """The edges that name a unit the queue lacks, and the units that wait on themselves through a
+    cycle, each as one line; queue.py writes neither, so they come from a queue edited by hand."""
+    ids = {u["id"] for u in units}
+    out = [f"`{u['id']}` waits for `{a}`, which the queue does not hold" for u in units for a in u.get("after", []) if a not in ids]
+    after = {u["id"]: [a for a in u.get("after", []) if a in ids] for u in units}
+    for start in after:
+        seen, stack = set(), list(after[start])
+        while stack:
+            node = stack.pop()
+            if node == start:
+                out.append(f"`{start}` waits for itself through a cycle")
+                break
+            if node not in seen:
+                seen.add(node)
+                stack.extend(after.get(node, []))
+    return out
+
+
+def render_dependencies(units):
+    """The run's dependency figure: one edge per line from the unit waited for to the unit that waits,
+    each with its state, or the defects that keep the figure from being drawn."""
+    edges = [(a, u["id"]) for u in units for a in u.get("after", [])]
+    if not edges:
+        return []
+    defects = dependency_defects(units)
+    if defects:
+        return ["", "Dependencies not drawn; `queue.py next` launches no unit of a cycle:"] + [f"- {d}" for d in defects]
+    state = {u["id"]: u.get("state", "pending") for u in units}
+    return ["", "Dependencies (`A --> B`: B starts once A is done):", "", "```"] + [
+        f"{a} [{state[a]}] --> {b} [{state[b]}]" for a, b in edges] + ["```"]
+
+
 def render_state(queue, markers):
     c = state_counts(queue)
     units = queue.get("units", [])
@@ -289,6 +322,7 @@ def render_state(queue, markers):
                 agents = "journal unreadable"
             run = u.get("wf") or u.get("task") or "-"
             lines.append(f"| `{u['id']}` | {u.get('state', 'pending')} | {run} | {agents} | {u.get('journal', '-')} |")
+    lines += render_dependencies(units)
     if markers:
         lines += ["", "Markers (`_status/<phase>.expected`):"]
         for m in markers:

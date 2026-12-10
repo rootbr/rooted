@@ -5,7 +5,7 @@
 ## Contents
 - §Why a critic needs external grounding (design invariants)
 - §The four axes and the seven methods
-- §c01. Evidence grading (GRADE / hierarchy / risk-of-bias / quality-of-information)
+- §c01. Evidence grading (GRADE / hierarchy / risk-of-bias / quality-of-information / magnitude charts)
 - §c02. Source integrity (lateral reading / SIFT / expert-opinion critical questions)
 - §c03. Assumption excavation (Toulmin warrant / Key Assumptions Check / causation)
 - §c04. Competing hypotheses (ACH)
@@ -66,6 +66,9 @@ For a single pivotal study, flag classic bias domains: for randomized trials —
 
 ### Quality-of-Information Check
 Evaluate completeness, source reliability, and currency of each key report; flag items that would overturn the conclusion if they proved wrong.
+
+### Magnitude charts
+Where a chart behind a claim has its data or its axis values written out in the report, check its axis and its spread: an axis set just beyond the data makes a difference look large, and SE or a CI of the mean shown as the only spread hides how much single outcomes vary.
 
 **Adaptation for non-medical topics.** GRADE/RoB vocabulary is medical. For consumer/technical/craft topics, keep the *logic* (design strength, consistency, directness, precision, bias) but express the rating as a calibrated confidence band, not a clinical grade. Do not stamp "Low evidence" on topics where a randomized trial is inapplicable — grade relative to the best obtainable evidence for that field.
 
@@ -159,7 +162,7 @@ Flag the fallacies most damaging to a research report, each with its probe:
 - **Cherry-picking / suppressed evidence** — *What contradictory evidence is omitted?*
 - **Hasty generalization** — *Sample large and representative, or anecdote?*
 - **False cause (post hoc / cum hoc)** — *Demonstrated mechanism, or mere correlation?*
-- **Base-rate neglect** — *Is the prior probability incorporated?*
+- **Base-rate neglect** — *Is the prior probability incorporated? Does a relative change stand with the absolute values it was taken from?*
 
 ### Internal consistency
 Detect internal contradictions and check the conclusion against the report's own stated criteria (the "Checking" and "Critiquing" cognitive processes under Evaluate in the revised Bloom taxonomy).

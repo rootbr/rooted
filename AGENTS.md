@@ -15,6 +15,8 @@ MUST run `/auditing-ai-context` on every SKILL.md or agent prompt change before 
 
 `python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_record.py --root . --staged` passes before a commit that touches a provenance map or a list of hypotheses.
 
+`python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_coverage.py --root . --staged` passes before a commit that touches a skill's run-set file (`SKILL.md`, `references/`, `agents/`, a plugin's `agents/`), and a sentence the commit adds there counts as covered when a line of its skill's provenance map or list of hypotheses quotes five consecutive words of it.
+
 `python3 check-private-words.py --staged` passes before every commit on a clone whose `git config rooted.privateWords` names a word list; the list stays outside the repository, and a commit message is checked by the `commit-msg` hook.
 
 ## Method

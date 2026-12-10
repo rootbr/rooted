@@ -4585,6 +4585,116 @@
   "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
  },
  {
+  "id": "S-09/10",
+  "quote": "their treatment as wide characters has been retained, and extended for consistency with emoji characters that lack a legacy encoding",
+  "source": "https://www.unicode.org/reports/tr11/"
+ },
+ {
+  "id": "S-09/11",
+  "quote": "For such sequences, the width behaviour specified by a variation sequence can differ from the East_Asian_Width property of the base character of that variation sequence.",
+  "source": "https://www.unicode.org/reports/tr11/"
+ },
+ {
+  "id": "S-09/12",
+  "quote": "# EastAsianWidth-18.0.0.txt # Date: 2026-06-29",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
+ },
+ {
+  "id": "S-09/13",
+  "quote": "0410..044F ; A # L& [64] CYRILLIC CAPITAL LETTER A..CYRILLIC SMALL LETTER YA",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
+ },
+ {
+  "id": "S-09/14",
+  "quote": "2500..254B ; A # So [76] BOX DRAWINGS LIGHT HORIZONTAL..BOX DRAWINGS HEAVY VERTICAL AND HORIZONTAL",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
+ },
+ {
+  "id": "S-09/15",
+  "quote": "2550..2573 ; A # So [36] BOX DRAWINGS DOUBLE HORIZONTAL..BOX DRAWINGS LIGHT DIAGONAL CROSS",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
+ },
+ {
+  "id": "S-09/16",
+  "quote": "2580..258F ; A # So [16] UPPER HALF BLOCK..LEFT ONE EIGHTH BLOCK",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
+ },
+ {
+  "id": "S-09/17",
+  "quote": "2705 ; W # So WHITE HEAVY CHECK MARK",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt"
+ },
+ {
+  "id": "S-09/18",
+  "quote": "Set the cjkWidth resource to \"true\". When turned on, characters with East Asian Ambiguous (A) category in UTR 11 have a column width of 2. Otherwise, they have a column width of 1. … The default is \"false\"",
+  "source": "https://invisible-island.net/xterm/manpage/xterm.html"
+ },
+ {
+  "id": "S-09/19",
+  "quote": "Patch #414 2026-12-06",
+  "source": "https://invisible-island.net/xterm/manpage/xterm.html"
+ },
+ {
+  "id": "S-09/20",
+  "quote": "'narrow' Whether ambiguous-width characters are narrow or wide when using UTF-8 encoding",
+  "source": "https://raw.githubusercontent.com/GNOME/gnome-terminal/03f650862771da10f010121be8790955c8f857a1/src/org.gnome.Terminal.gschema.xml"
+ },
+ {
+  "id": "S-09/21",
+  "quote": "WezTerm will by default treat ambiguous width as occupying a single cell.",
+  "source": "https://wezterm.org/config/lua/config/treat_east_asian_ambiguous_width_as_wide.html"
+ },
+ {
+  "id": "S-09/22",
+  "quote": "Add configurable ambiguous-width policy",
+  "source": "https://github.com/microsoft/terminal/pull/19864"
+ },
+ {
+  "id": "S-09/23",
+  "quote": "The default remains … narrow",
+  "source": "https://github.com/microsoft/terminal/pull/19864"
+ },
+ {
+  "id": "S-09/24",
+  "source": "https://www.unicode.org/reports/tr11/",
+  "quote": "they are treated as narrow characters (the same as Na) under the recommendations below"
+ },
+ {
+  "id": "S-09/25",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "1100..115F ; W # Lo [96] HANGUL CHOSEONG KIYEOK..HANGUL CHOSEONG FILLER"
+ },
+ {
+  "id": "S-09/26",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "2592..2595 ; A # So [4] MEDIUM SHADE..RIGHT ONE EIGHTH BLOCK"
+ },
+ {
+  "id": "S-09/27",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "2590..2591 ; N # So [2] RIGHT HALF BLOCK..LIGHT SHADE"
+ },
+ {
+  "id": "S-09/28",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "3030 ; W # Pd WAVY DASH"
+ },
+ {
+  "id": "S-09/29",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "3131..318E ; W # Lo [94] HANGUL LETTER KIYEOK..HANGUL LETTER ARAEAE"
+ },
+ {
+  "id": "S-09/30",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "AC00..D7A3 ; W # Lo [11172] HANGUL SYLLABLE GA..HANGUL SYLLABLE HIH"
+ },
+ {
+  "id": "S-09/31",
+  "source": "https://www.unicode.org/Public/UCD/latest/ucd/EastAsianWidth.txt",
+  "quote": "FF21..FF3A ; F # Lu [26] FULLWIDTH LATIN CAPITAL LETTER A..FULLWIDTH LATIN CAPITAL LETTER Z"
+ },
+ {
   "id": "S-10/1",
   "quote": "W3C Recommendation 14 October 2008",
   "source": "https://www.w3.org/TR/pronunciation-lexicon/"
@@ -13182,5 +13292,416 @@
   "quote": "A smaller, more efficient variant of the GPT-4 family",
   "source": "https://arxiv.org/pdf/2510.22251v1",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-20/12",
+  "quote": "Across a study of 125 participants, interactive interfaces significantly improve user performance.",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "S-20/13",
+  "quote": "iGraph users score the highest error detection rate (85.6%), followed by iPoT (82.5%), iCoT (80.6%), all outperforming standard CoT (73.5%).",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "S-21/15",
+  "quote": "labels as a mitigation strategy, … labeled charts performed better in terms of accuracy and speed, while there was no … in the Ratio task accuracy for both labeled and unlabeled charts",
+  "source": "https://visualdata.wustl.edu/assets/pdf/mckinley2026truncation.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-21/16",
+  "quote": "we removed 20 participants with error or duration … higher than 3 standard deviations from the mean, leaving U = 60",
+  "source": "https://visualdata.wustl.edu/assets/pdf/mckinley2026truncation.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-21/17",
+  "quote": "Ratio [6, 12, 41] Calculate the ratio of one",
+  "source": "https://visualdata.wustl.edu/assets/pdf/mckinley2026truncation.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-21/18",
+  "quote": "We recruited 25 participants for this task",
+  "source": "https://arxiv.org/pdf/1907.02035v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-21/19",
+  "quote": "perceived severity was significantly differ … ent across levels of truncation (F(1, 20) = 11,p = 0.003)",
+  "source": "https://arxiv.org/pdf/1907.02035v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-21/20",
+  "quote": "Surprisingly, The … accurate estimation of values does not seem to counteract the … visual magnification of difference.",
+  "source": "https://arxiv.org/pdf/1907.02035v2",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-22/16",
+  "quote": "This principle was supported in 8 out of 12 experimental tests, yielding a median effect size of 0.10 favoring no onscreen text.",
+  "source": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-22/17",
+  "quote": "redundancy effect can be diminished or even reversed when the lesson is slow-paced or under learner control, the on-screen text is short or in a reworded form, the words are in the learner's second language, or the material lacks graphics",
+  "source": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-22/18",
+  "quote": "Redundancy Don’t add onscreen captions 8 of 12 0.10",
+  "source": "https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-22/19",
+  "quote": "Speech readers can read out individual values from tables or graphs, but this can overload the short-term memory, and does not provide a means of gaining an overview of data.",
+  "source": "https://eprints.gla.ac.uk/3196/1/Brown_Guidelines_final.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/4",
+  "quote": "GPT-4o … Text 73.7 81.2 77.2 41.7 83.4",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/5",
+  "quote": "Code 70.9 79.6 75.0 43.2 83.1",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/6",
+  "quote": "Flowchart 74.3 82.6 78.3 42.7 82.2",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/7",
+  "quote": "Text 65.9 69.9 67.8 41.5 83.8",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/8",
+  "quote": "Code 79.3 64.7 71.2 37.8 83.6",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/9",
+  "quote": "Flowchart 70.5 78.3 74.2 40.6 82.3",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/10",
+  "quote": "Text 44.1 55.6 49.1 37.0 69.7",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/11",
+  "quote": "Code 44.5 52.9 48.3 31.3 66.3",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/12",
+  "quote": "Flowchart 43.6 54.3 48.4 34.9 68.6",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/13",
+  "quote": "(iii)-Flowchart … variant using low-code flowcharts following the … markdown mermaid syntax",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "R-23/14",
+  "quote": "The Acc of all models is less than 25.19% and 3.26% on ViTC-S and ViTC-L",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "R-23/15",
+  "quote": "ViTC-S consists of 8424 samples and covers 36 classes",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "R-23/16",
+  "quote": "0613 25.19% 25.19% 3.26% 19.64%",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "S-26/1",
+  "quote": "Across a study of 125 participants, interactive interfaces significantly improve user performance.",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "S-26/2",
+  "quote": "iGraph users score the highest error detection rate (85.6%), followed by iPoT (82.5%), iCoT (80.6%), all outperforming standard CoT (73.5%).",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "S-26/3",
+  "quote": "Earlier models overused bullets and bold in chat, and many prompts carry anti-formatting rules written to reduce that.",
+  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1"
+ },
+ {
+  "id": "S-26/4",
+  "quote": "If your prompt contains anti-formatting language, remove it or replace it with a rule that says when specific formatting is appropriate",
+  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1"
+ },
+ {
+  "id": "S-26/5",
+  "quote": "Claude Fable 5.1 already formats less than earlier models, so on that model a block like this can suppress structure the content needs.",
+  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/1",
+  "quote": "GPT-4o … Text 73.7 81.2 77.2 41.7 83.4",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/2",
+  "quote": "Code 70.9 79.6 75.0 43.2 83.1",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/3",
+  "quote": "Flowchart 74.3 82.6 78.3 42.7 82.2",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/4",
+  "quote": "Text 65.9 69.9 67.8 41.5 83.8",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/5",
+  "quote": "Code 79.3 64.7 71.2 37.8 83.6",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/6",
+  "quote": "Flowchart 70.5 78.3 74.2 40.6 82.3",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/7",
+  "quote": "Text 44.1 55.6 49.1 37.0 69.7",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/8",
+  "quote": "Code 44.5 52.9 48.3 31.3 66.3",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/9",
+  "quote": "Flowchart 43.6 54.3 48.4 34.9 68.6",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/10",
+  "quote": "The Acc of all models is less than 25.19% and 3.26% on ViTC-S and ViTC-L",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "kb-card-specification § Card template edge list/11",
+  "quote": "ViTC-S consists of 8424 samples and covers 36 classes",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-10/1",
+  "quote": "The Acc of all models is less than 25.19% and 3.26% on ViTC-S and ViTC-L",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-10/2",
+  "quote": "ViTC-S consists of 8424 samples and covers 36 classes",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-10/3",
+  "quote": "0613 25.19% 25.19% 3.26% 19.64%",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-10/4",
+  "quote": "Claude v2 11.16% 11.16% 0.25% 22.04%",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-S-20/1",
+  "quote": "Across a study of 125 participants, interactive interfaces significantly improve user performance.",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-20/2",
+  "quote": "iGraph users score the highest error detection rate (85.6%), followed by iPoT (82.5%), iCoT (80.6%), all outperforming standard CoT (73.5%).",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-20/3",
+  "quote": "iGraph users are faster (57.9 secs per question) than the users of iCoT and iPoT (60 secs) and the standard CoT (64.7 secs).",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-20/4",
+  "quote": "we ask LLMs themselves to generate an interactive web interface wrapped around the original CoT content",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-R-23/1",
+  "quote": "GPT-4o … Text 73.7 81.2 77.2 41.7 83.4",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-23/2",
+  "quote": "Flowchart 74.3 82.6 78.3 42.7 82.2",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-23/3",
+  "quote": "Text 65.9 69.9 67.8 41.5 83.8",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-23/4",
+  "quote": "Flowchart 70.5 78.3 74.2 40.6 82.3",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-23/5",
+  "quote": "Text 44.1 55.6 49.1 37.0 69.7",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-23/6",
+  "quote": "Flowchart 43.6 54.3 48.4 34.9 68.6",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-R-23/7",
+  "quote": "The Acc of all models is less than 25.19% and 3.26% on ViTC-S and ViTC-L",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-R-23/8",
+  "quote": "ViTC-S consists of 8424 samples and covers 36 classes",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-R-23/9",
+  "quote": "0613 25.19% 25.19% 3.26% 19.64%",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-R-23/10",
+  "quote": "Claude v2 11.16% 11.16% 0.25% 22.04%",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-S-26/1",
+  "quote": "Across a study of 125 participants, interactive interfaces significantly improve user performance.",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-26/2",
+  "quote": "iGraph users score the highest error detection rate (85.6%), followed by iPoT (82.5%), iCoT (80.6%), all outperforming standard CoT (73.5%).",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-26/3",
+  "quote": "iGraph users are faster (57.9 secs per question) than the users of iCoT and iPoT (60 secs) and the standard CoT (64.7 secs).",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-26/4",
+  "quote": "we ask LLMs themselves to generate an interactive web interface wrapped around the original CoT content",
+  "source": "https://arxiv.org/abs/2510.22922"
+ },
+ {
+  "id": "H-S-26/5",
+  "quote": "If your prompt contains anti-formatting language, remove it or replace it with a rule that says when specific formatting is appropriate",
+  "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/1",
+  "quote": "GPT-4o … Text 73.7 81.2 77.2 41.7 83.4",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/2",
+  "quote": "Code 70.9 79.6 75.0 43.2 83.1",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/3",
+  "quote": "Flowchart 74.3 82.6 78.3 42.7 82.2",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/4",
+  "quote": "Text 65.9 69.9 67.8 41.5 83.8",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/5",
+  "quote": "Code 79.3 64.7 71.2 37.8 83.6",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/6",
+  "quote": "Flowchart 70.5 78.3 74.2 40.6 82.3",
+  "source": "https://arxiv.org/pdf/2406.14884v1",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/7",
+  "quote": "The Acc of all models is less than 25.19% and 3.26% on ViTC-S and ViTC-L",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/8",
+  "quote": "ViTC-S consists of 8424 samples and covers 36 classes",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/9",
+  "quote": "0613 25.19% 25.19% 3.26% 19.64%",
+  "source": "https://arxiv.org/html/2402.11753v2"
+ },
+ {
+  "id": "H-kb-card-specification-Card-template-edge-list/10",
+  "quote": "Claude v2 11.16% 11.16% 0.25% 22.04%",
+  "source": "https://arxiv.org/html/2402.11753v2"
  }
 ]

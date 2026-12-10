@@ -379,6 +379,14 @@ class Explanation(Build):
     def test_the_opening_and_the_first_part_alone_are_built(self):
         self.assertBuilt(self.first_part_only(), "--explanation")
 
+    def test_the_overall_picture_stands_between_the_opening_and_the_first_part(self):
+        overview = ('<figure data-nav="Where each part stands"><table><tr><td>The whole mechanism</td><td>open</td></tr>'
+                    '</table></figure>\n')
+        page = self.assertBuilt(EXPLANATION.replace('<h2 id="h-whole"', overview + '<h2 id="h-whole"'))
+        self.assertEqual(["Opening", "The whole mechanism", "Your questions", "A miss"], [part["title"] for part in self.data(page)["parts"]])
+        article = self.article(page)
+        self.assertLess(article.index('data-nav="Where each part stands"'), article.index('id="h-whole"'))
+
     def test_a_pre_of_one_line_is_refused_at_the_heading_of_the_first_part(self):
         for case, pre in (("one line", "<pre>on upload(picture): picture.version += 1</pre>"),
                           ("one line among empty ones", "<pre>\non upload(picture): picture.version += 1\n   \n</pre>"),
@@ -1313,6 +1321,16 @@ class Example(Build):
         self.assertEqual(0, code, err)
         self.assertIn('<th data-lit="2.3">key before</th><th data-lit="2.6">key now</th>', page)
         self.assertIn('<td class="bad" data-lit="2.5"><code>thumb:42</code>, the old thumbnail</td>', page)
+
+    def test_the_overall_picture_before_the_first_part_heading_is_built_into_the_opening(self):
+        code, err, page = self.build(EXAMPLE_BODY.read_text(encoding="utf-8"), cues=self.FIXTURE_CUES)
+        self.assertEqual((0, ""), (code, err))
+        self.assertEqual(["Opening", "How it broke", "What is left", "What to decide"], [p["title"] for p in self.data(page)["parts"]])
+        article = self.article(page)
+        self.assertLess(article.index('aria-label="Where each part stands"'), article.index('id="h-broke"'))
+        # Each row lights with the opening sentence that names its matter.
+        for lit, part in (("1.2", "How it broke"), ("1.3 1.4", "What is left"), ("1.5", "What to decide")):
+            self.assertIn(f'<tr data-lit="{lit}"><td>{part}</td>', article)
 
     def test_the_reason_stands_after_the_options_and_before_the_question(self):
         code, err, page = self.build(EXAMPLE_BODY.read_text(encoding="utf-8"), cues=self.FIXTURE_CUES)

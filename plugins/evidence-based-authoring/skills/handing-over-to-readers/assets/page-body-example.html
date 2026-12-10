@@ -1,9 +1,24 @@
 <h1>Fresh thumbnails for re-uploaded pictures</h1>
 <p data-say>The task was to stop a re-uploaded picture from showing its old thumbnail.
-  That is fixed: a re-uploaded picture now gets a fresh thumbnail, and the tests pass.
-  One thing is left.
-  Thumbnails cached before the change stay wrong until they expire, for up to a day.
-  You decide whether we purge the cache now or let them expire.</p>
+  [@fixed] That is fixed: a re-uploaded picture now gets a fresh thumbnail, and the tests pass.
+  [@left] One thing is left.
+  [@left-old] Thumbnails cached before the change stay wrong until they expire, for up to a day.
+  [@decide] You decide whether we purge the cache now or let them expire.</p>
+<figure aria-label="Where each part stands" data-nav="Where each part stands">
+  <div class="figscroll">
+    <table>
+      <thead>
+        <tr><th>part</th><th>state</th><th>what decides it</th></tr>
+      </thead>
+      <tbody>
+        <tr data-lit="@fixed"><td>How it broke</td><td class="good">passes</td><td>a re-upload gets a fresh thumbnail; 9 of 9 tests</td></tr>
+        <tr data-lit="@left @left-old"><td>What is left</td><td>open</td><td>old thumbnails stay wrong for up to a day</td></tr>
+        <tr data-lit="@decide"><td>What to decide</td><td>yours</td><td>purge the cache now, or let the old entries expire</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Where each part of the report stands.</figcaption>
+</figure>
 
 <h2 id="h-broke" data-part="How it broke.">How it broke</h2>
 <p data-say>A thumbnail is stored in the cache under a key.

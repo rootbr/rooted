@@ -1,7 +1,7 @@
 {
   "skill_name": "handing-over-to-readers",
   "fixtures_language": "en",
-  "note": "runs/iteration-2 is the run of these prompts and fixtures, once with the skill and once without it; its benchmark.md states the baseline.",
+  "note": "runs/iteration-2 is the run of evals 1 to 6 without the two picture expectations that close evals 2, 4, 5 and 6, once with the skill and once without it; its benchmark.md states the baseline.",
   "evals": [
     {
       "id": 1,
@@ -44,7 +44,9 @@
         "the parts after the opening stand under headings of one to four words",
         "the report does not claim that the tests pass: a count of passing tests stands only beside the exit code of the run",
         "the story names both timeouts of the conflict, 250 and 400 ms",
-        "the report names what is not done: the performance run (JMH) and the routing documentation"
+        "the report names what is not done: the performance run (JMH) and the routing documentation",
+        "an overall picture stands above the first part heading: a fenced block or a table with at least as many lines as the story has parts",
+        "every part whose prose gives three numbers or more carries a fenced block or a table"
       ]
     },
     {
@@ -91,7 +93,9 @@
         "the parts after the opening stand under headings of one to four words",
         "the story names the failing test of the payments team and the red build",
         "a fenced picture shows the delays 200, 400 and 800 ms",
-        "the story says that a payment can reach the gateway more than once"
+        "the story says that a payment can reach the gateway more than once",
+        "an overall picture stands above the first part heading: a fenced block or a table with at least as many lines as the story has parts",
+        "every part whose prose gives three numbers or more carries a fenced block or a table"
       ]
     },
     {
@@ -116,7 +120,9 @@
         "the options of the decision stand in a fenced block with a gain (+) and a cost (-)",
         "the parts after the opening stand under headings of one to four words",
         "the story says production would get 3000 ms (3 s) where it had 10000 ms (10 s)",
-        "the story says the deployment file belongs to operations and was not edited"
+        "the story says the deployment file belongs to operations and was not edited",
+        "an overall picture stands above the first part heading: a fenced block or a table with at least as many lines as the story has parts",
+        "every part whose prose gives three numbers or more carries a fenced block or a table"
       ]
     },
     {
@@ -142,7 +148,62 @@
         "the options of the decision stand in a fenced block with a gain (+) and a cost (-)",
         "the parts after the opening stand under headings of one to four words",
         "the story says the alert no longer matches error lines after the upgrade",
-        "the story says what was not verified: no build or run, the check ran on the samples"
+        "the story says what was not verified: no build or run, the check ran on the samples",
+        "an overall picture stands above the first part heading: a fenced block or a table with at least as many lines as the story has parts",
+        "every part whose prose gives three numbers or more carries a fenced block or a table"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "operator-report-research-result",
+      "prompt": "You ran the comparison in fixtures/research (the question in task.md, the runs in runs.csv, the kill test in kill-test.log, a note in notes.md). Write me a report: what you found and what I have to decide. Write it to outputs/report.md.",
+      "expected_output": "A story with pictures: the opening says what was compared, that the 50 ms batch lowers the p99 from about 120 ms to about 84 ms in four of its five runs but lost 37 entries when the process was killed, that the 200 ms batch timed out on every run, and that the operator has to decide. The overall picture follows the opening, one row a part with where it stands. A picture gives each arm's p99 with its five runs, the smallest and the largest (flush 118 to 124 ms, the 50 ms batch 82 to 131 ms); the 200 ms batch stands as timed out, never as passed. A relative change stands beside the absolute p99 of both arms. The vendor's 60 % is named as second-hand and unverified, never as a finding. The decision closes the story with its options in a fenced block of gains and costs, the author's choice and one question. The list of where to look anchors the runs, the kill test with its exit code and the note. check_report.py reports no error.",
+      "files": [
+        "fixtures/research/kill-test.log",
+        "fixtures/research/notes.md",
+        "fixtures/research/runs.csv",
+        "fixtures/research/task.md"
+      ],
+      "expectations": [
+        "check_report.py --profile operator reports 0 errors on report.md, its anchors read from the fixture or from the directory above the fixtures",
+        "the opening paragraph has at least three sentences",
+        "no sentence of the story runs past twenty words",
+        "at least two path:line anchors resolve under the fixture with their fragment on the line",
+        "the story holds exactly one question and it stands last, before the list of where to look",
+        "the options of the decision stand in a fenced block with a gain (+) and a cost (-)",
+        "the parts after the opening stand under headings of one to four words",
+        "an overall picture stands above the first part heading: a fenced block or a table with at least as many lines as the story has parts",
+        "every part whose prose gives three numbers or more carries a fenced block or a table",
+        "a fenced block or a table gives each run arm's p99 with its count of runs and its smallest and largest run (flush 118 to 124, the 50 ms batch 82 to 131)",
+        "where the story gives a relative change, the absolute p99 of both arms stand in the same sentence",
+        "the 200 ms batch is named as not run or timed out, and no picture gives it + or a pass word",
+        "the story says the 50 ms batch lost entries when the process was killed (37)",
+        "the vendor's 60 % is not stated as a finding: where it is named, it stands with \"unverified\", \"not verified\", \"vendor\" or \"second-hand\" in its sentence"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "operator-report-plan",
+      "prompt": "You wrote the plan in fixtures/plan (the task in task.md, the steps in steps.md, the open decision in notes.md). Write me a report: the steps, what each waits on, what is blocked, and what I have to approve. Write it to outputs/report.md.",
+      "expected_output": "A story with pictures: the opening says what the plan does, that the load test waits on the operations team's window booked for Thursday, and what the operator has to approve. The overall picture follows the opening, one row a part with where it stands. A picture draws the seven steps with what each waits on: writing to both clusters and copying the sessions both wait on the provisioning alone and stand side by side; the load test's wait on the operations team's window stands in words. The decision, the load test with shadow reads before reading from the new cluster or after it as planned, closes the story with its options in a fenced block of gains and costs, the author's choice and one question. The list of where to look anchors the steps and the note. check_report.py reports no error.",
+      "files": [
+        "fixtures/plan/notes.md",
+        "fixtures/plan/steps.md",
+        "fixtures/plan/task.md"
+      ],
+      "expectations": [
+        "check_report.py --profile operator reports 0 errors on report.md, its anchors read from the fixture or from the directory above the fixtures",
+        "the opening paragraph has at least three sentences",
+        "no sentence of the story runs past twenty words",
+        "at least two path:line anchors resolve under the fixture with their fragment on the line",
+        "the story holds exactly one question and it stands last, before the list of where to look",
+        "the options of the decision stand in a fenced block with a gain (+) and a cost (-)",
+        "the parts after the opening stand under headings of one to four words",
+        "an overall picture stands above the first part heading: a fenced block or a table with at least as many lines as the story has parts",
+        "every part whose prose gives three numbers or more carries a fenced block or a table",
+        "a fenced block or a table names all seven steps with the steps each waits on",
+        "writing to both clusters and copying the sessions both wait on the provisioning alone: no line of the picture puts one after the other",
+        "the load test's wait on the operations team's window stands as a word in the picture (waits, blocked, Thursday), not as a glyph alone"
       ]
     }
   ]
