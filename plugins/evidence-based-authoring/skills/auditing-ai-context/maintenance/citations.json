@@ -14069,5 +14069,170 @@
   "quote": "4.5 Counter-Intuitive Constraint Failure Analysis",
   "source": "https://arxiv.org/pdf/2604.07192",
   "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-27/1",
+  "quote": "176 effect sizes",
+  "source": "https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-27/2",
+  "quote": "60 experimental studies",
+  "source": "https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-27/3",
+  "quote": "5924 participants",
+  "source": "https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-27/4",
+  "quote": "d = 0.505, 95 % CI [0.260, 0.750]",
+  "source": "https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-27/5",
+  "quote": "d = - 0.428, 95 % CI [-0.647, … − 0.209]",
+  "source": "https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-27/6",
+  "quote": "n = 105",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-27/7",
+  "quote": "n = 108",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-27/8",
+  "quote": "β = 0.354, SE = 0.088, P < 0.001",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-27/9",
+  "quote": "P = 0.638",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-28/1",
+  "quote": "on three diverse settings",
+  "source": "https://arxiv.org/abs/2310.03716"
+ },
+ {
+  "id": "S-28/2",
+  "quote": "even a purely length-based reward reproduces most downstream RLHF improvements over supervised fine-tuned models",
+  "source": "https://arxiv.org/abs/2310.03716"
+ },
+ {
+  "id": "S-28/3",
+  "quote": "we identify the dominant source of these biases to be reward models",
+  "source": "https://arxiv.org/abs/2310.03716"
+ },
+ {
+  "id": "S-29/1",
+  "quote": "within the ICD 203 guidelines 59% (56, 62) of the time",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522"
+ },
+ {
+  "id": "S-29/2",
+  "quote": "Brackets 82% (79, 86)",
+  "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0213522"
+ },
+ {
+  "id": "S-30/1",
+  "quote": "The results of three experiments indicated that as level of expertise increased, the best instructional designs changed from ones in which diagrams and text were physically integrated to ones in which the text was eliminated.",
+  "source": "https://api.openalex.org/works/doi:10.1518/001872098779480587",
+  "note": "a JSON answer whose abstract stands as an inverted index: rebuild the abstract from abstract_inverted_index, save it as a text file and give that path as the source"
+ },
+ {
+  "id": "S-30/2",
+  "quote": "we did not find a reliable negative effect of the unnecessary text on cloze test performance",
+  "source": "https://eric.ed.gov/?id=EJ1185608"
+ },
+ {
+  "id": "S-33/1",
+  "quote": "Dutch adolescents (n = 794)",
+  "source": "https://dspace.library.uu.nl/bitstreams/5bfa558f-52e1-4ac8-b903-f6f7aa568e20/download",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-33/2",
+  "quote": "20 authentic Dutch texts",
+  "source": "https://dspace.library.uu.nl/bitstreams/5bfa558f-52e1-4ac8-b903-f6f7aa568e20/download",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-33/3",
+  "quote": "Coherence marking: Low-CM −0.060 0.031 −1.935 .053 0.942",
+  "source": "https://dspace.library.uu.nl/bitstreams/5bfa558f-52e1-4ac8-b903-f6f7aa568e20/download",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-33/4",
+  "quote": "It had no effect on temporal relations and a negative effect on additive relations",
+  "source": "https://dspace.library.uu.nl/bitstreams/5bfa558f-52e1-4ac8-b903-f6f7aa568e20/download",
+  "note": "a PDF: convert it to text (pdftotext -layout) and give the text file's path as the source"
+ },
+ {
+  "id": "S-33/5",
+  "quote": "The results indicated that the benefit of low-cohesion text was restricted to less skilled, high-knowledge readers, whereas skilled comprehenders with high knowledge benefited from a high-cohesion text.",
+  "source": "https://eric.ed.gov/?id=EJ772185"
+ },
+ {
+  "id": "S-34/1",
+  "quote": "late antecedents are reinstated more quickly than early antecedents and elaborated antecedents are reinstated more quickly than nonelaborated antecedents.",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2137863&rettype=abstract&retmode=text"
+ },
+ {
+  "id": "S-34/2",
+  "quote": "Experiments 1 and 2 showed that disruption occurred when a preferred assignment was inconsistent with gender information.",
+  "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12549589&rettype=abstract&retmode=text"
+ },
+ {
+  "id": "S-35/1",
+  "quote": "n = 105",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-35/2",
+  "quote": "n = 108",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-35/3",
+  "quote": "β = 0.354, SE = 0.088, P < 0.001",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-35/4",
+  "quote": "β = 0.360, SE = 0.121, P = 0.003",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-35/5",
+  "quote": "P = 0.638",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10266064/"
+ },
+ {
+  "id": "S-39/1",
+  "quote": "A random effects meta-analysis of 58 independent comparisons (n = 2426) produced an overall effect size of g = 0.63 (p < 0.001).",
+  "source": "https://eric.ed.gov/?id=EJ1186641"
+ },
+ {
+  "id": "S-41/1",
+  "quote": "This rule is triggered when fenced code blocks are used, but a language isn't specified",
+  "source": "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md040.md"
+ },
+ {
+  "id": "S-41/2",
+  "quote": "Specifying a language improves content rendering by using the correct syntax highlighting for code.",
+  "source": "https://raw.githubusercontent.com/DavidAnson/markdownlint/main/doc/md040.md"
  }
 ]

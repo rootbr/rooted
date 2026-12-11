@@ -364,7 +364,7 @@ phase('Aggregate')
 const DEFER_TO = {
   'R-12': 'R-43', 'R-79': 'R-43', 'R-51': 'R-41', 'R-19': 'R-45', 'R-24': 'R-14',
   'D-01': ['D-02', 'R-57', 'R-73'], 'D-05': 'R-25',
-  'S-03': 'R-70', 'S-06': ['D-01', 'R-43', 'S-12'], 'S-07': 'S-13', 'S-20': 'R-21',
+  'R-21': 'S-38', 'S-03': 'R-70', 'S-06': ['D-01', 'R-43', 'S-12', 'S-28'], 'S-07': 'S-13', 'S-20': 'R-21',
 }
 const ownersOf = ruleId => [DEFER_TO[ruleId] || []].flat()
 const SEV_RANK = { high: 0, medium: 1, low: 2, info: 3 }
