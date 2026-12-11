@@ -1,76 +1,68 @@
-"""Token-bucket rate limiting: a bucket of tokens that refills continuously at a fixed rate."""
+"""Token-bucket rate limiter for throttling retries."""
 import math
+import threading
 import time
 from collections.abc import Callable
 
 
-class InvalidBucketParameters(ValueError):
-    """A token bucket was given a capacity or refill rate that is not a positive finite number."""
-
-
-class InvalidTokenRequest(ValueError):
-    """try_acquire asked for a token count no bucket can grant: not positive, or above the capacity."""
-
-
-class ClockWentBackwards(RuntimeError):
-    """The bucket's clock returned a reading earlier than one it returned before."""
-
-
-def _is_positive_finite(value: float) -> bool:
-    return math.isfinite(value) and value > 0
-
-
 class TokenBucket:
-    """A rate limiter holding up to `capacity` tokens, refilled at `refill_rate` tokens per second.
+    """Grants requests for tokens at a sustained rate with a bounded burst.
 
-    The bucket starts full. `clock` returns seconds as a float and must never go backwards; it
-    defaults to time.monotonic. One instance is not safe to share between threads without a lock.
+    Over any interval, callers take at most `capacity` tokens plus `refill_rate`
+    tokens per second of that interval. The bucket starts full and refills
+    continuously up to `capacity`.
+
+    `capacity` is a token count, finite and at least 1. `refill_rate` is in tokens
+    per second, finite and above 0. `clock` returns seconds as a float and never
+    decreases, as `time.monotonic` does.
+
+    One bucket is safe to share between threads of one process.
     """
 
     def __init__(
-        self, capacity: float, refill_rate: float, clock: Callable[[], float] = time.monotonic
+        self,
+        capacity: float,
+        refill_rate: float,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
-        if not _is_positive_finite(capacity):
-            raise InvalidBucketParameters(
-                f"create token bucket: capacity {capacity!r} is not a positive finite number"
-            )
-        if not _is_positive_finite(refill_rate):
-            raise InvalidBucketParameters(
-                f"create token bucket: refill rate {refill_rate!r} tokens per second"
-                " is not a positive finite number"
-            )
+        if not math.isfinite(capacity):
+            raise ValueError(f"create token bucket: capacity {capacity!r} is not finite")
+        if not capacity >= 1:
+            raise ValueError(f"create token bucket: capacity {capacity!r} is below 1")
+        if not math.isfinite(refill_rate):
+            raise ValueError(f"create token bucket: refill_rate {refill_rate!r} is not finite")
+        if not refill_rate > 0:
+            raise ValueError(f"create token bucket: refill_rate {refill_rate!r} is not above 0")
         self._capacity = capacity
         self._refill_rate = refill_rate
         self._clock = clock
         self._tokens = capacity
-        self._last_refill = clock()
+        self._last_reading = clock()
+        self._lock = threading.Lock()
 
-    def try_acquire(self, n: float = 1) -> bool:
-        """Take `n` tokens and return True when at least `n` are available; else take none, return False.
+    def try_acquire(self, n: int = 1) -> bool:
+        """Take `n` tokens and return True, or take none and return False.
 
-        Raises InvalidTokenRequest when `n` is not greater than 0 and at most the capacity, since
-        such a request could never be granted, and ClockWentBackwards when the clock reads earlier
-        than it did before.
+        Raises ValueError, taking no tokens, when `n` is below 1 or above the
+        capacity, since no later call could grant it, and when the clock returns a
+        reading below the previous one.
         """
-        # the chained comparison is also false for NaN, so a NaN request is refused here too
-        if not 0 < n <= self._capacity:
-            raise InvalidTokenRequest(
-                f"acquire {n!r} tokens: a request must be greater than 0"
-                f" and at most the capacity {self._capacity!r}"
-            )
-        self._refill()
-        if self._tokens < n:
-            return False
-        self._tokens -= n
-        return True
-
-    def _refill(self) -> None:
-        now = self._clock()
-        if now < self._last_refill:
-            raise ClockWentBackwards(
-                f"refill token bucket: clock read {now!r},"
-                f" earlier than its previous reading {self._last_refill!r}"
-            )
-        refilled = self._tokens + (now - self._last_refill) * self._refill_rate
-        self._tokens = min(self._capacity, refilled)
-        self._last_refill = now
+        if not n >= 1:
+            raise ValueError(f"acquire {n!r} tokens: the request is below 1")
+        if not n <= self._capacity:
+            raise ValueError(f"acquire {n!r} tokens: the request exceeds capacity {self._capacity!r}")
+        # The clock is read under the lock so that readings reach the refill in the
+        # order they were taken; a reading applied late would look like a clock step back.
+        with self._lock:
+            reading = self._clock()
+            if reading < self._last_reading:
+                raise ValueError(
+                    f"acquire {n!r} tokens: clock reading {reading!r} is below the previous reading {self._last_reading!r}"
+                )
+            refilled = self._tokens + (reading - self._last_reading) * self._refill_rate
+            self._tokens = min(self._capacity, refilled)
+            self._last_reading = reading
+            if self._tokens < n:
+                return False
+            self._tokens -= n
+            return True

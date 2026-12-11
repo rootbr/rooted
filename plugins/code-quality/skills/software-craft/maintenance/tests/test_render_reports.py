@@ -94,7 +94,7 @@ class RenderedRuleLine(unittest.TestCase):
                 "verdict": {"verdict": "confirmed", "final_severity": "major"}}
 
     def test_a_major_finding_carries_the_pointer_of_its_provenance_line(self):
-        report, _rejections, _summary = rr.render([self.finding("ERR-01")], {"cards": list(self.cards.values())}, rr.ReportText("T", "", "", ""))
+        report, _rejections, _summary = rr.render([self.finding("ERR-01")], {"cards": list(self.cards.values())}, rr.ReportText("T", ""))
         grave_section = report[report.index("## Critical & Major Findings"):report.index("## Minor & Suggestions")]
         self.assertIn("- Rule: `ERR-01` — RFC 9110 §15.5.1 (https://www.rfc-editor.org/rfc/rfc9110#section-15.5.1)", grave_section)
 
@@ -109,7 +109,7 @@ class SeverityLayout(unittest.TestCase):
                 "rationale": "a retry repeats the write", "verdict": {"verdict": "confirmed", "final_severity": severity}}
 
     def test_a_confirmed_critical_finding_blocks_and_is_shown_in_full(self):
-        report, _rejections, summary = rr.render([self.logic_finding("critical")], {"cards": []}, rr.ReportText("T", "", "", ""))
+        report, _rejections, summary = rr.render([self.logic_finding("critical")], {"cards": []}, rr.ReportText("T", ""))
         self.assertIn("- Findings: 1 (1 critical, 0 major, 0 minor, 0 suggestion)", report)
         self.assertIn("- Recommendation: **Block** — 1 critical finding(s)", summary)
         marks = ["## Critical & Major Findings", "### LOGIC.1: ", "- Severity: Critical", "## Minor & Suggestions"]
@@ -121,7 +121,7 @@ class SeverityLayout(unittest.TestCase):
                     "minor": "**Merge with fixes** — 1 minor finding(s)", "suggestion": "**Merge** — no critical, major or minor finding"}
         for severity, recommendation in expected.items():
             with self.subTest(severity=severity):
-                report, _rejections, _summary = rr.render([self.logic_finding(severity)], {"cards": []}, rr.ReportText("T", "", "", ""))
+                report, _rejections, _summary = rr.render([self.logic_finding(severity)], {"cards": []}, rr.ReportText("T", ""))
                 self.assertIn(f"- Recommendation: {recommendation}\n", report + "\n")
 
 
@@ -143,7 +143,7 @@ class UnfinishedWork(unittest.TestCase):
         return text[start:following if following != -1 else len(text)]
 
     def render(self, findings, not_reviewed=()):
-        return rr.render(findings, self.PLAN, rr.ReportText("T", "", "", ""), list(not_reviewed))
+        return rr.render(findings, self.PLAN, rr.ReportText("T", ""), list(not_reviewed))
 
     def test_a_finding_without_a_verdict_is_unsettled_not_confirmed(self):
         for name, finding in {"no verdict": self.logic_finding(1),
@@ -272,17 +272,17 @@ class LocationAndCode(unittest.TestCase):
 
     def test_a_full_finding_and_a_table_row_read_path_colon_line(self):
         report, _rejections, _summary = rr.render([confirmed(1, "major"), confirmed(2, "minor", code="store.flush()")],
-                                                  plan_with_hunks(), rr.ReportText("T", "", "", ""))
+                                                  plan_with_hunks(), rr.ReportText("T", ""))
         self.assertIn("- Location: `app.py:11` · `save`", report)
         self.assertIn("| LOGIC.2 | Minor | `LOGIC` | `app.py:41` · `save` | the row is written twice |", report)
 
     def test_code_no_added_line_holds_keeps_the_path_alone(self):
-        report, _rejections, _summary = rr.render([confirmed(1, "major", code="store.delete(row)")], plan_with_hunks(), rr.ReportText("T", "", "", ""))
+        report, _rejections, _summary = rr.render([confirmed(1, "major", code="store.delete(row)")], plan_with_hunks(), rr.ReportText("T", ""))
         self.assertIn("- Location: `app.py` · `save`", report)
 
     def test_a_minor_finding_prints_its_code_and_fix_as_fenced_blocks_below_the_table(self):
         fix = "with store.batch():\n    store.write_once(row)"
-        report, _rejections, _summary = rr.render([confirmed(2, "minor", fix=fix)], plan_with_hunks(), rr.ReportText("T", "", "", ""))
+        report, _rejections, _summary = rr.render([confirmed(2, "minor", fix=fix)], plan_with_hunks(), rr.ReportText("T", ""))
         section = report[report.index("## Minor & Suggestions"):]
         self.assertIn("| # | Severity | Rule | Location | Finding |\n", section)
         block = section[section.index("### LOGIC.2"):]
@@ -294,7 +294,7 @@ class SearchedAndClean(unittest.TestCase):
     """What the review did not search, and the jobs that ran clean."""
 
     def test_the_summary_counts_the_skipped_files_by_reason_and_the_dropped_jobs(self):
-        _report, rejections, summary = rr.render([], plan_with_hunks(), rr.ReportText("T", "", "", ""))
+        _report, rejections, summary = rr.render([], plan_with_hunks(), rr.ReportText("T", ""))
         self.assertIn("- Not searched: 3 file(s) skipped (1 binary, 2 generated); 1 finder job(s) dropped by the job cap", summary)
         listed = rejections[rejections.index("## Not Searched"):]
         self.assertIn("- `gen/api_pb2.py` — skipped: generated", listed)
@@ -302,8 +302,16 @@ class SearchedAndClean(unittest.TestCase):
         self.assertNotIn("craft/plan.json", listed)
         self.assertNotIn("config.md", listed)
 
+    def test_the_summary_holds_its_lines_in_their_fixed_order(self):
+        report, _rejections, summary = rr.render([], {"cards": []}, rr.ReportText("T", ""))
+        labels = [line.split(":", 1)[0] for line in summary[1:]]
+        self.assertEqual(labels, ["- Reviewed", "- Passes", "- Not searched", "- Findings", "- Verification",
+                                  "- Not reviewed", "- Recommendation"])
+        self.assertNotIn("## What was built", report)
+        self.assertNotIn("## What was implemented", report)
+
     def test_a_plan_with_nothing_left_out_prints_the_line_at_zero(self):
-        _report, rejections, summary = rr.render([], {"cards": []}, rr.ReportText("T", "", "", ""))
+        _report, rejections, summary = rr.render([], {"cards": []}, rr.ReportText("T", ""))
         self.assertIn("- Not searched: 0 file(s) skipped; 0 finder job(s) dropped by the job cap", summary)
         self.assertNotIn("## Not Searched", rejections)
 
@@ -333,7 +341,7 @@ class Emphasis(unittest.TestCase):
     def test_bold_marks_the_recommendation_verdict_alone(self):
         findings = [confirmed(1, "major"), confirmed(2, "minor"),
                     {**confirmed(3, "major"), "verdict": {"verdict": "rejected", "evidence": "e", "final_severity": "major", "note": ""}}]
-        report, rejections, _summary = rr.render(findings, plan_with_hunks(), rr.ReportText("T", "", "", ""))
+        report, rejections, _summary = rr.render(findings, plan_with_hunks(), rr.ReportText("T", ""))
         self.assertEqual([line for line in report.split("\n") if "**" in line], ["- Recommendation: **Fix before merge** — 1 major finding(s)"])
         self.assertNotIn("**", rejections)
 

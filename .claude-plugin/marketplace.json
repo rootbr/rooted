@@ -13,8 +13,8 @@
     },
     {
       "name": "code-quality",
-      "description": "Software-craft build-and-review from corpora of sourced rule cards — universal, Python and Java — a deterministic pre-pass, a finder per triggered card, a skeptic per finding, a developer agent that designs and builds by the cards",
-      "version": "8.2.1",
+      "description": "Software-craft implement-and-review from corpora of sourced rule cards — universal, Python and Java — a deterministic pre-pass, a finder per triggered card, a skeptic per finding, a developer agent that designs and implements by the cards",
+      "version": "9.0.0",
       "source": "./plugins/code-quality"
     },
     {

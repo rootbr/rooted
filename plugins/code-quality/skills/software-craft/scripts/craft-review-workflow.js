@@ -520,6 +520,7 @@ const DEFER_TO = {
   'CODE-64': ['CODE-75', 'TOOL-15'], // an ambiguous construct carries an intended-marker: an unmarked switch fall-through is CODE-75's finding; a suppression with no stated reason is TOOL-15's finding (spot-read, build-warnings)
   'CHG-01': ['API-20', 'CHG-02', 'CHG-03', 'API-21'], // a refactoring alters no observable behaviour: a published element is API-20's, an unbound subtype CHG-02's, a stale run-time use CHG-03's (reviewer, change); an added argument check inside a refactoring of a published operation is API-21's (reviewer, interface)
   'TST-17': ['TST-25', 'TST-46'], // a test body runs the same statements every execution: a branch that encloses an assertion the test can skip is TST-25's finding; an early return in a property body is TST-46's
+  'TST-28': 'TST-64', // a long-running test carries the runner's selection marker: an unmarked test that opens a network connection, database, file, subprocess, server or browser is TST-64's finding
   'TST-25': 'TST-46', // no assertion sits where the test can skip it: an early return that skips a property's assertions is TST-46's discard finding
   'CHG-12': ['CHG-14', 'CHG-01', 'CHG-29'], // a behaviour change restructures no code: a move edited in place is CHG-14's, a refactoring that alters behaviour CHG-01's, a hand edit inside a tool-generated change CHG-29's (reviewer, change)
   'TST-24': 'CHG-20', // every test makes an assertion that can fail: a golden file the gating run writes and then compares is CHG-20's finding
@@ -797,7 +798,7 @@ function aggregate(raw) {
   return out
 }
 
-const INTEGRITY = 'Integrity: `git status` / `git diff --stat` in the repository root against the developer agent\'s reported changes — the workflow runtime grants Write/Edit to sub-agents regardless of their tools: allowlist (claude-code#63762). A tree mutated during the run beyond the diff under review = compromised review: discard the findings, restore the tree, re-run via manual dispatch.'
+const INTEGRITY = 'Integrity: `git status` / `git diff --stat` in the repository root against `craft/tree-before.txt`, the same two commands run before the pre-pass — the workflow runtime grants Write/Edit to sub-agents regardless of their tools: allowlist (claude-code#63762). A tree mutated during the run beyond the diff under review = compromised review: discard the findings, restore the tree, re-run via manual dispatch.'
 
 function persistFollowup() {
   if (PART) return 'Persist: save this part\'s output for the join of its parts: stage "aggregate" (scripts/bundle-run.py --raw) joins find parts, scripts/merge-parts.py --stage verify joins verify parts.'

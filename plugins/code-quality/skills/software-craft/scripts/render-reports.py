@@ -20,9 +20,6 @@ Inputs:
                                     it with a `-rejections` suffix
   --title    <text>                 the report title (task, ticket id or branch)
   --passes   <text>                 one line naming the passes that ran (optional)
-  --built    <file>                 optional: the developer agent's report, quoted in a
-                                    "What was built" section
-  --fix-round <text>                optional: one line on the fix round (findings fixed, left)
 Writes exactly the two Markdown files; standard library only.
 
 A finding reaches the review report when its verdict is confirmed, upgraded or
@@ -162,8 +159,8 @@ def not_searched(plan):
     return skipped, list(plan.get("dropped_jobs", []))
 
 
-# The header strings of a report: its title, the passes line, the developer's report, the fix-round line.
-ReportText = collections.namedtuple("ReportText", "title passes built fix_round")
+# The header strings of a report: its title and the passes line.
+ReportText = collections.namedtuple("ReportText", "title passes")
 # What both reports are built from: the findings, grouped by disposition, with the shown ones sorted;
 # not_reviewed holds the `not_run` entries of stage "find", the finder jobs that did not run, and
 # clean the raw entries of the finder jobs that returned an empty findings array.
@@ -251,7 +248,6 @@ def executive_summary(review, text):
             f"- Findings: {len(review.shown)} ({', '.join(f'{counts[s]} {s}' for s in SEVERITIES)})",
             f"- Verification: {len(review.findings)} raw findings → {len(g['report'])} confirmed, {len(g['downgraded'])} downgraded, {len(g['rejected'])} rejected, {len(g['flagged'])} flagged for the author, {len(g['unsettled'])} unsettled",
             f"- Not reviewed: {len(review.not_reviewed)} finder job(s); {len(g['unsettled'])} finding(s) unsettled",
-            f"- Fix round: {text.fix_round or 'none'}",
             recommendation_line(review, counts)]
 
 
@@ -431,8 +427,6 @@ def render(findings, plan, text, not_reviewed=(), clean=()):
     review = review_of(findings, plan, not_reviewed, clean)
     summary = executive_summary(review, text)
     out = [f"# {text.title} Craft Review", ""] + summary + [""]
-    if text.built:
-        out += ["## What was built", "", text.built.strip(), ""]
     out += grave_lines(review) + light_lines(review) + flagged_lines(review) + unsettled_section(review)
     out += not_reviewed_section(
         "## Not reviewed", "These finder jobs returned nothing after a retry, so their rule did not review the slice named after the colon.", review)
@@ -503,7 +497,7 @@ def clean_jobs(checkpoint):
 
 def main(argv):
     opts = {"verdicts": "craft/verdicts.json", "findings": "craft/findings.json", "plan": "craft/plan.json", "out": None,
-            "title": "Review", "passes": "", "built": None, "fix_round": ""}
+            "title": "Review", "passes": ""}
     i = 0
     while i < len(argv):
         k = argv[i][2:].replace("-", "_")
@@ -520,11 +514,7 @@ def main(argv):
         plan = json.load(handle)
     checkpoint = read_checkpoint(opts["findings"])
     not_reviewed, clean = find_gaps(checkpoint), clean_jobs(checkpoint)
-    built = ""
-    if opts["built"]:
-        with open(opts["built"], encoding="utf-8") as handle:
-            built = handle.read()
-    text = ReportText(opts["title"], opts["passes"], built, opts["fix_round"])
+    text = ReportText(opts["title"], opts["passes"])
     report, rejections, summary = render(findings, plan, text, not_reviewed, clean)
     root, ext = os.path.splitext(opts["out"])
     rej_path = f"{root}-rejections{ext or '.md'}"

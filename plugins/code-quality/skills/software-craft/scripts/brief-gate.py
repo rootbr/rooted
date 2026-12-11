@@ -6,7 +6,8 @@ present and non-empty (an empty one says "none"); `## Design` anchors at least o
 type by `path:Symbol` and ends with `### Decisions`, whose numbered items each carry
 `chosen:` and `alternative:`; `## Steps` holds numbered steps that each name a step kind
 and a file; `## Failure paths` holds one line per path; `## Tests` entries name a test
-location; `## Task` names the write zone as a path; `## Stack` reads its facts from named
+location and carry `guards:`, `catches:` and `size:`, the size `small` or `larger` followed by
+its reason; `## Task` names the write zone as a path; `## Stack` reads its facts from named
 files.
 
 Where the solution names three components or more — distinct `path:Symbol` anchors, the
@@ -56,6 +57,11 @@ LEAVES_OUT = re.compile(r"^\s*(?:[-*]\s+)?Leaves out:\s*(.*)$", re.I)
 KIND = re.compile(r"(?<![\w-])(?:%s)(?![\w-])" % "|".join(re.escape(k) for k in STEP_KINDS))
 CHOSEN = re.compile(r"\bchosen:", re.I)
 ALTERNATIVE = re.compile(r"\balternative:", re.I)
+TEST_FIELDS = tuple((name, re.compile(r"\b%s\s*[^\s;]" % name, re.I)) for name in ("guards:", "catches:", "size:"))
+SIZE = re.compile(r"\bsize:([^;]*)", re.I)
+SMALL = "small"
+QUOTED_SIZE = re.compile(r"^`(small|larger)`", re.I)
+LARGER_REASON = re.compile(r"larger\b[\s,:—–-]*(.*)$", re.I)
 
 
 def split_sections(text):
@@ -299,14 +305,38 @@ def check_failure_paths(lines):
     return out
 
 
+def size_defect(text):
+    """The defect of an entry's `size:` field, or None: the size is `small`, or `larger` followed by its reason."""
+    found = SIZE.search(text)
+    value = found.group(1).strip().rstrip(".").strip() if found else ""
+    value = QUOTED_SIZE.sub(r"\1", value)
+    if not value:
+        return None
+    if value.lower() == SMALL:
+        return None
+    larger = LARGER_REASON.match(value)
+    if larger:
+        return None if larger.group(1) else "is `larger` without the reason no small test can observe its fault"
+    return "has size `%s`; the size is `small`, or `larger` followed by its reason" % value
+
+
 def check_tests(lines):
     if is_empty(lines):
         return []
     items = items_of(lines)
     if not items:
-        return [("Tests", "the behaviours are not list items")]
-    return [("Tests", "entry %d names no test location" % index)
-            for index, (text, _) in enumerate(items, 1) if not PATH.search(text)]
+        return [("Tests", "the tests are not list items")]
+    out = []
+    for index, (text, _) in enumerate(items, 1):
+        if not PATH.search(text):
+            out.append(("Tests", "entry %d names no test location" % index))
+        missing = [name for name, pattern in TEST_FIELDS if not pattern.search(text)]
+        if missing:
+            out.append(("Tests", "entry %d lacks %s" % (index, " and ".join(missing))))
+        defect = size_defect(text)
+        if defect:
+            out.append(("Tests", "entry %d %s" % (index, defect)))
+    return out
 
 
 def check_steps(lines):

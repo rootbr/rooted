@@ -1,57 +1,41 @@
-# Smoke task — developer agent's report
+# Smoke task — the developer agent's reports
 
-Task: a token-bucket rate limiter in `errors/py/ratelimit.py` with tests in `errors/py/test_ratelimit.py`, on a copy of the fixture tree (committed mode, the change left uncommitted). Dispatch: a general-purpose agent carrying the body of `plugins/code-quality/agents/software-developer.md` (the plugin agent type does not resolve in a checkout), `claude-opus-5-5`, the write zone named in the task. Single run, unrepeated. The report below is the agent's, verbatim.
+Task: a token-bucket rate limiter `TokenBucket(capacity, refill_rate, clock=time.monotonic)` with `try_acquire(n=1) -> bool` in `errors/py/ratelimit.py`, tests in `errors/py/test_ratelimit.py`, on a copy of the fixture tree in committed mode, the change left uncommitted.
 
----
+The run used the two dispatches of `SKILL.md` § Phase 3 and § Phase 4. Each dispatch was a general-purpose agent carrying the body of `plugins/code-quality/agents/software-developer.md` as its prompt, because the plugin agent type resolves to the installed version and not to the checkout.
 
-I built the token-bucket limiter in the two files the task allowed, and its 20 tests pass along with ruff, mypy and pyright. Changes are uncommitted; `git status` shows only the two new files plus the review's own `craft/` output.
+| Dispatch | Model and effort | Duration | Tokens | Tool calls |
+|--|--|--|--|--|
+| design | `claude-opus-5-5` at `xhigh` | 410 s | 121,828 | 22 |
+| implementation | `claude-opus-5-5` at `medium` | 119 s | 85,086 | 16 |
 
-**1. What changed**
+The session confirmed the brief `design.md` as written, and the implementation ran from it after the implementation's effort moved to `medium`. The gate `scripts/brief-gate.py` passed it on the first dispatch. A single run, unrepeated. The two reports below are the agents' own, shortened to their findings.
 
-`errors/py/ratelimit.py` (new):
-- `InvalidBucketParameters(ValueError)`: raised by the constructor when capacity or refill rate is zero, negative, NaN or infinite. The message names the operation and the rejected value.
-- `InvalidTokenRequest(ValueError)`: raised when `try_acquire` gets an `n` outside `(0, capacity]`. That covers zero, negative, NaN and over-capacity, since such a request could never succeed.
-- `ClockWentBackwards(RuntimeError)`: raised when the injected clock reads earlier than its previous reading. A clock going backwards would otherwise silently drain tokens.
-- `_is_positive_finite`: private check used by the constructor.
-- `TokenBucket.__init__(capacity, refill_rate, clock=time.monotonic)`: the bucket starts full.
-- `TokenBucket.try_acquire(n=1) -> bool`: takes `n` tokens and returns True, or returns False and takes none.
-- `TokenBucket._refill`: refills continuously from elapsed clock time, capped at capacity.
-- Every error is raised before any state changes.
+## Design dispatch
 
-`errors/py/test_ratelimit.py` (new):
-- `ManualClock`: a clock the test sets by hand; every reading is a value the test stored.
-- 11 test functions (20 cases with parametrization) covering: starting full and granting up to capacity; taking `n` tokens at once, and a refused request taking nothing; fractional refill that carries over across refused calls, and refill stopping at capacity; `time.monotonic` as the default clock, read from the signature without calling it; invalid capacity, rate and `n`, including that a rejected `n` takes no tokens and the exact-capacity request is allowed; a clock going backwards leaving tokens untouched. No sleeping and no real time.
+- **The brief.** It names one component, `errors/py/ratelimit.py:TokenBucket`, so it draws no data-flow fence. Its `## Tests` section lists ten tests: nine `small` tests on a fake clock, and one `larger` concurrency test with a 50 ms bound on a real wait.
+- **Decision 1.** A request that can never succeed raises `ValueError` and does not return `False`. That covers `n` outside `1..capacity` and invalid constructor arguments.
+- **Decision 2.** One `threading.Lock` is held from the clock read through the take.
+- **Decision 3.** A clock reading below the previous one raises `ValueError` and changes nothing.
+- **Open questions.**
+  - Whether a bucket is ever shared between threads. If it is not, decision 2's lock and the larger test go.
+  - The `ValueError` outcome beside the task's True/False contract.
+  - The repository registers no pytest marker for a test's size.
+  - The limiter has no caller yet.
 
-**2. Cards applied**
-- Naming: CODE-01, CODE-02, CODE-03, CODE-04, CODE-05, CODE-06, CODE-07, CODE-08, CODE-09, CODE-10, CODE-11, CODE-12.
-- Errors: ERR-01, ERR-03, ERR-04, ERR-06, ERR-07, ERR-09, ERR-11, ERR-12.
-- Tests: TST-01, TST-05, TST-07, TST-11, TST-12.
-- Self-review fixed one finding: four test set-up calls ignored the `try_acquire` result, so they now assert it is True (ERR-07).
-- Left in place because the cards' own exceptions cover them: CODE-03 and CODE-12, the parameter `n` (CODE-03 lists `n` as a conventional parameter letter; under CODE-12 a token count counts as a domain value, but the task's interface fixes the name, and it matches the standard library's `threading.Semaphore.release(n=1)`); CODE-07, exception names without an `Error` suffix (they follow the project's usual form, `InsufficientFunds` in `ledger.py`, `DirectoryUnavailable` in `tests/python`); TST-05 and TST-07, `ManualClock` only returns values the test stores; TST-11 does not apply to hand-written classes in Python, and mypy checks it against `Callable[[], float]` anyway.
+## Implementation dispatch
 
-**3. What I verified**
-- `pytest -q test_ratelimit.py`: 20 passed in 0.03s.
-- Mutation check on a scratch copy outside the repo: each of 7 deliberate breaks made some tests fail (removing the capacity cap, letting a refusal consume tokens, skipping the refill timestamp, dropping the over-capacity check, dropping the clock check, dropping the finite check, starting the bucket empty).
-- `ruff check`: passed. `mypy --strict ratelimit.py` and `mypy --check-untyped-defs test_ratelimit.py`: no issues. `pyright ratelimit.py`: 0 errors.
-- Line width is at most 107 columns, the width of the existing `errors/py` modules.
-- Baseline before my change: ruff was clean on `errors/py`, black would reformat all four existing files (so I matched the files' own layout rather than black), and `tests/python` already fails collection on two files.
-- `static-craft.py`: 2 files, 12 jobs, 0 candidates. I applied each named card's Validator question. I regenerated `craft/` from a clean state because a rerun had counted its own `plan.json` as part of the change.
-- I removed the `__pycache__` directories my test runs created.
+- **What changed.**
+  - `TokenBucket#__init__` validates its arguments, starts the bucket full and reads the clock once.
+  - `TokenBucket#try_acquire` validates `n` before it reads the clock. Under one `threading.Lock` it rejects a clock reading that went back, refills by elapsed seconds times `refill_rate` capped at `capacity`, and keeps that refill when it refuses.
+  - `errors/py/test_ratelimit.py` holds the ten tests of `## Tests`, two of them parametrized, so 14 cases run on a `FakeClock`. Only the concurrency test waits: on a `threading.Event`, bounded by 50 ms.
+- **Tests.**
+  - Before the change the file fails at collection, because the module is absent.
+  - `pytest errors/py/test_ratelimit.py`: `14 passed in 0.11s`.
+  - The concurrency test takes 0.10 s: a real second thread and the 50 ms bound. Every other test runs in under 5 ms.
+  - The whole suite, run once after the last code edit: `22 passed`, with two test files that could not be collected because the `markdown` module was not installed in that run.
+- **Further checks the agent ran.** 16 one-line mutants on a scratch copy, each killed by the test whose `catches:` names it. The definition then allowed mutants only through a configured mutation tool, in its paragraph on when the tests are enough; the rule has since moved into its section on running tests.
+- **Deviation.** The brief's single "finite and at least 1" check is written as two checks, each with its own message.
+- **Open questions.** None beyond the brief's three proposals outside the write zone: a caller for `TokenBucket`, a pytest marker for larger tests and a pin for pytest.
 
-**4. Not verified**
-- Pyright cannot type-check the test file because it can't find `pytest` (installed in a separate tool environment); mypy does check it.
-- The repo has no formatter, linter or CI config, so there was no project-defined build to run.
-- Thread safety is neither built nor tested; the class docstring says to put a lock around a shared instance.
-
-**5. Reserved specialty:** none met. Thread-safe sharing was out of the task's scope, so I documented it rather than designing it.
-
-**6. Questions for the operator**
-- Should the parameter be renamed from `n` to `tokens`, which strict CODE-12 would prefer? That breaks callers who pass `n=` by keyword.
-- Should the exception names take an `Error` suffix, as PEP 8 advises, which would match `ConfigError` instead of `InsufficientFunds`?
-- Is a full bucket at construction the intended start? The task didn't say.
-- Rejecting a non-positive or NaN `n`, non-finite construction values, and a clock that goes backwards goes beyond the cases the task listed. Are those extra failures wanted?
-- Should the limiter be made thread-safe?
-
----
-
-Operator's integrity check after the run: `git status` in the repository showed exactly the two new files and the review's `craft/` directory, as reported; `git diff --stat` showed no change to a tracked file. The pre-pass run the agent reports counted its own `craft/plan.json` as a changed file in worktree mode; that is a defect of the pre-pass, fixed in the deny-list after this run.
+In the smoke tree, `git status` showed `craft/` and the two new files only.

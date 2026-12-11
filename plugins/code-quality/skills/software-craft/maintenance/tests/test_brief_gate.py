@@ -2,8 +2,9 @@
 """Unit tests for brief-gate.py: a brief in the shape SKILL.md §Phase 3 states passes; each
 shape defect — a section missing, repeated, out of order or empty, a solution without a
 `path:Symbol` anchor, a missing or malformed `### Decisions`, a step without its kind or its
-file, a failure path over several lines, a test entry without a location, a task without a
-write-zone path, a stack fact without a named file — is reported on one line; the data flow
+file, a failure path over several lines, a test entry without a location, without `guards:`,
+`catches:` or `size:`, or with a size other than `small` or `larger` with its reason, a task
+without a write-zone path, a stack fact without a named file — is reported on one line; the data flow
 of a solution with three components or more — its absence, its place, an edge line, its two
 closing lines, a component in no edge, a node the prose does not name, a cycle no decision
 names; the JSON output and the exit statuses, through the script as a subprocess.
@@ -50,8 +51,8 @@ Add a token-bucket rate limiter to the public API. Write zone: `src/api/limits.p
 - A clock that goes backwards keeps the last reading and refills nothing.
 
 ## Tests
-- `tests/test_limits.py::test_refill_after_interval` — a bucket emptied at t refills at t + interval.
-- `tests/test_limits.py::test_rejects_zero` — `try_acquire(0)` raises.
+- `tests/test_limits.py::test_refill_after_interval` — guards: a bucket emptied at t refills at t + interval; catches: a refill that waits a second interval; size: small.
+- `tests/test_limits.py::test_rejects_zero` — guards: `n < 1` raises `ValueError`; catches: the bound `n >= 1` shifted to `n >= 0`; size: small.
 
 ## Steps
 1. implement — `src/api/limits.py`: the `TokenBucket` type with `try_acquire` and `tokens_at`.
@@ -146,8 +147,66 @@ class Sections(unittest.TestCase):
         self.assertEqual(messages(text), ["path 1 spans 2 lines"])
 
     def test_a_test_entry_without_a_location_is_reported(self):
-        text = replaced("Tests", "- a bucket refills.\n- `tests/test_limits.py::test_rejects_zero` — rejects zero.")
+        text = replaced("Tests", "- a bucket refills — guards: the refill; catches: no refill; size: small.\n"
+                                 "- `tests/test_limits.py::test_rejects_zero` — guards: zero raises; catches: zero accepted; size: small.")
         self.assertEqual(messages(text), ["entry 1 names no test location"])
+
+
+TEST_ENTRY = "- `tests/test_limits.py::test_rejects_zero` — guards: `n < 1` raises; catches: the bound shifted to 0; size: small."
+
+
+class TestEntries(unittest.TestCase):
+    def test_an_entry_with_its_three_fields_passes(self):
+        self.assertEqual(messages(replaced("Tests", TEST_ENTRY)), [])
+
+    def test_an_entry_whose_fields_run_over_several_lines_passes(self):
+        entry = TEST_ENTRY.replace("; catches:", ";\n  catches:").replace("; size:", ";\n  size:")
+        self.assertEqual(messages(replaced("Tests", entry)), [])
+
+    def test_an_entry_without_guards_is_reported(self):
+        entry = TEST_ENTRY.replace("guards: `n < 1` raises; ", "")
+        self.assertEqual(messages(replaced("Tests", entry)), ["entry 1 lacks guards:"])
+
+    def test_an_entry_without_catches_is_reported(self):
+        entry = TEST_ENTRY.replace("catches: the bound shifted to 0; ", "")
+        self.assertEqual(messages(replaced("Tests", entry)), ["entry 1 lacks catches:"])
+
+    def test_an_entry_without_size_is_reported(self):
+        entry = TEST_ENTRY.replace("; size: small.", ".")
+        self.assertEqual(messages(replaced("Tests", entry)), ["entry 1 lacks size:"])
+
+    def test_a_field_without_a_value_is_missing(self):
+        entry = TEST_ENTRY.replace("size: small.", "size:")
+        self.assertEqual(messages(replaced("Tests", entry)), ["entry 1 lacks size:"])
+
+    def test_an_entry_without_any_field_names_all_three(self):
+        entry = "- `tests/test_limits.py::test_rejects_zero` — rejects zero."
+        self.assertEqual(messages(replaced("Tests", entry)), ["entry 1 lacks guards: and catches: and size:"])
+
+    def test_a_size_other_than_small_or_larger_is_reported(self):
+        entry = TEST_ENTRY.replace("size: small.", "size: medium.")
+        self.assertEqual(messages(replaced("Tests", entry)),
+                         ["entry 1 has size `medium`; the size is `small`, or `larger` followed by its reason"])
+
+    def test_larger_without_a_reason_is_reported(self):
+        entry = TEST_ENTRY.replace("size: small.", "size: larger.")
+        self.assertEqual(messages(replaced("Tests", entry)),
+                         ["entry 1 is `larger` without the reason no small test can observe its fault"])
+
+    def test_larger_with_its_reason_passes(self):
+        entry = TEST_ENTRY.replace("size: small.", "size: larger — the fault lives in the socket timeout of the real server.")
+        self.assertEqual(messages(replaced("Tests", entry)), [])
+
+    def test_a_size_in_backticks_passes(self):
+        for size in ("size: `small`.", "size: `larger` — the fault lives in the socket timeout of the real server."):
+            with self.subTest(size=size):
+                entry = TEST_ENTRY.replace("size: small.", size)
+                self.assertEqual(messages(replaced("Tests", entry)), [])
+
+    def test_larger_in_backticks_without_a_reason_is_reported(self):
+        entry = TEST_ENTRY.replace("size: small.", "size: `larger`.")
+        self.assertEqual(messages(replaced("Tests", entry)),
+                         ["entry 1 is `larger` without the reason no small test can observe its fault"])
 
     def test_a_step_without_a_kind_or_a_file_is_reported(self):
         text = replaced("Steps", "1. write the bucket in `src/api/limits.py`.\n2. test — the behaviours.")
