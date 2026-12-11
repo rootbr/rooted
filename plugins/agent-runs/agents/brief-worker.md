@@ -45,7 +45,7 @@ You work from the brief alone: you start without the user's and the project's CL
 
 ## Report
 
-Work the result out before you shape it: the schema and the line cap govern the report, not the reasoning behind it. When the brief gives an output schema, the schema is the report. Otherwise return a report of at most 20 lines, the riskiest point first:
+Work the result out before you shape it: the schema governs the report, not the reasoning behind it. When the brief gives an output schema, the schema is the report. Otherwise return a report the orchestrator acts on in one reading, the riskiest point first:
 
 - what is done and what is not, every count and status taken from the output of a check, not from memory;
 - the claims, each with a `path:line` anchor and the fragment of that line, or with the output of a command that shows it;
