@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The developer agent's card index: list craft cards by facet as `rule_id · title · path`; and the
-reader's lookup of a card's sources: print its provenance line.
+"""A reader's card index: list craft cards by facet as `rule_id · title · path`; and the lookup of a
+card's sources: print its provenance line. The cards of a developer dispatch come from
+select-cards.py.
 
 Usage:  python3 craft-cards.py [--step <step>] [--domain <domain>] [--applies-to <scope>]
                               [--cards-dir <dir> ...] [--format lines|json]
@@ -8,7 +9,7 @@ Usage:  python3 craft-cards.py [--step <step>] [--domain <domain>] [--applies-to
 Each --cards-dir adds a directory to the listing, so one call lists the universal and a
 language corpus together; without one the universal corpus is listed. Filters combine with
 AND; a card matches --step when its step list holds the value, --applies-to when its list
-holds the value or `universal`. With no filter every card is listed. The developer scans the titles and opens the cards whose titles apply.
+holds the value or `universal`. With no filter every card is listed.
 --provenance prints each named id's line from the provenance map of each --cards-dir
 (cardlib.provenance_map_path): a card carries no citation, and
 the line holds its sources — citations, quoted statements, fetch status, formulation, reception,

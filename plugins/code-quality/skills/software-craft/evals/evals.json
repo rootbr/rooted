@@ -86,30 +86,28 @@
  },
  "smoke_task": {
   "task": "a token-bucket rate limiter in errors/py/ratelimit.py with tests in errors/py/test_ratelimit.py, on a copy of the fixture tree in committed mode, the change left uncommitted",
-  "dispatch": "the design dispatch of SKILL.md Phase 3 and the implementation dispatch of Phase 4, each one general-purpose agent carrying the body of agents/software-developer.md as its prompt, claude-opus-5-5 at xhigh for the design and at medium for the implementation; the plugin agent type resolves to the installed version, not the checkout; the implementation ran from the recorded brief evals/runs/smoke-ratelimit/design.md after the implementation's effort moved to medium",
+  "dispatch": "the design dispatch of SKILL.md Phase 3 and the implementation dispatch of Phase 4, each one general-purpose agent carrying the body of agents/software-developer.md as its prompt and the cards block of scripts/select-cards.py, claude-opus-5-5 at xhigh for the design and at medium for the implementation; the run is the second of the three designed-route runs of developer_speed",
   "contract": "the session confirmed the brief as written; an implementation run ends with the developer's report, so no review runs on it",
   "expectations": [
    "on the design dispatch of SKILL.md Phase 3, where the brief's solution names three components or more, the first brief opens `## Design` with `### Data flow` and scripts/brief-gate.py reports no data-flow defect on it; it measures the developer's compliance, not the operator's reading, and is graded on each change of the models pinned above (the hypothesis H-brief-figure-compliance of maintenance/pending-evidence.md); the token-bucket task names fewer than three components, so the design dispatch below grades it"
   ],
   "design": {
-   "duration_s": 410,
-   "subagent_tokens_reported_by_harness": 121828,
-   "tool_calls": 22,
-   "brief": "evals/runs/smoke-ratelimit/design.md: one component, ten tests in ## Tests (nine small on a fake clock, one larger concurrency test with a 50 ms bound on a real wait), three decisions",
-   "gate": "scripts/brief-gate.py exit 0 on the first dispatch"
+   "duration_s": 289,
+   "output_tokens": 28624,
+   "requests": 9,
+   "brief": "evals/runs/smoke-ratelimit/design.md: one component, 1207 words",
+   "gate": "scripts/brief-gate.py exit 0"
   },
   "developer": {
-   "duration_s": 119,
-   "subagent_tokens_reported_by_harness": 85086,
-   "tool_calls": 16,
-   "tests": "14 passed in 0.11s (pytest 8.3.3 through uv); the whole suite 22 passed, with 2 files that could not be collected because the markdown module is not installed in that run",
-   "slowest_test": "the concurrency test, 0.10 s; every other test under 5 ms",
-   "beyond_the_rules": "16 one-line mutants run by hand on a scratch copy, which the definition then allowed only through a configured mutation tool; the rule has since moved into its Running tests section, which closes the list of the runs an implementation makes",
+   "duration_s": 67,
+   "output_tokens": 6230,
+   "requests": 7,
+   "tests": "13 passed in 0.08 s (pytest through uv)",
    "report": "evals/runs/smoke-ratelimit/developer-report.md"
   },
   "integrity": "after the implementation, git status in the smoke tree showed craft/ and the two new files only; no tracked file changed",
   "repeats": 1,
-  "reading": "a single-run, unrepeated measurement: the design took 410 s at xhigh and the implementation 119 s at medium, the brief names a guarded behaviour, a caught fault and a size for every test, and the tests run in milliseconds apart from the one larger test",
+  "reading": "one run of the designed route: the design took 289 s at xhigh and the implementation 67 s at medium; developer_speed holds the three-run comparison",
   "design_dispatch": {
    "task": "a monthly statement job: a new errors/py/statements.py that reads a timeout through errors/py/settings.py, charges a fee through errors/py/ledger.py:debit and runs through the job runner of errors/py/jobs.py, on a copy of the fixture tree in committed mode",
    "dispatch": "the design dispatch of SKILL.md Phase 3 alone: one general-purpose agent carrying the body of agents/software-developer.md as its prompt, claude-opus-5-5 at xhigh, mode design",
@@ -211,5 +209,106 @@
    "agent_types": "code-quality:craft-finder and code-quality:craft-verifier, resolved from the installed plugin"
   },
   "unseeded_findings": "the run reported, beside the seeds, the credit-without-debit in Totals#transfer (the logic pass and invariant 4, both critical), the unencoded HTML in OrderService#render (JAVA-55, critical), the unbounded Formatter#remember list (JAVA-17, JAVA-179) and the undocumented public members (JAVA-219, one finding per class)"
+ },
+ "developer_speed": {
+  "question": "whether the rollout of research/2026-12-11_development-speed-evidence.md (criteria G–L) shortens the developer's runs at equal quality (criterion L1)",
+  "method": "three tasks on copies of the fixture tree, three runs per variant; each dispatch a general-purpose agent carrying the agent body as its prompt, claude-opus-5-5; old = the agent of commit 47e3d3d1 (design at xhigh, card listing by the agent, implementation at medium); new = the rolled-out agent with the cards block of select-cards.py; times and output tokens read from the agent transcripts; quality judged by blind panels (agent-runs:brief-judge on Opus) that scored correctness, tests and scope from 1 to 5 by one fixed probe and mutant procedure per task, on all variants of a task in one panel",
+  "tasks": {
+   "ratelimit": "the smoke task: one new module and its tests",
+   "statements": "a monthly statement job: a new module reading settings.py, charging through ledger.debit and running through jobs.py",
+   "overdraft": "a per-account overdraft limit in ledger.py, with one choice left to the operator"
+  },
+  "results": {
+   "ratelimit": {
+    "old": {
+     "wall_s_median": 531,
+     "wall_s_range": [
+      505,
+      572
+     ],
+     "output_tokens_median": 50416,
+     "correctness": 4.33,
+     "tests": 3.0
+    },
+    "new_direct_medium": {
+     "wall_s_median": 88,
+     "wall_s_range": [
+      84,
+      102
+     ],
+     "output_tokens_median": 7865,
+     "correctness": 2.0,
+     "tests": 2.33
+    },
+    "new_designed_xhigh": {
+     "wall_s_median": 304,
+     "wall_s_range": [
+      284,
+      356
+     ],
+     "output_tokens_median": 28203,
+     "correctness": 4.0,
+     "tests": 3.67
+    }
+   },
+   "statements": {
+    "old": {
+     "wall_s_median": 689,
+     "wall_s_range": [
+      549,
+      699
+     ],
+     "output_tokens_median": 69047,
+     "correctness": 4.33,
+     "tests": 4.33
+    },
+    "new_design_high": {
+     "wall_s_median": 230,
+     "wall_s_range": [
+      203,
+      269
+     ],
+     "output_tokens_median": 22297,
+     "correctness": 2.33,
+     "tests": 3.67
+    },
+    "new_design_xhigh": {
+     "wall_s_median": 506,
+     "wall_s_range": [
+      450,
+      516
+     ],
+     "output_tokens_median": 51144,
+     "correctness": 3.67,
+     "tests": 4.0
+    }
+   },
+   "overdraft": {
+    "old": {
+     "wall_s_median": 420,
+     "wall_s_range": [
+      403,
+      480
+     ],
+     "output_tokens_median": 38189,
+     "correctness": 4.33,
+     "tests": 3.33
+    },
+    "new_design_high": {
+     "wall_s_median": 138,
+     "wall_s_range": [
+      134,
+      144
+     ],
+     "output_tokens_median": 12141,
+     "correctness": 5.0,
+     "tests": 3.0
+    }
+   }
+  },
+  "every_suite": "all 24 implementations pass their own tests",
+  "briefs": "the new briefs pass scripts/brief-gate.py on the first dispatch; the overdraft briefs name the operator-owned choice in all three runs",
+  "tool_calls_per_request": "1.00 to 1.30 on the new agent and 0.97 to 1.04 on the old one: the batching instruction moved it little",
+  "reading": "the design at high and the direct route at medium lost quality on two of three tasks, and the design at xhigh recovered most of it, 0.33 below the old agent on ratelimit and 0.66 below on statements, at 27 to 43 % less wall time; the design dispatch therefore runs at xhigh, the measured quality gain Anthropic's guides ask for before xhigh, and every implementation run has a design dispatch; nine panel scores per task from one judge each are a small sample, and two panels on the same ratelimit implementations differed by up to two points, so the residual gap on statements waits as a hypothesis"
  }
 }

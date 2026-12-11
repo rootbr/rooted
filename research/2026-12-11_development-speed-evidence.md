@@ -239,6 +239,14 @@ The definition referred to here is the `code-quality:software-developer` agent a
 - **Fable's starting effort.** The Fable 5.2 prompting guide says to start at `high`, which the skill follows. Claude Code's best-practices page states that Fable 5.2 defaults to `medium` in Claude Code (q2 F26).
 - **Time budgets.** Anthropic reports that a time budget made Opus 5.5 agent teams finish sooner (q5 F25). A placebo-controlled study found that telling coding agents their budget never helped (q1 F13; q5 F26). J5 follows the controlled study.
 
+## What the fixture measurement showed
+
+Criterion L1 ran on three tasks of the skill's fixture tree, three runs per variant, with blind judge panels scoring correctness, tests and scope; the figures are in `plugins/code-quality/skills/software-craft/evals/evals.json` under `developer_speed`.
+
+- **G1 and the design at `high` lost quality.** The one-dispatch route on the ratelimit task, which met all four G1 conditions, scored a mean correctness of 2.0 of 5 against 4.33 for the agent before the rollout. After a design at `high` the statements task scored 2.33 against 4.33. Both cut wall time three- to sixfold.
+- **The design at `xhigh` kept most of the quality.** It scored 4.0 on ratelimit and 3.67 on statements, at 27–43 % less wall time than the agent before the rollout. This is the measured gain the vendor guides ask for before `xhigh`, so the developer keeps a design dispatch at `xhigh` for every change, and G1 and the design at `high` stay out.
+- **K1 moved little.** Tool calls per request stayed between 1.00 and 1.30 with the vendor's batching sentence in the prompt.
+
 ## Open questions
 
 - No study tests the developer agent's own structure: a design dispatch against none on the same tasks, brief length against implementation quality, a preselected card set against browsing, or effort per phase. Each of G1, H3, I1 and the design-effort question needs its own test on the skill's fixtures.

@@ -1,41 +1,32 @@
-# Smoke task — the developer agent's reports
+I implemented the confirmed brief `craft/design.md`; its 13 test cases pass in 0.08 s. I made no commits, and the tree has no changes outside the write zone.
 
-Task: a token-bucket rate limiter `TokenBucket(capacity, refill_rate, clock=time.monotonic)` with `try_acquire(n=1) -> bool` in `errors/py/ratelimit.py`, tests in `errors/py/test_ratelimit.py`, on a copy of the fixture tree in committed mode, the change left uncommitted.
+**1. What changed**
 
-The run used the two dispatches of `SKILL.md` § Phase 3 and § Phase 4. Each dispatch was a general-purpose agent carrying the body of `plugins/code-quality/agents/software-developer.md` as its prompt, because the plugin agent type resolves to the installed version and not to the checkout.
+| `path:Symbol` | Change |
+|--|--|
+| `errors/py/ratelimit.py:_require_positive_finite` | Raises `ValueError` naming the argument when its value is not a finite number above 0. |
+| `errors/py/ratelimit.py:TokenBucket#__init__` | Starts the bucket full, reads `clock` once (default `time.monotonic`, keyword-only) and creates one `threading.Lock`. |
+| `errors/py/ratelimit.py:TokenBucket#try_acquire` | Checks that `n` is finite with `0 < n <= capacity` before taking the lock. Under the lock it reads the clock, adds the lazy refill capped at capacity, sets `last`, compares and deducts. Returns `True` or `False`. |
+| `errors/py/ratelimit.py` docstrings | State the units, the clock contract (seconds, never decreasing, called only under the lock, never calling back into the bucket), thread safety and the `ValueError` cases. |
+| `errors/py/test_ratelimit.py:FakeClock` | A settable clock with an optional hold that records the most callers inside it at once. |
+| `errors/py/test_ratelimit.py` | The seven tests of `## Tests`. The three rejection tests are parametrized over the brief's cases, giving 13 test cases in all. |
 
-| Dispatch | Model and effort | Duration | Tokens | Tool calls |
-|--|--|--|--|--|
-| design | `claude-opus-5-5` at `xhigh` | 410 s | 121,828 | 22 |
-| implementation | `claude-opus-5-5` at `medium` | 119 s | 85,086 | 16 |
+**2. Cards applied:** ARCH-12, PY-48, DSN-13, DSN-74, CHG-16, ERR-03, ERR-06, API-04, CODE-67, CODE-05, PY-145, TST-13, TST-15, TST-21, TST-26, TST-39, TST-56, TST-57, TST-59.
 
-The session confirmed the brief `design.md` as written, and the implementation ran from it after the implementation's effort moved to `medium`. The gate `scripts/brief-gate.py` passed it on the first dispatch. A single run, unrepeated. The two reports below are the agents' own, shortened to their findings.
+**3. Test commands, all run from `errors/py`**
 
-## Design dispatch
+| Command | Result |
+|--|--|
+| `uvx --from pytest==8.3.3 pytest -q -p no:cacheprovider test_ratelimit.py`, before `ratelimit.py` existed | `ModuleNotFoundError: No module named 'ratelimit'` and `1 error in 0.04s`: every new test failed before the change. |
+| Same command with `--durations=3`, after the implementation; this is the whole-suite run, since `errors/py` has no other tests | `13 passed in 0.08s`. The slowest case is the thread test at 0.07 s. It runs slower than a small test because it starts 8 real threads and each clock call waits 2 ms under the lock. |
+| The thread test alone, repeated 30 times in one process through `pytest.main` | `FAILS 0`. I repeated it because it waits on 8 threads behind a `threading.Barrier`. |
 
-- **The brief.** It names one component, `errors/py/ratelimit.py:TokenBucket`, so it draws no data-flow fence. Its `## Tests` section lists ten tests: nine `small` tests on a fake clock, and one `larger` concurrency test with a 50 ms bound on a real wait.
-- **Decision 1.** A request that can never succeed raises `ValueError` and does not return `False`. That covers `n` outside `1..capacity` and invalid constructor arguments.
-- **Decision 2.** One `threading.Lock` is held from the clock read through the take.
-- **Decision 3.** A clock reading below the previous one raises `ValueError` and changes nothing.
-- **Open questions.**
-  - Whether a bucket is ever shared between threads. If it is not, decision 2's lock and the larger test go.
-  - The `ValueError` outcome beside the task's True/False contract.
-  - The repository registers no pytest marker for a test's size.
-  - The limiter has no caller yet.
+**4. Not verified**
+- No mutation tool is configured. I checked each test's `catches:` by reading the test against the fault it names, not by running mutants.
+- I did not run the repository's `tests/python` suite. It does not import `errors/py`, and no test configuration covers that directory.
 
-## Implementation dispatch
+**5. Deviations from the brief:** none.
 
-- **What changed.**
-  - `TokenBucket#__init__` validates its arguments, starts the bucket full and reads the clock once.
-  - `TokenBucket#try_acquire` validates `n` before it reads the clock. Under one `threading.Lock` it rejects a clock reading that went back, refills by elapsed seconds times `refill_rate` capped at `capacity`, and keeps that refill when it refuses.
-  - `errors/py/test_ratelimit.py` holds the ten tests of `## Tests`, two of them parametrized, so 14 cases run on a `FakeClock`. Only the concurrency test waits: on a `threading.Event`, bounded by 50 ms.
-- **Tests.**
-  - Before the change the file fails at collection, because the module is absent.
-  - `pytest errors/py/test_ratelimit.py`: `14 passed in 0.11s`.
-  - The concurrency test takes 0.10 s: a real second thread and the 50 ms bound. Every other test runs in under 5 ms.
-  - The whole suite, run once after the last code edit: `22 passed`, with two test files that could not be collected because the `markdown` module was not installed in that run.
-- **Further checks the agent ran.** 16 one-line mutants on a scratch copy, each killed by the test whose `catches:` names it. The definition then allowed mutants only through a configured mutation tool, in its paragraph on when the tests are enough; the rule has since moved into its section on running tests.
-- **Deviation.** The brief's single "finite and at least 1" check is written as two checks, each with its own message.
-- **Open questions.** None beyond the brief's three proposals outside the write zone: a caller for `TokenBucket`, a pytest marker for larger tests and a pin for pytest.
+**6. Reserved specialty:** none met. One `threading.Lock` per bucket is the plain standard-library idiom.
 
-In the smoke tree, `git status` showed `craft/` and the two new files only.
+**7. Open questions:** none.

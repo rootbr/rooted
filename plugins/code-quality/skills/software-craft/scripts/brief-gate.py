@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Check the shape of a design brief (craft/design.md) before the operator confirms it.
+"""Check the shape of a design brief (craft/design.md) and list what in it waits on the operator:
+its operator-owned decisions and its irreversible steps.
 
-The brief's contract is SKILL.md §Phase 3: seven `##` sections in a fixed order, every one
-present and non-empty (an empty one says "none"); `## Design` anchors at least one module or
-type by `path:Symbol` and ends with `### Decisions`, whose numbered items each carry
-`chosen:` and `alternative:`; `## Steps` holds numbered steps that each name a step kind
-and a file; `## Failure paths` holds one line per path; `## Tests` entries name a test
-location and carry `guards:`, `catches:` and `size:`, the size `small` or `larger` followed by
-its reason; `## Task` names the write zone as a path; `## Stack` reads its facts from named
-files.
+The brief's contract is SKILL.md §Phase 3: six `##` sections in a fixed order — `## Task`,
+`## Design`, `## Failure paths`, `## Tests`, `## Steps`, `## Out of scope` — every one present and
+non-empty (an empty one says "none"). `## Task` names the write zone as a path. `## Design`
+anchors at least one module or type by `path:Symbol` and closes with `### Decisions` and then a
+line `Cards: <comma-separated card ids or none>`. `### Decisions` says "none" or holds one list
+item per decision, in one of two forms:
+  taken           <decision> — chosen: <what>; because: <the facts that select it>
+  operator-owned  <decision> — operator decides; options: <a> → <consequence>; <b> → <consequence>;
+                  recommended: <a>
+A taken decision lists no options. `## Failure paths` holds one line per path. `## Tests` entries
+name a test location and carry `guards:`, `catches:` and `size:`, the size `small` or `larger`
+followed by its reason. `## Steps` holds numbered steps that each name a step kind and a file; a
+step that is irreversible or outward-facing carries `irreversible: <what>` after its kind and file.
 
 Where the solution names three components or more — distinct `path:Symbol` anchors, the
 symbol cut at its first `#` or `.` — `## Design` opens with `### Data flow`: a fence of
@@ -20,6 +26,11 @@ name, each node the prose of `## Design` does not name, and each cycle no item o
 checked the same way.
 
 Usage:  python3 brief-gate.py <path to design.md> [--json]
+The plain output prints one line per defect and ends with `words: <N>`, the brief's word count, a
+word being a whitespace-separated token that holds a letter or a digit. --json prints one record:
+path, defects, operator_decisions (the text of each `### Decisions` item that says `operator decides`,
+a malformed one included), irreversible_steps (the text of each `## Steps` item that carries
+`irreversible:`) and words.
 Reads the brief; writes nothing; no network; standard library only.
 Exit status 0 when the brief has the shape, 1 with one line per defect, 2 when the file
 cannot be read.
@@ -32,7 +43,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cardlib import STEPS  # noqa: E402
 
-SECTIONS = ("Task", "Stack", "Design", "Failure paths", "Tests", "Steps", "Out of scope")
+SECTIONS = ("Task", "Design", "Failure paths", "Tests", "Steps", "Out of scope")
 STEP_KINDS = ("implement", "handle-errors", "test", "refactor", "document")
 assert set(STEP_KINDS) < set(STEPS)
 DECISIONS = "Decisions"
@@ -55,8 +66,17 @@ COMPONENTS_FOR_A_FLOW = 3
 DRAWN_FROM = re.compile(r"^\s*(?:[-*]\s+)?Drawn from:", re.I)
 LEAVES_OUT = re.compile(r"^\s*(?:[-*]\s+)?Leaves out:\s*(.*)$", re.I)
 KIND = re.compile(r"(?<![\w-])(?:%s)(?![\w-])" % "|".join(re.escape(k) for k in STEP_KINDS))
+CARDS = re.compile(r"^\s*Cards:(.*)$")
+CARD_ID = re.compile(r"^`?[A-Z]+-\d+`?$")
 CHOSEN = re.compile(r"\bchosen:", re.I)
-ALTERNATIVE = re.compile(r"\balternative:", re.I)
+OPERATOR = re.compile(r"\boperator decides\b", re.I)
+DECISION_FIELDS = {"chosen:": CHOSEN, "because:": re.compile(r"\bbecause:", re.I),
+                   "options:": re.compile(r"\boptions:", re.I), "recommended:": re.compile(r"\brecommended:", re.I)}
+OFFERED = re.compile(r"\b(?:options|alternatives?):", re.I)
+OPTIONS = re.compile(r"\boptions:(.*?)(?=\brecommended:|$)", re.I)
+CONSEQUENCE = re.compile(r"\S\s*(?:→|->)\s*\S")
+IRREVERSIBLE = re.compile(r"\birreversible:", re.I)
+WORD = re.compile(r"\S*[^\W_]\S*")
 TEST_FIELDS = tuple((name, re.compile(r"\b%s\s*[^\s;]" % name, re.I)) for name in ("guards:", "catches:", "size:"))
 SIZE = re.compile(r"\bsize:([^;]*)", re.I)
 SMALL = "small"
@@ -115,7 +135,7 @@ def check_order(sections):
             out.append(("brief", "section `## %s` appears %d times" % (title, titles.count(title))))
     for title in titles:
         if title not in SECTIONS:
-            out.append(("brief", "section `## %s` is not one of the seven" % title))
+            out.append(("brief", "section `## %s` is not a section of the brief" % title))
     present = [title for title in titles if title in SECTIONS]
     expected = [title for title in SECTIONS if title in present]
     if present != expected and not any(message.endswith("times") for _, message in out):
@@ -128,14 +148,6 @@ def check_task(lines):
         return [("Task", "the task paragraph and the write zone are missing")]
     if not PATH.search(body_text(lines)):
         return [("Task", "no write-zone path is named")]
-    return []
-
-
-def check_stack(lines):
-    if is_empty(lines):
-        return []
-    if not PATH.search(body_text(lines)):
-        return [("Stack", "no fact is read from a named file")]
     return []
 
 
@@ -257,9 +269,70 @@ def check_flow(flow, opens, prose, decision_items, components):
     return out
 
 
-def check_design(lines):
+def split_cards(lines):
+    """The section's lines without its `Cards:` lines, and the defects of the `Cards:` line: it is
+    present once, closes the section and names card ids or none."""
+    fenced, found = False, []
+    for index, line in enumerate(lines):
+        if FENCE.match(line):
+            fenced = not fenced
+        elif not fenced and CARDS.match(line):
+            found.append(index)
+    if not found:
+        return lines, [("Design", "the `Cards:` line is missing")]
     out = []
-    before, decisions, seen = [], [], False
+    if len(found) > 1:
+        out.append(("Design", "the `Cards:` line appears %d times" % len(found)))
+    last = found[-1]
+    if body_text(lines[last + 1:]):
+        out.append(("Design", "the `Cards:` line does not close the section"))
+    value = CARDS.match(lines[last]).group(1).strip().rstrip(".").strip()
+    names = [name.strip() for name in value.split(",")]
+    if value.lower() != EMPTY:
+        if not value:
+            out.append(("Design", "the `Cards:` line names no card id and does not say none"))
+        out += [("Design", "the `Cards:` line names `%s`, which is not a card id" % name)
+                for name in names if name and not CARD_ID.match(name)]
+    return [line for index, line in enumerate(lines) if index not in found], out
+
+
+def field_value(text, name):
+    """Whether the field `name` carries a value: a character other than a space or `;` after it."""
+    found = DECISION_FIELDS[name].search(text)
+    return bool(found and re.match(r"\s*[^\s;]", text[found.end():]))
+
+
+def decision_defects(index, text):
+    """The defects of one `### Decisions` item against its form, taken or operator-owned."""
+    chosen, operator = CHOSEN.search(text), OPERATOR.search(text)
+    if chosen and operator:
+        return ["decision %d is both chosen and left to the operator" % index]
+    if not chosen and not operator:
+        return ["decision %d is neither taken (`chosen:`, `because:`) nor operator-owned "
+                "(`operator decides`, `options:`, `recommended:`)" % index]
+    marker = chosen or operator
+    out = []
+    if not text[:marker.start()].strip(" \t—–-:"):
+        out.append("decision %d names no decision before `%s`" % (index, marker.group(0)))
+    if chosen:
+        out += ["decision %d lacks %s" % (index, name) for name in ("chosen:", "because:") if not field_value(text, name)]
+        if OFFERED.search(text):
+            out.append("decision %d is taken and lists options; options belong to a decision the operator owns" % index)
+        return out
+    out += ["decision %d lacks %s" % (index, name) for name in ("options:", "recommended:") if not field_value(text, name)]
+    listed = OPTIONS.search(text)
+    options = [o.strip() for o in listed.group(1).split(";") if o.strip()] if listed else []
+    if len(options) == 1:
+        out.append("decision %d lists one option; an operator-owned decision lists two or more" % index)
+    out += ["decision %d option %d names no consequence after `→`" % (index, number)
+            for number, option in enumerate(options, 1) if not CONSEQUENCE.search(option)]
+    return out
+
+
+def split_decisions(lines):
+    """The lines before `### Decisions`, the lines under it, whether it is present, and the defects of
+    a `###` heading that follows it."""
+    before, decisions, seen, out = [], [], False, []
     for line in lines:
         heading = H3.match(line)
         if heading and heading.group(1) == DECISIONS and not seen:
@@ -269,27 +342,33 @@ def check_design(lines):
             out.append(("Design", "`### %s` sits after `### %s`" % (heading.group(1), DECISIONS)))
             continue
         (decisions if seen else before).append(line)
+    return before, decisions, seen, out
+
+
+def decision_items(lines):
+    """The items of `### Decisions` in the lines of `## Design`, the `Cards:` line left out."""
+    _, decisions, seen, _ = split_decisions(split_cards(lines)[0])
+    return items_of(decisions) if seen and not is_empty(decisions) else []
+
+
+def check_design(lines):
+    lines, cards_defects = split_cards(lines)
+    before, decisions, seen, out = split_decisions(lines)
     flow, solution, opens = split_flow(before)
     if is_empty(solution):
-        out.append(("Design", "the solution is missing"))
+        out.insert(0, ("Design", "the solution is missing"))
     elif not ANCHOR.search(body_text(solution)):
-        out.append(("Design", "no module or type is anchored by `path:Symbol`"))
-    items = items_of(decisions) if seen and not is_empty(decisions) else []
+        out.insert(0, ("Design", "no module or type is anchored by `path:Symbol`"))
+    items = decision_items(lines)
     components = list(dict.fromkeys(component(anchor) for anchor in ANCHOR.findall(body_text(solution))))
     out += check_flow(flow, opens, body_text(solution), [text for text, _ in items], components)
     if not seen:
         out.append(("Design", "`### %s` is missing" % DECISIONS))
-        return out
-    if is_empty(decisions):
-        return out
-    if not items:
-        out.append(("Design", "`### %s` holds text that is not a numbered item" % DECISIONS))
+    elif not is_empty(decisions) and not items:
+        out.append(("Design", "`### %s` holds text that is not a list item" % DECISIONS))
     for index, (text, _) in enumerate(items, 1):
-        missing = [name for name, pattern in (("chosen:", CHOSEN), ("alternative:", ALTERNATIVE))
-                   if not pattern.search(text)]
-        if missing:
-            out.append(("Design", "decision %d lacks %s" % (index, " and ".join(missing))))
-    return out
+        out += [("Design", message) for message in decision_defects(index, text)]
+    return out + cards_defects
 
 
 def check_failure_paths(lines):
@@ -352,6 +431,22 @@ def check_steps(lines):
             out.append(("Steps", "step %d names no kind (%s)" % (index, ", ".join(STEP_KINDS))))
         if not PATH.search(text):
             out.append(("Steps", "step %d names no file" % index))
+        out += [("Steps", message) for message in irreversible_defects(index, text)]
+    return out
+
+
+def irreversible_defects(index, text):
+    """The defects of a step's `irreversible:` marker: it follows the step's kind and file and says
+    what the step makes irreversible."""
+    marker = IRREVERSIBLE.search(text)
+    if not marker:
+        return []
+    out = []
+    before = text[:marker.start()]
+    if KIND.search(text) and PATH.search(text) and not (KIND.search(before) and PATH.search(before)):
+        out.append("step %d carries `irreversible:` before its kind and file" % index)
+    if not re.match(r"\s*[^\s;.]", text[marker.end():]):
+        out.append("step %d carries `irreversible:` without what it makes irreversible" % index)
     return out
 
 
@@ -361,7 +456,7 @@ def check_out_of_scope(lines):
     return []
 
 
-CHECKS = {"Task": check_task, "Stack": check_stack, "Design": check_design,
+CHECKS = {"Task": check_task, "Design": check_design,
           "Failure paths": check_failure_paths, "Tests": check_tests, "Steps": check_steps,
           "Out of scope": check_out_of_scope}
 
@@ -380,6 +475,26 @@ def defects(text):
     return out
 
 
+def first_section(text, title):
+    """The lines of the first `##` section of that title, or [] when the brief has none."""
+    return next((lines for name, lines in split_sections(text) if name == title), [])
+
+
+def operator_decisions(text):
+    """The text of each `### Decisions` item that names the operator as the one who decides, a
+    malformed one included, so that a doubtful entry still asks for the confirmation."""
+    return [item for item, _ in decision_items(first_section(text, "Design")) if OPERATOR.search(item)]
+
+
+def irreversible_steps(text):
+    """The text of each `## Steps` item that carries `irreversible:`."""
+    return [item for item, _ in items_of(first_section(text, "Steps")) if IRREVERSIBLE.search(item)]
+
+
+def words(text):
+    return len(WORD.findall(text))
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     as_json = "--json" in argv
@@ -395,10 +510,13 @@ def main(argv):
         return 2
     found = defects(text)
     if as_json:
-        print(json.dumps({"path": path, "defects": [{"section": s, "message": m} for s, m in found]}, indent=1))
+        print(json.dumps({"path": path, "defects": [{"section": s, "message": m} for s, m in found],
+                          "operator_decisions": operator_decisions(text), "irreversible_steps": irreversible_steps(text),
+                          "words": words(text)}, indent=1, ensure_ascii=False))
     else:
         for section, message in found:
             print("%s: %s: %s" % (path, section, message))
+        print("words: %d" % words(text))
     return 1 if found else 0
 
 

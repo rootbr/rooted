@@ -1,67 +1,54 @@
-"""Token-bucket rate limiter for throttling retries."""
+"""Token-bucket rate limiting: non-blocking acquisition, safe across threads."""
 import math
 import threading
 import time
-from collections.abc import Callable
+
+
+def _require_positive_finite(name, value):
+    if not (math.isfinite(value) and value > 0):
+        raise ValueError(f"{name} must be a finite number above 0; got {name}={value!r}")
 
 
 class TokenBucket:
-    """Grants requests for tokens at a sustained rate with a bounded burst.
+    """A bucket of `capacity` tokens refilled at `rate` tokens per second.
 
-    Over any interval, callers take at most `capacity` tokens plus `refill_rate`
-    tokens per second of that interval. The bucket starts full and refills
-    continuously up to `capacity`.
+    The bucket starts full. Refill is computed from elapsed time on each
+    acquisition and stops at `capacity`. Every method is safe to call from
+    several threads: one lock per bucket covers the clock read, the refill,
+    the comparison and the deduction.
 
-    `capacity` is a token count, finite and at least 1. `refill_rate` is in tokens
-    per second, finite and above 0. `clock` returns seconds as a float and never
-    decreases, as `time.monotonic` does.
+    `clock` returns seconds and never decreases; the bucket calls it only
+    while holding its lock, so it must not call back into the bucket. An
+    exception from `clock` propagates and leaves the bucket unchanged.
 
-    One bucket is safe to share between threads of one process.
+    Raises ValueError when `capacity` or `rate` is not a finite number above 0.
     """
 
-    def __init__(
-        self,
-        capacity: float,
-        refill_rate: float,
-        clock: Callable[[], float] = time.monotonic,
-    ) -> None:
-        if not math.isfinite(capacity):
-            raise ValueError(f"create token bucket: capacity {capacity!r} is not finite")
-        if not capacity >= 1:
-            raise ValueError(f"create token bucket: capacity {capacity!r} is below 1")
-        if not math.isfinite(refill_rate):
-            raise ValueError(f"create token bucket: refill_rate {refill_rate!r} is not finite")
-        if not refill_rate > 0:
-            raise ValueError(f"create token bucket: refill_rate {refill_rate!r} is not above 0")
+    def __init__(self, capacity, rate, *, clock=time.monotonic):
+        _require_positive_finite("capacity", capacity)
+        _require_positive_finite("rate", rate)
         self._capacity = capacity
-        self._refill_rate = refill_rate
+        self._rate = rate
         self._clock = clock
-        self._tokens = capacity
-        self._last_reading = clock()
         self._lock = threading.Lock()
+        self._tokens = float(capacity)
+        self._last = clock()
 
-    def try_acquire(self, n: int = 1) -> bool:
-        """Take `n` tokens and return True, or take none and return False.
+    def try_acquire(self, n):
+        """Remove `n` tokens and return True when the bucket holds at least `n`;
+        otherwise return False, removing nothing and never blocking on refill.
 
-        Raises ValueError, taking no tokens, when `n` is below 1 or above the
-        capacity, since no later call could grant it, and when the clock returns a
-        reading below the previous one.
+        Raises ValueError when `n` is not a finite number with 0 < n <= capacity,
+        since no refill could ever cover a larger `n`.
         """
-        if not n >= 1:
-            raise ValueError(f"acquire {n!r} tokens: the request is below 1")
-        if not n <= self._capacity:
-            raise ValueError(f"acquire {n!r} tokens: the request exceeds capacity {self._capacity!r}")
-        # The clock is read under the lock so that readings reach the refill in the
-        # order they were taken; a reading applied late would look like a clock step back.
+        if not (math.isfinite(n) and 0 < n <= self._capacity):
+            raise ValueError(
+                f"n must be a finite number in (0, capacity]; got n={n!r}, capacity={self._capacity!r}"
+            )
         with self._lock:
-            reading = self._clock()
-            if reading < self._last_reading:
-                raise ValueError(
-                    f"acquire {n!r} tokens: clock reading {reading!r} is below the previous reading {self._last_reading!r}"
-                )
-            refilled = self._tokens + (reading - self._last_reading) * self._refill_rate
-            self._tokens = min(self._capacity, refilled)
-            self._last_reading = reading
+            now = self._clock()
+            self._tokens = min(self._capacity, self._tokens + (now - self._last) * self._rate)
+            self._last = now
             if self._tokens < n:
                 return False
             self._tokens -= n

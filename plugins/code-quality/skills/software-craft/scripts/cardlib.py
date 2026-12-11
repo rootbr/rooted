@@ -71,6 +71,24 @@ def block_problems(heads):
     return problems
 
 
+def body_blocks(text):
+    """{heading: text} of a card file's `##` blocks, each text stripped and the first of a repeated
+    heading kept; what precedes the first `##` line, the frontmatter and the H1, is left out, and a
+    `##` line inside a code fence belongs to the block it sits in."""
+    blocks, current, fenced = {}, None, False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        if not fenced and line.startswith("## "):
+            heading = line[3:].strip()
+            current = None if heading in blocks else heading
+            if current is not None:
+                blocks[current] = []
+        elif current is not None:
+            blocks[current].append(line)
+    return {heading: "\n".join(lines).strip() for heading, lines in blocks.items()}
+
+
 def quoted_spans(text, patterns=QUOTED_SPANS):
     """Return [(fragment, start, end)] of the quoted spans in text order; a span that starts inside an
     earlier one is dropped."""
@@ -298,7 +316,7 @@ def language_of_card(rec):
 def read_card(path):
     """Read one card file into its index record. Returns (record, error).
 
-    The record is what plan.json and the developer's index carry per card: rule_id,
+    The record is what plan.json, the index of craft-cards.py and the ranking of select-cards.py carry per card: rule_id,
     path, title, domain, step, applies_to, triggers, scope, check_kind, severity_default,
     and corpus, the name of the directory the card sits in.
     """
