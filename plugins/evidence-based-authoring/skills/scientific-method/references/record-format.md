@@ -26,7 +26,7 @@ A record says what a rule rests on, in fields a script can check. It closes the 
 
 | Kind | Required fields | Optional fields |
 |--|--|--|
-| `decision` | `owner`, `goal` | `hypothesis`, `said` |
+| `decision` | `owner`, `goal`, `reason` | `hypothesis` |
 | `definition` | `term` | |
 | `norm` | `issuer`, `version`, `locator` | |
 | `claim` | `standing`, `measure`, `against`, `refuter`, one of `scope` and `event`, and the fields its standing adds | `threshold`, `runs`, `test`, `transfer`, `validity`, `review`, `beside`, `beside-result`, `beside-bounds` |
@@ -36,7 +36,7 @@ A rule line takes the kind of what its rule rests on. A line that names a test o
 - a line that cites a paper's measurement and a style guide: `claim`.
 - a line that cites a style guide and a local run of which nothing was kept: `norm`.
 
-A rule rests on the strongest basis it has, in this order: a claim with its test first, a norm with its document opened next, the owner's decision last. A decision rests on the owner's own words, quoted in `said` with the date and the place he said them. A choice the owner did not state in words is no decision, and its rule waits for his words, a document or a test. The record check holds an added or changed decision line to `said`; a line written before the field keeps its record until it changes.
+A rule rests on the strongest basis it has, in this order: a claim with its test first — an article, a study — a norm with its document opened next — a standard, an RFC, official documentation, a style guide — and the owner's decision last, only where no claim or norm ground exists. A decision records the owner's motivation in `reason`: written in English in the record writer's own words, never quoting a conversation, and followed by the date the owner gave it. A choice the owner did not make is no decision: a rule whose only ground is the session's own design waits for his decision, a document or a test. The record check holds an added or changed decision line to `reason`, so a decision line that has not changed keeps its record without one.
 
 A claim about one event — what caused one failure, what one change did, what one observed result means — is a claim that carries `event`; `references/method.md` § A claim about one event states its path, and the rows below and the tables of the next sections say what its fields hold.
 
@@ -45,7 +45,7 @@ A claim about one event — what caused one failure, what one change did, what o
 | `owner` | who took the decision, by name or role |
 | `goal` | what the decision is for |
 | `hypothesis` | the id of the hypothesis record that states the untested claim behind the decision |
-| `said` | the owner's own words in quotation marks, the date `YYYY-MM-DD` he said them, and where he said them, in words |
+| `reason` | the owner's motivation for the decision, in English and in the record writer's own words, never a quotation of a conversation, followed by the date `YYYY-MM-DD` the owner gave it |
 | `term` | the term the definition fixes |
 | `issuer` | the body that publishes the document |
 | `version` | the version, edition or date of the document as it was opened |
@@ -134,7 +134,7 @@ Every finding is one line, `<path>:<line>: <CODE>: <message>`. The exit status i
 | `REVIEW` | a `review` in neither form and other than `none`; a date that is no calendar date; a version no line of `references/model-versions.md` names; under `--require`, or on an added or changed line, a `supported` or `law` claim without `review` whose `scope` names a version of that list |
 | `DUP` | a recorded line whose id stands on another rule line of the same directory |
 | `NORECORD` | under `--require`, or on an added or changed line, a rule line without a record |
-| `SAID` | on an added or changed line, a `decision` without `said`, or whose `said` holds no quoted text or no date `YYYY-MM-DD` |
+| `REASON` | on an added or changed line, a `decision` without `reason`, or whose `reason` holds no date `YYYY-MM-DD` |
 | `PREDICTION` | a claim with an `own` test and a standing other than `hypothesis` whose id, at the base revision and in the same directory, is absent or carries a different `measure`, `against`, `scope`, `event`, `refuter` or `threshold` |
 | `ERASED` | an id whose record at the base revision had the standing `refuted` or `contested`, or carried a `result` whatever its standing, and whose line is gone from its directory |
 
@@ -142,7 +142,7 @@ Beside its findings the script prints `<path>:<line>: DUE: <message>` for each r
 
 `NORECORD`, `REVIEW` and `BESIDE` on changed lines, `PREDICTION` and `ERASED` compare two states of the files, so they run in the two comparing modes. `--changed` sets the working tree against a base revision, `HEAD` unless `--base` names another; `--staged` sets the index against `HEAD`. With no file named, both modes check the files that match the two name patterns in either state, so a deleted map still answers for its records. A map that git reports as renamed is compared with its text under the earlier name, and a map whose text changed too much for git to pair it is paired through the directory its neighbours moved from, so a directory that moves keeps the history of its records. `PREDICTION` is what puts a prediction into history before its result: the hypothesis is committed first, and the commit that adds the result finds it at the base revision unchanged.
 
-`SAID` compares two states as well: it reads the decision lines a comparing mode finds added or changed, so `--require` on a whole file reports none.
+`REASON` compares two states as well: it reads the decision lines a comparing mode finds added or changed, so `--require` on a whole file reports none.
 
 ## The reader's verdict
 

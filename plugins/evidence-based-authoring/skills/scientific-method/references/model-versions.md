@@ -7,3 +7,7 @@ One line per version: `- **<name>**`, then, separated by ` · `, `id: <the provi
 - **Claude Opus 5.5** · id: claude-opus-5-5
 - **Claude Sonnet 5.5** · id: claude-sonnet-5-5
 - **Claude Sonnet 4.5** · id: claude-sonnet-4-5-20250929 · retired: 2026-11-30 · source: `https://platform.claude.com/docs/en/about-claude/model-deprecations`
+- **Claude Opus 4.5** · id: claude-opus-4-5-20251101 · retired: 2027-01-22 · source: `https://platform.claude.com/docs/en/about-claude/model-deprecations`
+- **Claude Opus 4.1** · id: claude-opus-4-1-20250805 · retired: 2026-08-05 · source: `https://platform.claude.com/docs/en/about-claude/model-deprecations`
+- **Claude Sonnet 4** · id: claude-sonnet-4-20250514 · retired: 2026-06-15 · source: `https://platform.claude.com/docs/en/about-claude/model-deprecations`
+- **Claude Sonnet 3.7** · id: claude-3-7-sonnet-20250219 · retired: 2026-02-19 · source: `https://platform.claude.com/docs/en/about-claude/model-deprecations`

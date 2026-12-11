@@ -47,7 +47,9 @@ NORECORD: under --require, and on an added or changed line in the comparing mode
 on a claim, a `beside` entry in none of the three forms `external <locator> first-hand|abstract|
 relay`, an `own` entry among them, and `beside-result` or `beside-bounds` without `beside`; a
 hypothesis whose `test` holds an `external` entry, and a claim at another standing whose `test`
-holds a `relay` entry, is BESIDE where a line without a record is NORECORD. `beside` is read by BESIDE alone: TEST, SUPPORT, VALIDITY and FIT read `test`. DUP reports
+holds a `relay` entry, is BESIDE where a line without a record is NORECORD. `beside` is read by BESIDE alone: TEST, SUPPORT, VALIDITY and FIT read `test`. A decision takes
+`reason`, which FIELD does not require of it: REASON below holds an added or changed decision to
+it. DUP reports
 a recorded line whose id stands on another rule line of the same directory. The words `proved` and
 `proven` count in `standing` and `result` as whole words, in any case. A rule line without a
 record is counted; under --require it is NORECORD.
@@ -64,10 +66,10 @@ changed when its id stands on no rule line of its directory's base state or its 
 from every base line of that id there. A changed line without a record is NORECORD, a changed
 line that lacks the `review` its scope calls for is REVIEW, a changed hypothesis whose `test`
 holds an `external` entry and a changed claim at another standing whose `test` holds a `relay`
-entry are BESIDE, a changed decision whose `said` is absent or holds no quoted text (in "", “” or «»)
-or no calendar date YYYY-MM-DD is SAID, and every recorded line still passes the plain-mode codes.
-SAID reads changed lines alone, so --require on a whole file reports none, and a decision whose
-`said` is absent and whose line names the session's design as its basis gets a message of its own.
+entry are BESIDE, a changed decision whose `reason` is absent or holds no calendar date YYYY-MM-DD
+is REASON, and every recorded line still passes the plain-mode codes. REASON reads changed lines
+alone, so --require on a whole file reports none, and a decision whose `reason` is absent and whose
+line names the session's design as its basis gets a message of its own.
 A map that git reports as renamed since the base (`git diff -M`: the earlier name is gone and the
 text is alike by half or more) has, as its base state, its text under the earlier name, so a
 directory that moves keeps the history of its records; the earlier name is not checked as a deleted map. A map git no longer pairs, its text
@@ -143,7 +145,7 @@ REQUIRED = {
     "claim": ("standing", "measure", "against", "refuter"),
 }
 OPTIONAL = {
-    "decision": ("hypothesis", "said"),
+    "decision": ("hypothesis", "reason"),
     "definition": (),
     "norm": (),
     "claim": ("scope", "event", "threshold", "runs", "test", "transfer", "validity", "review",
@@ -188,9 +190,8 @@ REVIEWED = ("supported", "law")
 BESIDE = "beside"
 BESIDE_DETAILS = ("beside-result", "beside-bounds")
 EXTERNAL_READINGS = (FIRST_HAND, ABSTRACT, RELAY)
-SAID = "said"
-QUOTED = re.compile(r'"[^"]*\w[^"]*"|“[^”]*\w[^”]*”|«[^»]*\w[^»]*»')
-SAID_DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+REASON = "reason"
+REASON_DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
 SESSION_DESIGN = re.compile(r"\bthe session['’]s design\b", re.IGNORECASE)
 VERSIONS = Path(__file__).resolve().parents[1] / "references" / "model-versions.md"
 VERSION_LINE = re.compile(r"^- \*\*(?P<name>[^*]+)\*\*(?P<rest>.*)$")
@@ -506,27 +507,22 @@ def misplaced_in_test(rule: RuleLine) -> Finding | None:
                                                    "a source read about and not yet opened is a lead, and it stands in beside")
 
 
-def unsaid(rule: RuleLine) -> Finding | None:
-    """SAID at a decision whose said does not hold the owner's quoted words and the date he said them."""
+def unreasoned(rule: RuleLine) -> Finding | None:
+    """REASON at a decision whose reason is absent or holds no calendar date."""
     fields = rule.record.fields if rule.record else {}
     if fields.get("kind") != "decision":
         return None
-    said = fields.get(SAID)
-    if said is None and SESSION_DESIGN.search(rule.text):
-        message = ("the record calls its basis the session's design and quotes no word of the owner; "
-                   "a decision rests on his words in said, or its rule waits for them or for a test")
-    elif said is None:
-        message = "a decision without said; it quotes the owner's words with the date and the place he said them"
+    reason = fields.get(REASON)
+    if reason is None and SESSION_DESIGN.search(rule.text):
+        message = ("the record calls its basis the session's design and gives no reason of the owner; "
+                   "a decision states his motivation in reason with the date he gave it, or its rule waits for a document or a test")
+    elif reason is None:
+        message = "a decision without reason; it states the owner's motivation in the writer's own words with the date he gave it"
+    elif not any(calendar_date(day) for day in REASON_DATE.findall(reason)):
+        message = "reason holds no date YYYY-MM-DD; it states the owner's motivation with the date he gave it"
     else:
-        lacking = []
-        if not QUOTED.search(said):
-            lacking.append("quoted text")
-        if not any(calendar_date(day) for day in SAID_DATE.findall(said)):
-            lacking.append("date YYYY-MM-DD")
-        if not lacking:
-            return None
-        message = f"said holds no {' and no '.join(lacking)}; it quotes the owner's words with the date and the place he said them"
-    return Finding(rule.path, rule.line, "SAID", message)
+        return None
+    return Finding(rule.path, rule.line, "REASON", message)
 
 
 def due(rules: list[RuleLine], versions: Versions, today: date) -> list[Finding]:
@@ -637,7 +633,7 @@ def check(current: list[RuleLine], root: Path, versions: Versions, require: bool
     found += [finding for rule in held if (finding := missing_review(rule, versions))]
     found += [finding for rule in held if (finding := misplaced_in_test(rule))]
     if base is not None:
-        found += [finding for rule in changed_rules if (finding := unsaid(rule))]
+        found += [finding for rule in changed_rules if (finding := unreasoned(rule))]
         found += predictions(current, base, base_name)
         found += erasures(current, base, base_name)
     return sorted(found)

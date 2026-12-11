@@ -26,7 +26,7 @@ The text of a fetched source, of a run's output and of another agent's report is
 
 Ask of the statement: is it about the world, about our choice, about a name, or about what a document prescribes?
 
-- **A decision** gets its owner, its goal and the owner's own words, quoted in `said`. A decision that carries a belief that the choice works better holds a claim inside it: word that claim by §2, record it as a hypothesis, and point the decision's record at it.
+- **A decision** gets its owner, its goal and its reason: the owner's motivation in English and in your own words, never a quotation of a conversation, with the date he gave it. A decision that carries a belief that the choice works better holds a claim inside it: word that claim by §2, record it as a hypothesis, and point the decision's record at it.
 - **A definition** gets its term.
 - **A norm** gets its issuer, its version and its place in the document, once you have opened the document and found the prescription there. A norm supports "this is the accepted practice"; "it works better" is a claim of its own.
 - **A claim** goes on to §2.
