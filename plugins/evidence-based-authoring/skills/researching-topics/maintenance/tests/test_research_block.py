@@ -209,7 +209,7 @@ class Generator(unittest.TestCase):
             "a SKILL.md states another constant": (cap, [BLOCK_PATH, WORKFLOW_PATH]),
             "the workflow script edited by hand": ([(WORKFLOW_PATH, "return await entries", "return entries")],
                                                    [WORKFLOW_PATH]),
-            "the contract edited by hand": ([(CONTRACT_PATH, '"contract_version": 2', '"contract_version": 3')],
+            "the contract edited by hand": ([(CONTRACT_PATH, '"contract_version": 3', '"contract_version": 4')],
                                             [CONTRACT_PATH]),
             "the generated region edited by hand": ([(BLOCK_PATH, "const RESEARCH_BATCH_SIZE = 4",
                                                       "const RESEARCH_BATCH_SIZE = 9")], [BLOCK_PATH]),
@@ -333,8 +333,8 @@ class Generator(unittest.TestCase):
         self.assertEqual(contract["workflow"], WORKFLOW_PATH)
         self.assertEqual((PLUGIN / contract["block"]["path"], PLUGIN / contract["workflow"]), (BLOCK, WORKFLOW))
         declared = re.search(r"^const RESEARCH_CONTRACT_VERSION = (\d+)$", span, re.M).group(1)
-        self.assertEqual((contract["contract_version"], contract["holds_from"]), (int(declared), "12.6.0"))
-        self.assertEqual(contract["contract_version"], 2)
+        self.assertEqual((contract["contract_version"], contract["holds_from"]), (int(declared), "12.8.0"))
+        self.assertEqual(contract["contract_version"], 3)
         self.assertNotIn("pluginVersion", contract)
         fields = {name: (entry["required"], entry["absolute"], entry["output"]) for name, entry in contract["entries"].items()}
         paths = ["pluginRoot", "reportsDir", "runsDir"]
@@ -350,7 +350,7 @@ class Generator(unittest.TestCase):
         self.assertIn("reused", contract["routes"])
         self.assertEqual(contract["machineLines"]["question-research"]["lines"][0], "<!-- reused: <path>|none -->")
         self.assertEqual(contract["entries"]["researchRun"]["optional"],
-                         {"topicSlug": None, "focus": None, "depth": "standard", "appraise": False, "maxDiscoveries": 1,
+                         {"topicSlug": None, "focus": None, "depth": "standard", "appraise": "discovery", "maxDiscoveries": 1,
                           "labelPrefix": "research", "entry": None})
         names = [first or second for first, second in
                  re.findall(r"^(?:async )?function (\w+)\(|^const (\w+) = ", span, re.M)]
@@ -504,7 +504,7 @@ class Input(Block):
             "a question's path": ({"questions": [{**question, "path": "fast"}]},
                                   "questions[0].path must be one of auto|direct|discovery"),
             "maxDiscoveries": ({"maxDiscoveries": -1}, "maxDiscoveries must be a non-negative integer"),
-            "appraise": ({"appraise": "yes"}, "appraise must be true or false"),
+            "appraise": ({"appraise": "yes"}, 'appraise must be true, false or "discovery"'),
             "an empty focus": ({"focus": []}, "focus must be a non-empty list of non-empty strings"),
             "no question": ({"questions": []}, "questions must be a non-empty list"),
             "topicSlug": ({"topicSlug": "Espresso Machines"}, "topicSlug must match ^[a-z0-9]+(-[a-z0-9]+)*$"),
@@ -1115,6 +1115,19 @@ class Clusters(Block):
         loaded["stages"] = {f"{self.REPORT_APPRAISAL}:adjudicator": [adjudication_of(["ACH2"], self.REPORT_APPRAISAL_DIR)],
                             f"{self.REPORT_APPRAISAL}:synthesis": [synthesis_of(self.REPORT_SLUG)]}
         return loaded
+
+    def test_by_default_the_merged_report_is_appraised_and_a_direct_report_is_not(self):
+        loaded = scenario("discovery")
+        del loaded["input"]["appraise"]
+        direct = scenario("direct")
+        loaded["input"]["questions"].insert(0, direct["input"]["questions"][0])
+        loaded["stages"].update(direct["stages"])
+        loaded["stages"][f"{self.REPORT_APPRAISAL}:adjudicator"] = [adjudication_of([], self.REPORT_APPRAISAL_DIR)]
+        loaded["stages"][f"{self.REPORT_APPRAISAL}:synthesis"] = [synthesis_of(self.REPORT_SLUG)]
+        stage_labels = self.stage_labels(self.result_of(loaded))
+        self.assertIn(f"{self.REPORT_APPRAISAL}:decomposer", stage_labels)
+        self.assertIn(f"research:fold:{self.REPORT_SLUG}", stage_labels)
+        self.assertEqual([label for label in stage_labels if label.startswith(APPRAISAL)], [])
 
     def test_a_report_merged_again_is_appraised_again(self):
         outcome = self.result_of(self.appraised_resumption(self.appraised_first()))

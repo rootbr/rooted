@@ -1,6 +1,6 @@
 {
-  "contract_version": 2,
-  "holds_from": "12.6.0",
+  "contract_version": 3,
+  "holds_from": "12.8.0",
   "block": {
     "path": "skills/researching-topics/scripts/orchestration-block.js",
     "begin": "// === research:begin ===",
@@ -21,7 +21,7 @@
         "topicSlug": null,
         "focus": null,
         "depth": "standard",
-        "appraise": false,
+        "appraise": "discovery",
         "maxDiscoveries": 1,
         "labelPrefix": "research",
         "entry": null
@@ -159,6 +159,8 @@
     "RESEARCH_REUSED_NONE",
     "RESEARCH_CANDIDATE",
     "RESEARCH_START_ONLY",
+    "RESEARCH_APPRAISE_DISCOVERY",
+    "RESEARCH_APPRAISE_VALUES",
     "RESEARCH_DATE",
     "RESEARCH_EARLIER_PATH",
     "RESEARCH_PLAN_PREFIX",

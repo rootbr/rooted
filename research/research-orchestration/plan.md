@@ -111,7 +111,7 @@ Input of `researchRun`:
 | `topic`, `topicSlug` | the discovery topic; the slug is optional, and the block transliterates a topic without one |
 | `focus` | optional: the questions the research must answer; Phase 6 then researches only the clusters bearing on them |
 | `language`, `depth` | report language; `quick`, `standard` or `deep` |
-| `appraise` | Phase 7 on every report of the run |
+| `appraise` | Phase 7 on the report of a question map (`"discovery"`, the default, the condition of § Phase 7), on every report of the run (`true`) or on none (`false`) |
 | `maxDiscoveries`, `labelPrefix` | discoveries allowed per call; prefix of agent labels |
 
 Output: `reports` (each `{path, kind, questions}`, kind one of `report`, `question-map`, `appraisal`, `rejections`), `routes` (each question's route and whether G-09 escalated it), `discovery` (questions covered, questions declined by the cap), `clusters` (researched, listed as open), `failures` (stage and reason).

@@ -6,7 +6,7 @@
 
 export const meta = {
   "name": "research",
-  "description": "Run the stages of researching-topics, discovering-subtopics and appraising-research with no stop. The key entry names the entry: run (the default) researches each question directly, runs one discovery for the questions that need it and, with appraise, appraises every report; map writes the question map of a topic; appraise appraises one report. Returns the reports whose completion marker was read back and the stages that did not finish.",
+  "description": "Run the stages of researching-topics, discovering-subtopics and appraising-research with no stop. The key entry names the entry: run (the default) researches each question directly, runs one discovery for the questions that need it and appraises its report, or with appraise true every report and with appraise false none; map writes the question map of a topic; appraise appraises one report. Returns the reports whose completion marker was read back and the stages that did not finish.",
   "phases": [
     {
       "title": "Questions",
@@ -30,7 +30,7 @@ export const meta = {
 // === research:begin ===
 // The interface a caller's script is written for; raise it with every change of an entry's
 // fields, a file name, a label or a machine line.
-const RESEARCH_CONTRACT_VERSION = 2
+const RESEARCH_CONTRACT_VERSION = 3
 
 // The entries and what each takes and returns, in strict JSON: the contract and the meta of
 // the workflow script are copied from it. "optional" maps a field to its default, null where
@@ -38,12 +38,12 @@ const RESEARCH_CONTRACT_VERSION = 2
 const RESEARCH_INTERFACE = {
   "workflow": {
     "name": "research",
-    "description": "Run the stages of researching-topics, discovering-subtopics and appraising-research with no stop. The key entry names the entry: run (the default) researches each question directly, runs one discovery for the questions that need it and, with appraise, appraises every report; map writes the question map of a topic; appraise appraises one report. Returns the reports whose completion marker was read back and the stages that did not finish."
+    "description": "Run the stages of researching-topics, discovering-subtopics and appraising-research with no stop. The key entry names the entry: run (the default) researches each question directly, runs one discovery for the questions that need it and appraises its report, or with appraise true every report and with appraise false none; map writes the question map of a topic; appraise appraises one report. Returns the reports whose completion marker was read back and the stages that did not finish."
   },
   "entries": {
     "researchRun": {
       "required": ["pluginRoot", "reportsDir", "runsDir", "questions", "topic", "language"],
-      "optional": {"topicSlug": null, "focus": null, "depth": "standard", "appraise": false, "maxDiscoveries": 1, "labelPrefix": "research", "entry": null},
+      "optional": {"topicSlug": null, "focus": null, "depth": "standard", "appraise": "discovery", "maxDiscoveries": 1, "labelPrefix": "research", "entry": null},
       "absolute": ["pluginRoot", "reportsDir", "runsDir"],
       "output": ["reports", "routes", "discovery", "clusters", "failures"]
     },
@@ -120,6 +120,9 @@ const RESEARCH_REUSED_NONE = 'none'
 // starting point of its own research alone.
 const RESEARCH_CANDIDATE = 'candidate'
 const RESEARCH_START_ONLY = 'start only'
+// The values of appraise: "discovery" appraises the report of a question map alone.
+const RESEARCH_APPRAISE_DISCOVERY = 'discovery'
+const RESEARCH_APPRAISE_VALUES = [true, false, RESEARCH_APPRAISE_DISCOVERY]
 const RESEARCH_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
 // "." matches no line terminator, so the path stays on the reused line that names it.
 const RESEARCH_EARLIER_PATH = /^\/.*\.md$/
@@ -320,7 +323,9 @@ function researchCheckOptions(entry, values) {
   const depths = RESEARCH_INTERFACE.depths
   if (!depths.includes(values.depth)) researchReject(entry, 'depth', `must be one of ${depths.join('|')}`)
   if (typeof values.labelPrefix !== 'string' || !values.labelPrefix) researchReject(entry, 'labelPrefix', 'must be a non-empty string')
-  if (researchOwns(values, 'appraise') && typeof values.appraise !== 'boolean') researchReject(entry, 'appraise', 'must be true or false')
+  if (researchOwns(values, 'appraise') && !RESEARCH_APPRAISE_VALUES.includes(values.appraise)) {
+    researchReject(entry, 'appraise', `must be true, false or "${RESEARCH_APPRAISE_DISCOVERY}"`)
+  }
   const discoveries = values.maxDiscoveries
   if (researchOwns(values, 'maxDiscoveries') && !(Number.isInteger(discoveries) && discoveries >= 0)) {
     researchReject(entry, 'maxDiscoveries', 'must be a non-negative integer')
@@ -423,7 +428,7 @@ function researchInput(entry, input) {
     language: researchText(values.language),
     depth: values.depth,
     labelPrefix: values.labelPrefix,
-    appraise: values.appraise === true,
+    appraise: values.appraise,
     maxDiscoveries: values.maxDiscoveries,
     reportPath: values.reportPath,
     questions: spec.required.includes('questions') ? researchQuestionList(entry, values.questions) : [],
@@ -1204,9 +1209,9 @@ async function researchRun(input) {
     if (map) clusters = await researchClusters(context, map, discovery.covered)
     else researchLeaveOut(context, [RESEARCH_PLAN, RESEARCH_CLUSTER, RESEARCH_MERGE], 'the question map is not complete')
   }
-  if (context.appraise) {
-    for (const report of context.reports.filter(entry => entry.kind === 'report')) await researchAppraisal(context, report.path, report.questions)
-  }
+  // "discovery" keeps the condition of § Phase 7: the report of a question map is appraised, a direct answer is not
+  const isAppraised = entry => entry.kind === 'report' && (context.appraise === true || (context.appraise === RESEARCH_APPRAISE_DISCOVERY && entry.path === context.paths.report))
+  for (const report of context.reports.filter(isAppraised)) await researchAppraisal(context, report.path, report.questions)
   return { reports: context.reports, routes, discovery, clusters, failures: context.failures }
 }
 

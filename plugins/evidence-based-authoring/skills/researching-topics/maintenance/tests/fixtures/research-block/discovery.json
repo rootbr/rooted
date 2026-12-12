@@ -6,6 +6,7 @@
     "runsDir": "/work/tmp",
     "topic": "Espresso machines",
     "language": "English",
+    "appraise": false,
     "questions": [
       {
         "id": "overview",
