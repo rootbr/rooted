@@ -130,6 +130,8 @@ When the user requests a document, or when the discovery path was taken: produce
 
 A comparison of named options carries a table of the options against the criteria the question names, with the exact values printed. A figure in the answer or the report is either evidence, carrying the link to the data it was drawn from, or an aid that states nothing the text lacks.
 
+A caller's Workflow script runs this research with no stop by splicing `scripts/orchestration-block.js`; its entries, fields and contract version stand in `scripts/orchestration-block.contract.json`.
+
 ## Gotchas
 
 G-01. AI-generated articles look authoritative but lack primary sources. Telltale signs: generic phrasing, no named author, no specific numbers or dates. Find the primary source or mark the claim low-confidence.
