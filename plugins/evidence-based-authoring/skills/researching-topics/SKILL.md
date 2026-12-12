@@ -45,6 +45,8 @@ Decide silently for clear cases; ask the user only when genuinely ambiguous.
 - The phrasing could plausibly be narrow or broad and the wrong call wastes significant effort
 - The user named a topic but did not signal depth (e.g. "research espresso machines" — single buy, or building a buyer's guide?)
 
+With no user to answer — a run that a caller's Workflow script started — an ambiguous query follows G-09 in place of the question: one direct pass first, and discovery only when that pass shows a broader topic.
+
 When detouring through discovery: invoke `/discovering-subtopics` with the topic, wait for `{topic-slug}-questions.md` in cwd, then enter Phase 3 with that map as the work list — research each question (or cluster) per Phase 3–5, and produce one synthesised report in Phase 6.
 
 ### Phase 3: Multi-Language Search
@@ -110,6 +112,7 @@ When presenting findings:
 - Within each cluster, lead with the consolidated finding, then the supporting evidence per question.
 - Open questions where evidence is thin or contradictory belong in a final "Open questions / further work" section — do not pad them with speculation.
 - Preserve the cluster ordering from the discovery map unless evidence reveals a stronger narrative order; if you reorder, say why in one line.
+- When the request names the questions the research must answer, research only the clusters that bear on them; list every other cluster by name under "Open questions / further work", and keep the question map whole.
 
 ### Phase 7: Critical Appraisal
 

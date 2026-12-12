@@ -1,6 +1,6 @@
 # Maintenance of `researching-topics`
 
-Nothing under `maintenance/` is read or executed in a run; this file is the maintainer's guide. The run set is `SKILL.md` alone, listed in the skill's `README.md` § Layout.
+Nothing under `maintenance/` is read or executed in a run; this file is the maintainer's guide. The run set is `SKILL.md` and the stage prompts under `agents/`, listed in the skill's `README.md` § Layout.
 
 ## What a rule rests on
 
@@ -11,6 +11,7 @@ A rule that is added or changed goes through `/scientific-method` first: its lin
 ## Layout
 
 - `maintenance/skill-provenance.md` — one line per rule of `SKILL.md`: the rule, its sources with locators, its record.
+- `maintenance/agents-provenance.md` — one line per rule of a stage prompt under `agents/`: the rule, its ground, its record.
 - `maintenance/pending-evidence.md` — the hypotheses the rules rest on, each with its measure, its refuting outcome and the published sources found beside it.
 - `maintenance/citations.json` — the words and figures the two files quote from their sources, one entry per quote with its source; an entry whose source is a PDF names the conversion to text in its `note`.
 
