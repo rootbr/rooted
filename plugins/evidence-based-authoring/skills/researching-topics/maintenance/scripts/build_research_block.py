@@ -113,6 +113,12 @@ APPRAISAL_PROMPTS = "`prompts/cNN-*.md`"
 PROMPT_FILE_LINE = re.compile(r"^Prompt file:", re.M)
 
 INTERFACE = re.compile(r"^const RESEARCH_INTERFACE = (\{.*?^\})$", re.S | re.M)
+INTERFACE_NAME = "RESEARCH_INTERFACE"
+# The keys of RESEARCH_INTERFACE the generator reads, with the JSON type each holds.
+INTERFACE_KEYS = {"workflow": dict, "entries": dict, "question": dict, "depths": list, "questionPaths": list,
+                  "phases": dict}
+WORKFLOW_KEYS = ("name", "description")
+JSON_TYPES = {dict: "an object", list: "an array", str: "a string"}
 CONTRACT_VERSION = re.compile(r"^const RESEARCH_CONTRACT_VERSION = (\d+)$", re.M)
 DEFINITION = re.compile(r"^(?:async )?function (\w+)\(|^const (\w+) = ", re.M)
 
@@ -315,14 +321,34 @@ def with_region(block, constants):
     return block[:start] + region + block[stop:]
 
 
+def checked(value, where, kind):
+    """value, after checking that it is present and of the JSON type kind names."""
+    if value is None:
+        raise SourceError(BLOCK, f"no {where}")
+    if not isinstance(value, kind):
+        raise SourceError(BLOCK, f"{where} as {JSON_TYPES[kind]}")
+    return value
+
+
 def interface_of(block):
+    """RESEARCH_INTERFACE, after checking every key the generator reads."""
     literal = INTERFACE.search(block)
     if not literal:
         raise SourceError(BLOCK, "no constant RESEARCH_INTERFACE closed by a brace in the first column")
     try:
-        return json.loads(literal.group(1))
+        interface = checked(json.loads(literal.group(1)), INTERFACE_NAME, dict)
     except json.JSONDecodeError as error:
         raise SourceError(BLOCK, f"a RESEARCH_INTERFACE in strict JSON syntax: {error}") from error
+    for key, kind in INTERFACE_KEYS.items():
+        checked(interface.get(key), f"{INTERFACE_NAME}.{key}", kind)
+    for key in WORKFLOW_KEYS:
+        checked(interface["workflow"].get(key), f"{INTERFACE_NAME}.workflow.{key}", str)
+    if not interface["entries"]:
+        raise SourceError(BLOCK, f"no entry in {INTERFACE_NAME}.entries")
+    for name, phase in interface["phases"].items():
+        checked(phase, f"{INTERFACE_NAME}.phases.{name}", dict)
+        checked(phase.get("title"), f"{INTERFACE_NAME}.phases.{name}.title", str)
+    return interface
 
 
 def entry_keys(interface):

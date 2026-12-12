@@ -120,16 +120,16 @@ def routed(route, broader, reason):
                        f"# Overview\n\n<!-- route: {route}; broader: {broader}; reason: {reason} -->\n{MARKER}"}}
 
 
-def synthesis_of(slug):
+def synthesis_of(slug, heading="Appraisal"):
     directory = f"/work/tmp/appraisal-{slug}"
-    return {"writes": {f"{directory}/{slug}-appraisal.md": f"# Appraisal\n\n{MARKER}",
+    return {"writes": {f"{directory}/{slug}-appraisal.md": f"# {heading}\n\n{MARKER}",
                        f"{directory}/{slug}-appraisal-rejections.md": f"# Rejections\n\n{MARKER}"}}
 
 
-def adjudication_of(ids):
+def adjudication_of(ids, directory=APPRAISAL_DIR):
     """An adjudication that flags every id for debate, in the order given."""
     findings = "".join(f"### {finding}: a finding\n- **Priority**: 7\n- **debate**: yes\n\n" for finding in ids)
-    return {"writes": {f"{APPRAISAL_DIR}/outputs/adjudication.md":
+    return {"writes": {f"{directory}/outputs/adjudication.md":
                        f"# Adjudication\n\n## Ranked findings\n\n{findings}## Debate set\n\n{MARKER}"}}
 
 
@@ -286,6 +286,21 @@ class Generator(unittest.TestCase):
         self.assertEqual(done.stderr, f'{APPRAISING}: no "batches of N"\n')
         self.assertEqual({relative: read(root / relative) for relative in self.FILES}, before)
 
+    def test_a_malformed_interface_stops_the_build(self):
+        phase = ('"questions": {"title": "Questions", "detail": "one question-research agent per direct or auto question; '
+                 'each report carries its route line"},')
+        cases = {
+            "a missing key": ('  "questionPaths": ["auto", "direct", "discovery"],\n', "", "no RESEARCH_INTERFACE.questionPaths"),
+            "a phase that is no object": (phase, '"questions": "Questions",', "RESEARCH_INTERFACE.phases.questions as an object"),
+            "a workflow name that is no string": ('"name": "research",', '"name": 7,', "RESEARCH_INTERFACE.workflow.name as a string"),
+            "no entry": ('"entries": {', '"entries": {}, "unread": {', "no entry in RESEARCH_INTERFACE.entries"),
+        }
+        for name, (old, new, what) in cases.items():
+            with self.subTest(name):
+                with self.assertRaises(BUILD.SourceError) as raised:
+                    self.generated(block=(old, new))
+                self.assertEqual((raised.exception.file, raised.exception.what), (BLOCK_PATH, what))
+
     def test_attempt_caps_that_differ_stop_the_build(self):
         with self.assertRaises(BUILD.SourceError) as raised:
             self.generated(discovering=("Cap at 3 attempts", "Cap at 4 attempts"))
@@ -353,8 +368,6 @@ class Generator(unittest.TestCase):
             for stage in stages:
                 with self.subTest(skill=skill, stage=stage):
                     path = PLUGIN / "skills" / skill / "agents" / stage / "prompt.md"
-                    if skill == "researching-topics" and not path.parent.exists():
-                        self.skipTest("the stage prompts of researching-topics are added by the session")
                     self.assertTrue(path.is_file(), path)
 
 
@@ -934,8 +947,8 @@ class Clusters(Block):
         outcome = self.result_of(self.resumed(first))
         self.assertEqual(self.stage_labels(outcome), ["research:cluster:02", "research:merge"])
         emptied = self.operations(outcome, "empty")
-        self.assertEqual([operation["path"] for _, operation in emptied], [self.CLUSTER_FILES[1], REPORT])
-        self.assertLess(emptied[1][0], self.labels(outcome).index("research:merge"))
+        self.assertEqual([operation["path"] for _, operation in emptied], [REPORT, self.CLUSTER_FILES[1]])
+        self.assertLess(emptied[0][0], self.labels(outcome).index("research:cluster:02"))
         self.assertEqual(self.call(outcome, "research:merge")["prompt"], self.merge_prompt(self.CLUSTER_FILES, "none"))
         self.assertEqual(outcome["result"]["clusters"],
                          {"researched": ["Machine types", "Grinders", "Water and upkeep"], "open": []})
@@ -948,6 +961,94 @@ class Clusters(Block):
         self.assertEqual(self.operations(outcome, "empty"), [])
         self.assertEqual(outcome["result"]["clusters"],
                          {"researched": ["Machine types", "Grinders", "Water and upkeep"], "open": []})
+
+    REPORT_SLUG = f"{SLUG}-report"
+    REPORT_APPRAISAL = f"research:appraisal:{REPORT_SLUG}"
+    REPORT_APPRAISAL_DIR = f"/work/tmp/appraisal-{REPORT_SLUG}"
+    APPRAISAL_COPY = f"{REPORTS}/{REPORT_SLUG}-appraisal.md"
+
+    def appraisal_labels(self):
+        """Every stage of the appraisal of the merged report, ACH2 debated."""
+        debate = f"{self.REPORT_APPRAISAL}:debate:ACH2"
+        return [f"{self.REPORT_APPRAISAL}:decomposer", *(f"{self.REPORT_APPRAISAL}:{key}" for key, _, _ in APPRAISAL_METHODS),
+                f"{self.REPORT_APPRAISAL}:adjudicator", f"{debate}:defender", f"{debate}:challenger", f"{debate}:judge",
+                f"{self.REPORT_APPRAISAL}:synthesis", f"research:fold:{self.REPORT_SLUG}"]
+
+    def appraised_first(self):
+        """Phase 7 on, cluster 02 failing: the merged report lists Grinders as open, and its appraisal debates ACH2."""
+        loaded = scenario("discovery")
+        loaded["input"]["appraise"] = True
+        loaded["stages"].update(every_attempt("research:cluster:02", "unmarked"))
+        loaded["stages"][f"{self.REPORT_APPRAISAL}:adjudicator"] = [adjudication_of(["ACH2"], self.REPORT_APPRAISAL_DIR)]
+        loaded["stages"][f"{self.REPORT_APPRAISAL}:synthesis"] = [synthesis_of(self.REPORT_SLUG, "Appraisal, Grinders open")]
+        first = self.result_of(loaded)
+        self.assertEqual(self.stage_labels(first)[-len(self.appraisal_labels()):], self.appraisal_labels())
+        self.assertEqual(first["files"][self.APPRAISAL_COPY], f"# Appraisal, Grinders open\n\n{MARKER}")
+        return first
+
+    def appraised_resumption(self, previous):
+        """The tree previous left, run again with Phase 7 on: the new adjudication flags ACH2 again, and the new
+        synthesis writes an appraisal headed "Appraisal"."""
+        loaded = self.resumed(previous)
+        loaded["input"]["appraise"] = True
+        loaded["stages"] = {f"{self.REPORT_APPRAISAL}:adjudicator": [adjudication_of(["ACH2"], self.REPORT_APPRAISAL_DIR)],
+                            f"{self.REPORT_APPRAISAL}:synthesis": [synthesis_of(self.REPORT_SLUG)]}
+        return loaded
+
+    def test_a_report_merged_again_is_appraised_again(self):
+        outcome = self.result_of(self.appraised_resumption(self.appraised_first()))
+        self.assertEqual(self.stage_labels(outcome), ["research:cluster:02", "research:merge", *self.appraisal_labels()])
+        self.assertEqual(outcome["files"][self.APPRAISAL_COPY], f"# Appraisal\n\n{MARKER}")
+        self.assertEqual(outcome["result"]["reports"][1:], [
+            {"path": REPORT, "kind": "report", "questions": ["overview"]},
+            {"path": self.APPRAISAL_COPY, "kind": "appraisal", "questions": ["overview"]},
+            {"path": f"{REPORTS}/{self.REPORT_SLUG}-appraisal-rejections.md", "kind": "rejections", "questions": ["overview"]},
+            {"path": f"{REPORTS}/{self.REPORT_SLUG}-appraised.md", "kind": "report", "questions": ["overview"]}])
+        self.assertEqual(outcome["result"]["failures"], [])
+
+    def test_a_run_stopped_after_the_cluster_dispatch_reuses_nothing_of_the_old_appraisal(self):
+        stopped = self.appraised_resumption(self.appraised_first())
+        stopped["stages"] = {"research:files:clusters:6": [None], "research:files:clusters:6:attempt-2": [None],
+                             "research:files:clusters:6:attempt-3": [None]}
+        second = self.result_of(stopped)
+        self.assertEqual(self.stage_labels(second), ["research:cluster:02"])
+        self.assertEqual(second["files"][self.CLUSTER_FILES[1]], MARKER)
+        directory = self.REPORT_APPRAISAL_DIR
+        methods = [f"{directory}/outputs/{folder.removeprefix('method-')}.md" for _, folder, _ in APPRAISAL_METHODS]
+        reset = [
+            f"{directory}/claims.md", *methods, f"{directory}/outputs/adjudication.md",
+            f"{directory}/{self.REPORT_SLUG}-appraisal.md", f"{directory}/{self.REPORT_SLUG}-appraisal-rejections.md",
+            f"{REPORTS}/{self.REPORT_SLUG}-appraised.md", self.APPRAISAL_COPY,
+            f"{REPORTS}/{self.REPORT_SLUG}-appraisal-rejections.md",
+            *(f"{directory}/outputs/debate/ACH2{suffix}.md" for suffix in (".defender", ".challenger", "")), REPORT]
+        emptied = self.operations(second, "empty")
+        self.assertEqual([operation["path"] for _, operation in emptied][:len(reset)], reset)
+        self.assertLess(emptied[len(reset) - 1][0], self.labels(second).index("research:cluster:02"))
+        self.assertEqual({path: second["files"][path] for path in reset}, dict.fromkeys(reset, ""))
+        outcome = self.result_of(self.appraised_resumption(second))
+        self.assertIn("research:cluster:02: skipped — its output is complete", outcome["logs"])
+        self.assertEqual(self.stage_labels(outcome), ["research:merge", *self.appraisal_labels()])
+
+    def test_a_reset_that_cannot_finish_holds_the_clusters(self):
+        marked = {"op": "read", "path": REPORT, "ok": True, "exists": True, "lastLine": MARKER.strip(), "lines": []}
+        cases = {
+            "the flagged findings unreadable": ("research:files:clusters:3", [], "flagged findings of the adjudication unreadable"),
+            "the report still marked": ("research:files:clusters:4", [marked], "report not emptied"),
+        }
+        failed = scenario("discovery")
+        failed["stages"].update(every_attempt("research:cluster:02", "unmarked"))
+        first = self.result_of(failed)
+        for name, (label, results, reason) in cases.items():
+            with self.subTest(name):
+                loaded = self.resumed(first)
+                loaded["stages"] = {label: [{"results": results}]}
+                outcome = self.result_of(loaded)
+                self.assertEqual(self.stage_labels(outcome), [])
+                self.assertIn("research:cluster:02: not dispatched — the merged report and its appraisal could not be emptied",
+                              outcome["logs"])
+                self.assertIn("research:merge: skipped — its output is complete", outcome["logs"])
+                self.assertEqual(outcome["result"]["failures"], [{"stage": f"appraisal:{self.REPORT_SLUG}:reset", "reason": reason}])
+                self.assertEqual(outcome["result"]["clusters"]["open"], ["Grinders"])
 
 
 class Appraisal(Block):

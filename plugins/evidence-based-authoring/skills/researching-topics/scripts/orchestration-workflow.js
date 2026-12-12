@@ -768,11 +768,45 @@ function researchLeaveOut(context, labels, cause) {
   for (const label of labels) researchLog(researchLabel(context, label, 1), 'not dispatched', cause)
 }
 
+// Empties a marked report and every output of its appraisal: the fixed outputs, the copies in
+// the reports directory, and the debate files of the findings its adjudication flags. One call
+// empties them with the report last and reads the report back, so a call cut short leaves the
+// report marked and the next run resets again. Returns whether the report reads unmarked; when
+// the flagged findings cannot be read or the report still reads marked, records a failure.
+async function researchForgetAppraisal(phaseRun, reportPath) {
+  const { context } = phaseRun
+  const appraisal = researchAppraisalOf(context, reportPath)
+  const stages = researchAppraisalStages(appraisal)
+  const outputs = [stages.decomposer, ...stages.methods, stages.adjudicator, stages.synthesis, stages.fold]
+  const copies = [appraisal.appraisalCopy, appraisal.rejectionsCopy]
+  if (!await researchPrepare(phaseRun, [], outputs, copies)) return false
+  const adjudication = stages.adjudicator.outputs[0]
+  const blocks = phaseRun.blocks.get(adjudication)
+  // an adjudication with content whose flagged findings are unknown leaves debate files no path can name
+  if (!Array.isArray(blocks) && researchNeedsEmptying(phaseRun, adjudication)) {
+    researchFail(context, `${appraisal.scope}:reset`, 'flagged findings of the adjudication unreadable', '')
+    return false
+  }
+  const ids = new Set((blocks || []).map(block => RESEARCH_FINDING_ID.exec(block)).filter(Boolean).map(header => header[1]))
+  const debate = [...ids].map(id => researchTriad(appraisal, { id, block: '' }))
+    .flatMap(triad => [triad.defender, triad.challenger, triad.judge].map(stage => stage.outputs[0]))
+  const kept = [...outputs.flatMap(stage => stage.outputs), ...copies].filter(path => researchNeedsEmptying(phaseRun, path))
+  const emptied = [...kept, ...debate, reportPath].map(path => ({ op: 'empty', path }))
+  await researchExchange(phaseRun, [...emptied, { op: 'read', path: reportPath, prefixes: [] }])
+  if (phaseRun.ended) return false
+  if (researchMarked(phaseRun, reportPath)) {
+    researchFail(context, `${appraisal.scope}:reset`, 'report not emptied', '')
+    return false
+  }
+  return true
+}
+
 // Phase 6 on the map: the plan, the research of each cluster that bears on the focus, and the
 // merge of the complete cluster reports. A cluster that does not bear, or whose research
-// failed, is open. A report merged in an earlier run is merged again once a cluster of this
-// run finished, so that it lists no researched cluster as open. Returns { researched, open }
-// as lists of cluster names.
+// failed, is open. Before a cluster is dispatched, a report merged in an earlier run is emptied
+// with its appraisal, so that no run reuses a report listing a researched cluster as open, or an
+// appraisal of its earlier text; the merge then runs again. Returns { researched, open } as
+// lists of cluster names.
 async function researchClusters(context, map, questionIds) {
   const { report } = context.paths
   const phaseRun = researchPhase(context, 'clusters', 'clusters')
@@ -786,10 +820,12 @@ async function researchClusters(context, map, questionIds) {
   }
   context.reports.push({ path: context.paths.mapCopy, kind: 'question-map', questions: questionIds })
   const clusterStages = plan.parsed.filter(cluster => cluster.bears).map(cluster => researchClusterStage(context, map, cluster))
-  let dispatched = new Set()
   if (clusterStages.length) {
     await researchPrepare(phaseRun, [], clusterStages, [])
-    dispatched = await researchDispatch(phaseRun, clusterStages, RESEARCH_PIPELINE, 0)
+    const pending = clusterStages.filter(stage => !researchDone(phaseRun, stage))
+    const isReset = !pending.length || !researchMarked(phaseRun, report) || await researchForgetAppraisal(phaseRun, report)
+    if (isReset) await researchDispatch(phaseRun, clusterStages, RESEARCH_PIPELINE, 0)
+    else researchHold(phaseRun, pending, 'the merged report and its appraisal could not be emptied')
   }
   const done = clusterStages.filter(stage => researchDone(phaseRun, stage))
   const researched = done.map(stage => stage.cluster.name)
@@ -799,12 +835,24 @@ async function researchClusters(context, map, questionIds) {
     researchHold(phaseRun, [mergeStage], 'no cluster report is complete')
     return { researched, open }
   }
-  // The marked report lists the clusters open when it was merged. Forgetting its reading makes
-  // the merge pending and its output unknown, so researchDispatch empties it before the merge.
-  if (researchMarked(phaseRun, report) && done.some(stage => dispatched.has(stage))) phaseRun.states.delete(report)
   await researchDispatch(phaseRun, [mergeStage], RESEARCH_PARALLEL, 0)
   if (researchDone(phaseRun, mergeStage)) context.reports.push({ path: report, kind: 'report', questions: questionIds })
   return { researched, open }
+}
+
+// The appraisal of one report: the run directory a session of appraising-research uses, the
+// label scope, and the paths of the deliverables and of their copies in the reports directory.
+function researchAppraisalOf(context, reportPath) {
+  const slug = researchReportSlug(reportPath)
+  const directory = `${context.runsDir}/appraisal-${slug}`
+  return {
+    context, reportPath, slug, directory, scope: `appraisal:${slug}`,
+    appraisal: `${directory}/${slug}-appraisal.md`,
+    rejections: `${directory}/${slug}-appraisal-rejections.md`,
+    appraisalCopy: `${context.reportsDir}/${slug}-appraisal.md`,
+    rejectionsCopy: `${context.reportsDir}/${slug}-appraisal-rejections.md`,
+    folded: `${context.reportsDir}/${slug}-appraised.md`,
+  }
 }
 
 // The spawn prompt of an appraisal stage: the fence of § Phase 2, filled; a debate stage puts
@@ -931,18 +979,11 @@ async function researchAppraisalChain(appraisal, phaseRun, stages) {
 // the stages, the copies of the two deliverables to the reports directory, then the fold. An
 // absent or empty report ends it with a failure.
 async function researchAppraisal(context, reportPath, questions) {
-  const slug = researchReportSlug(reportPath)
-  const directory = `${context.runsDir}/appraisal-${slug}`
-  const appraisal = {
-    context, reportPath, slug, directory, scope: `appraisal:${slug}`,
-    appraisal: `${directory}/${slug}-appraisal.md`,
-    rejections: `${directory}/${slug}-appraisal-rejections.md`,
-    folded: `${context.reportsDir}/${slug}-appraised.md`,
-  }
+  const appraisal = researchAppraisalOf(context, reportPath)
   const phaseRun = researchPhase(context, appraisal.scope, 'appraisal')
   const stages = researchAppraisalStages(appraisal)
   const kept = [stages.decomposer, ...stages.methods, stages.adjudicator, stages.synthesis]
-  const runFile = `${directory}/run.md`
+  const runFile = `${appraisal.directory}/run.md`
   const subject = `report: ${reportPath}`
   const opening = researchRunWrites(runFile, researchRunFile(subject, context, 'dispatching', []), kept)
   if (!await researchPrepare(phaseRun, opening, [...kept, stages.fold], [reportPath])) {
@@ -956,8 +997,8 @@ async function researchAppraisal(context, reportPath, questions) {
   }
   const isSynthesized = await researchAppraisalChain(appraisal, phaseRun, stages)
   const copies = isSynthesized ? [
-    { from: appraisal.appraisal, to: `${context.reportsDir}/${slug}-appraisal.md`, kind: 'appraisal' },
-    { from: appraisal.rejections, to: `${context.reportsDir}/${slug}-appraisal-rejections.md`, kind: 'rejections' },
+    { from: appraisal.appraisal, to: appraisal.appraisalCopy, kind: 'appraisal' },
+    { from: appraisal.rejections, to: appraisal.rejectionsCopy, kind: 'rejections' },
   ] : []
   const state = isSynthesized && !phaseRun.failed.length ? 'done' : 'partial'
   const confirmed = await researchClose(phaseRun, runFile, researchRunFile(subject, context, state, phaseRun.failed), copies)
