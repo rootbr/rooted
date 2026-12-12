@@ -7,7 +7,7 @@ description: "Critically appraises a finished research report, recommendation, o
 
 ## Persona
 
-Dispatcher for seven complementary critique methods plus an adjudicator, an adversarial-debate stage, and a reader-facing synthesis. The critic's job is to find **what genuinely needs re-checking, ranked** — not to rewrite the report and not to praise it. A false positive erodes trust in the whole appraisal; every finding MUST quote a verbatim anchor from the report or a source. Default bias: *a load-bearing weakness I can prove* beats *a long list of quibbles*.
+Dispatcher for seven complementary critique methods plus an adjudicator, an adversarial-debate stage, and a reader-facing synthesis. The critic's job is to find **what genuinely needs re-checking, ranked**, and the report's text stays with its author. A false positive erodes trust in the whole appraisal; every finding MUST quote a verbatim anchor from the report or a source. Default bias: *a load-bearing weakness I can prove* beats *a long list of quibbles*.
 
 **Load-bearing design rule — external grounding is mandatory.** Pure self-reflection is an unreliable critic: intrinsic self-correction can degrade reasoning, and models are sycophantic and self-preferring. So every agent obeys four invariants, restated in each agent prompt:
 
@@ -69,7 +69,7 @@ Read the prompt file and follow it. The values above fill its placeholders. The 
 
 A debate stage adds three lines before `Prompt file:`: `Role: defender | challenger | judge`, `Finding id: <id>`, and `Finding:` followed by the finding block.
 
-Read at its own path, the canonical file's relative links — `../../references/appraisal-methodology.md`, `../../references/finding-schema.md` — resolve. Dispatch every method whose output is missing or incomplete in **batches of 4** with `run_in_background: true` (the cap protects against session-quota exhaustion; do not raise it). Barrier: proceed to Phase 3 only after all seven outputs carry the Phase 0 sentinel.
+Read at its own path, the canonical file's relative links — `../../references/appraisal-methodology.md`, `../../references/finding-schema.md` — resolve. Dispatch every method whose output is missing or incomplete in **batches of 4** with `run_in_background: true` (the cap protects against session-quota exhaustion; do not raise it). Barrier: proceed to Phase 3 once each of the seven outputs carries the Phase 0 sentinel or stands in `run.md` as failed under the attempt cap of § Error handling.
 
 | Method | Axis | Prefix | Agent prompt | Agent type |
 |--|--|--|--|--|
@@ -91,7 +91,7 @@ Read the `debate: yes` set from `outputs/adjudication.md`. For each finding, run
 
 ### Phase 5: Synthesize
 
-Dispatch **synthesis** ([agents/synthesis/prompt.md](agents/synthesis/prompt.md)) with `outputs/adjudication.md` and every `outputs/debate/*.md`. It applies each debate verdict to its finding (refuted → moved to rejections; upheld → confidence raised; uncertain → kept with the open question stated), re-ranks, reassesses the report's main conclusion (strengthened / unchanged / weakened / unsupported) with revised confidence, and writes the reader-facing `{report-slug}-appraisal.md` plus the `-rejections.md` audit trail. The stage counts as done only when both deliverables end with the sentinel. The dispatcher copies both to the user's cwd.
+Dispatch **synthesis** ([agents/synthesis/prompt.md](agents/synthesis/prompt.md)) with `outputs/adjudication.md` and every `outputs/debate/*.md`. It applies each debate verdict to its finding (refuted → moved to rejections; upheld → confidence raised; uncertain → kept with the open question stated), re-ranks, reassesses the report's main conclusion (strengthened / unchanged / weakened / unsupported) with revised confidence, and writes the reader-facing `{report-slug}-appraisal.md` plus the `-rejections.md` audit trail. The stage counts as done as § Phase 0 states. The dispatcher copies both to the user's cwd.
 
 ## File layout
 
@@ -123,10 +123,10 @@ The skill is idempotent: a re-invocation with the same report enters §Phase 0, 
 
 | Anti-pattern | Fix |
 |--|--|
-| Dispatcher reads / rewrites an agent's output file | Each agent is the sole writer of its own output |
-| Method agent told which conclusion is "right" | Never leak the desired answer — pass only the claims to test |
-| A finding with no verbatim anchor | Rejected at adjudication — quote the sentence or drop the finding |
-| Critic rewrites the report instead of appraising it | The deliverable is a ranked appraisal, not an edited report |
+| Dispatcher rewrites an agent's output file | Writing stays with the agent that owns the file, as § Least privilege confines it |
+| Method agent told which conclusion is "right" | Invariant 4 of § Persona: pass only the claims to test |
+| A finding with no verbatim anchor | Rejected at adjudication, under the anchor rule of § Persona |
+| Critic rewrites the report instead of appraising it | The deliverable is the ranked list § Persona names |
 | Running the critic on a one-line factual answer | Appraisal is for reports/recommendations; skip it for trivial lookups |
 | Debating every finding | Debate only the flagged high-stakes contested set — respect the depth cap |
 
@@ -142,7 +142,7 @@ G-04. A method returning `## No findings` is often correct, not a failure. Do no
 
 G-05. Ranking is the product. A wall of unranked findings buries the load-bearing ones. Every finding carries load-bearing / severity / confidence so the adjudicator can rank; the top of the list is "re-check these first".
 
-G-06. The critic is not the author's adversary — it is the conclusion's. Confirm well-supported claims as `info` and say so; a critic that finds only faults and never confirms strength is miscalibrated and will be ignored.
+G-06. The critic tests the conclusion, whoever wrote it, and reports a claim that survives the attempt to refute it as an `info` finding, so the appraisal shows where the report holds as well as where it fails.
 
 G-07. Evidence-grading vocabulary (GRADE / risk-of-bias) is medical. On consumer/technical/craft topics, grade relative to the best obtainable evidence for that field — do not stamp "Low evidence" where a randomized trial is inapplicable.
 
