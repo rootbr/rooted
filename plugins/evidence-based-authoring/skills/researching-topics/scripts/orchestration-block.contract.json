@@ -1,6 +1,6 @@
 {
-  "contract_version": 1,
-  "holds_from": "12.5.0",
+  "contract_version": 2,
+  "holds_from": "12.6.0",
   "block": {
     "path": "skills/researching-topics/scripts/orchestration-block.js",
     "begin": "// === research:begin ===",
@@ -96,7 +96,35 @@
     "optional": {
       "why": null,
       "options": null,
-      "path": "auto"
+      "path": "auto",
+      "earlier": null
+    },
+    "earlier": {
+      "maxEntries": 3,
+      "fields": {
+        "path": "an absolute path ending in .md",
+        "question": "a non-empty string",
+        "date": "a calendar date YYYY-MM-DD, or null",
+        "source": "a non-empty string"
+      },
+      "reuse": "candidate when the date is no later than today and at most one year before it; start only when the date is null, today is unknown, or the date is in the future or older. Every entry of a question that goes to discovery reaches each cluster stage as start only."
+    }
+  },
+  "routes": {
+    "id": "the question's id",
+    "path": "the question's path",
+    "route": "direct, discovery, or null when the question's report is not complete",
+    "escalated": "whether the direct pass sent the question on to discovery",
+    "reason": "the route line's reason, or why no route was read",
+    "reused": "the path of the earlier report the question's report reused, or null"
+  },
+  "machineLines": {
+    "question-research": {
+      "lines": [
+        "<!-- reused: <path>|none -->",
+        "<!-- route: direct|discovery; broader: yes|no; reason: <one line> -->"
+      ],
+      "rule": "a question report carries the reused line just before its route line, and a cluster report or a report routed to discovery carries <!-- reused: none -->; a missing reused line, one naming a path not offered to that question as a candidate, or one naming a path above a discovery route line leaves the output unparsed and its stage is dispatched again"
     }
   },
   "depths": [
@@ -126,6 +154,13 @@
     "RESEARCH_TRANSLITERATION",
     "RESEARCH_ROUTE_PREFIX",
     "RESEARCH_ROUTE_LINE",
+    "RESEARCH_REUSED_PREFIX",
+    "RESEARCH_REUSED_LINE",
+    "RESEARCH_REUSED_NONE",
+    "RESEARCH_CANDIDATE",
+    "RESEARCH_START_ONLY",
+    "RESEARCH_DATE",
+    "RESEARCH_EARLIER_PATH",
     "RESEARCH_PLAN_PREFIX",
     "RESEARCH_PLAN_OPENING",
     "RESEARCH_PLAN_LINE",
@@ -159,6 +194,11 @@
     "researchCut",
     "researchReportSlug",
     "researchFocusKey",
+    "researchMonthLength",
+    "researchCalendarDate",
+    "researchYearBefore",
+    "researchReuse",
+    "researchEarlier",
     "researchCheckOptions",
     "researchQuestion",
     "researchQuestionList",
@@ -171,7 +211,9 @@
     "researchStagePrompt",
     "researchFill",
     "researchStage",
+    "researchReused",
     "researchRoute",
+    "researchClusterReused",
     "researchPlan",
     "researchPhase",
     "researchCall",
@@ -195,6 +237,7 @@
     "researchDispatch",
     "researchClose",
     "researchQuestionStage",
+    "researchAskedStage",
     "researchQuestions",
     "researchDiscoveryStage",
     "researchDiscovery",

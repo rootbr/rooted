@@ -9,7 +9,7 @@
 // researchMap or researchAppraise — or with no call when the entry is null.
 //
 //   scenario: { entry, input, files: { path: content }, stages: { label: [outcome, ...] },
-//               args_as_json }
+//               today, args_as_json }
 //   outcome:  { writes: { path: content } } | "unmarked" | null | { reject: message } | { results: [...] }
 //   output:   { result, error, calls: [{ label, phase, prompt, options, schemaChars, operations, active }],
 //               logs, phases, files, unused }
@@ -22,10 +22,12 @@
 //   { reject }   agent() rejects with the message
 //   { results }  the answer of a call that carries a schema, returned as it stands
 // A call with no outcome queued does its work: a stage writes the bare completion marker to
-// each path its prompt names in a line "Output path:", "Plan path:" or "Map copy path:", and a
-// call with a schema — the run-files stage — carries out the operations of its prompt's
-// "Operations:" line on the tree and returns one result per operation. A finding block of a
-// "blocks" operation runs from a "### " line to the next heading of the same or a higher level.
+// each path its prompt names in a line "Output path:", "Plan path:" or "Map copy path:" — a
+// question-research stage the line "<!-- reused: none -->" before it, as a cluster report
+// carries it — and a call with a schema — the run-files stage — carries out the operations of
+// its prompt's "Operations:" line on the tree and returns one result per operation, with the
+// scenario's today as its "today" when the scenario holds one. A finding block of a "blocks"
+// operation runs from a "### " line to the next heading of the same or a higher level.
 // args_as_json hands a workflow its args as one JSON string.
 //
 // Every agent() call settles after a macrotask, so the calls of one parallel() or pipeline()
@@ -47,6 +49,8 @@ const MARKER = '<!-- COMPLETE -->'
 const META_EXPORT = /^export const meta\b/m
 const OUTPUT_LINE = /^(?:Output path|Plan path|Map copy path): (.+)$/gm
 const OPERATIONS_LINE = /^Operations: (.+)$/m
+const QUESTION_RESEARCH = /^Prompt file: .*\/agents\/question-research\/prompt\.md$/m
+const REUSED_NONE = '<!-- reused: none -->'
 const BLOCK_OPENING = /^### /
 const BLOCK_CLOSING = /^#{1,3} /
 
@@ -120,7 +124,8 @@ function runOperation(operation) {
 }
 
 function runFiles(operations) {
-  return operations.map(runOperation)
+  const results = operations.map(runOperation)
+  return 'today' in scenario ? { results, today: scenario.today } : { results }
 }
 
 function operationsOf(prompt, label) {
@@ -136,8 +141,9 @@ function namedOutputs(prompt) {
 function settle(label, prompt, operations) {
   const queue = queues.get(label)
   if (!queue || !queue.length) {
-    if (operations) return { results: runFiles(operations) }
-    for (const path of namedOutputs(prompt)) files.set(path, `${MARKER}\n`)
+    if (operations) return runFiles(operations)
+    const content = QUESTION_RESEARCH.test(prompt) ? `${REUSED_NONE}\n${MARKER}\n` : `${MARKER}\n`
+    for (const path of namedOutputs(prompt)) files.set(path, content)
     return 'done'
   }
   const outcome = queue.shift()

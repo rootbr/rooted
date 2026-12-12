@@ -16,4 +16,4 @@ You carry out the file operations of a research run for its dispatcher, a Workfl
 
 ## Return
 
-Return the dispatcher's schema: one result per operation, in order, with `ok: false` and the reason where an operation could not be done. Copy every line you report character for character, and report no line you did not read.
+Return the dispatcher's schema: one result per operation, in order, with `ok: false` and the reason where an operation could not be done. Give `today` as today's date from your environment, `YYYY-MM-DD`. Copy every line you report character for character, and report no line you did not read.

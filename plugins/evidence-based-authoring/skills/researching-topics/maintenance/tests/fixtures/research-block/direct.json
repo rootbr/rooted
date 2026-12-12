@@ -24,7 +24,7 @@
     "research:question:boiler": [
       {
         "writes": {
-          "/work/reports/espresso-machines-boiler.md": "# Boilers\n\nA report.\n\n<!-- route: direct; broader: no; reason: a defined comparison of two options -->\n<!-- COMPLETE -->\n"
+          "/work/reports/espresso-machines-boiler.md": "# Boilers\n\nA report.\n\n<!-- reused: none -->\n<!-- route: direct; broader: no; reason: a defined comparison of two options -->\n<!-- COMPLETE -->\n"
         }
       }
     ]
