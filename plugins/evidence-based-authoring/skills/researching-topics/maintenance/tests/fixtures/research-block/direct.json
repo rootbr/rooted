@@ -1,0 +1,32 @@
+{
+  "entry": "run",
+  "input": {
+    "pluginRoot": "/plugin",
+    "reportsDir": "/work/reports",
+    "runsDir": "/work/tmp",
+    "topic": "Espresso machines",
+    "language": "English",
+    "questions": [
+      {
+        "id": "boiler",
+        "question": "Is a dual boiler worth it for milk drinks?",
+        "why": "choosing a machine for two flat whites a day",
+        "options": [
+          "single boiler",
+          "dual boiler"
+        ],
+        "path": "direct"
+      }
+    ]
+  },
+  "files": {},
+  "stages": {
+    "research:question:boiler": [
+      {
+        "writes": {
+          "/work/reports/espresso-machines-boiler.md": "# Boilers\n\nA report.\n\n<!-- route: direct; broader: no; reason: a defined comparison of two options -->\n<!-- COMPLETE -->\n"
+        }
+      }
+    ]
+  }
+}

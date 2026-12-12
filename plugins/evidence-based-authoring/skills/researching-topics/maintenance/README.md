@@ -1,6 +1,6 @@
 # Maintenance of `researching-topics`
 
-Nothing under `maintenance/` is read or executed in a run; this file is the maintainer's guide. The run set is `SKILL.md` and the stage prompts under `agents/`, listed in the skill's `README.md` § Layout.
+Nothing under `maintenance/` is read or executed in a run; this file is the maintainer's guide. The run set is `SKILL.md`, the stage prompts under `agents/` and the research block under `scripts/`, listed in the skill's `README.md` § Layout.
 
 ## What a rule rests on
 
@@ -22,4 +22,6 @@ Run from the repository root:
 - `python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_record.py --root . --require plugins/evidence-based-authoring/skills/researching-topics/maintenance/skill-provenance.md plugins/evidence-based-authoring/skills/researching-topics/maintenance/pending-evidence.md` — every line carries a well-formed record.
 - `python3 -I plugins/evidence-based-authoring/skills/scientific-method/maintenance/scripts/check_quotes.py --cache <dir> plugins/evidence-based-authoring/skills/researching-topics/maintenance/citations.json` — every quoted fragment stands in its source.
 - `python3 check-skill-layout.py` — the run set names nothing under `maintenance/`.
+- `python3 -I plugins/evidence-based-authoring/skills/researching-topics/maintenance/tests/test_research_block.py` — the block under stub hooks and the generator pass.
+- `python3 -I maintenance/scripts/build_research_block.py --check`, run from the skill's directory — the block's generated region, `scripts/orchestration-workflow.js` and the contract match the tables, templates and constants of the three research skills.
 - The audit of `AGENTS.md` § Quality Gate on a changed `SKILL.md`.

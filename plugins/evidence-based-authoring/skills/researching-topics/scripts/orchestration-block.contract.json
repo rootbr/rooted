@@ -1,0 +1,261 @@
+{
+  "contract_version": 1,
+  "holds_from": "12.5.0",
+  "block": {
+    "path": "skills/researching-topics/scripts/orchestration-block.js",
+    "begin": "// === research:begin ===",
+    "end": "// === research:end ==="
+  },
+  "workflow": "skills/researching-topics/scripts/orchestration-workflow.js",
+  "entries": {
+    "researchRun": {
+      "required": [
+        "pluginRoot",
+        "reportsDir",
+        "runsDir",
+        "questions",
+        "topic",
+        "language"
+      ],
+      "optional": {
+        "topicSlug": null,
+        "focus": null,
+        "depth": "standard",
+        "appraise": false,
+        "maxDiscoveries": 1,
+        "labelPrefix": "research",
+        "entry": null
+      },
+      "absolute": [
+        "pluginRoot",
+        "reportsDir",
+        "runsDir"
+      ],
+      "output": [
+        "reports",
+        "routes",
+        "discovery",
+        "clusters",
+        "failures"
+      ]
+    },
+    "researchMap": {
+      "required": [
+        "pluginRoot",
+        "reportsDir",
+        "runsDir",
+        "topic",
+        "language"
+      ],
+      "optional": {
+        "topicSlug": null,
+        "depth": "standard",
+        "labelPrefix": "research",
+        "entry": null
+      },
+      "absolute": [
+        "pluginRoot",
+        "reportsDir",
+        "runsDir"
+      ],
+      "output": [
+        "reports",
+        "failures"
+      ]
+    },
+    "researchAppraise": {
+      "required": [
+        "pluginRoot",
+        "reportsDir",
+        "runsDir",
+        "reportPath",
+        "language"
+      ],
+      "optional": {
+        "depth": "standard",
+        "labelPrefix": "research",
+        "entry": null
+      },
+      "absolute": [
+        "pluginRoot",
+        "reportsDir",
+        "runsDir",
+        "reportPath"
+      ],
+      "output": [
+        "reports",
+        "failures"
+      ]
+    }
+  },
+  "question": {
+    "required": [
+      "id",
+      "question"
+    ],
+    "optional": {
+      "why": null,
+      "options": null,
+      "path": "auto"
+    }
+  },
+  "depths": [
+    "quick",
+    "standard",
+    "deep"
+  ],
+  "questionPaths": [
+    "auto",
+    "direct",
+    "discovery"
+  ],
+  "phases": [
+    "Questions",
+    "Discovery",
+    "Clusters",
+    "Appraisal"
+  ],
+  "topLevelNames": [
+    "RESEARCH_CONTRACT_VERSION",
+    "RESEARCH_INTERFACE",
+    "RESEARCH_MARKER",
+    "RESEARCH_CLOSING",
+    "RESEARCH_SLUG",
+    "RESEARCH_SLUG_LENGTH",
+    "RESEARCH_RESERVED_ID",
+    "RESEARCH_TRANSLITERATION",
+    "RESEARCH_ROUTE_PREFIX",
+    "RESEARCH_ROUTE_LINE",
+    "RESEARCH_PLAN_PREFIX",
+    "RESEARCH_PLAN_OPENING",
+    "RESEARCH_PLAN_LINE",
+    "RESEARCH_DEBATE_FLAG",
+    "RESEARCH_FINDING_ID",
+    "RESEARCH_PLACEHOLDER",
+    "RESEARCH_TYPE_NOT_FOUND",
+    "RESEARCH_PARALLEL",
+    "RESEARCH_PIPELINE",
+    "RESEARCH_PLAN",
+    "RESEARCH_CLUSTER",
+    "RESEARCH_MERGE",
+    "RESEARCH_NO_FILES",
+    "RESEARCH_FILES_SCHEMA",
+    "RESEARCH_DISCOVERY_SKILL",
+    "RESEARCH_DISCOVERY_STAGES",
+    "RESEARCH_DISCOVERY_PROMPT",
+    "RESEARCH_APPRAISAL_SKILL",
+    "RESEARCH_APPRAISAL_METHODS",
+    "RESEARCH_APPRAISAL_PROMPT",
+    "RESEARCH_STAGES",
+    "RESEARCH_BATCH_SIZE",
+    "RESEARCH_ATTEMPTS",
+    "RESEARCH_JUDGES_AT_ONCE",
+    "RESEARCH_DEBATE_CAPS",
+    "researchOwns",
+    "researchReject",
+    "researchText",
+    "researchOneLine",
+    "researchSlug",
+    "researchCut",
+    "researchReportSlug",
+    "researchFocusKey",
+    "researchCheckOptions",
+    "researchQuestion",
+    "researchQuestionList",
+    "researchTopic",
+    "researchInput",
+    "researchLabel",
+    "researchLog",
+    "researchFail",
+    "researchJson",
+    "researchStagePrompt",
+    "researchFill",
+    "researchStage",
+    "researchRoute",
+    "researchPlan",
+    "researchPhase",
+    "researchCall",
+    "researchFiles",
+    "researchAbsorb",
+    "researchExchange",
+    "researchReads",
+    "researchMarked",
+    "researchReading",
+    "researchDone",
+    "researchNeedsEmptying",
+    "researchPrepare",
+    "researchRunFile",
+    "researchRunWrites",
+    "researchHold",
+    "researchBarrier",
+    "researchRejection",
+    "researchSettle",
+    "researchDispatch",
+    "researchClose",
+    "researchQuestionStage",
+    "researchQuestions",
+    "researchDiscoveryStage",
+    "researchDiscovery",
+    "researchPlanStage",
+    "researchClusterStage",
+    "researchMergeStage",
+    "researchLeaveOut",
+    "researchClusters",
+    "researchAppraisalPrompt",
+    "researchAppraisalStage",
+    "researchAppraisalStages",
+    "researchTriad",
+    "researchDebateSet",
+    "researchDebate",
+    "researchAppraisalChain",
+    "researchAppraisal",
+    "researchRun",
+    "researchMap",
+    "researchAppraise"
+  ],
+  "agentTypes": [
+    "evidence-based-authoring:research-stage",
+    "evidence-based-authoring:research-stage-web"
+  ],
+  "stagePromptFiles": {
+    "pattern": "skills/{skill}/agents/{stage}/prompt.md",
+    "stages": {
+      "discovering-subtopics": [
+        "method-01-structural-decomposition",
+        "method-02-perspective-shifting",
+        "method-03-inversion",
+        "method-04-causal-chains",
+        "method-05-temporal-scale",
+        "method-06-assumptions",
+        "method-07-field-intelligence",
+        "method-08-adjacent-sweep",
+        "method-09-meta-questions",
+        "method-10-coverage-audit",
+        "synthesis"
+      ],
+      "appraising-research": [
+        "method-c01-evidence-grading",
+        "method-c02-source-integrity",
+        "method-c03-assumption-excavation",
+        "method-c04-competing-hypotheses",
+        "method-c05-premortem-redteam",
+        "method-c06-beneficiary-funding",
+        "method-c07-logic-fallacy",
+        "decomposer",
+        "adjudicator",
+        "debate",
+        "synthesis"
+      ],
+      "researching-topics": [
+        "question-research",
+        "plan-clusters",
+        "merge",
+        "fold-appraisal",
+        "run-files"
+      ]
+    }
+  },
+  "notes": [
+    "The workflow runtime may grant a stage agent more tools than its agent type lists, so check your own working tree after a run: the stages are told to write only the files the block names."
+  ]
+}

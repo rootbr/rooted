@@ -1,0 +1,30 @@
+{
+  "entry": "appraise",
+  "input": {
+    "pluginRoot": "/plugin",
+    "reportsDir": "/work/reports",
+    "runsDir": "/work/tmp",
+    "reportPath": "/work/reports/espresso-machines-boiler.md",
+    "language": "English"
+  },
+  "files": {
+    "/work/reports/espresso-machines-boiler.md": "# Boilers\n\nA report.\n\n<!-- COMPLETE -->\n"
+  },
+  "stages": {
+    "research:appraisal:espresso-machines-boiler:adjudicator": [
+      {
+        "writes": {
+          "/work/tmp/appraisal-espresso-machines-boiler/outputs/adjudication.md": "# Adjudication\n\n## Ranked findings\n\n### ACH2: A rival explanation fits the taste tests\n- **Axis**: blindspots\n- **Severity**: major\n- **Verdict**: confirmed\n- **Priority**: 7\n- **debate**: yes\n\n### EV1: The temperature claim rests on one forum post\n- **Axis**: data\n- **Severity**: minor\n- **Verdict**: confirmed\n- **Priority**: 5\n- **debate**: no\n\n### RED1: The recommendation fails for hard water\n- **Axis**: blindspots\n- **Severity**: major\n- **Verdict**: confirmed\n- **Priority**: 6\n- **debate**: yes\n\n## Rejected findings\n\n## Debate set\n- ACH2 — load-bearing and unsettled\n- RED1 — load-bearing and unsettled\n\n<!-- COMPLETE -->\n"
+        }
+      }
+    ],
+    "research:appraisal:espresso-machines-boiler:synthesis": [
+      {
+        "writes": {
+          "/work/tmp/appraisal-espresso-machines-boiler/espresso-machines-boiler-appraisal.md": "# Appraisal\n\n<!-- COMPLETE -->\n",
+          "/work/tmp/appraisal-espresso-machines-boiler/espresso-machines-boiler-appraisal-rejections.md": "# Rejections\n\n<!-- COMPLETE -->\n"
+        }
+      }
+    ]
+  }
+}

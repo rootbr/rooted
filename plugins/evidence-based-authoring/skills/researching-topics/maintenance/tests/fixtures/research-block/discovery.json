@@ -1,0 +1,28 @@
+{
+  "entry": "run",
+  "input": {
+    "pluginRoot": "/plugin",
+    "reportsDir": "/work/reports",
+    "runsDir": "/work/tmp",
+    "topic": "Espresso machines",
+    "language": "English",
+    "questions": [
+      {
+        "id": "overview",
+        "question": "What should I know before buying an espresso machine?",
+        "path": "discovery"
+      }
+    ]
+  },
+  "files": {},
+  "stages": {
+    "research:plan-clusters": [
+      {
+        "writes": {
+          "/work/tmp/research-espresso-machines/plan-all.md": "- 01 · Machine types · bears: yes · why: no focus was named\n- 02 · Grinders · bears: yes · why: no focus was named\n- 03 · Water and upkeep · bears: yes · why: no focus was named\n<!-- COMPLETE -->\n",
+          "/work/reports/espresso-machines-questions.md": "# Espresso machines: question map\n\n<!-- COMPLETE -->\n"
+        }
+      }
+    ]
+  }
+}
