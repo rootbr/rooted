@@ -1,6 +1,6 @@
 ---
 name: researching-topics
-description: "Research any topic using web search with source verification and critical analysis: searches and fetches web sources, handles narrow factual lookups directly, and for broad open-ended exploration first invokes /discovering-subtopics to build a question map, researches each question, synthesises, and appraises the report via /appraising-research; on that path, or when the user asks for a document, writes a Markdown report to the working directory. Use whenever the user asks to: search, look up, find, research, investigate, compare, recommend, review; asks \"what's the best...\", \"how does X work\", \"is X worth it\", \"tell me about X\", \"help me learn X\"; or needs current real-world information, product reviews, scientific data, practical local knowledge, or expert opinions, even where the question looks simple. NOT for searching inside the user's codebase (use Grep / Glob) or reviewing code quality (use /software-craft)."
+description: "Research any topic using web search with source verification and critical analysis: searches and fetches web sources, computes or measures a value the session can produce itself, handles narrow factual lookups directly, and for broad open-ended exploration first invokes /discovering-subtopics to build a question map, researches each question, synthesises, and appraises the report via /appraising-research; on that path, or when the user asks for a document, writes a Markdown report to the working directory. Use whenever the user asks to: search, look up, find, research, investigate, compare, recommend, review; asks \"what's the best...\", \"how does X work\", \"is X worth it\", \"tell me about X\", \"help me learn X\"; or needs current real-world information, product reviews, scientific data, practical local knowledge, or expert opinions, even where the question looks simple. NOT for searching inside the user's codebase (use Grep / Glob) or reviewing code quality (use /software-craft)."
 ---
 
 # Research
@@ -24,6 +24,7 @@ Before searching, determine:
 2. **Search languages** — select by topic context (see Phase 3)
 3. **Verification scope** — which assertions need independent confirmation
 4. **Scope decision** — go directly to Phase 3 or detour through Phase 2 (see below)
+5. **Way of investigating** — for each thing the query asks, decide what answers it: a source to find, a value to compute or measure, a derivation, or a fact only the user holds; search is one of the four. Ask the user for a fact only the user holds, and with no user to answer, name that fact in the answer as missing.
 
 ### Phase 2: Scope Decision — Direct vs. Discovery
 
@@ -87,12 +88,17 @@ Source quality depends on query type. What counts as a reliable source for one t
 
 **Mixed queries**: draw from multiple pools. E.g., "best health insurance in Germany" is both consumer AND local — use forums for user experience AND official portals for plan details.
 
+**Evidence the session produces itself.** In a session that has a shell, compute or measure what can be computed or measured — a calculation, a count in data at hand, the behaviour of code that can be run — and give the command and its output in place of a recalled or looked-up value. That output is the source § Persona requires for the value. A question whose whole answer is such a computation, measurement or run goes to `/investigating-by-experiment`.
+
 ### Phase 5: Verification
 
 Verify every factual claim before presenting:
 - Cross-reference across 2+ independent sources.
 - Flag contradictions — present both positions with evidence weight, not one side silently.
+- For each main conclusion, run at least one search worded for the opposite outcome.
 - Distinguish: confirmed fact vs. single-source claim vs. common opinion vs. speculation.
+- Name the kind of evidence behind each claim: found in a source, computed, derived, or told by the user.
+- Before running code of your own in a session that has a shell, write down its prediction and the result that would refute it. Present a derived conclusion that no check has tested as a hypothesis.
 - State confidence: "one forum user reports…" vs. "multiple independent sources confirm…"
 
 When presenting findings:
@@ -147,3 +153,4 @@ G-07. Search engines retrieve on lexical similarity, so phrasing biases results;
 G-08. Large fetched pages flood working context. Extract key passages with direct anchors (`url#section`) rather than inlining entire pages — long noise drowns the signal.
 G-09. Discovery is not free. `/discovering-subtopics` dispatches a multi-agent parallel pipeline (nine question-generation agents + coverage audit + synthesis); running it on a narrow factual query wastes minutes and tokens. When in doubt, prefer one direct query first — escalate to discovery only if the first pass shows the topic is broader than assumed.
 G-10. A discovery question map is a work list, not a finding. Treat each question as a Phase 3–5 unit; never paste the map into the final report unanswered. If a question can't be answered after honest search, list it under "Open questions" with what was tried.
+G-11. A reader of a finished answer cannot see which tool failed or which way of investigating fell back to search. When a tool fails, or a value Phase 1 assigned to computing, measuring or the user is searched for instead, the answer says so and names what replaced it.
