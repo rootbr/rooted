@@ -128,7 +128,7 @@ const RESEARCH_FILES_SCHEMA = {
           ok: { type: 'boolean', description: 'false when the operation could not be done' },
           reason: { type: 'string', description: 'why the operation could not be done' },
           exists: { type: 'boolean', description: 'read: whether the file exists' },
-          lastLine: { type: 'string', description: 'read: the last non-blank line verbatim, "" for an absent or empty file' },
+          lastLine: { type: 'string', description: 'read: the file\'s last non-blank line verbatim, whether or not it starts with one of the prefixes; "" for an absent or empty file' },
           lines: { type: 'array', items: { type: 'string' }, description: 'read: verbatim, every line that starts with one of the prefixes' },
           blocks: { type: 'array', items: { type: 'string' }, description: 'blocks: verbatim, every finding block that holds the flag line' },
         },
@@ -357,7 +357,7 @@ function researchLabel(context, label, attempt) {
 }
 
 // One log line: the label, or "question <id>", then one of the verbs skipped, dispatched again,
-// failed, not dispatched, declined, dropped.
+// failed, not dispatched, declined, dropped, read again.
 function researchLog(subject, verb, detail) {
   log(`${subject}: ${verb}${detail ? ` — ${detail}` : ''}`)
 }
@@ -496,8 +496,45 @@ function researchAbsorb(phaseRun, operations, results) {
   }
 }
 
+// Carries out the operations and takes in their results, every read that is doubtful or came
+// back without a result confirmed first (researchConfirm).
 async function researchExchange(phaseRun, operations) {
-  researchAbsorb(phaseRun, operations, await researchFiles(phaseRun, operations))
+  const results = await researchFiles(phaseRun, operations)
+  researchAbsorb(phaseRun, operations, results)
+  if (results) await researchConfirm(phaseRun, operations)
+}
+
+// A read that found the file with content but without the marker as its last line: on its own
+// no reason to empty the file, because the run-files stage may have misreported the last line.
+function researchDoubtful(state) {
+  return Boolean(state) && state.exists && state.lastLine !== '' && state.lastLine.trim() !== RESEARCH_MARKER
+}
+
+// Reads again, all in one run-files call, every path of the operations whose read was doubtful
+// or gave no result, before any caller empties or dispatches on that read. A doubtful read is
+// repeated with no prefixes, and a second read that shows the marker makes the output marked
+// with the machine lines of the first read kept; a read with no result is repeated with its own
+// prefixes, since no first lines exist to keep, and its second read stands as it is. Each
+// marker the second read finds is logged as a disagreement. A second read with no result or no
+// marker leaves the output stale. When the call gives no result the phase has ended, so
+// nothing is emptied or dispatched on the first read.
+async function researchConfirm(phaseRun, operations) {
+  const reads = new Map(operations.filter(operation => operation.op === 'read').map(operation => [operation.path, operation]))
+  const paths = [...reads.keys()].filter(path => !phaseRun.states.get(path) || researchDoubtful(phaseRun.states.get(path)))
+  if (!paths.length) return
+  const first = new Map(paths.map(path => [path, phaseRun.states.get(path)]))
+  const again = paths.map(path => ({ op: 'read', path, prefixes: first.get(path) ? [] : reads.get(path).prefixes }))
+  const results = await researchFiles(phaseRun, again)
+  if (!results) return
+  researchAbsorb(phaseRun, again, results)
+  for (const path of paths.filter(item => researchMarked(phaseRun, item))) {
+    const earlier = first.get(path)
+    const second = phaseRun.states.get(path)
+    if (earlier) phaseRun.states.set(path, { ...earlier, lastLine: second.lastLine })
+    const gave = earlier ? `the last line ${JSON.stringify(earlier.lastLine)}` : 'no result'
+    const detail = `${path}: the first read gave ${gave}, the second the completion marker, so the output counts as complete`
+    researchLog(researchLabel(phaseRun.context, `files:${phaseRun.key}`, 1), 'read again', detail)
+  }
 }
 
 function researchReads(stages) {

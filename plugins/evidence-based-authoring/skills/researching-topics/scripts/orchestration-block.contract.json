@@ -178,6 +178,8 @@
     "researchFiles",
     "researchAbsorb",
     "researchExchange",
+    "researchDoubtful",
+    "researchConfirm",
     "researchReads",
     "researchMarked",
     "researchReading",

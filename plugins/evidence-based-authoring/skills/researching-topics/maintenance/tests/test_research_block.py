@@ -704,7 +704,9 @@ class RunFiles(Block):
     def test_a_path_missing_from_the_result_counts_as_not_complete(self):
         loaded = scenario("direct")
         loaded["files"] = dict(loaded["stages"][QUESTION][0]["writes"])
+        # the confirming read, call 2, gives no result either
         loaded["stages"]["research:files:questions:1"] = [{"results": []}]
+        loaded["stages"]["research:files:questions:2"] = [{"results": []}]
         outcome = self.result_of(loaded)
         self.assertEqual(self.stage_labels(outcome), [QUESTION])
         emptied = self.operations(outcome, "empty")
@@ -747,6 +749,59 @@ class RunFiles(Block):
         self.assertEqual(outcome["files"][f"{MAP_DIR}/run.md"],
                          "topic: Espresso machines\ndepth: standard\nlanguage: English\nstate: partial\nfailed: 03\n")
         self.assertEqual(outcome["result"]["failures"], [{"stage": "discovery:03", "reason": NO_MARKER}])
+
+
+class SecondRead(Block):
+    """A read that finds content without the marker is read again before the block acts on it."""
+
+    def test_a_marked_plan_misread_once_is_kept_and_not_planned_again(self):
+        loaded = Clusters.resumed(self.result_of(scenario("discovery")))
+        plan = f"{CLUSTERS_DIR}/plan-all.md"
+        cluster_lines = [line for line in loaded["files"][plan].splitlines() if line.startswith("- ")]
+        marked = {"op": "read", "ok": True, "exists": True, "lastLine": MARKER.strip(), "lines": []}
+        # the misreading of the live run: the last line that starts with a requested prefix, given as the last line
+        loaded["stages"] = {"research:files:clusters:1": [{"results": [
+            {"op": "read", "path": plan, "ok": True, "exists": True, "lastLine": cluster_lines[-1], "lines": cluster_lines},
+            {**marked, "path": MAP_COPY}, {**marked, "path": REPORT}]}]}
+        outcome = self.result_of(loaded)
+        self.assertEqual(self.call(outcome, "research:files:clusters:2")["operations"],
+                         [{"op": "read", "path": plan, "prefixes": []}])
+        self.assertEqual(self.stage_labels(outcome), [])
+        self.assertEqual(self.operations(outcome, "empty"), [])
+        disagreements = [line for line in outcome["logs"] if plan in line]
+        self.assertEqual(len(disagreements), 1)
+        self.assertTrue(disagreements[0].startswith("research:files:clusters: read again"), disagreements[0])
+        self.assertEqual(outcome["result"]["clusters"],
+                         {"researched": ["Machine types", "Grinders", "Water and upkeep"], "open": []})
+
+    def test_a_marked_report_missing_from_the_first_result_is_kept(self):
+        loaded = scenario("direct")
+        loaded["files"] = loaded["stages"].pop(QUESTION)[0]["writes"]
+        loaded["stages"] = {"research:files:questions:1": [{"results": []}]}
+        outcome = self.result_of(loaded)
+        self.assertEqual(self.call(outcome, "research:files:questions:2")["operations"],
+                         [{"op": "read", "path": BOILER, "prefixes": ["<!-- route:"]}])
+        self.assertEqual(self.stage_labels(outcome), [])
+        self.assertEqual(self.operations(outcome, "empty"), [])
+        disagreements = [line for line in outcome["logs"] if BOILER in line]
+        self.assertEqual(len(disagreements), 1)
+        self.assertTrue(disagreements[0].startswith("research:files:questions: read again"), disagreements[0])
+        self.assertEqual(outcome["result"]["reports"], [{"path": BOILER, "kind": "report", "questions": ["boiler"]}])
+
+    def test_outputs_read_twice_without_the_marker_are_emptied_and_dispatched(self):
+        loaded = scenario("direct")
+        del loaded["input"]["questions"]
+        drafts = [f"{MAP_DIR}/outputs/01-structural-decomposition.md", f"{MAP_DIR}/outputs/02-perspective-shifting.md"]
+        outcome = self.result_of({"entry": "map", "input": loaded["input"],
+                                  "files": dict.fromkeys(drafts, "# Draft\n\nA method that stopped here\n")})
+        self.assertEqual(self.call(outcome, "research:files:discovery:2")["operations"],
+                         [{"op": "read", "path": path, "prefixes": []} for path in drafts])
+        self.assertEqual(self.call(outcome, "research:files:discovery:3")["operations"],
+                         [{"op": "empty", "path": path} for path in drafts])
+        labels = self.labels(outcome)
+        self.assertLess(labels.index("research:files:discovery:3"), labels.index("research:discovery:01"))
+        self.assertEqual([outcome["files"][path] for path in drafts], [MARKER, MARKER])
+        self.assertEqual(outcome["result"]["failures"], [])
 
 
 class Direct(Block):
@@ -1008,8 +1063,8 @@ class Clusters(Block):
 
     def test_a_run_stopped_after_the_cluster_dispatch_reuses_nothing_of_the_old_appraisal(self):
         stopped = self.appraised_resumption(self.appraised_first())
-        stopped["stages"] = {"research:files:clusters:6": [None], "research:files:clusters:6:attempt-2": [None],
-                             "research:files:clusters:6:attempt-3": [None]}
+        stopped["stages"] = {"research:files:clusters:7": [None], "research:files:clusters:7:attempt-2": [None],
+                             "research:files:clusters:7:attempt-3": [None]}
         second = self.result_of(stopped)
         self.assertEqual(self.stage_labels(second), ["research:cluster:02"])
         self.assertEqual(second["files"][self.CLUSTER_FILES[1]], MARKER)
@@ -1032,16 +1087,19 @@ class Clusters(Block):
     def test_a_reset_that_cannot_finish_holds_the_clusters(self):
         marked = {"op": "read", "path": REPORT, "ok": True, "exists": True, "lastLine": MARKER.strip(), "lines": []}
         cases = {
-            "the flagged findings unreadable": ("research:files:clusters:3", [], "flagged findings of the adjudication unreadable"),
-            "the report still marked": ("research:files:clusters:4", [marked], "report not emptied"),
+            # the reads of the appraisal's outputs give no result, nor does their confirming read
+            "the flagged findings unreadable": ({"research:files:clusters:4": [{"results": []}],
+                                                 "research:files:clusters:5": [{"results": []}]},
+                                                "flagged findings of the adjudication unreadable"),
+            "the report still marked": ({"research:files:clusters:5": [{"results": [marked]}]}, "report not emptied"),
         }
         failed = scenario("discovery")
         failed["stages"].update(every_attempt("research:cluster:02", "unmarked"))
         first = self.result_of(failed)
-        for name, (label, results, reason) in cases.items():
+        for name, (stages, reason) in cases.items():
             with self.subTest(name):
                 loaded = self.resumed(first)
-                loaded["stages"] = {label: [{"results": results}]}
+                loaded["stages"] = stages
                 outcome = self.result_of(loaded)
                 self.assertEqual(self.stage_labels(outcome), [])
                 self.assertIn("research:cluster:02: not dispatched — the merged report and its appraisal could not be emptied",
