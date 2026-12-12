@@ -508,30 +508,39 @@ function researchDoubtful(state) {
   return Boolean(state) && state.exists && state.lastLine !== '' && state.lastLine.trim() !== RESEARCH_MARKER
 }
 
-// Reads again, all in one run-files call, every path of the operations whose read was doubtful
-// or gave no result, before any caller empties or dispatches on that read. A doubtful read is
-// repeated with no prefixes, and a second read that shows the marker makes the output marked
-// with the machine lines of the first read kept; a read with no result is repeated with its own
-// prefixes, since no first lines exist to keep, and its second read stands as it is. Each
-// marker the second read finds is logged as a disagreement. A second read with no result or no
-// marker leaves the output stale. When the call gives no result the phase has ended, so
-// nothing is emptied or dispatched on the first read.
+// Repeats, all in one run-files call, every read of the operations that was doubtful or gave no
+// result and every blocks operation that gave no result, before any caller empties, dispatches
+// or holds on the first answer. A doubtful read is repeated with no prefixes, and a second read
+// that shows the marker makes the output marked with the machine lines of the first read kept;
+// a read with no result is repeated with its own prefixes, since no first lines exist to keep,
+// and a blocks operation with its own flag, and their second answers stand as they are. Each
+// marker or block list the second call finds is logged as a disagreement. A second answer with
+// no result or no marker leaves the first one's consequence in force. When the call gives no
+// result the phase has ended, so nothing is emptied or dispatched on the first answer.
 async function researchConfirm(phaseRun, operations) {
   const reads = new Map(operations.filter(operation => operation.op === 'read').map(operation => [operation.path, operation]))
   const paths = [...reads.keys()].filter(path => !phaseRun.states.get(path) || researchDoubtful(phaseRun.states.get(path)))
-  if (!paths.length) return
+  const blocks = new Map(operations.filter(operation => operation.op === 'blocks').map(operation => [operation.path, operation]))
+  const lost = [...blocks.values()].filter(operation => !Array.isArray(phaseRun.blocks.get(operation.path)))
+  if (!paths.length && !lost.length) return
   const first = new Map(paths.map(path => [path, phaseRun.states.get(path)]))
-  const again = paths.map(path => ({ op: 'read', path, prefixes: first.get(path) ? [] : reads.get(path).prefixes }))
+  const again = [
+    ...paths.map(path => ({ op: 'read', path, prefixes: first.get(path) ? [] : reads.get(path).prefixes })),
+    ...lost.map(operation => ({ op: 'blocks', path: operation.path, flag: operation.flag })),
+  ]
   const results = await researchFiles(phaseRun, again)
   if (!results) return
   researchAbsorb(phaseRun, again, results)
+  const subject = researchLabel(phaseRun.context, `files:${phaseRun.key}`, 1)
   for (const path of paths.filter(item => researchMarked(phaseRun, item))) {
     const earlier = first.get(path)
     const second = phaseRun.states.get(path)
     if (earlier) phaseRun.states.set(path, { ...earlier, lastLine: second.lastLine })
     const gave = earlier ? `the last line ${JSON.stringify(earlier.lastLine)}` : 'no result'
-    const detail = `${path}: the first read gave ${gave}, the second the completion marker, so the output counts as complete`
-    researchLog(researchLabel(phaseRun.context, `files:${phaseRun.key}`, 1), 'read again', detail)
+    researchLog(subject, 'read again', `${path}: the first read gave ${gave}, the second the completion marker, so the output counts as complete`)
+  }
+  for (const operation of lost.filter(item => Array.isArray(phaseRun.blocks.get(item.path)))) {
+    researchLog(subject, 'read again', `${operation.path}: the first blocks operation gave no result, the second the flagged blocks`)
   }
 }
 

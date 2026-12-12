@@ -788,6 +788,47 @@ class SecondRead(Block):
         self.assertTrue(disagreements[0].startswith("research:files:questions: read again"), disagreements[0])
         self.assertEqual(outcome["result"]["reports"], [{"path": BOILER, "kind": "report", "questions": ["boiler"]}])
 
+    def test_flagged_blocks_missing_from_the_read_back_are_fetched_again(self):
+        loaded = scenario("appraisal")
+        adjudication = f"{APPRAISAL_DIR}/outputs/adjudication.md"
+        blocks = {"op": "blocks", "path": adjudication, "flag": "- **debate**: yes"}
+        # the read-back of the adjudicator answers the read and leaves the blocks operation out
+        loaded["stages"][f"research:files:appraisal:{BOILER_SLUG}:4"] = [{"results": [
+            {"op": "read", "path": adjudication, "ok": True, "exists": True, "lastLine": MARKER.strip(), "lines": []}]}]
+        outcome = self.result_of(loaded)
+        self.assertEqual(self.call(outcome, f"research:files:appraisal:{BOILER_SLUG}:5")["operations"], [blocks])
+        self.assertEqual([label for label in self.stage_labels(outcome) if ":adjudicator" in label], [f"{APPRAISAL}:adjudicator"])
+        self.assertEqual(self.operations(outcome, "empty"), [])
+        self.assertIn(f"{APPRAISAL}:debate:ACH2:judge", self.stage_labels(outcome))
+        self.assertEqual(outcome["result"]["failures"], [])
+
+    def test_flagged_blocks_missing_from_the_reset_reads_are_fetched_again(self):
+        clusters = Clusters("test_a_report_merged_again_is_appraised_again")
+        previous = clusters.appraised_first()
+        loaded = clusters.appraised_resumption(previous)
+        directory = clusters.REPORT_APPRAISAL_DIR
+        adjudication = f"{directory}/outputs/adjudication.md"
+        methods = [f"{directory}/outputs/{folder.removeprefix('method-')}.md" for _, folder, _ in APPRAISAL_METHODS]
+        reads = [f"{directory}/claims.md", *methods, adjudication, f"{directory}/{clusters.REPORT_SLUG}-appraisal.md",
+                 f"{directory}/{clusters.REPORT_SLUG}-appraisal-rejections.md", f"{REPORTS}/{clusters.REPORT_SLUG}-appraised.md",
+                 clusters.APPRAISAL_COPY, f"{REPORTS}/{clusters.REPORT_SLUG}-appraisal-rejections.md"]
+
+        def read(path):
+            lines = [line for line in previous["files"].get(path, "").splitlines() if line.strip()]
+            return {"op": "read", "path": path, "ok": True, "exists": path in previous["files"],
+                    "lastLine": lines[-1] if lines else "", "lines": []}
+
+        # the first call of the reset answers every read and leaves the blocks operation out
+        loaded["stages"]["research:files:clusters:4"] = [{"results": [read(path) for path in reads]}]
+        outcome = self.result_of(loaded)
+        self.assertEqual(self.call(outcome, "research:files:clusters:5")["operations"],
+                         [{"op": "blocks", "path": adjudication, "flag": "- **debate**: yes"}])
+        emptied = [operation["path"] for _, operation in self.operations(outcome, "empty")]
+        self.assertIn(f"{directory}/outputs/debate/ACH2.md", emptied)
+        self.assertLess(emptied.index(REPORT), emptied.index(Clusters.CLUSTER_FILES[1]))
+        self.assertEqual(self.stage_labels(outcome), ["research:cluster:02", "research:merge", *clusters.appraisal_labels()])
+        self.assertEqual(outcome["result"]["failures"], [])
+
     def test_outputs_read_twice_without_the_marker_are_emptied_and_dispatched(self):
         loaded = scenario("direct")
         del loaded["input"]["questions"]
