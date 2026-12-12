@@ -114,7 +114,7 @@ When presenting findings:
 - Within each cluster, lead with the consolidated finding, then the supporting evidence per question.
 - Open questions where evidence is thin or contradictory belong in a final "Open questions / further work" section — do not pad them with speculation.
 - Preserve the cluster ordering from the discovery map unless evidence reveals a stronger narrative order; if you reorder, say why in one line.
-- When the request names the questions the research must answer, research only the clusters that bear on them; list every other cluster by name under "Open questions / further work", and keep the question map whole.
+- When the request names the questions the research must answer and at most half the clusters of the map bear on them, research only those clusters; list every other cluster by name under "Open questions / further work", and keep the question map whole.
 - Reports of earlier runs handed over with the request serve each cluster researched as starting sources alone; the question map stays the work list.
 
 ### Phase 7: Critical Appraisal

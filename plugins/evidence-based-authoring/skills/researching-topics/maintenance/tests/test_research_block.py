@@ -996,14 +996,31 @@ class Clusters(Block):
         loaded["input"]["focus"] = focus
         plan = loaded["stages"][PLAN][0]["writes"]
         plan[plan_path] = plan.pop(f"{CLUSTERS_DIR}/plan-all.md").replace(
-            "Machine types · bears: yes · why: no focus was named", "Machine types · bears: no · why: neither question asks about types")
+            "Machine types · bears: yes · why: no focus was named", "Machine types · bears: no · why: neither question asks about types").replace(
+            "Water and upkeep · bears: yes · why: no focus was named", "Water and upkeep · bears: no · why: neither question asks about water")
         outcome = self.result_of(loaded)
         self.assertIn("Focus: Which grinder suits a beginner? | How much upkeep does hard water add?",
                       self.call(outcome, PLAN)["prompt"].splitlines())
-        self.assertEqual(self.stage_labels(outcome)[11:], [PLAN, "research:cluster:02", "research:cluster:03", "research:merge"])
+        self.assertEqual(self.stage_labels(outcome)[11:], [PLAN, "research:cluster:02", "research:merge"])
         self.assertEqual(self.call(outcome, "research:merge")["prompt"],
-                         self.merge_prompt(self.CLUSTER_FILES[1:], "Machine types", plan_path, report))
-        self.assertEqual(outcome["result"]["clusters"], {"researched": ["Grinders", "Water and upkeep"], "open": ["Machine types"]})
+                         self.merge_prompt(self.CLUSTER_FILES[1:2], "Machine types; Water and upkeep", plan_path, report))
+        self.assertEqual(outcome["result"]["clusters"], {"researched": ["Grinders"], "open": ["Machine types", "Water and upkeep"]})
+
+    def test_a_focus_on_which_more_than_half_the_clusters_bear_researches_every_cluster(self):
+        focus = ["Which grinder suits a beginner?", "How much upkeep does hard water add?"]
+        plan_path = f"{CLUSTERS_DIR}/plan-{focus_key(focus)}.md"
+        loaded = scenario("discovery")
+        loaded["input"]["focus"] = focus
+        plan = loaded["stages"][PLAN][0]["writes"]
+        plan[plan_path] = plan.pop(f"{CLUSTERS_DIR}/plan-all.md").replace(
+            "Machine types · bears: yes · why: no focus was named", "Machine types · bears: no · why: neither question asks about types")
+        outcome = self.result_of(loaded)
+        self.assertEqual(self.stage_labels(outcome)[11:],
+                         [PLAN, "research:cluster:01", "research:cluster:02", "research:cluster:03", "research:merge"])
+        self.assertIn("research:plan-clusters: widened — 2 of 3 clusters bear on the focus, more than half, so every cluster is researched",
+                      outcome["logs"])
+        self.assertEqual(outcome["result"]["clusters"],
+                         {"researched": ["Machine types", "Grinders", "Water and upkeep"], "open": []})
 
     def test_a_failed_cluster_reaches_the_merge_as_open(self):
         loaded = scenario("discovery")

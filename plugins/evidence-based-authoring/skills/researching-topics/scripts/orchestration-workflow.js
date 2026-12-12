@@ -18,7 +18,7 @@ export const meta = {
     },
     {
       "title": "Clusters",
-      "detail": "the cluster plan, one question-research agent per cluster that bears on the focus, then the merge"
+      "detail": "the cluster plan, one question-research agent per cluster that bears on the focus, or per cluster when more than half bear, then the merge"
     },
     {
       "title": "Appraisal",
@@ -88,7 +88,7 @@ const RESEARCH_INTERFACE = {
   "phases": {
     "questions": {"title": "Questions", "detail": "one question-research agent per direct or auto question; each report carries its reused line and its route line"},
     "discovery": {"title": "Discovery", "detail": "the question map: the methods in parallel, then the coverage audit, then the synthesis"},
-    "clusters": {"title": "Clusters", "detail": "the cluster plan, one question-research agent per cluster that bears on the focus, then the merge"},
+    "clusters": {"title": "Clusters", "detail": "the cluster plan, one question-research agent per cluster that bears on the focus, or per cluster when more than half bear, then the merge"},
     "appraisal": {"title": "Appraisal", "detail": "per report: decomposer, methods, adjudicator, debate, synthesis, then the fold into the report"}
   }
 }
@@ -442,7 +442,7 @@ function researchLabel(context, label, attempt) {
 }
 
 // One log line: the label, or "question <id>", then one of the verbs skipped, dispatched again,
-// failed, not dispatched, declined, dropped, read again.
+// failed, not dispatched, declined, dropped, read again, widened.
 function researchLog(subject, verb, detail) {
   log(`${subject}: ${verb}${detail ? ` — ${detail}` : ''}`)
 }
@@ -990,7 +990,11 @@ async function researchClusters(context, map, questionIds) {
   // an earlier report never stands in for a cluster: it reaches each one as a starting point
   const earlier = context.questions.filter(question => questionIds.includes(question.id))
     .flatMap(question => question.earlier.map(item => ({ ...item, reuse: RESEARCH_START_ONLY })))
-  const clusterStages = plan.parsed.filter(cluster => cluster.bears).map(cluster => researchClusterStage(context, map, cluster, earlier))
+  // a focus narrows the research only while at most half the clusters bear on it, as § Phase 6 says
+  const bearing = plan.parsed.filter(cluster => cluster.bears)
+  const isNarrow = !context.focus || bearing.length * 2 <= plan.parsed.length
+  if (!isNarrow) researchLog(researchLabel(context, planStage.label, 1), 'widened', `${bearing.length} of ${plan.parsed.length} clusters bear on the focus, more than half, so every cluster is researched`)
+  const clusterStages = (isNarrow ? bearing : plan.parsed).map(cluster => researchClusterStage(context, map, cluster, earlier))
   if (clusterStages.length) {
     await researchPrepare(phaseRun, [], clusterStages, [])
     const pending = clusterStages.filter(stage => !researchDone(phaseRun, stage))
