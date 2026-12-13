@@ -42,6 +42,7 @@
   --tint: #222831; --lit: #4d4012; --lit-line: #d6ad3a;
 }
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 12px; }
 body {
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-text); font-size: 16.5px; line-height: 1.6;
   padding-block: 28px 96px;
@@ -314,7 +315,8 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
   function all(root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); }
   function ids(e) { return (e.getAttribute("data-lit") || "").split(/\s+/).filter(Boolean); }
-  function scrollTo(e) { e.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+  function scrollTo(e, block) { e.scrollIntoView({ block: block || "center", behavior: calm ? "auto" : "smooth" }); }
+  function scrollToTop(e) { scrollTo(e, "start"); }
   function wide() { return !!WIDE && WIDE.matches; }
   function topLevel(e) { while (e && e.parentElement !== article) { e = e.parentElement; } return e; }
   all(document, "[data-string]").forEach(function (e) { e.textContent = S[e.getAttribute("data-string")] || ""; });
@@ -329,11 +331,13 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   PARTS.forEach(function (p) { partOf[p.paragraph] = p; });
   CUES.forEach(function (c) { c.id = c.paragraph + "." + c.sentence; });
   var played = false, litId = null, frame = 0;
-  function cueAt(t) {
-    var current = null;
-    for (var i = 0; i < CUES.length; i++) { if (t >= CUES[i].start - LEAD) { current = CUES[i]; } else { break; } }
-    return current;
+  /* The index of the sentence the voice is at t seconds in, -1 before the first. */
+  function cueIndexAt(t) {
+    var found = -1;
+    for (var i = 0; i < CUES.length; i++) { if (t >= CUES[i].start - LEAD) { found = i; } else { break; } }
+    return found;
   }
+  function cueAt(t) { return CUES[cueIndexAt(t)] || null; }
   function light() {
     var cue = played && !voice.ended ? cueAt(voice.currentTime) : null;
     var id = cue ? cue.id : null;
@@ -428,7 +432,8 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   /* ---------- the voice by part: the button at a part's heading speaks that part, and the voice stops at its end ---------- */
   /* speaking: the index of the part the voice is in, running or paused by the reader; -1 before the first start and after
      a stop. waiting: the index of the part after a stop at a part's end, its button marked as the way on; -1 otherwise.
-     stopAt: the time at which the part being spoken ends.
+     stopAt: the time at which the voice stops for the end of the part being spoken; Infinity in the last part, which the
+     end of the audio ends.
      asked: the index of the part whose button the reader pressed while the source could not start it; -1 otherwise. Its
      button says that the voice is loading, or on a FAILED source that it cannot be played; asked is 0 or more only
      while the source is not READY. */
@@ -438,23 +443,30 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     for (var i = 0; i < PARTS.length; i++) { if (t >= PARTS[i].start - LEAD) { found = i; } else { break; } }
     return found;
   }
-  function endOf(n) { return n + 1 < PARTS.length ? PARTS[n + 1].start : (isFinite(voice.duration) ? voice.duration : Infinity); }
+  /* The middle of the silence between the last sentence of part n and the next part. A stop comes late: by a frame, and in
+     a hidden tab by the quarter of a second between two timeupdate events. The middle leaves it room on both sides: the
+     sentence is heard to its end, and nothing of the next part sounds. */
+  function stopAfter(n) {
+    if (n + 1 === PARTS.length) { return Infinity; }
+    var next = PARTS[n + 1].start, own = CUES.filter(function (c) { return c.paragraph === PARTS[n].paragraph; });
+    return Math.min(next, (own[own.length - 1].end + next) / 2);
+  }
   /* Sets the part being spoken and its stop from the position of the voice. Every start of a paused voice passes
-     through its play event, which calls this; a voice that speaks fires no play event when it is moved, so pressPart
-     calls it for that move. */
+     through its play event, which calls this. A move fires no play event, so whoever moves a voice that speaks, or
+     moves a paused one to another sentence, calls this after the move. */
   function startPart() {
     played = true;
     speaking = partIndexAt(voice.currentTime);
     waiting = -1;
-    stopAt = endOf(speaking);
+    stopAt = stopAfter(speaking);
   }
+  /* Stops at the end of the part and leaves the voice at the start of the next one, which the next start speaks. */
   function stopAtPartEnd() {
     if (voice.paused || speaking < 0 || voice.currentTime < stopAt) { return; }
-    var at = stopAt, next = speaking + 1 < PARTS.length ? speaking + 1 : -1;
+    waiting = speaking + 1;
     speaking = -1;
-    waiting = next;
     voice.pause();
-    if (isFinite(at)) { voice.currentTime = at; }
+    moveVoice(PARTS[waiting].start);
     paintParts();
   }
   function partLabel(n) {
@@ -499,6 +511,24 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
       paintParts();
     }
   }
+  /* The place of the text that says the sentence: its span, its part's heading or its option, not a figure it lights. */
+  function placeOf(id) {
+    var places = LIT.filter(function (x) { return x.ids.indexOf(id) >= 0; }).map(function (x) { return x.e; });
+    return places.filter(function (e) { return !e.closest("figure"); })[0] || places[0];
+  }
+  /* Moves the voice and the light `by` sentences: -1 back, 1 forward. Back from the first sentence goes to its own start,
+     back from the end of the audio to the last sentence. The voice stands at the start of the sentence then: one that
+     speaks goes on from there, and a paused one starts there. A sentence outside the window is scrolled into it. */
+  function stepSentence(by) {
+    var from = voice.ended ? CUES.length : cueIndexAt(voice.currentTime), to = Math.max(0, from + by);
+    if (to >= CUES.length) { return; }
+    moveVoice(CUES[to].start);
+    startPart();
+    light();
+    paintParts();
+    var place = placeOf(CUES[to].id), box = place.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) { scrollTo(place); }
+  }
   /* True while a comment window is open or the focus stands in a field: the reader writes or dictates there. */
   function readerIsWriting() {
     var focused = document.activeElement;
@@ -525,7 +555,10 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   function addPartButton(n) {
     var b = el("button", "part-voice"), heading = partHeading(n);
     b.type = "button";
-    b.addEventListener("click", function () { pressPart(n); });
+    b.addEventListener("click", function (e) {
+      pressPart(n);
+      if (e.detail) { b.blur(); /* a press of the pointer: a focus left here would turn the next Space into a press of this button */ }
+    });
     if (heading) {
       heading.appendChild(b);
     } else {
@@ -574,6 +607,16 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     return d;
   });
 
+  /* What a card starts with: the card itself when its heading stands in it, else the heading before it, unless another
+     card lies between. */
+  function cardTop(box) {
+    if (box.querySelector(":scope > h2, :scope > h3, :scope > h4")) { return box; }
+    for (var e = box.previousElementSibling; e && !e.matches(".decision"); e = e.previousElementSibling) {
+      if (e.matches("h1, h2, h3, h4")) { return e; }
+    }
+    return box;
+  }
+
   /* A part runs from the top-level element that holds its sentence N.1 (the opening: from the article's start) to the next
      part's start, the "Where to look" section or the article's end. A part holding a decision takes no field: its decisions
      carry their own. A part whose start cannot be placed after the previous part's takes none either. */
@@ -604,7 +647,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
       box.appendChild(label);
       box.appendChild(area);
       article.insertBefore(box, children[stop] || null);
-      fields.push({ key: String(x.part.paragraph), title: x.part.title, area: area, box: box });
+      fields.push({ key: String(x.part.paragraph), title: x.part.title, area: area, box: box, top: own[0] });
     });
     return fields;
   })();
@@ -731,9 +774,11 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   });
   REMARKS.forEach(function (p) { p.area.addEventListener("input", function () { grow(p.area); }); });
 
-  /* Every words field, a decision's or a part's, in page order: Enter moves to the next one, in the last it copies. */
-  var FIELDS = DECISIONS.map(function (d) { return { area: d.words, box: d.box }; })
-    .concat(REMARKS.map(function (p) { return { area: p.area, box: p.box }; }))
+  /* Every words field, a decision's or a part's, in page order. Enter moves the cursor to the next one and brings the
+     heading of its decision or part to the top of the window, so the reader reads before he answers; in the last field
+     it copies. */
+  var FIELDS = DECISIONS.map(function (d) { return { area: d.words, top: cardTop(d.box) }; })
+    .concat(REMARKS.map(function (p) { return { area: p.area, top: p.top }; }))
     .sort(function (a, b) { return a.area.compareDocumentPosition(b.area) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   FIELDS.forEach(function (f, i) {
     f.area.addEventListener("input", function () { paint(); writeLocal(snapshot()); });
@@ -742,7 +787,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
       if (e.key !== "Enter" || e.shiftKey || e.isComposing) { return; }
       e.preventDefault();
       var next = FIELDS[i + 1];
-      if (next) { next.area.focus(); scrollTo(next.box); } else if (!copyBtn.disabled) { copyBtn.click(); }
+      if (next) { next.area.focus({ preventScroll: true }); scrollToTop(next.top); } else if (!copyBtn.disabled) { copyBtn.click(); }
     });
   });
 
@@ -1192,7 +1237,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     function fit() { layout(wide() && choice !== "closed"); onLayout(); }
     function jump(target) {
       if (!target) { return; }
-      target.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+      scrollToTop(target);
       if (!wide()) { setOpen(false, true); }
     }
     function paint() {
@@ -1460,21 +1505,37 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   var references = makeRefs();
   var pageMap = DATA.map ? makeMap(references.fit) : null;
 
-  /* ---------- the reader's hand on the story: a click on a commented piece reopens its comment, Space pauses and resumes ---------- */
+  /* ---------- the reader's hand on the story: a click on a commented piece reopens its comment, Space pauses and resumes,
+     the left and the right arrow move by a sentence ---------- */
   var NOT_STORY = "a, button, textarea, input, select, summary, label, audio, [role=button], .decision, .look, .part-words, .answer-bar, .notes, .return-to";
   article.addEventListener("click", function (e) {
     if (draft || !e.target.closest || e.target.closest(NOT_STORY) || selecting()) { return; }
     var hit = noteAt(e.clientX, e.clientY);
     if (hit) { editNote(hit); }
   });
-  /* Space is the browser's until the reader has started the voice once; from then on it pauses and resumes the voice.
-     Once the source has failed, Space is the browser's again. */
+  /* The keys of the voice are the browser's until the reader has started the voice once, and again once the source has
+     failed. A focused element that answers a key itself keeps it: a button or a link its Space, a field every key, a
+     figure or code the reader scrolls sideways its arrows. */
+  var ANSWERS_SPACE = "a, button, textarea, input, select, summary, audio, [contenteditable], [role=button]";
+  var ANSWERS_ARROWS = "textarea, input, select, audio, [contenteditable], pre, .figscroll";
+  var STEPS = { ArrowLeft: -1, ArrowRight: 1 };
+  function isForVoice(e, answering) {
+    if (!DATA.voice || !played || source !== READY || draft || e.defaultPrevented) { return false; }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) { return false; }
+    return !(e.target && e.target.closest && e.target.closest(answering));
+  }
   document.addEventListener("keydown", function (e) {
-    if (e.code !== "Space" || !DATA.voice || !played || source !== READY || draft || e.defaultPrevented) { return; }
-    if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing || e.repeat) { return; }
-    if (e.target && e.target.closest && e.target.closest("a, button, textarea, input, select, summary, audio, [contenteditable], [role=button]")) { return; }
+    if (e.code !== "Space" || e.repeat || !isForVoice(e, ANSWERS_SPACE)) { return; }
     e.preventDefault();
     toggleVoice();
+  });
+  /* A step takes the focus off a control that would answer the next Space, so that Space speaks the lit sentence. */
+  document.addEventListener("keydown", function (e) {
+    var by = STEPS[e.key], focused = document.activeElement;
+    if (!by || e.shiftKey || !isForVoice(e, ANSWERS_ARROWS)) { return; }
+    e.preventDefault();
+    if (focused && focused.matches(ANSWERS_SPACE)) { focused.blur(); }
+    stepSentence(by);
   });
   /* One Escape does one thing: the preview or the panel of a reference, then the tools of a selection, then a map that
      lies over the text. The comment window takes its own Escape first. */

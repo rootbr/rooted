@@ -1,5 +1,6 @@
-"""The built page's behaviour in a browser: the voice started part by part, the tools of a selection and the comments
-made from them, the questions after a part, the map of an explanation and the references that open in place.
+"""The built page's behaviour in a browser: the voice started part by part and moved by a sentence, the way from one card
+to the next, the tools of a selection and the comments made from them, the questions after a part, the map of an
+explanation and the references that open in place.
 
 Each class builds one standalone page, adds the scripted reader fixtures/page/behaviour.js to it with the name of
 the scenario it plays, and runs it once in headless Chrome; each test checks one thing the reader saw. A page with
@@ -70,6 +71,25 @@ SOURCE_PARAGRAPH = '<p>The version in the key is a <span data-ref="generation">g
 REFS_BODY = (EXPLANATION_BODY
              .replace(KEY_LINE_END, KEY_LINE_END + '<span class="by" data-ref="key-value">ThumbKey.value</span>')
              .replace('<figure class="factor wide"', SOURCE_PARAGRAPH + '<figure class="factor wide"'))
+# A silent page whose words fields stand in this order: the opening's, the part's "The second part", two cards with
+# headings of their own, and a card under the heading of its part. Every one is taller than a window of 700 pixels.
+TALL = "<figure><pre>" + "\n".join(f"line {n} of the recorded run" for n in range(1, 61)) + "</pre></figure>\n"
+CARD_OPTIONS = ('<div class="options"><div class="option" data-option="now"><h4>Now</h4></div>'
+                '<div class="option" data-option="later"><h4>Later</h4></div></div>')
+CARDS_BODY = f"""<h1>Three cards</h1>
+<p data-say>Three things wait for you.</p>
+<h2 id="h-second" data-part="The second part.">The second part</h2>
+<p data-say>A part takes the reader's words too.</p>
+{TALL}<h2 data-part="What to decide.">What to decide</h2>
+<section class="decision" id="card-own" data-decision="one" data-title="One"><h3>The cache</h3>
+<p data-say>Purge it now or later?</p>{TALL}{CARD_OPTIONS}</section>
+<section class="decision" id="card-next" data-decision="two" data-title="Two"><h3>The load test</h3>
+<p data-say>Run it now or later?</p>{TALL}{CARD_OPTIONS}</section>
+<h2 id="h-last" data-part="The release.">The release</h2>
+<p data-say>The last thing is the release.</p>
+<section class="decision" data-decision="three" data-title="Three">
+<p data-say>Release now or later?</p>{TALL}{CARD_OPTIONS}</section>
+"""
 THUMB_KEY = FIXTURES / "repo/src/cache/ThumbKey.java"
 EDITOR_URL = "vscode://file{path}:{line}"
 
@@ -187,9 +207,9 @@ class VoiceByPart(Reader):
     def test_a_click_on_the_text_and_the_key_c_leave_the_voice_running_and_open_no_window(self):
         self.assertEqual((True, False, True), (self.seen["playingAfterTextClick"], self.seen["popAfterC"], self.seen["playingAfterC"]))
 
-    def test_the_voice_stops_where_the_next_part_starts_and_marks_its_button(self):
-        self.assertTrue(self.seen["pausedAtEnd"])
-        self.assertAlmostEqual(42.45, self.seen["timeAtEnd"], places=3)  # sentence 3.1 starts at 42.45
+    def test_the_voice_stops_in_the_silence_after_its_part_and_stands_before_the_next_one_whose_button_is_marked(self):
+        self.assertEqual((True, True), (self.seen["playingAfterLastSentence"], self.seen["pausedAtEnd"]))
+        self.assertAlmostEqual(42.4, self.seen["timeAtEnd"], places=3)  # sentence 3.1 starts at 42.45
         self.assertEqual(self.button(self.strings["playPart"]), self.seen["secondAfterEnd"])
         self.assertEqual(self.button(self.strings["playNext"], marked_next=True), self.seen["thirdAfterEnd"])
 
@@ -201,7 +221,7 @@ class VoiceByPart(Reader):
         self.assertTrue(self.seen["pausedByButton"])
         self.assertEqual(self.button(self.strings["resume"]), self.seen["thirdWhilePaused"])
         self.assertTrue(self.seen["resumedByButton"])
-        self.assertAlmostEqual(42.45, self.seen["timeAfterResume"], places=3)
+        self.assertAlmostEqual(42.4, self.seen["timeAfterResume"], places=3)
 
     def test_space_pauses_and_another_part_button_moves_the_voice_to_its_part(self):
         self.assertTrue(self.seen["pausedBySpace"])
@@ -224,6 +244,83 @@ class VoiceByPart(Reader):
         self.assertAlmostEqual(65.45, self.seen["timeWhileLater"], places=3)  # a second on, past the end of the part left
         self.assertEqual((self.button(self.strings["playPart"]), self.button(self.strings["pause"], playing=True)),
                          (self.seen["secondAfterLater"], self.seen["fourthAfterLater"]))
+
+
+class StepsBySentence(Reader):
+    """The arrows on the example page. A sentence N.M is heard from 0.05 s before its start: 2.3 from 27.5, 2.4 from 30.2,
+    2.5 from 32.55, 2.6 from 36.65, 3.1 from 42.4, 3.2 from 43.7, 4.6 from 89.15."""
+    BODY = EXAMPLE_BODY.read_text(encoding="utf-8")
+    CUES = ALL_CUES
+    ARGS = ("--voice", "story.wav", "--root", str(FIXTURES / "repo"))
+    SCENARIO = "steps"
+    WINDOW = (1000, 700)
+
+    def assert_at(self, sentence: str | None, seconds: float, key: str, *, paused: bool) -> None:
+        """Under `key` the reader saw the sentence lit in the text, the voice at `seconds` and paused or speaking."""
+        seen = self.seen[key]
+        self.assertEqual(([sentence] if sentence else [], paused), (seen["lit"], seen["paused"]), key)
+        self.assertAlmostEqual(seconds, seen["t"], places=3, msg=key)
+
+    def test_before_the_first_start_an_arrow_is_left_to_the_browser(self):
+        self.assertEqual((False, 0), (self.seen["earlyArrowPrevented"], self.seen["timeAfterEarlyArrow"]))
+
+    def test_a_press_of_the_pointer_takes_the_focus_off_the_button_and_a_press_of_a_key_keeps_it_there(self):
+        self.assertEqual((False, True), (self.seen["focusAfterPointer"], self.seen["focusAfterKey"]))
+
+    def test_without_an_arrow_space_goes_on_inside_the_sentence_where_the_voice_was_paused(self):
+        self.assert_at("2.5", 34, "resumedInside", paused=False)
+
+    def test_on_a_paused_voice_an_arrow_lights_the_neighbouring_sentence_and_starts_nothing(self):
+        self.assert_at("2.4", 30.2, "back", paused=True)
+        self.assert_at("2.3", 27.5, "backAgain", paused=True)
+        self.assert_at("2.4", 30.2, "forward", paused=True)
+
+    def test_after_an_arrow_space_speaks_the_lit_sentence_from_its_start(self):
+        self.assert_at("2.4", 30.2, "spokenFromStart", paused=False)
+
+    def test_a_voice_that_speaks_goes_on_from_the_neighbouring_sentence(self):
+        self.assert_at("2.5", 32.55, "forwardWhileSpeaking", paused=False)
+        self.assertEqual(0, self.seen["startsAtStep"])
+
+    def test_an_arrow_back_over_the_start_of_a_part_gives_that_part_its_button_and_its_stop(self):
+        self.assert_at("3.1", 42.4, "atStop", paused=True)
+        self.assert_at("2.6", 36.65, "backOverPart", paused=True)
+        self.assertEqual((self.button(self.strings["resume"]), self.button(self.strings["playPart"])),
+                         (self.seen["secondAfterBack"], self.seen["thirdAfterBack"]))
+        self.assert_at("3.1", 42.4, "stopAfterBack", paused=True)
+
+    def test_an_arrow_takes_the_focus_off_a_button_so_space_speaks_the_lit_sentence(self):
+        self.assertFalse(self.seen["focusAfterStep"])
+        self.assert_at("3.2", 43.7, "beforeSpace", paused=True)
+        self.assert_at("3.2", 43.7, "afterSpace", paused=False)
+
+    def test_in_a_field_and_with_a_modifier_the_arrows_are_the_browsers(self):
+        self.assertEqual(([False] * 4, False), (self.seen["prevented"], self.seen["movedByThem"]))
+
+    def test_the_first_sentence_starts_again_the_last_has_none_after_it_and_the_end_of_the_audio_has_the_last_before_it(self):
+        self.assert_at("1.1", 0, "backFromFirst", paused=True)
+        self.assertEqual(90, self.seen["forwardFromLast"]["t"])
+        self.assert_at(None, 91.3, "atAudioEnd", paused=True)
+        self.assert_at("4.6", 89.15, "backFromAudioEnd", paused=True)
+
+    def test_a_sentence_outside_the_window_is_scrolled_into_it_and_one_inside_it_moves_nothing(self):
+        self.assertEqual((False, True, False), (self.seen["lastInWindowBefore"], self.seen["lastInWindowAfter"], self.seen["movedInWindow"]))
+
+
+class Cards(Reader):
+    BODY = CARDS_BODY
+    SCENARIO = "cards"
+    WINDOW = (1000, 700)
+
+    def test_the_fields_stand_in_page_order(self):
+        self.assertEqual(["part-words-1", "part-words-2", "words-0", "words-1", "words-2"], self.seen["fields"])
+
+    def test_a_pick_keeps_the_reader_at_his_card(self):
+        self.assertEqual({"chosen": True, "asked": 0, "moved": False, "inField": -1}, self.seen["afterPick"])
+
+    def test_enter_moves_the_cursor_on_and_brings_the_next_heading_to_the_top_of_the_window(self):
+        self.assertEqual([{"inField": n, "top": 12} for n in (1, 2, 3, 4)], self.seen["arrivals"])
+        self.assertLess(self.seen["headingUnderCardTop"], 30)
 
 
 class VoiceLostWhileItSpeaks(Reader):

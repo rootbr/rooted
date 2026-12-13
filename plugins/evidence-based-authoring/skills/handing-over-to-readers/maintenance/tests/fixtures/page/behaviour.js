@@ -12,8 +12,9 @@
    A page whose audio address has no file requests the file whole, and no event of the page shows the end of that
    request: from the moment this script is read, requestsEnded counts the requests of the page that have ended.
    window.partButtonSeen, read before this script, is what a part's button shows (fixtures/page/voice_markup.py).
-   window.behaviourScenario, set by the test before this script, names the scenario: "silent", "voice", "voiceLost",
-   "noSource", "beforeLoad", "selection", "quiz", "pseudocode", "map", "narrowMap", "refs", "refsOver" or "refsPlain". */
+   window.behaviourScenario, set by the test before this script, names the scenario: "silent", "voice", "steps", "cards",
+   "voiceLost", "noSource", "beforeLoad", "selection", "quiz", "pseudocode", "map", "narrowMap", "refs", "refsOver" or
+   "refsPlain". */
 var requestsEnded = 0;
 window.fetch = (function (request) {
   return function () {
@@ -29,10 +30,11 @@ window.addEventListener("load", async function () {
   /* Re-tests the condition every 10 ms for at most 2 s; the expectation that follows reports a condition never met. */
   async function until(condition) { for (var waited = 0; waited < 2000 && !condition(); waited += 10) { await tick(); } }
   function all(root, selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); }
-  /* A keydown on the target, the body when none is given; returns the event, so its defaultPrevented can be read. */
-  function key(code, target) {
-    var names = { Space: " ", KeyC: "c", Escape: "Escape", Enter: "Enter" };
-    var e = new KeyboardEvent("keydown", { code: code, key: names[code], bubbles: true, cancelable: true });
+  /* A keydown on the target, the body when none is given, with the modifiers `held`, such as { shiftKey: true }; returns
+     the event, so its defaultPrevented can be read. */
+  function key(code, target, held) {
+    var names = { Space: " ", KeyC: "c", Escape: "Escape", Enter: "Enter", ArrowLeft: "ArrowLeft", ArrowRight: "ArrowRight" };
+    var e = new KeyboardEvent("keydown", Object.assign({ code: code, key: names[code], bubbles: true, cancelable: true }, held));
     (target || document.body).dispatchEvent(e);
     return e;
   }
@@ -74,14 +76,15 @@ window.addEventListener("load", async function () {
       return document.querySelector(".answer-text").textContent;
     }
     /* The stubbed audio element; state.paused and state.t are what the page set last, state.plays counts the calls of
-       play(). As on a real element, play() on a running voice and pause() on a paused one fire no event. */
+       play(), state.ended is what the element reports until the page moves it. As on a real element, play() on a running
+       voice and pause() on a paused one fire no event. */
     function stubVoice() {
-      var state = { paused: true, t: 0, plays: 0 };
+      var state = { paused: true, t: 0, plays: 0, ended: false };
       Object.defineProperty(voice, "paused", { get: function () { return state.paused; } });
-      Object.defineProperty(voice, "ended", { get: function () { return false; } });
+      Object.defineProperty(voice, "ended", { get: function () { return state.ended; } });
       Object.defineProperty(voice, "currentTime", {
         get: function () { return state.t; },
-        set: function (v) { state.t = v; voice.dispatchEvent(new Event("seeked")); }
+        set: function (v) { state.t = v; state.ended = false; voice.dispatchEvent(new Event("seeked")); }
       });
       voice.play = function () {
         state.plays += 1;
@@ -105,6 +108,17 @@ window.addEventListener("load", async function () {
       return held;
     }
     var seen = window.partButtonSeen;
+    /* From now on every scroll the page asks for lands at once, under virtual time too; the list returned holds the
+       position each asked for, "start" or "center". */
+    function scrollsAtOnce() {
+      var asked = [], scroll = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (options) {
+        asked.push(options.block);
+        scroll.call(this, { block: options.block, behavior: "instant" });
+      };
+      return asked;
+    }
+    function inWindow(e) { var r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }
     /* The stubbed clipboard: writes holds every text the page wrote, execs counts the copy commands; refuse makes both fail. */
     function stubClipboard() {
       var clip = { writes: [], execs: 0, refuse: false }, exec = document.execCommand.bind(document);
@@ -174,8 +188,12 @@ window.addEventListener("load", async function () {
       out.popAfterC = !pop.hidden;
       out.playingAfterC = !state.paused;
 
-      // 4. the voice stops where the next part starts, and that part's button is marked as the way on
-      state.t = data.parts[2].start + 0.01;
+      // 4. the voice speaks its last sentence to the end, stops in the silence after it, and the next part's button is
+      //    marked as the way on
+      state.t = 41.7;  // the last sentence ends at 41.6, the next part starts at 42.45: the middle is 42.025
+      voice.dispatchEvent(new Event("timeupdate"));
+      out.playingAfterLastSentence = !state.paused;
+      state.t = 42.03;
       voice.dispatchEvent(new Event("timeupdate"));
       out.pausedAtEnd = state.paused;
       out.timeAtEnd = state.t;
@@ -233,6 +251,121 @@ window.addEventListener("load", async function () {
       out.secondAfterLater = seen(buttons[1]);
       out.fourthAfterLater = seen(buttons[3]);
       out.playsAtEnd = state.plays;
+    }
+
+    /* The example page with its voice: the arrows move it and the light by a sentence, and Space speaks the lit one. The
+       window is low, so a sentence of another part may stand outside it. */
+    async function steps() {
+      var state = stubVoice(), buttons = article.querySelectorAll(".part-voice"), asked = scrollsAtOnce();
+      function lit() { return all(article, ".lit").filter(function (e) { return !e.closest("figure"); }).map(function (e) { return e.getAttribute("data-lit"); }); }
+      function now() { return { lit: lit(), t: state.t, paused: state.paused }; }
+      /* Presses an arrow and returns what the reader sees after it. */
+      function step(code) { key(code); return now(); }
+
+      // 1. before the first start an arrow is left to the browser
+      out.earlyArrowPrevented = key("ArrowRight").defaultPrevented;
+      out.timeAfterEarlyArrow = state.t;
+
+      // 2. a press of the pointer leaves the focus on the page, a press of a key keeps it on the button
+      buttons[1].focus();
+      buttons[1].dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+      out.focusAfterPointer = document.activeElement === buttons[1];
+      buttons[1].focus();
+      buttons[1].click();  // a click without a pointer, as a key makes it: it pauses the part
+      out.focusAfterKey = document.activeElement === buttons[1];
+      buttons[1].blur();
+
+      // 3. without an arrow, Space goes on from where the voice was paused
+      key("Space");
+      state.t = 34;  // inside sentence 2.5, from 32.6 to 36.45
+      voice.dispatchEvent(new Event("timeupdate"));
+      key("Space");
+      key("Space");
+      out.resumedInside = now();
+      key("Space");
+
+      // 4. on a paused voice the arrows move the light and the voice by a sentence, and Space speaks the lit one from its start
+      out.back = step("ArrowLeft");
+      out.backAgain = step("ArrowLeft");
+      out.forward = step("ArrowRight");
+      key("Space");
+      out.spokenFromStart = now();
+
+      // 5. a voice that speaks goes on from the sentence the arrow moved it to, without a second start
+      var plays = state.plays;
+      state.t = 31;
+      out.forwardWhileSpeaking = step("ArrowRight");
+      out.startsAtStep = state.plays - plays;
+
+      // 6. back over the start of a part: the voice then stops at the end of the part it was moved to
+      state.t = 42.03;
+      voice.dispatchEvent(new Event("timeupdate"));
+      out.atStop = now();
+      out.backOverPart = step("ArrowLeft");
+      out.secondAfterBack = seen(buttons[1]);
+      out.thirdAfterBack = seen(buttons[2]);
+      key("Space");
+      state.t = 42.03;
+      voice.dispatchEvent(new Event("timeupdate"));
+      out.stopAfterBack = now();
+
+      // 7. an arrow takes the focus off a button, so the next Space speaks the lit sentence
+      buttons[0].focus();
+      key("ArrowRight", buttons[0]);
+      out.focusAfterStep = document.activeElement === buttons[0];
+      out.beforeSpace = now();
+      key("Space");
+      out.afterSpace = now();
+      key("Space");
+
+      // 8. in a field, and with a modifier held, the arrows are the browser's
+      var field = document.getElementById("part-words-1"), still = state.t;
+      field.focus();
+      out.prevented = [key("ArrowLeft", field), key("ArrowLeft", null, { shiftKey: true }), key("ArrowLeft", null, { altKey: true }),
+                       key("ArrowLeft", null, { metaKey: true })].map(function (e) { return e.defaultPrevented; });
+      out.movedByThem = state.t !== still;
+      field.blur();
+
+      // 9. the two ends of the story, and the end of the audio
+      state.t = 2;
+      out.backFromFirst = step("ArrowLeft");
+      state.t = 90;
+      out.forwardFromLast = step("ArrowRight");
+      state.t = 91.3;
+      state.ended = true;
+      voice.dispatchEvent(new Event("ended"));
+      out.atAudioEnd = now();
+      out.backFromAudioEnd = step("ArrowLeft");
+
+      // 10. a sentence outside the window is scrolled into it, one inside it moves nothing
+      window.scrollTo({ top: 0, behavior: "instant" });
+      out.lastInWindowBefore = inWindow(sentence("4.5"));
+      step("ArrowLeft");
+      out.lastInWindowAfter = inWindow(sentence("4.5"));
+      var y = window.scrollY, count = asked.length;
+      step("ArrowRight");
+      out.movedInWindow = inWindow(sentence("4.6")) && (window.scrollY !== y || asked.length !== count);
+    }
+
+    /* A silent page of cards: where the window and the cursor stand after a pick and after Enter in each field. */
+    async function cards() {
+      var asked = scrollsAtOnce(), fields = all(article, ".part-words textarea, .decision textarea");
+      var tops = [null, article.querySelector("#h-second"), article.querySelector("#card-own"), article.querySelector("#card-next"), article.querySelector("#h-last")];
+      out.fields = fields.map(function (f) { return f.id; });
+
+      // 1. a pick leaves the window where it is and opens no other card
+      var option = article.querySelector("#card-own .option"), y = window.scrollY;
+      option.querySelector("button").click();
+      out.afterPick = { chosen: option.classList.contains("chosen"), asked: asked.length, moved: window.scrollY !== y,
+                        inField: fields.indexOf(document.activeElement) };
+
+      // 2. Enter in a field moves the cursor to the next one, with the heading of its part or card at the top of the window
+      out.arrivals = fields.slice(0, -1).map(function (field, i) {
+        field.focus();
+        key("Enter", field);
+        return { inField: fields.indexOf(document.activeElement), top: Math.round(tops[i + 1].getBoundingClientRect().top) };
+      });
+      out.headingUnderCardTop = Math.round(tops[3].querySelector("h3").getBoundingClientRect().top - tops[3].getBoundingClientRect().top);
     }
 
     /* The example page with its voice, whose audio element reports an error while the part "How it broke" is spoken. */
@@ -678,7 +811,7 @@ window.addEventListener("load", async function () {
       out.panelLinks = all(document.querySelector(".ref-panel"), "a").length;
     }
 
-    var scenarios = { silent: silent, voice: voiceByPart, voiceLost: voiceLost, noSource: noSource, beforeLoad: beforeLoad, selection: selection, quiz: quiz,
+    var scenarios = { silent: silent, voice: voiceByPart, steps: steps, cards: cards, voiceLost: voiceLost, noSource: noSource, beforeLoad: beforeLoad, selection: selection, quiz: quiz,
                       pseudocode: pseudocode, map: map, narrowMap: narrowMap, refs: refs, refsOver: refsOver, refsPlain: refsPlain };
     await scenarios[window.behaviourScenario]();
   } catch (e) { out.error = String(e && e.stack || e); }

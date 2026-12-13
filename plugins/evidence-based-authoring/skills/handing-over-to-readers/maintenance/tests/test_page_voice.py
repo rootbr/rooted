@@ -276,11 +276,11 @@ class ByPart(Listener):
         self.assertTrue(SECOND_PART - BEFORE < self.seen["timeWhileSpeaking"] < THIRD_PART, self.seen["timeWhileSpeaking"])
         self.assertEqual(self.button(self.strings["pause"], playing=True), self.seen["secondWhileSpeaking"])
 
-    def test_the_voice_stops_where_the_next_part_starts_and_space_speaks_that_part(self):
+    def test_the_voice_stops_at_the_end_of_its_part_and_space_speaks_the_next_one(self):
         self.assertTrue(self.seen["pausedAtEnd"])
-        self.assertAlmostEqual(THIRD_PART, self.seen["timeAtEnd"], places=3)
+        self.assertAlmostEqual(THIRD_PART - BEFORE, self.seen["timeAtEnd"], places=3)
         self.assertEqual(self.button(self.strings["playNext"], marked_next=True), self.seen["thirdAfterEnd"])
-        self.assert_started_at(THIRD_PART, "timeAfterSpace")
+        self.assert_started_at(THIRD_PART - BEFORE, "timeAfterSpace")
         self.assertTrue(THIRD_PART < self.seen["timeWhileThird"] < FOURTH_PART, self.seen["timeWhileThird"])
         self.assertEqual(self.button(self.strings["pause"], playing=True), self.seen["thirdWhileSpeaking"])
 
@@ -334,7 +334,7 @@ class AnotherPartsButtonWhileTheVoiceSpeaks(Listener):
 
     def test_the_voice_then_stops_at_the_end_of_the_part_it_was_moved_to(self):
         self.assertTrue(self.seen["pausedAtEnd"])
-        self.assertAlmostEqual(THIRD_PART, self.seen["timeAtEnd"], places=3)
+        self.assertAlmostEqual(THIRD_PART - BEFORE, self.seen["timeAtEnd"], places=3)
         self.assertEqual(self.button(self.strings["playNext"], marked_next=True), self.seen["thirdAtEnd"])
 
     def test_a_later_parts_button_keeps_the_voice_speaking_in_its_part(self):

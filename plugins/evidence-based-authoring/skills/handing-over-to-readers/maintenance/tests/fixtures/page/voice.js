@@ -64,7 +64,7 @@
       out.timeWhileSpeaking = await aMomentAfter(out.timeAtStart);
       out.secondWhileSpeaking = seen(buttons[1]);
 
-      // 2. the voice stops where the next part starts, and Space speaks that part
+      // 2. the voice stops at the end of its part and stands before the next one, and Space speaks that part
       await until(stoppedAtRest, 4000);
       out.pausedAtEnd = voice.paused;
       out.timeAtEnd = voice.currentTime;
