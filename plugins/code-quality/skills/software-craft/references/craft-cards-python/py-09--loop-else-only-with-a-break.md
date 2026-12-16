@@ -32,7 +32,7 @@ good: for number in numbers:
 ```
 
 ## Limits
-A loop whose body breaks on a hit and whose else handles the miss is the use the else clause exists for, and the rule leaves it alone. A break inside a nested loop terminates only that nested loop and does not count for the outer loop's else. Moving the else body after a loop that has no break keeps the behaviour: the moved code runs on normal termination, and a return or a raised exception skips it just as it skipped the else.
+A loop whose body breaks on a hit and whose else handles the miss is the use the else clause exists for, and the rule leaves it alone. A break inside a nested loop terminates only that nested loop and does not count for the outer loop's else. Moving the else body after a loop that has no break keeps the behavior: the moved code runs on normal termination, and a return or a raised exception skips it just as it skipped the else.
 
 ## Validator
 Grep the hunk for `else:` lines. For each, open the file and find the statement the else belongs to: the for or while header at the same indentation, not an if or a try. Read the loop body and look for a break whose nearest enclosing loop is this one, skipping breaks inside nested for or while loops. Validator question: **Does a for or while loop carry an else clause while its body holds no break that terminates this loop?** Yes → flag.

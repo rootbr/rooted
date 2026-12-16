@@ -341,5 +341,78 @@ class GitModes(Root):
         self.assertIn("failed", err)
 
 
+SPELLING = ('"""The spelling check."""', "",
+            "WORD_FAMILIES = (",
+            '    ("behaviour", "behavior", "- s al"),',
+            '    ("judgement", "judgment", "- s"),',
+            ")")
+# A British form stands in a literal of its own: a string without white space is an identifier to the
+# repository's spelling check, which would otherwise respell these cases.
+BEHAVIOUR, JUDGEMENT = "behaviour", "judgement"
+OLD_BRITISH = f"The cache keeps the {BEHAVIOUR} of every {JUDGEMENT} it made."
+
+
+class Respelling(Root):
+    """A sentence that differs from one HEAD holds only by British forms in their American form is no added sentence."""
+
+    git = GitModes.git
+    commit = GitModes.commit
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "-q")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.spelling(*SPELLING)
+        self.write(SKILL_MD, "# Alpha", "", OLD_BRITISH)
+        self.commit("an old sentence with British forms")
+
+    def spelling(self, *lines: str) -> None:
+        self.write("check-spelling.py", *lines)
+
+    def staged(self, *lines: str) -> list[str]:
+        self.write(SKILL_MD, "# Alpha", "", *lines)
+        self.git("add", "-A")
+        return self.uncovered("--staged")
+
+    def test_a_respelled_sentence_passes(self):
+        self.assertEqual(self.staged(OLD_BRITISH.replace("behaviour", "behavior").replace("judgement", "judgment")), [])
+
+    def test_a_form_respells_in_any_case_and_inside_a_hyphenated_word(self):
+        self.write(SKILL_MD, "# Alpha", "", f"{BEHAVIOUR.capitalize()}-driven tests keep the {BEHAVIOUR.upper()} of every {JUDGEMENT}.")
+        self.commit("cases")
+        self.assertEqual(self.staged("Behavior-driven tests keep the BEHAVIOR of every judgment."), [])
+
+    def test_a_respelling_beside_another_edit_fails(self):
+        edited = OLD_BRITISH.replace("behaviour", "behavior").replace("made", "makes")
+        self.assertEqual(self.staged(edited), [f'{SKILL_MD}:3: UNCOVERED "{edited}"'])
+
+    def test_a_map_line_that_quotes_the_british_form_covers_the_american_one(self):
+        self.write(MAP, MAP_LINE, '- **R-2** · "the behaviour of every judgement" · kind: decision')
+        self.commit("a map quoting the British form")
+        added = "A new rule keeps the behavior of every judgment apart."
+        self.assertEqual(self.staged(OLD_BRITISH, added), [])
+        self.assertEqual(self.uncovered(str(self.root / SKILL_MD)), [])
+
+    def test_a_pair_the_commit_adds_is_not_used(self):
+        self.spelling(*SPELLING[:-1], '    ("cache", "store", "-"),', ")")
+        respelled = OLD_BRITISH.replace("cache", "store")
+        self.assertEqual(self.staged(respelled), [f'{SKILL_MD}:3: UNCOVERED "{respelled}"'])
+
+    def test_without_a_readable_list_at_head_a_respelling_is_an_added_sentence(self):
+        american = OLD_BRITISH.replace("behaviour", "behavior")
+        for name, source in (("no script", None), ("no list", ("OTHER = ()",)), ("not a literal", ("WORD_FAMILIES = tuple()",)),
+                             ("not three strings", ('WORD_FAMILIES = (("behaviour", "behavior"),)',)),
+                             ("no Python", ("WORD_FAMILIES = (",))):
+            with self.subTest(name):
+                if source is None:
+                    (self.root / "check-spelling.py").unlink(missing_ok=True)
+                else:
+                    self.spelling(*source)
+                self.write(SKILL_MD, "# Alpha", "", OLD_BRITISH)
+                self.commit(name)
+                self.assertEqual(self.staged(american), [f'{SKILL_MD}:3: UNCOVERED "{american}"'])
+
+
 if __name__ == "__main__":
     unittest.main()

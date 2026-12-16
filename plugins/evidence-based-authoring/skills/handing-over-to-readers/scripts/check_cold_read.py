@@ -33,12 +33,12 @@ empty.
 
 --steps N, a positive integer, is the number of steps of the author's own rule.
 
-A quote stands when its normalised text occurs in the normalised report. Both sides are
-normalised the same way: runs of white space become one space; curly quotes and apostrophes
+A quote stands when its normalized text occurs in the normalized report. Both sides are
+normalized the same way: runs of white space become one space; curly quotes and apostrophes
 become straight ones; dashes of every kind become a hyphen; the Markdown emphasis marks * and _
 and backticks are dropped; case is ignored. A trailing period, question mark or ellipsis of the
 quote is dropped as well. The report is searched whole, fenced blocks included. A quote that is
-empty after normalisation never stands.
+empty after normalization never stands.
 
 Verdict per question:
   answered     found is "yes" and at least one of its quotes stands in the report
@@ -135,18 +135,18 @@ def normalise(text: str) -> str:
 
 
 def normalise_quote(quote: str) -> str:
-    """A quote's comparison form: normalised, then without its trailing period, question mark or ellipsis."""
+    """A quote's comparison form: normalized, then without its trailing period, question mark or ellipsis."""
     return TRAILING_MARK.sub("", normalise(quote))
 
 
 def stands(quote: str, report_normalised: str) -> bool:
-    """True when the quote, non-empty after normalisation, occurs in the already normalised report."""
+    """True when the quote, non-empty after normalization, occurs in the already normalized report."""
     needle = normalise_quote(quote)
     return bool(needle) and needle in report_normalised
 
 
 def split_quotes(quotes: list[str], report_normalised: str) -> tuple[list[str], list[str]]:
-    """The quotes that stand in the already normalised report and those that do not, each in their order."""
+    """The quotes that stand in the already normalized report and those that do not, each in their order."""
     found = [q for q in quotes if stands(q, report_normalised)]
     return found, [q for q in quotes if q not in found]
 
@@ -299,7 +299,7 @@ def evaluate(report: str, questions_payload: dict, cold_payload: dict, required_
 
 
 def retelling_fields(retell: str, cold_payload: dict, report_normalised: str, required_steps: int | None) -> dict:
-    """The fields of the result object that a retelling adds, each step held to the already normalised report, with
+    """The fields of the result object that a retelling adds, each step held to the already normalized report, with
     `required_steps` as "steps_expected"."""
     steps = []
     for n, entry in enumerate(cold_payload.get("retelling", []), 1):

@@ -113,7 +113,7 @@ All 51 quotations were found by the script (49 `found`, 2 `near` by punctuation)
   - `git show 5f60199` — local — full diff — line M-S drops the Новая философская энциклопедия entry «Гипотеза» and adds "Mill, *A System of Logic* (1843) Book III ch. XIV §4"; `references/method.md` is not among the files changed
   - `maintenance/method-provenance.md`, preamble — "the texts below are the formulations those decisions follow"
 - Standing: my inference
-- For the method (my inference): wrong — the error is in the claim of inheritance on method.md line 16. A definition that can be credited to either of two texts is shown to come from neither. A historian would ask for evidence that the text was read before the rule was written, and that the rule could not have come from elsewhere (Skinner's conditions for influence: `recall, not opened`). Lines without such evidence should be labelled "concordance".
+- For the method (my inference): wrong — the error is in the claim of inheritance on method.md line 16. A definition that can be credited to either of two texts is shown to come from neither. A historian would ask for evidence that the text was read before the rule was written, and that the rule could not have come from elsewhere (Skinner's conditions for influence: `recall, not opened`). Lines without such evidence should be labeled "concordance".
 
 ## Open questions
 

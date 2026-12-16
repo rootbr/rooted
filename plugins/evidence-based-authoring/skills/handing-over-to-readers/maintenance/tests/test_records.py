@@ -28,9 +28,9 @@ def setUpModule():
     unittest.addModuleCleanup(environment.stop)
 
 
-TIMEOUT_Q = "The acknowledgement timeout is 250 ms. Keep the acknowledgement timeout at 250 ms?"
-REWORDED_Q = "Should we keep a 250 ms timeout for the acknowledgement?"
-UNRELATED_Q = "What colour should the dashboard header have?"
+TIMEOUT_Q = "The acknowledgment timeout is 250 ms. Keep the acknowledgment timeout at 250 ms?"
+REWORDED_Q = "Should we keep a 250 ms timeout for the acknowledgment?"
+UNRELATED_Q = "What color should the dashboard header have?"
 RETRY_Q = "Should the retry limit stay at three attempts?"
 
 
@@ -147,7 +147,7 @@ class Ledger(InProcess):
         code, out, _ = self.ledger_cmd("find", "--question", TIMEOUT_Q)
         self.assertEqual(code, 0)
         self.assertEqual([line.split(" · ")[0] for line in out.splitlines()], ["a-0001"])
-        self.assertRegex(out, r"^a-0001 · \d{4}-\d\d-\d\d · 1\.00 · The acknowledgement timeout .* -> Keep 250 ms · basis: a card$")
+        self.assertRegex(out, r"^a-0001 · \d{4}-\d\d-\d\d · 1\.00 · The acknowledgment timeout .* -> Keep 250 ms · basis: a card$")
 
         code, out, _ = self.ledger_cmd("find", "--question", REWORDED_Q)
         self.assertEqual(code, 0)
@@ -217,15 +217,15 @@ class Matching(unittest.TestCase):
         self.assertAlmostEqual(score, 5 / math.sqrt(9 * 40))
 
     def test_sentences_shorter_than_six_units_are_dropped_unless_all_are(self):
-        long_one = "The acknowledgement timeout is 250 ms."
+        long_one = "The acknowledgment timeout is 250 ms."
         kept = records.sentences(f"{long_one} Keep it? Yes; no.")
         self.assertEqual(kept, [records.Counter(records.units(long_one))])
         self.assertEqual(records.sentences("Keep it? Yes."), [records.Counter(records.units("Keep it? Yes."))])
         self.assertEqual(len(records.sentences("First sentence holds enough units here… Second sentence holds enough units too! Third one?")), 2)
 
     def test_a_ledger_record_is_matched_by_its_question_alone(self):
-        record = {"id": "a-0001", "question": RETRY_Q, "answer": "Keep the acknowledgement timeout", "scope": "the dispatch router"}
-        self.assertEqual(records.find(records.LEDGER, "Keep the acknowledgement timeout for the dispatch router", [record]), [])
+        record = {"id": "a-0001", "question": RETRY_Q, "answer": "Keep the acknowledgment timeout", "scope": "the dispatch router"}
+        self.assertEqual(records.find(records.LEDGER, "Keep the acknowledgment timeout for the dispatch router", [record]), [])
 
     def test_a_reader_record_is_matched_by_each_item_on_its_own(self):
         """The query's eight units all lie in the lacks item of thirteen units, which no other text of the record dilutes."""
@@ -235,7 +235,7 @@ class Matching(unittest.TestCase):
 
 
 FORM_SENTENCE = "Only you know whether the operations team can take a change this week."
-SHORT_ENDED_CARD = ("The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; "
+SHORT_ENDED_CARD = ("The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; "
                     "after rollout the decision is irreversible. Keep 250 ms?")
 
 
@@ -247,9 +247,9 @@ class QuestionMatching(unittest.TestCase):
         return score
 
     def test_the_question_of_a_text_is_its_last_sentence(self):
-        long_last = "Keep the acknowledgement timeout at 250 ms?"
+        long_last = "Keep the acknowledgment timeout at 250 ms?"
         self.assertEqual(records.question(RETRY_Q), records.Counter(records.units(RETRY_Q)))
-        self.assertEqual(records.question(f"The acknowledgement timeout is 250 ms. {long_last}"), records.Counter(records.units(long_last)))
+        self.assertEqual(records.question(f"The acknowledgment timeout is 250 ms. {long_last}"), records.Counter(records.units(long_last)))
 
     def test_a_last_sentence_under_the_minimum_after_other_sentences_is_no_question(self):
         self.assertIsNone(records.question(SHORT_ENDED_CARD))
@@ -267,7 +267,7 @@ class QuestionMatching(unittest.TestCase):
 
     def test_two_cards_sharing_a_form_sentence_meet_only_under_the_reader_score(self):
         """The cards differ in fact and question and share one sentence of the form word for word."""
-        timeout = f"The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. {FORM_SENTENCE} Should the acknowledgement timeout stay at 250 ms?"
+        timeout = f"The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. {FORM_SENTENCE} Should the acknowledgment timeout stay at 250 ms?"
         export = f"The exporter writes plain text and the new parser reads JSON lines. {FORM_SENTENCE} Which log format should the exporter write from now on?"
         self.assertEqual(records.find(records.LEDGER, timeout, [{"id": "a-0001", "question": export}]), [])
         self.assertEqual(records.find(records.LEDGER, export, [{"id": "a-0001", "question": timeout}]), [])
@@ -281,7 +281,7 @@ class QuestionMatching(unittest.TestCase):
         self.assertGreaterEqual(self.ledger_score(RETRY_Q, card), records.DEFAULT_FLOOR)
 
     def test_a_card_ending_in_a_short_question_is_found_by_its_fact_against_a_record_that_is_one_question(self):
-        self.assertGreaterEqual(self.ledger_score(SHORT_ENDED_CARD, "Which acknowledgement timeout do we keep in production?"), records.DEFAULT_FLOOR)
+        self.assertGreaterEqual(self.ledger_score(SHORT_ENDED_CARD, "Which acknowledgment timeout do we keep in production?"), records.DEFAULT_FLOOR)
 
     def test_a_card_ending_in_a_short_question_is_found_by_its_repeat_word_for_word(self):
         """Neither side has a question, so the two whole texts are the one pair."""
@@ -290,10 +290,10 @@ class QuestionMatching(unittest.TestCase):
 
     def test_two_short_question_cards_sharing_a_form_sentence_reach_the_floor_when_scored_whole(self):
         """What the whole-text pair does: a fact sentence, the shared form sentence and a short question each, the form about half
-        of each card's units (28, 32, 3 and 31, 32, 4), score 0.57, and the record on another matter is found."""
-        timeout = f"The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. {FORM_SENTENCE} Keep 250 ms?"
+        of each card's units (27, 32, 3 and 31, 32, 4), score 0.57, and the record on another matter is found."""
+        timeout = f"The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. {FORM_SENTENCE} Keep 250 ms?"
         export = f"The exporter writes plain text and the new parser reads JSON lines. {FORM_SENTENCE} Keep JSON?"
-        self.assertEqual([len(records.units(s)) for s in records.SENTENCE_BREAK.split(timeout)], [28, 32, 3])
+        self.assertEqual([len(records.units(s)) for s in records.SENTENCE_BREAK.split(timeout)], [27, 32, 3])
         self.assertEqual([len(records.units(s)) for s in records.SENTENCE_BREAK.split(export)], [31, 32, 4])
         [(score, _)] = records.find(records.LEDGER, timeout, [{"id": "a-0001", "question": export}])
         self.assertAlmostEqual(score, 0.57, places=2)
@@ -301,10 +301,10 @@ class QuestionMatching(unittest.TestCase):
 
 # The pairs a hand run of the gate scored: each query against a ledger record whose question is the second text.
 REPEATS = [
-    ("What wait for an acknowledgement do we ship: 250 ms or 400 ms?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+    ("What wait for an acknowledgment do we ship: 250 ms or 400 ms?",
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("How long should the router wait for an ack in production?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("Do we switch the logs to UTC or keep the local timestamps?",
      "Should the log timestamps stay in local time or move to UTC?"),
     ("Сколько ждать подтверждения в проде — 250 мс или 400?",
@@ -313,22 +313,22 @@ REPEATS = [
      "Какой таймаут подтверждения ставим в прод: 250 или 400 миллисекунд?"),
     ("Запись о читателе держим в репозитории или отдельно, в личном файле?",
      "Где хранить запись о читателе: в проекте или в личном файле?"),
-    ("The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
-    ("A colleague's test expects the router to wait 400 ms for an acknowledgement and the code waits 250. The answer decides which of the two changes; a rollout is undone only by another rollout. Which wait goes to production, 400 or 250?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+    ("The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?",
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
+    ("A colleague's test expects the router to wait 400 ms for an acknowledgment and the code waits 250. The answer decides which of the two changes; a rollout is undone only by another rollout. Which wait goes to production, 400 or 250?",
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("Тест коллеги ждёт подтверждения 400 мс, а код ждёт 250. Ответ меняет лимит повторов и его тест; после выкатки это необратимо. Сколько ждать подтверждения в проде — 250 мс или 400?",
      "Какой таймаут подтверждения ставим в прод: 250 или 400 миллисекунд?"),
-    ("Which acknowledgement timeout do we keep in production?",
-     "The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
+    ("Which acknowledgment timeout do we keep in production?",
+     "The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
     ("Какой таймаут подтверждения оставляем?",
      "Тест коллеги ждёт подтверждения 400 мс, а код ждёт 250. Ответ меняет лимит повторов и его тест; после выкатки это необратимо. Сколько ждать подтверждения в проде — 250 мс или 400?"),
     ("The new logging library writes timestamps in UTC and the operations alert matches the old local form. The answer decides whether we set one option or wait for the operations team; a silent alert is costly. Keep the old time form or ask operations to change the pattern?",
      "Should the log timestamps stay in local time or move to UTC?"),
 ]
 UNRELATED = [
-    ("Which colour should the dashboard header be?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+    ("Which color should the dashboard header be?",
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("Should the release wait for the operations team?",
      "Should the log timestamps stay in local time or move to UTC?"),
     ("Какого цвета делать шапку панели?",
@@ -338,31 +338,31 @@ UNRELATED = [
     ("Когда опрашивать читателя: одной карточкой или диалогом?",
      "Где хранить запись о читателе: в проекте или в личном файле?"),
     ("After the move the code stops reading the old limits table in the database, but the table still holds the limit history. Dropping the table cannot be undone, and only you know whether the history is needed. Drop the old table or keep it?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("The new logging library writes timestamps in UTC and the operations alert matches the old local form. The answer decides whether we set one option or wait for the operations team; a silent alert is costly. Keep the old time form or ask operations to change the pattern?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("The retry repeats a payment after a timeout, and the payments team's test forbids it. The answer decides whether the client repeats only reads; a double charge cannot be taken back. Repeat only reads, or ask the payments team to change its test?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("После переезда код перестаёт читать старую таблицу лимитов, но в ней осталась история. Удаление таблицы необратимо, и только ты знаешь, нужна ли история. Удалить старую таблицу или оставить?",
      "Какой таймаут подтверждения ставим в прод: 250 или 400 миллисекунд?"),
     ("Новая библиотека пишет время в UTC, а оповещение эксплуатации ждёт старый вид. Ответ решает, ставим ли мы настройку или ждём эксплуатацию; молчащее оповещение стоит дорого. Оставить старый вид времени или просить эксплуатацию поменять шаблон?",
      "Какой таймаут подтверждения ставим в прод: 250 или 400 миллисекунд?"),
     ("After the move the code stops reading the old limits table in the database, but the table still holds the limit history. Dropping the table cannot be undone, and only you know whether the history is needed. Drop the old table or keep it?",
-     "The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
+     "The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
     ("The new logging library writes timestamps in UTC and the operations alert matches the old local form. The answer decides whether we set one option or wait for the operations team; a silent alert is costly. Keep the old time form or ask operations to change the pattern?",
-     "The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
+     "The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
     ("The retry repeats a payment after a timeout, and the payments team's test forbids it. The answer decides whether the client repeats only reads; a double charge cannot be taken back. Repeat only reads, or ask the payments team to change its test?",
-     "The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
+     "The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?"),
     ("Новая библиотека пишет время в UTC, а оповещение эксплуатации ждёт старый вид. Ответ решает, ставим ли мы настройку или ждём эксплуатацию; молчащее оповещение стоит дорого. Оставить старый вид времени или просить эксплуатацию поменять шаблон?",
      "Тест коллеги ждёт подтверждения 400 мс, а код ждёт 250. Ответ меняет лимит повторов и его тест; после выкатки это необратимо. Сколько ждать подтверждения в проде — 250 мс или 400?"),
     ("Should production use the new library version or wait?",
-     "Which acknowledgement timeout should production have, 250 or 400 milliseconds?"),
+     "Which acknowledgment timeout should production have, 250 or 400 milliseconds?"),
     ("После переезда код перестаёт читать старую таблицу лимитов, но в ней осталась история. Удаление таблицы необратимо, и только ты знаешь, нужна ли история. Удалить старую таблицу или оставить?",
      "Тест коллеги ждёт подтверждения 400 мс, а код ждёт 250. Ответ меняет лимит повторов и его тест; после выкатки это необратимо. Сколько ждать подтверждения в проде — 250 мс или 400?"),
 ]
 # Repeats the question rule does not find: the record has no question to match by, and the query's question shares little with the record's sentences.
 MISSED_REPEATS = [
-    ("A colleague's test expects the router to wait 400 ms for an acknowledgement and the code waits 250. The answer decides which of the two changes; a rollout is undone only by another rollout. Which wait goes to production, 400 or 250?",
+    ("A colleague's test expects the router to wait 400 ms for an acknowledgment and the code waits 250. The answer decides which of the two changes; a rollout is undone only by another rollout. Which wait goes to production, 400 or 250?",
      SHORT_ENDED_CARD),
 ]
 MARGIN_HUNDREDTHS = 3
@@ -800,7 +800,7 @@ class Capture(unittest.TestCase):
         self.assert_records_nothing({"questions": self.QUESTIONS, "answers": {}})
 
     def test_answers_without_the_question_record_nothing(self):
-        self.assert_records_nothing({"answers": {"Which colour should the dashboard header be?": "Blue"}})
+        self.assert_records_nothing({"answers": {"Which color should the dashboard header be?": "Blue"}})
 
     def test_an_empty_or_white_space_answer_records_nothing(self):
         for chosen in ("", "  \n", [], ["Three", " "], None, 3):

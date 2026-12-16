@@ -165,7 +165,7 @@ def cue(paragraph: int, sentence: int, text: str, start: float, end: float) -> d
 
 
 class AudioCache:
-    """Synthesised audio kept between runs, one file per entry, named by the SHA-256 of the key parts joined by a zero byte.
+    """Synthesized audio kept between runs, one file per entry, named by the SHA-256 of the key parts joined by a zero byte.
 
     Without a directory every lookup misses and nothing is kept. The directory is created when
     missing and must take a file, which the constructor tries before any backend runs; VoiceError
@@ -232,7 +232,7 @@ class Speech(NamedTuple):
 
 
 class ModuleVoice(NamedTuple):
-    """The speak() of a synthesiser module with what tells its audio apart in the cache: the module's resolved path and the language."""
+    """The speak() of a synthesizer module with what tells its audio apart in the cache: the module's resolved path and the language."""
 
     speak: Callable[..., Any]
     path: str
@@ -282,24 +282,24 @@ def require_timings(number: int, spans: list[tuple[int, int]], words: list[dict]
     index = untimed_sentence(spans, words)
     if index is not None:
         raise VoiceError(
-            f"sentence {number}.{index}: the synthesiser module returned no word timing for this sentence, "
+            f"sentence {number}.{index}: the synthesizer module returned no word timing for this sentence, "
             "and its cue needs one; --tts-command needs none"
         )
 
 
 def load_speak(path: str) -> Callable:
-    """The `speak` function of the synthesiser module at `path`."""
+    """The `speak` function of the synthesizer module at `path`."""
     spec = importlib.util.spec_from_file_location("handover_voice", path)
     if spec is None or spec.loader is None:
-        raise VoiceError(f"cannot load the synthesiser module {path}")
+        raise VoiceError(f"cannot load the synthesizer module {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module  # dataclasses of the module resolve their own module by name
     try:
         spec.loader.exec_module(module)
     except (OSError, ImportError, SyntaxError) as e:
-        raise VoiceError(f"cannot load the synthesiser module {path}: {e}") from e
+        raise VoiceError(f"cannot load the synthesizer module {path}: {e}") from e
     if not hasattr(module, "speak"):
-        raise VoiceError(f"the synthesiser module {path} has no speak()")
+        raise VoiceError(f"the synthesizer module {path} has no speak()")
     return module.speak
 
 
@@ -409,9 +409,9 @@ def main(argv: list[str] | None = None, environ: Mapping[str, str] | None = None
     parser.add_argument("story", type=Path)
     parser.add_argument("wav", type=Path)
     parser.add_argument("cues", type=Path)
-    parser.add_argument("--voice-module", help=f"synthesiser module; default ${MODULE_VARIABLE}")
+    parser.add_argument("--voice-module", help=f"synthesizer module; default ${MODULE_VARIABLE}")
     parser.add_argument("--tts-command", help=f"command with {{text}} and {{out}}; default ${COMMAND_VARIABLE}")
-    parser.add_argument("--lang", default="ru", help="language passed to the synthesiser module")
+    parser.add_argument("--lang", default="ru", help="language passed to the synthesizer module")
     parser.add_argument("--pause", type=float, default=0.6, help="seconds of silence after each paragraph")
     parser.add_argument("--gap", type=float, default=0.25, help="seconds of silence after each sentence of --tts-command")
     parser.add_argument("--cache", type=Path, help="directory that keeps the backend's audio between runs")
@@ -451,7 +451,7 @@ def main(argv: list[str] | None = None, environ: Mapping[str, str] | None = None
 def cache_count(kind: str, synthesised: int, voiced: int) -> str:
     """The closing line's tail under --cache: how many of the voiced sentences or paragraphs were synthesised, how many cached."""
     unit = "paragraphs" if kind == "module" else "sentences"
-    return f"; {synthesised} {unit} synthesised, {voiced - synthesised} from the cache"
+    return f"; {synthesised} {unit} synthesized, {voiced - synthesised} from the cache"
 
 
 def journal(event: str, **fields: object) -> None:

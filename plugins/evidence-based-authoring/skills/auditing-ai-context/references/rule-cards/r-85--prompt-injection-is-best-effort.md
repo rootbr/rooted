@@ -28,4 +28,4 @@ Applies to high-trust, hard-to-reverse operations triggered by user input. Read-
 Find body sections describing high-trust operations (mutations, payments, deletions, external posts) triggered by user input. Check whether human review is required before the operation executes. If absent, flag. Validator question: does every irreversible, user-triggered high-trust action pass through an explicit human-confirmation gate?
 
 ## Patch output
-When auditing a high-trust operation triggered by user input with no human gate, emit one patch (`rule_id: R-85`, `location.section` = heading, severity high) proposing the same operation with an explicit human-confirmation gate before the mutation; set `needs_human: true` when whether the operation is high-trust requires judgement.
+When auditing a high-trust operation triggered by user input with no human gate, emit one patch (`rule_id: R-85`, `location.section` = heading, severity high) proposing the same operation with an explicit human-confirmation gate before the mutation; set `needs_human: true` when whether the operation is high-trust requires judgment.

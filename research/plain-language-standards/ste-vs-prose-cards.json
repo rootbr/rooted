@@ -1,0 +1,644 @@
+[
+  {
+    "ste_id": "1.1",
+    "ste_gist": "Write only words that the STE dictionary approves, plus technical nouns and technical verbs that fall into its defined categories.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:12", "fragment": "a thing is named by the term its reader holds"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-35--prose-keeps-a-written-register-and-a-plain-surface.md:12", "fragment": "no emojis, exclamation marks, ALL CAPS, chat slang, jokes, irony, idioms or metaphors"}
+    ],
+    "difference": "STE closes the vocabulary to a dictionary of approved words; ours keeps it open and bounds word choice by what the stated reader holds and by a plain, literal surface.",
+    "proposal": "Adopt no closed dictionary; add to S-35 that English prose for the B2 operator takes the common word of a synonym set over the rare one ('use' over 'leverage', 'start' over 'commence')."
+  },
+  {
+    "ste_id": "1.2",
+    "ste_gist": "Use each dictionary word only in the part of speech the dictionary gives it; a word approved as a noun is not used as a verb.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Depends on the STE dictionary, which fixes one part of speech per approved word; we keep no controlled dictionary, so no word has a specified part of speech to obey.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.3",
+    "ste_gist": "Use each approved word only in its approved meaning, so that one word carries one meaning throughout the text.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-35--prose-keeps-a-written-register-and-a-plain-surface.md:27", "fragment": "does every word of the prose carry its claim literally"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "a thing named by two terms"}
+    ],
+    "difference": "STE fixes one meaning per word through its dictionary; ours asks for literal wording and one term per thing, but never forbids one word carrying two senses in one text.",
+    "proposal": "Add to S-34: inside one text a word keeps one sense; a word the project uses as a term ('run', 'card', 'check', 'marker') is not also used in its everyday sense."
+  },
+  {
+    "ste_id": "1.4",
+    "ste_gist": "Use only the verb and adjective forms that the dictionary lists, such as its approved comparative forms.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "The approved forms are a list in the STE dictionary; with no controlled dictionary there is no list to keep to, and every regular form stays open to us.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.5",
+    "ste_gist": "You may use words that belong to a defined category of technical nouns, even when the dictionary does not list them.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:12", "fragment": "a thing is named by the term its reader holds"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:24", "fragment": "A term the stated reader holds takes no gloss"}
+    ],
+    "difference": "STE admits technical nouns by a list of categories; ours admits any term the stated reader holds and glosses the rest once, which grants the same permission for a developer reader.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.6",
+    "ste_gist": "A word missing from the dictionary may appear only as a technical noun or as part of one.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A restriction that exists only against a closed dictionary; our vocabulary is open, so there is no unapproved word to confine to the role of a technical noun.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.7",
+    "ste_gist": "Do not turn a technical noun into a verb; name the action with an approved verb instead.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on turning a noun into a verb. Agent prose does it with tool and artifact names ('PR the fix', 'config the run'), which a B2 reader may not parse as verbs.",
+    "proposal": "Add to S-35: English prose names an action with an ordinary verb ('open a pull request'), not a tool or artifact noun used as a verb; established verbs such as 'commit' and 'grep' stay."
+  },
+  {
+    "ste_id": "1.8",
+    "ste_gist": "Use the technical nouns that your company, industry or subject field has approved.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:12", "fragment": "a thing is named by the term its reader holds"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-37--russian-prose-uses-word-order-aspect-and-native-words.md:12", "fragment": "a native word is chosen over a calque except for an established domain term"}
+    ],
+    "difference": "STE points to a terminology list approved by a company or industry; ours points to the term the stated reader holds and keeps established domain terms, which for a Java developer are the field's terms.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.9",
+    "ste_gist": "When you have to choose a technical noun, prefer one that is short and easy to understand.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:12", "fragment": "a thing is named by the term its reader holds"}
+    ],
+    "difference": "Ours picks the term the reader holds but says nothing on its length; a term the writer coins for a new thing, such as a workflow step or a file kind, has no rule for being short.",
+    "proposal": "Add to S-34: a term the writer coins is short and built from words the reader holds; a coined term over three words gets a short form at its first use."
+  },
+  {
+    "ste_id": "1.10",
+    "ste_gist": "Do not use regional words, slang or jargon as technical nouns, because readers outside that group will not understand them.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-35--prose-keeps-a-written-register-and-a-plain-surface.md:12", "fragment": "no emojis, exclamation marks, ALL CAPS, chat slang, jokes, irony, idioms or metaphors"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "or by a term the reader lacks where one he holds exists"}
+    ],
+    "difference": "STE bans slang and jargon outright; ours bans chat slang and flags a term the reader lacks, so jargon the stated developer holds stays. It is the same test, applied to this reader.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.11",
+    "ste_gist": "Do not use two different technical nouns for the same item anywhere in the text.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "a thing named by two terms"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:15", "fragment": "or by two terms in turn, makes him wonder whether two things are meant"}
+    ],
+    "difference": "Same rule; in S-34 it sits in the rationale and the validator rather than in the thesis line.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.12",
+    "ste_gist": "You may use verbs from the defined category of technical verbs, such as manufacturing process verbs, even when the dictionary does not list them.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A permission inside a closed verb list, written for manufacturing processes; our vocabulary is open, so every verb the reader holds is already available and the permission adds nothing.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.13",
+    "ste_gist": "Do not use a technical verb as a noun; keep the action expressed as a verb.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-25--actor-as-subject-action-as-verb.md:12", "fragment": "name it as the grammatical subject and state its action as a verb"}
+    ],
+    "difference": "S-25 rewrites a noun standing in for an action only where the actor is known and material, and only in answers and documents; STE forbids the noun use of a technical verb everywhere.",
+    "proposal": "Served by the S-25 extension proposed for 3.7; no separate rule."
+  },
+  {
+    "ste_id": "1.14",
+    "ste_gist": "Use American English spelling unless an official directive tells you to use another variant.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours names no spelling variant, and the set mixes them: 'behaviour' (D-02) beside 'behavior' (R-62), 'summarise' (S-06) beside 'summarizes' (R-25). A mixed variant breaks a search for a word across the repository.",
+    "proposal": "Name one English spelling variant for repository prose and bring the cards to it; code identifiers and quoted text keep their own spelling."
+  },
+  {
+    "ste_id": "2.1",
+    "ste_gist": "Write noun clusters of no more than three words; break a longer cluster apart.",
+    "verdict": "absent-applicable",
+    "applies_to": "russian-by-analogy",
+    "ours": [],
+    "difference": "Ours sets no limit on noun clusters. English agent prose stacks nouns ('answer ledger hook state file'); Russian prose has the same problem as a chain of genitives.",
+    "proposal": "Add to S-35: a noun cluster holds at most three nouns; a longer one is unpacked with a preposition or a verb, and in Russian a chain of three or more genitives is broken the same way."
+  },
+  {
+    "ste_id": "2.2",
+    "ste_gist": "Write a technical noun of more than three words in full once, then use a shorter form or hyphens to show which words form one unit.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:12", "fragment": "an unfamiliar one is glossed once, at first use"}
+    ],
+    "difference": "Ours glosses an unfamiliar term once at its first use but says nothing on long terms or on introducing a short form for them.",
+    "proposal": "Add to S-34: a term over three words is written in full at its first use beside its short form, and the short form alone follows."
+  },
+  {
+    "ste_id": "3.1",
+    "ste_gist": "Use only the verb forms that the dictionary lists for each approved verb.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Bound to the verb entries of the STE dictionary; with no controlled dictionary there is no list of approved verb forms to keep to.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.2",
+    "ste_gist": "Use only the infinitive, the imperative, the simple present, past and future tenses, and the past participle as an adjective.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/d-02--rewrite-only-when-a-present-fact-survives-the-strip.md:12", "fragment": "stated in plain present tense"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/d-01--working-file-states-the-present-design.md:12", "fragment": "A working file describes the design as it now stands."}
+    ],
+    "difference": "Ours asks for plain present tense only for a surviving fact in a working file; STE restricts the tenses of all text and forbids perfect and progressive forms.",
+    "proposal": "Add to S-35: English prose prefers the simple tenses and the imperative; a perfect or progressive form stays only where its meaning differs ('has failed twice since Monday')."
+  },
+  {
+    "ste_id": "3.3",
+    "ste_gist": "Use a past participle only as an adjective, for example 'the removed part', not to build a verb tense.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A device of the closed tense list of 3.2; without that list it forbids nothing on its own and adds nothing for an agent or a developer reader.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.4",
+    "ste_gist": "Do not build complex verb phrases with auxiliary verbs, such as 'is to be installed' or 'can be adjusted'; use a simple active verb.",
+    "verdict": "partial",
+    "applies_to": "russian-by-analogy",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-25--actor-as-subject-action-as-verb.md:12", "fragment": "name it as the grammatical subject and state its action as a verb"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-37--russian-prose-uses-word-order-aspect-and-native-words.md:15", "fragment": "which a noun of process with an auxiliary verb leaves to inference"}
+    ],
+    "difference": "Ours rewrites a known-actor passive in answers and documents (S-25) and a Russian process noun with an auxiliary (S-37); STE bans every auxiliary-built construction, modal passives in instructions among them.",
+    "proposal": "Extend S-25 to context files, skills and agent prompts: a modal passive ('must be checked', 'should be run') becomes an imperative or an active verb with its actor."
+  },
+  {
+    "ste_id": "3.5",
+    "ste_gist": "Use the '-ing' form of a verb only as a technical noun or as a modifier inside one.",
+    "verdict": "absent-applicable",
+    "applies_to": "russian-by-analogy",
+    "ours": [],
+    "difference": "Ours says nothing on -ing forms. STE bans them wider; the defect that matters to us is a dangling -ing clause whose actor is unclear, which Russian repeats in a деепричастный оборот.",
+    "proposal": "Add to S-05: an -ing clause, or a Russian деепричастный оборот, shares the subject of its main clause; otherwise it is rewritten as a clause with its own subject and verb."
+  },
+  {
+    "ste_id": "3.6",
+    "ste_gist": "Use the active voice; in descriptive text, a passive is allowed only when the agent of the action is unknown.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-25--actor-as-subject-action-as-verb.md:12", "fragment": "name it as the grammatical subject and state its action as a verb"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-25--actor-as-subject-action-as-verb.md:12", "fragment": "where the agent is unknown or irrelevant, leaving it out is the correct form"}
+    ],
+    "difference": "STE allows a passive only when the agent is unknown; S-25 also allows it when the agent is irrelevant to the reader's decision, and covers answers and documents only, not instruction files.",
+    "proposal": "Keep S-25's materiality bound; extend its scope to context files, skills and agent prompts, where an agentless passive hides which agent or script must act."
+  },
+  {
+    "ste_id": "3.7",
+    "ste_gist": "Describe an action with a verb, not with a noun or another part of speech, for example 'inspect', not 'do an inspection'.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-25--actor-as-subject-action-as-verb.md:12", "fragment": "name it as the grammatical subject and state its action as a verb"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-37--russian-prose-uses-word-order-aspect-and-native-words.md:15", "fragment": "which a noun of process with an auxiliary verb leaves to inference"}
+    ],
+    "difference": "S-25 rewrites a noun standing in for an action only where the actor is known and material; STE requires the verb whatever the actor, which also reaches 'performs validation' with no actor named.",
+    "proposal": "Extend S-25: a noun standing in for an action ('performs validation', 'осуществляет проверку') becomes its verb wherever a verb of the same root exists, whether or not the actor is named."
+  },
+  {
+    "ste_id": "4.1",
+    "ste_gist": "Write short, clear sentences that give accurate information and instructions.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-43--a-written-sentence-carries-one-claim.md:12", "fragment": "One claim per sentence, a house default"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-05--no-clause-between-a-subject-and-its-verb.md:12", "fragment": "Keep a subject next to its verb."},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-06--cut-what-the-rest-still-says-never-to-a-length-target.md:12", "fragment": "A length target decides neither."}
+    ],
+    "difference": "STE asks for shortness directly; ours reaches it through one claim per sentence and no clause between subject and verb, and refuses length itself as the test.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "4.2",
+    "ste_gist": "Do not drop articles, nouns, verbs or subjects, and do not use contractions, to make a sentence shorter.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-35--prose-keeps-a-written-register-and-a-plain-surface.md:12", "fragment": "The register is written rather than conversational"}
+    ],
+    "difference": "A written register excludes contractions only by implication; ours says nothing against telegraphic prose, and S-32 and S-36 prescribe verbless arrow lines ('path:line → cause').",
+    "proposal": "Add to S-35: a prose sentence keeps its articles, verb and subject and uses no contractions; verbless arrow lines stay confined to the trail and location forms of S-32 and S-36."
+  },
+  {
+    "ste_id": "4.3",
+    "ste_gist": "Put the many items or actions of a long, complex sentence into a vertical list.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-21--match-form-to-function.md:12", "fragment": "ordered procedures and multi-step instructions as a numbered list"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-21--match-form-to-function.md:12", "fragment": "independent rules, options, and anti-patterns as a bullet list"}
+    ],
+    "difference": "Same rule; STE also fixes list punctuation (lead-in colon, capital first letter, no trailing comma or semicolon), which ours leaves open, and R-21 adds that a sequenced argument stays prose.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "4.4",
+    "ste_gist": "Join sentences on related topics with connecting words and phrases such as 'and', 'but', 'thus' and 'as a result'.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-33--a-verb-or-conjunction-carries-the-relation.md:12", "fragment": "a verb or a conjunction carries it"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-33--a-verb-or-conjunction-carries-the-relation.md:24", "fragment": "An additive relation is outside"}
+    ],
+    "difference": "Ours requires a connective for cause, contrast and condition only, and leaves additive links out on a cloze result where an additive connective made answers worse; STE asks for connectives, 'and' among them, between all related sentences.",
+    "proposal": "No change: keep S-33's exclusion of additive links, which rests on a measured cost; STE brings no evidence against it."
+  },
+  {
+    "ste_id": "4.5",
+    "ste_gist": "Where English grammar allows, put an article or a demonstrative such as 'this' or 'these' before a noun or a noun cluster.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on articles; terse agent prose drops them ('Read brief, write marker'), which takes from a B2 reader the cue whether a known or a new thing is meant.",
+    "proposal": "Add to S-35, with the change for 4.2: English prose keeps its articles; headings, table cells and list labels may drop them."
+  },
+  {
+    "ste_id": "5.1",
+    "ste_gist": "In procedures, keep each sentence to at most 20 words.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-05--no-clause-between-a-subject-and-its-verb.md:24", "fragment": "No word count and no depth count decides the call"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-43--a-written-sentence-carries-one-claim.md:12", "fragment": "One claim per sentence, a house default"}
+    ],
+    "difference": "STE caps an instruction sentence at 20 words; ours sets no number, bounds a sentence by one claim, and states that no word count decides.",
+    "proposal": "Keep one claim per sentence as the test; add 20 words for an instruction as an audit trigger that sends the sentence to the S-43 and S-05 checks, never as a target to cut to."
+  },
+  {
+    "ste_id": "5.2",
+    "ste_gist": "Write one instruction per sentence, unless two or more actions have to happen at the same time.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-43--a-written-sentence-carries-one-claim.md:12", "fragment": "One claim per sentence, a house default"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-21--match-form-to-function.md:12", "fragment": "ordered procedures and multi-step instructions as a numbered list"}
+    ],
+    "difference": "S-43's one claim per sentence covers answers and documents, not the context files, skills and agent prompts where instructions live; R-21 lists steps but does not limit a step to one instruction.",
+    "proposal": "Extend S-43 to context files, skills and agent prompts: one instruction per sentence, two only when the actions run together."
+  },
+  {
+    "ste_id": "5.3",
+    "ste_gist": "Write instructions in the imperative, the command form of the verb.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours never names the mood of an instruction; a skill can mix 'Read the brief', 'the agent should read' and 'the brief is read', which hides whether a line orders or describes.",
+    "proposal": "Add to the instruction-file rules: a step addressed to the agent is a command in the imperative; what a script or another agent does is described in the indicative."
+  },
+  {
+    "ste_id": "5.4",
+    "ste_gist": "When the reader must know a condition before acting, open the instruction with that condition and set it off from the command by a comma.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours fixes no position for a condition; S-04 orders given before new, and S-03's own good example puts the condition after the command ('take the cheapest one when no direct flight exists').",
+    "proposal": "Add to the instruction-file rules: a condition that limits a command opens the sentence ('When the marker exists, skip the task'); rewrite the S-03 example to match."
+  },
+  {
+    "ste_id": "5.5",
+    "ste_gist": "Use notes only to give information; a note must not carry an instruction, a requirement or a limit.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours says nothing on notes; in a skill, an instruction hidden in a 'Note:' or an aside is easy to skip, though it binds as hard as a step.",
+    "proposal": "Add to the instruction-file rules: a note or aside carries information only; an instruction, requirement or limit stands as a step or rule of its own."
+  },
+  {
+    "ste_id": "6.1",
+    "ste_gist": "In descriptive text, give information step by step, one subject per sentence, so the reader does not have to read it again.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-43--a-written-sentence-carries-one-claim.md:12", "fragment": "One claim per sentence, a house default"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-04--sentence-opens-on-the-antecedent-ends-on-the-new.md:12", "fragment": "begin with the element the reader can already match to something held in memory"}
+    ],
+    "difference": "Same aim; ours splits it into one claim per sentence (S-43) and given-before-new order (S-04), each with its own test.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.2",
+    "ste_gist": "Give the text a logical structure with recurring key words and phrases, kept unchanged, together with connecting words.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-04--sentence-opens-on-the-antecedent-ends-on-the-new.md:12", "fragment": "begin with the element the reader can already match to something held in memory"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "a thing named by two terms"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-33--a-verb-or-conjunction-carries-the-relation.md:12", "fragment": "a verb or a conjunction carries it"}
+    ],
+    "difference": "STE names one device, the recurring key word; ours reaches the same structure through S-04's held antecedent, S-34's one term per thing and S-33's named relations.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.3",
+    "ste_gist": "In descriptive writing, keep each sentence to at most 25 words.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-05--no-clause-between-a-subject-and-its-verb.md:24", "fragment": "No word count and no depth count decides the call"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-06--cut-what-the-rest-still-says-never-to-a-length-target.md:12", "fragment": "A length target decides neither."}
+    ],
+    "difference": "STE caps a descriptive sentence at 25 words; ours sets no number, bounds a sentence by one claim and refuses length as the test (S-05, S-06).",
+    "proposal": "As for 5.1, with 25 words as the audit trigger for descriptive prose: a longer sentence is checked for a second claim or an embedded clause, never cut to the number."
+  },
+  {
+    "ste_id": "6.4",
+    "ste_gist": "Use paragraphs to group related information.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-21--match-form-to-function.md:12", "fragment": "a prose paragraph of at most three sentences"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-31--a-section-answers-one-readers-question.md:24", "fragment": "under headings or as paragraphs the target uses as sections"}
+    ],
+    "difference": "R-21 assigns prose paragraphs to sequenced reasoning and S-31 treats paragraphs used as sections; neither says that a paragraph groups related information in general.",
+    "proposal": "Served by the S-31 extension proposed for 6.5; no separate rule."
+  },
+  {
+    "ste_id": "6.5",
+    "ste_gist": "Make sure that each paragraph has only one topic.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-31--a-section-answers-one-readers-question.md:12", "fragment": "A section is kept to one reader's question"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-31--a-section-answers-one-readers-question.md:24", "fragment": "under headings or as paragraphs the target uses as sections"}
+    ],
+    "difference": "S-31 keeps one question per section and per paragraph used as a section; an ordinary paragraph inside a section has no one-topic rule.",
+    "proposal": "Extend S-31 to every paragraph of an answer or document: a paragraph holds one topic, and a new topic opens a new paragraph."
+  },
+  {
+    "ste_id": "6.6",
+    "ste_gist": "Make sure that no paragraph has more than six sentences.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-21--match-form-to-function.md:12", "fragment": "a prose paragraph of at most three sentences"}
+    ],
+    "difference": "STE caps every paragraph at six sentences; R-21 caps a paragraph of sequenced reasoning at three and sets no cap for any other paragraph.",
+    "proposal": "State in R-21 whether its three-sentence cap binds every prose paragraph; if it does not, adopt six as the cap for the rest."
+  },
+  {
+    "ste_id": "7.1",
+    "ste_gist": "Mark a safety instruction with a signal word, such as 'warning' for injury or 'caution' for damage, that shows the level of risk.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-27--bold-italic-sparingly.md:12", "fragment": "Bold only critical warnings (safety, data integrity)"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-62--all-caps-prohibitions-capped-at-three.md:15", "fragment": "Reserve ALL-CAPS for safety, compliance, and data integrity"}
+    ],
+    "difference": "Ours marks a critical warning by bold or capitals but grades no levels and names no signal word; our texts carry data-loss and destructive-command risks, never injury, so STE's two levels have little to grade.",
+    "proposal": "Give a marked data-integrity warning one fixed label word, so a reader and a grep find every one; adopt no injury and damage levels."
+  },
+  {
+    "ste_id": "7.2",
+    "ste_gist": "Start a safety instruction with a clear and exact command or condition.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "R-62 pairs a marked prohibition with its rationale but fixes no order; a data-integrity rule in a skill can open on its reason and leave the command at the end.",
+    "proposal": "Add to R-62: a marked data-integrity rule opens with the command or its condition ('Never force-push to main'), then gives its one-sentence reason."
+  },
+  {
+    "ste_id": "7.3",
+    "ste_gist": "In a safety instruction, explain the risk or the possible result.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-62--all-caps-prohibitions-capped-at-three.md:12", "fragment": "Each remaining capitalized marker must pair with a one-sentence rationale"}
+    ],
+    "difference": "Same requirement for a capitalized prohibition; R-62 asks for the reason so the agent can judge edge cases, STE so the reader sees the hazard. A bolded warning under R-27 carries no such requirement.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.1",
+    "ste_gist": "Use any standard English punctuation mark except the semicolon.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-43--a-written-sentence-carries-one-claim.md:27", "fragment": "joined by \"and\", a semicolon or a dash with no relation named between them"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-33--a-verb-or-conjunction-carries-the-relation.md:27", "fragment": "each pair of clauses joined only by a comma, a semicolon or a dash"}
+    ],
+    "difference": "STE bans the semicolon; ours keeps it but flags one that joins a second claim (S-43) or hides a cause, contrast or condition (S-33). Several good examples in the set join two claims by one.",
+    "proposal": "Keep the semicolon legal; fix the good examples that join two claims by one (S-12's heater example, S-03, R-62) so they pass S-43 and S-33."
+  },
+  {
+    "ste_id": "8.2",
+    "ste_gist": "Use hyphens to join words that are directly related, such as the parts of a compound modifier before a noun.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on hyphens; an unhyphenated compound modifier ('read only agent', 'two step run') lets a B2 reader take the wrong word as the head of the phrase.",
+    "proposal": "Add to S-35: in English, a compound modifier before a noun takes a hyphen ('read-only check', 'first-person hedge')."
+  },
+  {
+    "ste_id": "8.3",
+    "ste_gist": "Parentheses may hold references, item identifiers, step numbers, abbreviations, singular and plural forms together, explanations and alternatives.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A permission list built for figure callouts and step numbers in manuals; it forbids nothing our prose needs, and a parenthesis carrying a second claim already falls under S-43.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.4",
+    "ste_gist": "For word counting, a colon that introduces a vertical list ends a sentence, as a period does.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's 20- and 25-word caps; our rules set no word cap, so there is nothing to count against.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.5",
+    "ste_gist": "For word counting, text in parentheses counts as one word of its sentence.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's 20- and 25-word caps; our rules set no word cap, so there is nothing to count against.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.6",
+    "ste_gist": "Count a number, a number with its unit, an abbreviation, an identifier, quoted text, a title or label, and a proper name each as one word.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's word caps, which we lack. If the audit trigger proposed for 5.1 and 6.3 is adopted, it fits us: a path or an identifier then counts as one word.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.7",
+    "ste_gist": "For word counting, a hyphenated word counts as one word.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's 20- and 25-word caps; our rules set no word cap, so there is nothing to count against.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.1",
+    "ste_gist": "When no word-for-word replacement from the dictionary works, rewrite the sentence with a different construction.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A repair step for words the STE dictionary rejects; with an open vocabulary there is no rejected word to replace, and our defect cards (S-05, S-25) prescribe their own rewrites.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.2",
+    "ste_gist": "Use each approved word correctly, by the dictionary's notes on its meaning and grammar.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Its content is the usage notes the STE dictionary gives for each approved word; with no controlled dictionary there are no notes to follow.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.3",
+    "ste_gist": "Do not combine a verb with a particle into a phrasal verb such as 'set up' or 'carry out'; use a single verb.",
+    "verdict": "partial",
+    "applies_to": "russian-by-analogy",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-35--prose-keeps-a-written-register-and-a-plain-surface.md:12", "fragment": "no emojis, exclamation marks, ALL CAPS, chat slang, jokes, irony, idioms or metaphors"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-37--russian-prose-uses-word-order-aspect-and-native-words.md:12", "fragment": "a native word is chosen over a calque except for an established domain term"}
+    ],
+    "difference": "Ours bans idioms (S-35) and prefers a native Russian word to a calque (S-37), which reach only idiomatic phrasal verbs; a literal phrasal verb with a one-word equivalent passes.",
+    "proposal": "Add to S-35: English prose replaces a phrasal verb that has a one-word equivalent ('find out' → 'learn', 'carry out' → 'do'); established technical ones ('log in', 'roll back') stay."
+  },
+  {
+    "ste_id": "9.4",
+    "ste_gist": "Keep terminology and wording consistent: the same kind of step or statement takes the same wording each time it recurs.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "a thing named by two terms"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-43--state-each-fact-once.md:12", "fragment": "A factual claim, threshold, citation, or instruction may appear once in the file."}
+    ],
+    "difference": "Ours holds a term constant (S-34) and states a fact once (R-43), but sets no rule that a recurring kind of statement keeps one phrasing.",
+    "proposal": "Add to S-34: a recurring kind of statement, such as a step, a check or a verdict line of a report, takes the same wording each time it recurs."
+  },
+  {
+    "ste_id": "GR-1",
+    "ste_gist": "Keep the conjunction 'that' after verbs such as 'make sure' or 'show', so the reader sees where the subordinate clause starts.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on it. Russian requires 'что' in that place, so the risk lies in English prose only, where an omitted 'that' blurs a clause boundary for a B2 reader.",
+    "proposal": "Add to S-35: English prose keeps 'that' after verbs of saying, showing and checking ('shows that', 'make sure that')."
+  },
+  {
+    "ste_id": "GR-2",
+    "ste_gist": "Check each 'with', which can mean having, together with, or by means of; rewrite the sentence where the meaning is ambiguous.",
+    "verdict": "absent-applicable",
+    "applies_to": "russian-by-analogy",
+    "ours": [],
+    "difference": "Ours names relations between statements (S-33) but not inside a phrase; 'with', and Russian 'с', leave open whether a thing has, accompanies or serves as the means.",
+    "proposal": "Add to S-33: a 'with' or 'с' that could mean having, together with or by means of is replaced by the verb that names the relation ('run the check using the script')."
+  },
+  {
+    "ste_id": "GR-3",
+    "ste_gist": "Use a pronoun only where it can refer to one noun; where it could refer to more, repeat the noun.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:12", "fragment": "Every pronoun is resolved"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "flag one with two or more candidates"}
+    ],
+    "difference": "Same rule; STE also bans pronouns absent from its dictionary, such as 'he' and 'she', which ours does not.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "GR-4",
+    "ste_gist": "Use 'this' only where the reader knows which item it refers to; otherwise state the item again.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md:27", "fragment": "each demonstrative such as \"it\", \"this\", \"that\""}
+    ],
+    "difference": "Same check; S-34 lists 'this' among the demonstratives whose antecedent must be single.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "GR-5",
+    "ste_gist": "A non-native writer checks that an English word has the meaning of its look-alike in the writer's own language, and avoids false friends.",
+    "verdict": "partial",
+    "applies_to": "russian-by-analogy",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-37--russian-prose-uses-word-order-aspect-and-native-words.md:12", "fragment": "a native word is chosen over a calque except for an established domain term"}
+    ],
+    "difference": "S-37 prefers a native word to a calque in Russian, but a false friend is a different slip: a Russian word chosen for its likeness to an English one ('актуальный' for 'actual') that means something else.",
+    "proposal": "Add to S-37: a Russian word chosen for its likeness to the English source word ('актуальный' for 'actual', 'аккуратный' for 'accurate') is replaced by the word with the meant sense."
+  },
+  {
+    "ste_id": "GR-6",
+    "ste_gist": "Do not use Latin abbreviations such as 'e.g.', 'i.e.' or 'etc.'; write the English words instead.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on them, and R-70 itself writes 'e.g.'; a B2 reader can confuse 'e.g.' with 'i.e.', while Russian 'т. е.' is unaffected.",
+    "proposal": "Add to S-35: English prose writes 'for example', 'that is' and 'and so on' instead of 'e.g.', 'i.e.' and 'etc.'."
+  },
+  {
+    "ste_id": "GR-7",
+    "ste_gist": "Use gender-neutral, non-discriminatory language; do not use 'he' or 'she' for a person in general.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on it, and the cards call the generic reader 'he' (S-27, S-28, S-31). In Russian 'читатель' is masculine by grammar, so the change bites in English only.",
+    "proposal": "Add to S-34: English prose names a generic reader by role or as 'they'; a named person keeps his or her own pronoun."
+  },
+  {
+    "ste_id": "GR-8",
+    "ste_gist": "Use the possessive 's correctly, and avoid it where unsure, because non-native readers can find it hard to understand.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A correctness check for human non-native writers; the writer here forms possessives correctly and a B2 reader parses a single 's. A stacked possessive is the noun-cluster case of 2.1.",
+    "proposal": ""
+  }
+]

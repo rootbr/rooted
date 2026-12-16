@@ -24,7 +24,7 @@ This corpus is a specialization of `kb-card-specification.md` for one consumptio
 | `title` | yes | the rule as one complete declarative claim (C-A1) |
 | `rule_id` | yes | stable ID; the sub-agent stamps it on every patch, and the workflow dedups / applies ownership by it (e.g. `R-01`, `C-A1`) |
 | `applies_to_target` | yes | dispatch facet — which target types run this card; not derivable, so declared here |
-| `check_kind` | yes | `mechanical` (sub-agent can decide + propose a concrete patch) or `semantic` (needs judgement → tends to `needs_human`) |
+| `check_kind` | yes | `mechanical` (sub-agent can decide + propose a concrete patch) or `semantic` (needs judgment → tends to `needs_human`) |
 | `severity_default` | yes | default patch severity the sub-agent emits |
 | `defines` | optional | terms this card is the authority on within the corpus (usually omitted) |
 

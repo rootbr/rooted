@@ -82,7 +82,7 @@ clause, the reviewing agent populates the `risks[]` section of the assessment re
 
 Frontmatter carries only the fields above (rule C-A5); service metadata lives in the provenance map.
 
-A structure that the source draws — dependencies, a process, a state machine, a hierarchy — enters the card as an edge list in words, one `<node> → <node>: <relation>` per line, inside the block that uses it. The consumer reads the card as text: in benchmarks of 2024 models, a model planned from a structure written as text about as well as from a flowchart notation, and recognised pictures drawn in characters poorly.
+A structure that the source draws — dependencies, a process, a state machine, a hierarchy — enters the card as an edge list in words, one `<node> → <node>: <relation>` per line, inside the block that uses it. The consumer reads the card as text: in benchmarks of 2024 models, a model planned from a structure written as text about as well as from a flowchart notation, and recognized pictures drawn in characters poorly.
 
 ---
 
@@ -175,7 +175,7 @@ accepted: Split any meeting longer than 90 minutes into two sessions with separa
 
 A finding and an engineering norm converge on the same unit of knowledge for an LLM consumer, and a note-taking convention names the wording the rule follows:
 
-1. **Proposition-level indexing** — evidence. The best indexing unit is the *proposition*: "atomic expressions within text, each encapsulating a distinct factoid and presented in a concise, self-contained natural language format". Proposition-level indexing beats passage-level retrieval (+12.0 and +9.3 points Recall@5, averaged over five QA datasets, with retrievers trained without labelled query-passage pairs; +2.6 and +2.8 with supervised ones) and improves downstream QA under a fixed token budget — and an agent assembling its working context operates exactly in that fixed-budget regime. An ideal card is a proposition.
+1. **Proposition-level indexing** — evidence. The best indexing unit is the *proposition*: "atomic expressions within text, each encapsulating a distinct factoid and presented in a concise, self-contained natural language format". Proposition-level indexing beats passage-level retrieval (+12.0 and +9.3 points Recall@5, averaged over five QA datasets, with retrievers trained without labeled query-passage pairs; +2.6 and +2.8 with supervised ones) and improves downstream QA under a fixed token budget — and an agent assembling its working context operates exactly in that fixed-budget regime. An ideal card is a proposition.
 2. **Context engineering** — a norm, with no test of its own. Context engineering means finding "the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome", written at the right altitude — the Goldilocks zone between brittle hardcoded logic and vague guidance — and "minimal does not necessarily mean short".
 3. **Atomic notes** — **the formulation C-B1 follows, never its evidence.** A permanent Zettelkasten note holds "one idea and one idea only", written down in your own words. Atomic does not mean small: an evergreen note is "only about one thing — but which, as much as possible, capture the entirety of that thing". The practice itself calls this a convention — "not a rigid law, but a guiding compass", with "no clear litmus test" — so the rule rests on the measurement in item 1 and takes only its wording here.
 

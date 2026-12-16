@@ -9,7 +9,7 @@ Ten practices follow. Each is a proposal: it comes into force as the decision of
 - **A key sentence** is a sentence whose misreading changes what the addressee decides or does.
 - **The core** of a message is its two or three key sentences: what was found, what it costs, what is proposed.
 - **A say-back** is the addressee's statement, in his own words, of what a message says and what he will do with it.
-- **A stand-in reader** is a person of the addressee's trade or organisation who reads a draft before the addressee does and says what each key sentence means to him.
+- **A stand-in reader** is a person of the addressee's trade or organization who reads a draft before the addressee does and says what each key sentence means to him.
 - **The first-try match** is the share of key sentences an addressee or a stand-in reader says back as the author meant them, before any correction.
 
 ## The loop
@@ -72,11 +72,11 @@ State what should be, what is with its number, what in the process causes the di
 
 ### 7. A stand-in reader for those who were not there
 
-A text that goes to someone who took no part in the working conversations is read first by one or more people of his trade or organisation. Each says in his own words what every key sentence means. The author writes the words down, does not correct him, and fixes the text wherever the say-back differs from what was meant. A colleague's review stays as an earlier filter and is not counted as this check.
+A text that goes to someone who took no part in the working conversations is read first by one or more people of his trade or organization. Each says in his own words what every key sentence means. The author writes the words down, does not correct him, and fixes the text wherever the say-back differs from what was meant. A colleague's review stays as an earlier filter and is not counted as this check.
 
 - Goal: the misreadings of an absent reader are found before he reads.
 - Bound: N-MG-03 itself says that the full test is probably not worth the time for a document that goes to a few people. For one absent reader the practice asks for one stand-in reader, and the six to nine interviews belong to a text that goes to many.
-- Rests on: H-MG-15 and H-MG-13, hypotheses. Writers and subject experts predicted under 15 % of the problems readers of a brochure signalled. Listeners who could answer back placed 99 % of figures correctly against 88 % for overhearers of the same words. N-MG-03 prescribes six to nine such interviews for a short document, N-MG-04 requires pretesting with respondents and allows expert review where constraints make that impossible, and N-MG-05 gives an illustrative method with twenty members of the target group, professionals excluded, that passes at 16 of 20 on each question.
+- Rests on: H-MG-15 and H-MG-13, hypotheses. Writers and subject experts predicted under 15 % of the problems readers of a brochure signaled. Listeners who could answer back placed 99 % of figures correctly against 88 % for overhearers of the same words. N-MG-03 prescribes six to nine such interviews for a short document, N-MG-04 requires pretesting with respondents and allows expert review where constraints make that impossible, and N-MG-05 gives an illustrative method with twenty members of the target group, professionals excluded, that passes at 16 of 20 on each question.
 
 ### 8. Close on the say-back
 
@@ -84,14 +84,14 @@ End an exchange with a request to say the message back: "Tell me in your words w
 
 - Goal: a difference between what was meant and what was taken is found while both are still in the room.
 - Rests on: H-MG-14, a hypothesis: no trial compares the say-back with the question whether all is clear. Patients noticed a gap in their own understanding 20 % of the time when one existed. N-MG-01 has an air crew read a clearance back and the controller correct any discrepancy at once; N-MG-02 has a subordinate say his commander's intent back.
-- Against: eighteen randomised trials of teach-back against usual instructions show no clear pattern on knowledge.
+- Against: eighteen randomized trials of teach-back against usual instructions show no clear pattern on knowledge.
 
 ### 9. Keep a record of each exchange
 
 After each exchange write down who wrote, who read, the key sentences, which of them were said back as meant at the first try, which words were misread or resented, and the addressee's own words for the things named. The record serves three uses. The author sees what readers took from his texts. The firm sees from counts which author is understood by which addressee and can assign by them. The addressee's words are at hand for the next text.
 
 - Goal: the firm's knowledge of what works with whom rests on recorded say-backs.
-- Rests on: H-MG-04, H-MG-10 and H-MG-12, hypotheses. Writers who read readers' think-aloud protocols rose from 3.25 to 5.25 correctly predicted problems, while writers taught by other methods, audience-analysis heuristics among them, fell from 3.04 to 2.46; educational or clinical experience went with more accurate judgement at d = 0.12. The pair explained over 40 % of the variance in teammates' ratings of each other's listening. Patients assigned to a therapist by his recorded outcomes with patients like them improved more than patients assigned as usual (d = 0.75); for 58.6 % of them the match meant a therapist with no record of failure in their problem domains, and for 9.1 % one with a record of success in their three worst, so the first use of a record is to avoid a known mismatch.
+- Rests on: H-MG-04, H-MG-10 and H-MG-12, hypotheses. Writers who read readers' think-aloud protocols rose from 3.25 to 5.25 correctly predicted problems, while writers taught by other methods, audience-analysis heuristics among them, fell from 3.04 to 2.46; educational or clinical experience went with more accurate judgment at d = 0.12. The pair explained over 40 % of the variance in teammates' ratings of each other's listening. Patients assigned to a therapist by his recorded outcomes with patients like them improved more than patients assigned as usual (d = 0.75); for 58.6 % of them the match meant a therapist with no record of failure in their problem domains, and for 9.1 % one with a record of success in their three worst, so the first use of a record is to avoid a known mismatch.
 - Bound: one exchange does not show a match. The part of a pair is told from chance only where the pair has two or more recorded exchanges. A match is read from the record and not from a likeness of the two people. Over 100 traits recorded before a meeting predicted none of the pair's part in a rating. A pair that knows each other well still closes on the say-back: with a friend, speakers were not reliably better understood than with a stranger and overrated their success more (H-MG-11).
 
 ### 10. A language model as a first filter only

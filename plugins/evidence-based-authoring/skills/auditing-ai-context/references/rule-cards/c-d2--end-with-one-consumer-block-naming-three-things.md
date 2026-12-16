@@ -12,7 +12,7 @@ severity_default: medium
 A card must end with exactly one consumer block that names three things: the sub-task — the precise situation where the card applies; the downstream consumer — which agent, skill, or tool acts on it; and the output — the concrete field or structure that consumer populates. This block is the bridge from a fact to its use.
 
 ## Rationale
-Without this bridge a card is a passive fact: true, retrievable, but with no stated point of application. Naming the situation, the actor, and the artifact field tells the consumer when the card applies, who acts on it, and where the result goes — turning a proposition into something operable. A card that carries two such blocks is signalling that a second idea has accreted and should be split.
+Without this bridge a card is a passive fact: true, retrievable, but with no stated point of application. Naming the situation, the actor, and the artifact field tells the consumer when the card applies, who acts on it, and where the result goes — turning a proposition into something operable. A card that carries two such blocks is signaling that a second idea has accreted and should be split.
 
 ## Example
 ```

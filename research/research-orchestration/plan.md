@@ -5,7 +5,7 @@ A caller's Workflow script runs the research of `researching-topics`, `discoveri
 ## Goal and constraints
 
 - A Workflow script, including one that has already spent its single `workflow()` nesting level, runs direct questions, a question map and, on request, an appraisal, and gets the reports back with their paths.
-- The session path of the three skills keeps its behaviour. Its text gains only sentences whose condition a session with a user and no named focus never meets.
+- The session path of the three skills keeps its behavior. Its text gains only sentences whose condition a session with a user and no named focus never meets.
 - Every method, stage list, spawn-prompt template and stated constant has one home. The block names files by path and takes structured data by generation at build time, and a test fails when a generated copy is stale.
 - The research spends the usage limits only where the caller's questions need it: routing by Phase 2, a direct pass before discovery, research limited to the clusters that bear on the questions, lean stage agents, and finished stages reused.
 

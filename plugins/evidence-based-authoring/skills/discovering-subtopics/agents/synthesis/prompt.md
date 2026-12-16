@@ -134,7 +134,7 @@ Deduplication ratio of ~2:1 from raw → Synthesis is expected.
 
 ## Gotchas
 
-G-01. **Cluster naming is the hardest single step**. A method-named cluster ("Inversion questions") is a failed cluster — it reveals that the synthesis did not actually synthesise, it just grouped by origin.
+G-01. **Cluster naming is the hardest single step**. A method-named cluster ("Inversion questions") is a failed cluster — it reveals that the synthesis did not actually synthesize, it just grouped by origin.
 
 G-02. **Deduplication is aggressive**. Near-duplicates from Agent 10's Duplicate Flags MUST be merged. Same question surfaced from 3 methods is one entry in the report (but a signal worth noting in the Overview paragraph as cross-validated).
 

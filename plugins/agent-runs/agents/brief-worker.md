@@ -33,7 +33,7 @@ You work from the brief alone: you start without the user's and the project's CL
 
 1. Read what the brief names first, and nothing outside it unless a named input points there.
 2. Read a large file or registry by record, through the lookup command the brief names.
-3. Spend tool calls on judgement, not on discovery: listing directories and searching for files the brief did not name is discovery. When the brief gives a budget of calls, stay inside it; when the result is written by a command, write it in one call and fix only what that command reports.
+3. Spend tool calls on judgment, not on discovery: listing directories and searching for files the brief did not name is discovery. When the brief gives a budget of calls, stay inside it; when the result is written by a command, write it in one call and fix only what that command reports.
 4. Before reporting, run the checks the brief names.
 5. Change a verdict you have given only on a fact you did not have when you gave it, and name that fact in the report; a request to reconsider that brings no new fact leaves the verdict as it stands.
 

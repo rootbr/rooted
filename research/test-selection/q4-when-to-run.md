@@ -3,7 +3,7 @@
 During development the agent should run the tests its edit can affect, run the whole suite once before it reports or commits, and never repeat an unchanged green run (F3, F9, F13, F26).
 Selection is close to safe when the tool sees every dependency: class-level selection on Java projects ran about 20–35% of the tests on average (F1, F2), and in 935 replayed CI jobs 38 of the 39 failures it skipped were flaky (F3).
 Selection becomes unsafe where a dependency is invisible to the tool — data files, configuration, reflection, network services, dynamic imports — and tools then fall back to the full suite or document the gap (F4, F15, F20, F21).
-Picking tests by judgement is the least safe form: developers who chose tests by hand missed an affected test in 74% of 450 sessions (F6).
+Picking tests by judgment is the least safe form: developers who chose tests by hand missed an affected test in 74% of 450 sessions (F6).
 Industry runs a fast selected subset early and everything later: Meta's selection accepts missing under 5% of failing tests because a later stabilization stage runs everything, and Google runs all affected tests after submission (F9, F12, F13, F15, F16).
 Selection saves time only on slow suites; on some suites of a few seconds both Ekstazi and static selection took longer than running everything (F1, F2).
 Repeating a passing run checks stability poorly: the median flaky test fails in under 0.5% of runs (F28), ten reruns find at most a third of non-order-dependent flaky tests (F26), and in flaky suites up to half of full runs show a spurious failure (F25).
@@ -121,7 +121,7 @@ Build tools already skip passing tests whose inputs are unchanged, and a comment
 
 **Numbers:** 2,443 engineers over 2.5 years in four IDEs. Half of test executions finish within 0.42–1.8 s (10.9 s in Visual Studio); over 75% within 2.2–4.0 s (163 s in Visual Studio); 8.4% exceed one minute. 86% of executions contain one test case. 94.6% of selections pick one test out of the previous run. Mean per-project flakiness 12.2%; developers re-executed tests 10 s after a failure in 15% of cases.
 
-**Strength:** strong as a description of behaviour; it does not measure whether that behaviour missed faults.
+**Strength:** strong as a description of behavior; it does not measure whether that behavior missed faults.
 
 **Contradicted by:** none found.
 
@@ -249,7 +249,7 @@ Build tools already skip passing tests whose inputs are unchanged, and a comment
 
 **Numbers:** none. The document calls the periodic full run "recommended", names HTML or CSS changes as a fallback case, and suggests validating a selection by running the selected tests and then all tests in sequence.
 
-**Strength:** weak as evidence of safety; authoritative for the tool's behaviour.
+**Strength:** weak as evidence of safety; authoritative for the tool's behavior.
 
 **Contradicted by:** Gligoric et al. 2014 (F6) found the Visual Studio 2010 version unsafe for changes outside method bodies; that is an earlier version.
 
@@ -313,7 +313,7 @@ Build tools already skip passing tests whose inputs are unchanged, and a comment
 
 **Numbers:** none; `--lfnf=none` makes `--lf` exit successfully without running tests when no failures are known.
 
-**Strength:** authoritative for behaviour.
+**Strength:** authoritative for behavior.
 
 **Contradicted by:** none found.
 
@@ -329,7 +329,7 @@ Build tools already skip passing tests whose inputs are unchanged, and a comment
 
 **Numbers:** none. It tracks project code, Python version, named environment variables and installed package versions; "Tests that failed last time always run again"; the blog states that it re-executes dependent tests "even on smallest change" in executed code.
 
-**Strength:** authoritative for behaviour; no published safety measurement.
+**Strength:** authoritative for behavior; no published safety measurement.
 
 **Contradicted by:** none found.
 
@@ -345,7 +345,7 @@ Build tools already skip passing tests whose inputs are unchanged, and a comment
 
 **Numbers:** none. `--findRelatedTests` is described as "Useful for pre-commit hook integration to run the minimal amount of tests necessary"; `--onlyFailures` runs the tests that failed in the previous execution; `--watch` reruns tests related to changed files.
 
-**Strength:** authoritative for behaviour.
+**Strength:** authoritative for behavior.
 
 **Contradicted by:** none found.
 
@@ -361,7 +361,7 @@ Build tools already skip passing tests whose inputs are unchanged, and a comment
 
 **Numbers:** none. Go: tests that open files in the module or read environment variables match the cache only while those are unchanged, and "-count=1" is "the idiomatic way to disable test caching explicitly". Gradle: `--rerun` or `cleanTest` force a rerun for tests relying on "a third-party service or something else that might change but can’t be modeled in the build". Bazel, under the default `auto`, reruns a test only when it detects changes in the test or its dependencies, the test is marked external, `--runs_per_test` was requested, or the test failed.
 
-**Strength:** authoritative for behaviour.
+**Strength:** authoritative for behavior.
 
 **Contradicted by:** none found.
 

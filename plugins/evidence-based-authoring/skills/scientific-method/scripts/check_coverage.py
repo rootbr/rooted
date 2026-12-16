@@ -5,7 +5,7 @@
 
 A sentence of a file that a skill's run loads rests on a line of the skill's provenance maps or
 lists of hypotheses. The sentence is covered when some line of those maps contains five
-consecutive words of it, both normalised; every checked sentence that is not covered is reported.
+consecutive words of it, both normalized; every checked sentence that is not covered is reported.
 
 Input. --root DIR is the repository root, the current directory by default; every printed path is
 relative to it, and a FILE is relative to the current directory. The checked sentences are:
@@ -18,8 +18,9 @@ relative to it, and a FILE is relative to the current directory. The checked sen
 A comparing mode compares a file's current text with its text at HEAD, under its earlier name when
 git reports the file as renamed, and empty when HEAD lacks the file. An added sentence touches a
 changed line, one that a line diff of the two texts marks as inserted or replaced, and HEAD's text
-holds no sentence of the same normalised words anywhere in the file; a sentence HEAD holds passes
-even when its line changed for a neighbouring sentence or its paragraph was wrapped anew. FILE
+holds no sentence of the same normalized words anywhere in the file; a sentence HEAD holds passes
+even when its line changed for a neighboring sentence, its paragraph was wrapped anew or its words
+were respelled (§ Respelling). FILE
 beside --staged or --changed, and no mode and no FILE, are wrong usage.
 
 Run set. A run-set file is one of
@@ -38,6 +39,17 @@ as a literal, by parsing it, and never runs it; a missing file, a file that does
 SYNC_PAIRS that is absent or not a literal sequence of path pairs gives no copies. Under --staged
 the maps and check-skill-layout.py are read from the index, otherwise from the working tree.
 
+Respelling. The repository's check-spelling.py names in WORD_FAMILIES each British spelling the
+repository replaces with its American form. The script reads that literal by parsing the file and
+never runs it: in a comparing mode from HEAD, so a commit cannot add a pair and use it in the same
+commit, otherwise from the working tree. Each family is a British stem, its American stem and the
+suffixes that make whole words of both, `-` standing for the stem alone. Before two texts are
+compared, every whole word of three letters or more inside a normalized word that is a British form
+takes its American form, on both sides: a sentence that differs from one HEAD holds only by such
+forms is no added sentence, and a map line that quotes the British form covers the American one. A
+missing file, or a WORD_FAMILIES that is absent or not a literal sequence of three strings each,
+gives no respelling, and the check stays as it was.
+
 Sentences. In the whole file the script passes over a fenced block with its fence lines, a
 heading, a thematic break and an HTML comment, and reads a table row cell by cell. It joins the
 lines of a paragraph, of a list item with its continuation lines and of a field of the front
@@ -47,7 +59,7 @@ item and an unindented line of the front matter end the paragraph before them. O
 reduces a Markdown link to its text, strips emphasis markers and the backticks of code spans, and
 splits it into sentences after a period, question mark or exclamation mark followed by white space
 and no lowercase letter. A sentence is reported at the line it starts on. Words are
-compared normalised: lower case, every character other than a letter, digit, underscore, hyphen
+compared normalized: lower case, every character other than a letter, digit, underscore, hyphen
 or apostrophe deleted, a hyphen or apostrophe at either end of a word deleted, white space
 collapsed. A sentence of fewer than five words is passed over.
 
@@ -60,7 +72,7 @@ Exit: 0 no uncovered sentence, or --all; 1 an uncovered sentence; 2 wrong usage,
 not a directory, an unreadable or non-UTF-8 file, or a failed git command (outside a repository,
 no HEAD), with the message on stderr.
 
-Privileges: reads the checked files, the maps and check-skill-layout.py and, in the comparing
+Privileges: reads the checked files, the maps, check-skill-layout.py and check-spelling.py and, in the comparing
 modes only, runs `git diff`, `git ls-files` and `git show` in the root; writes nothing, opens no
 network connection, uses the standard library alone.
 """
@@ -86,6 +98,8 @@ SKILL_RUN_DIRS = ("references", "agents")
 CHANGED_STATUSES = "ACMR"
 LAYOUT_SCRIPT = "check-skill-layout.py"
 SYNC_PAIRS = "SYNC_PAIRS"
+SPELLING_SCRIPT = "check-spelling.py"
+WORD_FAMILIES = "WORD_FAMILIES"
 
 FENCE = re.compile(r"^\s*(?P<fence>`{3,}|~{3,})")
 HEADING = re.compile(r"^\s{0,3}#{1,6}(?:\s|$)")
@@ -96,6 +110,8 @@ MARKER = re.compile(r"^\s*(?:>\s*)*(?:(?:[-*+]|\d+[.)])\s+)?")
 LINK = re.compile(r"!?\[([^\]]*)\]\([^)\n]*\)")
 EMPHASIS = re.compile(r"\*+|__+|`+")
 SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+(?![a-z])")
+# A whole word as check-spelling.py finds a British form: letters alone, three or more.
+LETTER_WORD = re.compile(r"\b[A-Za-z]{3,}\b")
 COMMENT_OPEN, COMMENT_CLOSE = "<!--", "-->"
 
 
@@ -125,7 +141,7 @@ class Uncovered:
 
 
 def words(text: str) -> tuple[str, ...]:
-    """The normalised words of a text."""
+    """The normalized words of a text."""
     found = []
     for token in text.casefold().replace("’", "'").split():
         token = "".join(c for c in token if c.isalnum() or c in "_-'").strip("-'")
@@ -136,6 +152,13 @@ def words(text: str) -> tuple[str, ...]:
 
 def windows(sequence: tuple[str, ...]) -> set[tuple[str, ...]]:
     return {sequence[i:i + WINDOW] for i in range(len(sequence) - WINDOW + 1)}
+
+
+def respelled(sequence: tuple[str, ...], respelling: dict[str, str]) -> tuple[str, ...]:
+    """The normalized words with every British form inside them in its American form."""
+    if not respelling:
+        return sequence
+    return tuple(LETTER_WORD.sub(lambda m: respelling.get(m.group(), m.group()), word) for word in sequence)
 
 
 def without_comments(raw: str, inside: bool) -> tuple[str, bool]:
@@ -232,15 +255,18 @@ def sentences(text: str) -> list[Sentence]:
     return [sentence for first, parts in prose_units(text) for sentence in sentences_of(first, parts)]
 
 
-def added_sentences(base: str, current: str) -> list[Sentence]:
+def added_sentences(base: str, current: str, respelling: dict[str, str] | None = None) -> list[Sentence]:
     """The sentences of the current text that touch a line changed against the base and that the base does not hold.
 
-    The base holds a sentence when one of its own sentences has the same normalised words, anywhere in the text.
+    The base holds a sentence when one of its own sentences has the same normalized words, anywhere in the text,
+    once both are respelled.
     """
+    respelling = respelling or {}
     changed = changed_lines(base, current)
-    held = {sentence.words for sentence in sentences(base)}
+    held = {respelled(sentence.words, respelling) for sentence in sentences(base)}
     return [sentence for sentence in sentences(current)
-            if sentence.words not in held and any(n in changed for n in range(sentence.line, sentence.last + 1))]
+            if respelled(sentence.words, respelling) not in held
+            and any(n in changed for n in range(sentence.line, sentence.last + 1))]
 
 
 def changed_lines(base: str, current: str) -> set[int]:
@@ -328,12 +354,51 @@ class Index:
         return rel in self.paths
 
 
-def sync_pairs_literal(source: str) -> object:
-    """The literal value of the module-level SYNC_PAIRS assignment in a script's source, None when there is none."""
+def module_literal(source: str, name: str) -> object:
+    """The literal value of the module-level assignment to name in a script's source, None when there is none."""
     for node in ast.parse(source).body:
-        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == SYNC_PAIRS for t in node.targets):
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == name for t in node.targets):
             return ast.literal_eval(node.value)
     return None
+
+
+def sync_pairs_literal(source: str) -> object:
+    """The literal value of the module-level SYNC_PAIRS assignment in a script's source, None when there is none."""
+    return module_literal(source, SYNC_PAIRS)
+
+
+def respelling_of(source: str | None) -> dict[str, str]:
+    """Each British form in lower case with its American form, expanded from WORD_FAMILIES; empty when unreadable."""
+    if source is None:
+        return {}
+    try:
+        value = module_literal(source, WORD_FAMILIES)
+    except (SyntaxError, ValueError, TypeError, RecursionError):
+        # Respelling only narrows what counts as added, so a list the script cannot read leaves the check as it was.
+        return {}
+    if not isinstance(value, (tuple, list)) or not all(
+            isinstance(family, (tuple, list)) and len(family) == 3 and all(isinstance(part, str) for part in family)
+            for family in value):
+        return {}
+    forms = {}
+    for british, american, suffixes in value:
+        for suffix in suffixes.split():
+            suffix = "" if suffix == "-" else suffix
+            forms[(british + suffix).lower()] = (american + suffix).lower()
+    return forms
+
+
+def respelling_at(root: Path, state: WorkTree | Index | None) -> dict[str, str]:
+    """The respelling of check-spelling.py in the working tree or the index, or at HEAD when state is None."""
+    try:
+        if state is None:
+            source = git_text(root, f"HEAD:./{SPELLING_SCRIPT}") if SPELLING_SCRIPT in git_paths(
+                root, "ls-tree", "-z", "--name-only", "HEAD", "--", SPELLING_SCRIPT) else None
+        else:
+            source = state.read(SPELLING_SCRIPT) if state.is_file(SPELLING_SCRIPT) else None
+    except InputError:
+        return {}
+    return respelling_of(source)
 
 
 def sync_copies(state: WorkTree | Index) -> dict[str, str]:
@@ -354,8 +419,9 @@ def sync_copies(state: WorkTree | Index) -> dict[str, str]:
 class Maps:
     """The five-word windows of the maps each group of run-set files rests on, read once per group."""
 
-    def __init__(self, state: WorkTree | Index):
+    def __init__(self, state: WorkTree | Index, respelling: dict[str, str] | None = None):
         self.state = state
+        self.respelling = respelling or {}
         self.cache: dict[str, set[tuple[str, ...]]] = {}
         self.canonical = sync_copies(state)
 
@@ -373,7 +439,7 @@ class Maps:
     def windows(self, group: str) -> set[tuple[str, ...]]:
         if group not in self.cache:
             lines = (line for rel in self.paths(group) for line in self.state.read(rel).splitlines())
-            self.cache[group] = set().union(*(windows(words(line)) for line in lines))
+            self.cache[group] = set().union(*(windows(respelled(words(line), self.respelling)) for line in lines))
         return self.cache[group]
 
     def quoted(self, rel: str) -> set[tuple[str, ...]]:
@@ -419,18 +485,20 @@ def relative(root: Path, path: Path) -> str:
 
 def uncovered(rel: str, checked: list[Sentence], maps: Maps) -> list[Uncovered]:
     quoted = maps.quoted(rel)
-    return [Uncovered(rel, s.line, s.text) for s in checked if not windows(s.words) & quoted]
+    return [Uncovered(rel, s.line, s.text) for s in checked if not windows(respelled(s.words, maps.respelling)) & quoted]
 
 
 def collect(root: Path, args: argparse.Namespace, named: list[str]) -> tuple[list[Uncovered], Counter]:
     """The uncovered sentences of the checked files, and the count of checked sentences per group."""
     state = Index(root) if args.staged else WorkTree(root)
-    maps = Maps(state)
-    if args.staged or args.changed:
+    comparing = args.staged or args.changed
+    respelling = respelling_at(root, None if comparing else state)
+    maps = Maps(state, respelling)
+    if comparing:
         checked = []
         for rel, earlier in compared_files(root, args.staged):
             base = git_text(root, f"HEAD:./{earlier}") if earlier else ""
-            checked.append((rel, added_sentences(base, state.read(rel))))
+            checked.append((rel, added_sentences(base, state.read(rel), respelling)))
     else:
         checked = [(rel, sentences(state.read(rel))) for rel in sorted(set(named) or discover(root))]
     totals: Counter = Counter()

@@ -18,7 +18,7 @@ Method: a question map built first (9 discovery methods, 336 raw questions → 3
 ### B. Vendor guidance churn
 
 7. Which Anthropic skill / CLAUDE.md recommendations from 2025–early-2026 have been reversed, deprecated, or contradicted by newer releases or docs?
-8. What is the state of AGENTS.md unification across vendors, and what tool-specific behaviour broke?
+8. What is the state of AGENTS.md unification across vendors, and what tool-specific behavior broke?
 9. What new Anthropic engineering posts or docs since April 2026 bear on context engineering, skills, or memory?
 10. How long is the lag between a vendor guidance change and authoring-practice change, and what detects the change?
 
@@ -147,7 +147,7 @@ Encoded: R-60 Limits/Source carry the vendor-confirmed direction for the Claude 
 
 ## Part 5 — Skill-smells catalog × rule-card corpus (2607.01456 cross-check)
 
-Two gates governed this cross-check, both from the paper itself: the normative base is **grey literature** (29 top-of-Google sources — the supplementary `rq2/artifact/best_practice_skill_smell_sources.csv` confirms vendor docs + blogs; the authors state it), and **impact on agent performance is unmeasured** ("remains an open question"). Per the Evidence-Based Rule, a smell enters the corpus only with an independently verified source; prevalence numbers (Table IV, 228-skill sample) are descriptive corroboration and stay in this log, not on cards.
+Two gates governed this cross-check, both from the paper itself: the normative base is **gray literature** (29 top-of-Google sources — the supplementary `rq2/artifact/best_practice_skill_smell_sources.csv` confirms vendor docs + blogs; the authors state it), and **impact on agent performance is unmeasured** ("remains an open question"). Per the Evidence-Based Rule, a smell enters the corpus only with an independently verified source; prevalence numbers (Table IV, 228-skill sample) are descriptive corroboration and stay in this log, not on cards.
 
 Mapping (smell → corpus status; prevalence in the full sample):
 
@@ -166,7 +166,7 @@ Mapping (smell → corpus status; prevalence in the full sample):
 | TSW 32% · MT 25% | prose workflows / missing template | partially covered — R-21 / R-22; not carded (impact unmeasured) |
 | NG 67% · MUR 44% · MC 71% | missing guardrails / usage rules / caveats | partially covered — R-02 NOT-for triggers + Gotchas convention |
 | MUS 66% | missing utility script | **rejected** — conflicts with R-82: script-bundling skills are 2.12× more vulnerable (Liu 2601.10338, OR=2.12, p<0.001); the security gate wins over the convenience practice |
-| RL 94% · NPT 71% · NVS 69% · EWP 78% · MDT 69% · TOB 8% | follow-through guards, validation loops, plan-first, decision trees, defaults | **not carded** — grey-literature base, impact unmeasured; the nearest measured evidence (CoEvoSkills / SkillOpt) gates *authoring-time* verification, not in-body loops — a different claim. Revisit any of these on measured evidence |
+| RL 94% · NPT 71% · NVS 69% · EWP 78% · MDT 69% · TOB 8% | follow-through guards, validation loops, plan-first, decision trees, defaults | **not carded** — gray-literature base, impact unmeasured; the nearest measured evidence (CoEvoSkills / SkillOpt) gates *authoring-time* verification, not in-body loops — a different claim. Revisit any of these on measured evidence |
 
 Eval opportunity, decided: the paper's 53-file human-labeled ground truth is public (supplementary) — running the R-corpus per-card validators against it and comparing coverage/precision with their SSD detector (weighted F1 0.78) is a candidate eval for the skill-creator/skill-optimizer harness. Not run in this pass — it is harness work, not a corpus edit.
 
@@ -204,7 +204,7 @@ Eval opportunity, decided: the paper's 53-file human-labeled ground truth is pub
 
 - **Per-model rule forks** (Sonnet 5 / Opus 4.8 / Fable 5): vendor guidance prefers one cross-model version + `model:`/`effort:` routing; differences encoded as generation-level de-prescription (R-60, G-25). No per-model numeric budgets exist; Khan 2510.22251 remains OpenAI-only; "weaker models gain more from skills" contradicted by SkillsBench v4 (weakest config gained least, +4.1pp).
 - **1M-context relaxation of size budgets**: Sonnet 5 tokenizer inflates counts ~30%; context rot + lexical density unchanged; no vendor doc relaxes lean-context guidance.
-- **Smell-catalog imports beyond the vendor-spec checks** (RL, NPT, NVS, EWP, MDT, TOB, MT, TSW as cards): grey-literature normative base; impact unmeasured — see Part 5.
+- **Smell-catalog imports beyond the vendor-spec checks** (RL, NPT, NVS, EWP, MDT, TOB, MT, TSW as cards): gray-literature normative base; impact unmeasured — see Part 5.
 - **MUS ("missing utility script")**: conflicts with R-82's measured security evidence; rejected toward R-82.
 - **Prevalence numbers as card citations**: descriptive, not evidential for rule validity; recorded in this log only.
 - **R-85 human gate before writing the review report** (reviewing-java): report writing is reversible; outside the card's Limits.

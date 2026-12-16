@@ -1,6 +1,6 @@
 # Boundary conditions of techniques tested on people — questions 11 to 20
 
-This report covers questions 11 to 20 of the cluster "Boundary conditions of techniques tested on people" in the question map `research/idea-generation/idea-generation-methods-questions.md`. A separate report covers questions 1 to 10. The research was done on 2026-12-12. Tests on people are the main evidence. Tests on language models are included wherever they exist and are labelled **[LLM]**. Bracketed numbers refer to the list in § 14. Most figures come from the full text, and § 14 marks any source read only through its abstract or through another text. The report closes with § 15, Candidate techniques.
+This report covers questions 11 to 20 of the cluster "Boundary conditions of techniques tested on people" in the question map `research/idea-generation/idea-generation-methods-questions.md`. A separate report covers questions 1 to 10. The research was done on 2026-12-12. Tests on people are the main evidence. Tests on language models are included wherever they exist and are labeled **[LLM]**. Bracketed numbers refer to the list in § 14. Most figures come from the full text, and § 14 marks any source read only through its abstract or through another text. The report closes with § 15, Candidate techniques.
 
 ## 1. Consolidated finding
 
@@ -39,7 +39,7 @@ The tested record behind these ten questions is thin. It consists mostly of shor
    - The pre-mortem lowers confidence in a plan, d = .81 [39]. No source read here reports with numbers how it affects accuracy against what later happened.
    - **[LLM]** A model's differential diagnosis reached top-10 accuracy of 59.1%, against 33.6% for unassisted clinicians [42].
 
-For an agent, the evidence favours two kinds of technique: those that bring new content or relational structure into the context, and those that order the work so that ideas are generated before exposure to examples. It favours them over instructions that only ask the agent to think more broadly. Few of these techniques have been tested on a model against a matched baseline: the analogy, fixation, clarification and diagnosis studies marked [LLM] below are the exceptions.
+For an agent, the evidence favors two kinds of technique: those that bring new content or relational structure into the context, and those that order the work so that ideas are generated before exposure to examples. It favors them over instructions that only ask the agent to think more broadly. Few of these techniques have been tested on a model against a matched baseline: the analogy, fixation, clarification and diagnosis studies marked [LLM] below are the exceptions.
 
 ## 2. Scope and method
 
@@ -53,7 +53,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
 
 **Finding.** The question is not settled.
 
-- In people, one well-powered experiment favours far, uncommon sources [1]. A near-replication with the same problem finds far sources harmful [2]. A field study of hundreds of concepts finds nearer sources better [3].
+- In people, one well-powered experiment favors far, uncommon sources [1]. A near-replication with the same problem finds far sources harmful [2]. A field study of hundreds of concepts finds nearer sources better [3].
 - Fu and colleagues propose that the effect of distance is curvilinear, with a point past which a source is "too far" [2]. No study has located that point.
 - **[LLM]** Distance helps only the strongest models, and only at the far end [5]. A relational-analogy step raises judged novelty at some cost in judged reasonableness [6].
 - An LLM supplies analogies on request, which removes the human retrieval bottleneck. It leaves the choice and checking of the analogy as the open step (§ 6).
@@ -68,7 +68,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
   - Far and uncommon combined: this was the only combination that beat the control on novelty, d = 1.14 for the mean and 1.29 for the maximum (Dunnett test).
   - Bounds the authors state: one design problem, student participants, the earliest phase of ideation only, and concepts too sketchy to judge feasibility.
 - **Fu, Chan, Cagan, Kotovsky, Schunn and Wood (2013) [2].**
-  - Design: the same design problem, with 72 participants at the University of Texas (70 analysed), 24 each in near, far and control. Near patents lay 0 or 1 node from the problem in a patent structure built with latent semantic analysis; far patents lay 3 nodes away.
+  - Design: the same design problem, with 72 participants at the University of Texas (70 analyzed), 24 each in near, far and control. Near patents lay 0 or 1 node from the problem in a patent structure built with latent semantic analysis; far patents lay 3 nodes away.
   - Novelty: far stimuli gave a lower maximum novelty than near stimuli (d = −0.82, p = .02) and than the control (d = −0.91, p = .008). The effect on mean novelty was not significant, F(2,61) = 1.626, p = .20.
   - Quality: far stimuli gave a lower maximum quality than near stimuli (d = −0.76, p = .02).
   - Relevance: participants rated the far stimuli as less relevant, F(1,44) = 4.72, p = .035.
@@ -79,7 +79,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
   - Result: a one-unit increase in the maximum distance of cited sources lowered the log-odds of shortlisting by 0.33 (95% CI −0.60 to −0.06). For the mean distance the figure was 0.40 (CI −0.71 to −0.09). The slope did not vary between challenges, χ²(2) = 0.05, p = .49.
   - Bounds: only explicitly cited sources were counted, and novelty was not scored apart from shortlisting.
   - The authors' review notes that most earlier experiments had 12 or fewer participants per cell. Only four had 18 or more, and those four split evenly for and against far sources [3].
-- **Spontaneous transfer.** Gick and Holyoak's 1983 paper summarises their 1980 work on the radiation problem [4]:
+- **Spontaneous transfer.** Gick and Holyoak's 1983 paper summarizes their 1980 work on the radiation problem [4]:
   - With a hint to use a prior story, about 75% produced the convergence solution, against fewer than 10% of controls without the story.
   - Without the hint, about 30% did.
   - The authors conclude that only a third or fewer of those who could apply the analogy noticed it unprompted.
@@ -110,7 +110,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
 
 **How an agent should choose the source field.**
 
-- In the report's reading, two findings favour drawing from purpose-matched, mechanism-distant, uncommon sources at a distance the agent can still map, rather than from the farthest field available: the field data favour nearer sources [3], and far sources help models only at the extreme [5].
+- In the report's reading, two findings favor drawing from purpose-matched, mechanism-distant, uncommon sources at a distance the agent can still map, rather than from the farthest field available: the field data favor nearer sources [3], and far sources help models only at the extreme [5].
 - Retrieving by shared purpose and differing mechanism is the one selection rule with a controlled test in people (§ 6, [19]).
 
 ## 4. Q12 — Analogies in working laboratories
@@ -121,7 +121,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
   - Most analogies came from biology. Analogies to very similar experiments were used to fix experimental problems.
   - Structural analogies were used mainly to form hypotheses.
 - A review of the naturalistic studies finds that distant analogies come easily mainly when the speaker explains a target they understand better than the audience [9].
-- The pattern has been observed again in other groups, but differently: psychologists also analogised mostly within their domain, while design engineers, managers, teachers, politicians and economists used long-distance analogies more often [9]. No later study found in this run reports counts comparable to Dunbar's.
+- The pattern has been observed again in other groups, but differently: psychologists also analogized mostly within their domain, while design engineers, managers, teachers, politicians and economists used long-distance analogies more often [9]. No later study found in this run reports counts comparable to Dunbar's.
 
 **Evidence.**
 
@@ -134,7 +134,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
   - Mostly within-domain: Dunbar's molecular biologists (1997) and Saner and Schunn's psychologists (1999).
   - Long-distance analogies more frequent: journalists and politicians (Blanchette and Dunbar 2001), teachers (Richland and colleagues 2004), managers (Bearman, Ball and Ormerod 2007) and design engineers (Christensen and Schunn 2007).
   - "An abundance of distant analogies" among economists (Kretz and Krawczyk 2014).
-  - Trench explains the split by the task. Distant analogies come easily when the analogiser understands the target better than the audience does. They are seldom generated when the target is poorly understood, as at the frontier of a lab's research.
+  - Trench explains the split by the task. Distant analogies come easily when the analogizer understands the target better than the audience does. They are seldom generated when the target is poorly understood, as at the frontier of a lab's research.
 - **Chan and Schunn (2015) [10]** studied a professional engineering-design team's brainstorming conversations. After a far analogy, the next concepts were more similar to the preceding concepts than at baseline, not less. Far analogies did raise the rate at which the team generated concepts. The authors read this as far analogies working through iterative, deep exploration rather than conceptual leaps.
 
 **Bearing on an agent.** In working science, the analogies that carry hypotheses are mostly near in domain but structural in content [8], and distant analogies come mainly in explanation [9]. An agent instructed to "find an analogy from a distant field" is asked to do what scientists rarely did when forming hypotheses.
@@ -162,7 +162,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
   - A fourth study showed the effect in professional designers.
   - Crilly judges the field "largely mono-methodological": dominated by controlled experiments and cut off from interview and industry case studies [11].
 - **Chrysikou and Weisberg (2005) [12].**
-  - Design: Experiment 1 assigned 89 participants who thought aloud to a control, a flawed example with its flaws described, or the flawed example plus instructions to avoid its problematic elements. 176 verbal protocols were analysed. Experiment 2 tested 60 participants who did not think aloud.
+  - Design: Experiment 1 assigned 89 participants who thought aloud to a control, a flawed example with its flaws described, or the flawed example plus instructions to avoid its problematic elements. 176 verbal protocols were analyzed. Experiment 2 tested 60 participants who did not think aloud.
   - Result: participants followed the examples even when they held inappropriate elements, and defixating instructions reduced the effect. The abstract gives no effect sizes.
 - **Reviews.**
   - Vasconcelos and Crilly (2016) reviewed 25 experiments that manipulate 14 variables of the source and the process. They found wide variation in methods and results [13].
@@ -242,7 +242,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
 
 - **Getzels and Csikszentmihalyi**, as Moore describes the study [21]:
   - Design: 31 students at a leading art school chose from 27 objects, arranged them and drew. Problem formulation was scored by objects handled, uniqueness of objects chosen and their arrangement.
-  - Result: discovery-oriented behaviour during formulation was strongly related to judges' ratings of the drawings' originality. Moore's description gives no coefficient.
+  - Result: discovery-oriented behavior during formulation was strongly related to judges' ratings of the drawings' originality. Moore's description gives no coefficient.
 - **Moore's replication with writers [21].** Eight high-creative and eight low-creative middle-school students, matched in pairs, arranged any of 15 objects and wrote a piece. The creative group's scores were higher, "though not always significantly".
 - **Abdulla, Paek, Cramond and Runco (2020) [22].**
   - Data: 40 published and unpublished studies from 1960 to 2015, with 6,649 participants from childhood to adulthood.
@@ -294,7 +294,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
 **Finding.**
 
 - No test was found of a criterion against which a person or an agent checks a reformulated problem against what the user needed.
-- In people, the nearest evidence is an observational study of 356 organisational decisions. Decisions directed by a stated objective were more often still in use two years later than decisions that began from an imposed idea or from a hasty problem definition [27].
+- In people, the nearest evidence is an observational study of 356 organizational decisions. Decisions directed by a stated objective were more often still in use two years later than decisions that began from an imposed idea or from a hasty problem definition [27].
 - **[LLM]**
   - Agents struggle to tell underspecified from well-specified tasks, though asking raises performance on underspecified coding tasks by up to 74% [28].
   - A scaffold that separates detecting underspecification from executing the task reached a 69.40% resolve rate [29].
@@ -303,7 +303,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
 **Evidence in people.**
 
 - **Nutt (1999) [27].**
-  - Data: 356 decisions in medium to large organisations in the US and Canada, collected by interviewing key participants. Success meant sustained use over two years and the degree of use.
+  - Data: 356 decisions in medium to large organizations in the US and Canada, collected by interviewing key participants. Success meant sustained use over two years and the degree of use.
   - Starting from an idea (37% of cases): fully used in 42% of cases, and 56% of those were sustained for two years.
   - Defining a problem first (more than 26% of cases): fully used in 44%, and 55% of those were sustained. Nutt reports that hasty problem definitions often proved misleading.
   - Setting an objective (30% of cases): 70% sustained use and 58% full use.
@@ -381,7 +381,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
 **Evidence in people.**
 
 - **Ely and Graber (2015) [36].**
-  - Design: 14 primary-care physicians and 100 patients in an emergency department and a same-day clinic were randomised. Checklist physicians read a differential-diagnosis checklist for the chief complaint aloud after the history and examination.
+  - Design: 14 primary-care physicians and 100 patients in an emergency department and a same-day clinic were randomized. Checklist physicians read a differential-diagnosis checklist for the chief complaint aloud after the history and examination.
   - Outcome measure: an error was a discrepancy between the visit diagnosis and the diagnosis at a one-month follow-up.
   - Result: there were 17 errors. The error rate was 11.2% with the checklist against 17.8% (p = 0.46).
   - Post hoc subgroup: emergency physicians, 19.1% against 45.0% (p = 0.04).
@@ -393,7 +393,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
     - the prompt plus a 17-item checklist (n = 29). The checklist contained the correct diagnosis for three cases and omitted it for three.
   - Accuracy: control 0.49, prompt 0.53 (not significant), checklist with the correct diagnosis 0.75 (p < .001), checklist without it 0.43 (p = .602).
   - The checklist lengthened time per case (2:59 for the control against 3:52 and 4:20) and raised confidence.
-  - Bounds the authors note: students, one centre, prototypical cases, and no correction for multiple comparisons.
+  - Bounds the authors note: students, one center, prototypical cases, and no correction for multiple comparisons.
 - **Dhami, Belton and Mandel (2019) [38].**
   - Design: 50 intelligence analysts were randomly assigned to use the analysis of competing hypotheses or not, on a task with a probabilistic ground truth.
   - Result: the trained analysts often skipped its steps. Evidence that it reduced confirmation bias was mixed, and it may have made judgments less consistent and more error-prone.
@@ -441,7 +441,7 @@ For an agent, the evidence favours two kinds of technique: those that bring new 
   - The future work in [19] calls for representations that separate higher- and lower-level purposes and mechanisms, and for extending them to scientific papers.
   - Both can now be built with language models. Which representation predicts useful transfer is still open.
 - **Defining distance.** "Near" and "far" are relative to the database and the problem [2]. An agent that treats distance as a parameter must fix a measure first.
-- **Expertise in the source domain.** Chan, Dow and Schunn hypothesise that expertise in the far domain lets a solver bypass its processing costs. They write that "studies directly testing expertise-mediation are scarce or non-existent" [3]. For an agent with broad but shallow coverage of every domain, this is the question of whether its coverage counts as expertise.
+- **Expertise in the source domain.** Chan, Dow and Schunn hypothesize that expertise in the far domain lets a solver bypass its processing costs. They write that "studies directly testing expertise-mediation are scarce or non-existent" [3]. For an agent with broad but shallow coverage of every domain, this is the question of whether its coverage counts as expertise.
 - **Strategies for converting far sources.** Chan, Dow and Schunn ask whether schema-based strategies, which extract functional principles rather than features, convert far sources better [3].
 - **Exhausting first ideas.** Daly and colleagues suggest that structured techniques may show their advantage only after intuitive ideas run out, and call for longer sessions and more problems [34].
 - **Constraints.**

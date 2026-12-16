@@ -69,7 +69,7 @@
   - Scheel, Tiokhin, Isager, Lakens 2021 (preprint) — https://osf.io/preprints/psyarxiv/vekpu_v1 — full text — "we believe the confirmatory-exploratory distinction to be a false dichotomy"
   - Devezer et al. 2021, RSOS §4 — https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8101540/ — full text — "it may not be possible to derive some minimum standards all exploratory studies need to meet"
   - Vaccaro 2026 §4.3 — https://arxiv.org/pdf/2606.11217 — full text — "Researchers declare which analyses are hypothesis-testing (confirmatory) versus hypothesisgenerating (exploratory), and commit to reporting each as such."
-- Standing: two or more independent sources that exploration must be labelled; disputed whether it can meet a standard (Devezer et al.: perhaps not)
+- Standing: two or more independent sources that exploration must be labeled; disputed whether it can meet a standard (Devezer et al.: perhaps not)
 - For the method (my inference): missing — pilots, trace analyses and prompt iterations have no place in the record; an origin record without standing (what was looked at, variants tried, what was seen) would admit them as declared origins, never as tests.
 
 ### F6.8 "Origin, then a later observation as test" is a use-novelty rule; its necessity is disputed, and severity is what it serves

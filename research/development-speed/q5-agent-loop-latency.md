@@ -23,7 +23,7 @@ An agent loop's wall time is the sum, over its serial model requests, of time to
 - **Quote**: "For maximum efficiency, whenever you need to perform multiple independent operations, invoke all relevant tools simultaneously rather than sequentially." (§ Maximizing parallel tool use) — "Independent, read-only operations are usually safe to run in parallel for lower latency." (§ Execution semantics)
 - **Kind**: vendor documentation.
 - **Numbers**: none; the page gives a stronger prompt variant ("when reading 3 files, run 3 tool calls in parallel"), a metric of tool calls per message that "Should be > 1.0 if parallel calls are working", and the line "Only batch tool calls that are independent of each other." It also states that separate user messages for tool results "teaches" Claude to avoid parallel calls.
-- **Strength**: moderate — the vendor describes its own model's behaviour; no latency or accuracy figures.
+- **Strength**: moderate — the vendor describes its own model's behavior; no latency or accuracy figures.
 - **Contradicted by**: F5 in part (34.9% of calls redundant under enforced fixed-width parallelism).
 
 ### F3 — Anthropic: in coding loops a model may issue implied calls one per turn, and a one-sentence nudge restores batching
@@ -103,7 +103,7 @@ An agent loop's wall time is the sum, over its serial model requests, of time to
 - **Quote**: "Lower effort also means fewer and terser tool calls." — "on Claude Opus 5, changing effort does not reliably shorten responses, so prompt for length instead."
 - **Kind**: vendor documentation.
 - **Numbers**: none. § Effort with tool use lists lower effort as "Combine multiple operations into fewer tool calls" and higher effort as "Provide detailed summaries of changes". Opus 5.5 defaults to `medium`. The page also says that changing top-level effort between requests "can invalidate all or part of the prompt cache".
-- **Strength**: moderate — documentation of the parameter's own behaviour; the reply-length statements are for Opus 5 and Fable 5.2, not Opus 5.5.
+- **Strength**: moderate — documentation of the parameter's own behavior; the reply-length statements are for Opus 5 and Fable 5.2, not Opus 5.5.
 - **Contradicted by**: none found.
 
 ### F11 — Concise prompting halved response length with negligible accuracy loss on multiple-choice QA, but not on math

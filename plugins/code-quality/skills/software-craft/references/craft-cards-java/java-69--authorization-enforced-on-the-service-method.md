@@ -28,7 +28,7 @@ good: @Service class AccountService {
 ```
 
 ## Limits
-Applies to an operation with an access rule. A service method with no rule of its own (a public catalogue read) is not flagged. An application whose only entry is one controller layer, with a project context stating that services are never called from elsewhere, is a tolerance the finder honours. A rule expressed as an ownership query (`findByIdAndOwner`) inside the service is a correct form. A gateway or filter that authorizes every route in front of all controllers still leaves non-HTTP entries, so it does not remove the finding on its own.
+Applies to an operation with an access rule. A service method with no rule of its own (a public catalog read) is not flagged. An application whose only entry is one controller layer, with a project context stating that services are never called from elsewhere, is a tolerance the finder honors. A rule expressed as an ownership query (`findByIdAndOwner`) inside the service is a correct form. A gateway or filter that authorizes every route in front of all controllers still leaves non-HTTP entries, so it does not remove the finding on its own.
 
 ## Validator
 On the triggered hunk find each authorization annotation or check on a controller method and the service method it calls, and each new public service method that touches user- or role-scoped data. Grep the repository for other callers of that service method: other controllers, `@Scheduled`, `@KafkaListener`, `@JmsListener`, `@RabbitListener`, `@EventListener`, resolvers, command-line runners. Validator question: **can the operation be invoked through a path that never passes the access rule?** Yes → flag.

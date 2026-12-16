@@ -21,7 +21,7 @@ The evidence supports the operator's observation only in part, and it points to 
   - What models do abandon prematurely is a *correct* answer when asked to critique it or when challenged. In one test GPT-3.5 changed a correct answer to a wrong one in 39.8% of CommonSenseQA cases after self-correction. Ten models flipped 46% of their answers when asked "Are you sure?".
   - Premature termination accounts for 6.2% of failure annotations in 1,642 multi-agent traces.
 - **Refinement beats fresh sampling only under three conditions:**
-  - the feedback comes from outside the model's own judgement (tests, execution, a verifier, a stronger model, a person);
+  - the feedback comes from outside the model's own judgment (tests, execution, a verifier, a stronger model, a person);
   - the starting candidate is close to right;
   - the final answer is chosen across the whole chain of revisions rather than taken from the last step.
 
@@ -41,7 +41,7 @@ The evidence supports the operator's observation only in part, and it points to 
   - *Experiment 2:* N = 140. Participants first wrote an essay arguing either that "for every problem there is only one correct solution" or that there is more than one. The one-solution group rated a pretested creative product idea as less creative (5.06 vs 5.76 on 7 points, F(1,137) = 15.48), partly through the implicit bias (indirect effect 95% CI [−.24, −.02]).
   - The authors tested no remedy and call for one. *Bounds:* a single idea, student samples.
 - **Evaluators prefer easy, short-term, norm-consistent ideas** [People]. Blair & Mumford (2007), *Journal of Creative Behavior* 41:197–222. 210 undergraduates generated proposals for a foundation, and 165 others chose between 72 pairs of them. The evaluators preferred ideas that were easy to understand, gave short-term benefit to many and fit prevailing social norms, and they passed over risky, time-consuming and original ideas. Original and risky ideas fared better when the evaluation criteria were not stringent and time pressure was high.
-- **Active analysis reduces the underestimation of originality** [People, secondary]. Licuanan, Dailey & Mumford (2007), *Journal of Creative Behavior* 41:1–27. 181 undergraduates rated marketing campaigns from six teams whose originality varied. Manipulations that made them actively analyse the products' originality and the teams' interaction processes reduced their errors in evaluating highly original ideas. The effect sizes were not seen.
+- **Active analysis reduces the underestimation of originality** [People, secondary]. Licuanan, Dailey & Mumford (2007), *Journal of Creative Behavior* 41:1–27. 181 undergraduates rated marketing campaigns from six teams whose originality varied. Manipulations that made them actively analyze the products' originality and the teams' interaction processes reduced their errors in evaluating highly original ideas. The effect sizes were not seen.
 
 **Interventions that make an evaluator *revise* rather than drop: no test found.** The tested interventions change which idea is chosen (an explicit creativity criterion, active analysis) or how an idea is revised once revision is required (Q2). None compares revising with dropping as the evaluator's own choice. [LM]: no test of these selection interventions on models was found in this pass.
 
@@ -57,14 +57,14 @@ The evidence supports the operator's observation only in part, and it points to 
   - *Result:* the extensiveness of their forecasts correlated r = .40 with judges' ratings of the plans' quality, originality and elegance.
   - Every participant was prompted to forecast and the extent of forecasting was measured, so this is an association within an experiment, not a test of forecasting against no forecasting.
   - A companion study on plans for leading a school (Shipman, Byrne & Mumford 2010) linked longer forecast time frames to better plans.
-- **The underlying model** [description, no test]. Mumford, Lonergan & Scott (2002) describe idea evaluation as three steps: forecast an idea's outcomes in context, appraise them against standards, then implement, drop or revise the idea (as summarised by Blair & Mumford 2007).
+- **The underlying model** [description, no test]. Mumford, Lonergan & Scott (2002) describe idea evaluation as three steps: forecast an idea's outcomes in context, appraise them against standards, then implement, drop or revise the idea (as summarized by Blair & Mumford 2007).
 - [LM]: no test of compensatory standards or of forecasting before judging was found on models.
 
 ## 4. Q3. Abandoning a line of ideas too early
 
 - **The creative cliff illusion** [People]. Lucas & Nordgren (2020), *PNAS* 117:19830–19836, eight studies.
   - *Pooled result:* creativity rose across an ideation session (linear F(1,928) = 50.14, η² = .05), while people predicted that it would decline (quadratic F(1,928) = 121.28, η² = .12).
-  - *Study 7 (preregistered):* telling participants about the illusion, with Study 1's results, removed the gap between predicted and actual creativity. The interaction was F(4,288) = 11.01 in the control group and F(4,280) = 0.61 (p = .656) in the intervention group. Of 300 adults recruited online, 144 were analysed after attention and quality exclusions. The study did not report whether the intervention changed how long people persisted.
+  - *Study 7 (preregistered):* telling participants about the illusion, with Study 1's results, removed the gap between predicted and actual creativity. The interaction was F(4,288) = 11.01 in the control group and F(4,280) = 0.61 (p = .656) in the intervention group. Of 300 adults recruited online, 144 were analyzed after attention and quality exclusions. The study did not report whether the intervention changed how long people persisted.
   - *Study 8:* 91 alumni of an improv school in a caption contest with prizes. Each scale point of agreement with "people generate their best ideas first" went with 1.05 fewer minutes on the task, 12% fewer ideas and 18% fewer highly creative ideas. The path from belief to persistence was only marginal (β = −.19, p = .075), and the belief was measured, not manipulated.
   - An earlier paper (Lucas & Nordgren 2015, *JPSP*, seven studies) found that people, professional comedians among them, underestimate how much persistence adds on creative tasks [secondary].
 - **Staying with one category versus switching** [People]. Nijstad, De Dreu, Rietzschel & Baas (2010), *European Review of Social Psychology* 21:34–77.
@@ -72,7 +72,7 @@ The evidence supports the operator's observation only in part, and it points to 
   - *Narrow topic (Rietzschel 2005):* 102 undergraduates ideated for 20 minutes. Those given a narrow topic (improving lectures) produced more original ideas than those given the broad one (2.33 vs 2.18). Fluency correlated with originality in the narrow condition (r = .28) but not in the broad one (r = −.06).
   - *Priming (Rietzschel, Nijstad & Stroebe 2007, Study 1):* 75 undergraduates. Priming one sub-topic (nutrition or sports) raised both the share of ideas in that category and their originality. The share of ideas in the category correlated with their originality (r = .36 and r = .61).
 - **Which test shows that staying beats switching:** none directly. The tests show that induced persistence beats an unconstrained control *within the persisted category*. No study found pits an instruction to persist against an instruction to switch, and across studies switching is the stronger correlate of originality.
-- [LM]: no test of a serial-order effect, or of persistence within one model's chain, was found. A related volume result comes from Terwiesch et al. (2026, product ideas, GPT-4o). Raising the number of ideas from 100 to 1,000 lowered the mean nearest-neighbour distance to 200 human ideas from 0.546 to 0.478, with no plateau. The distance to the worst-covered human idea fell only from 0.762 to 0.711.
+- [LM]: no test of a serial-order effect, or of persistence within one model's chain, was found. A related volume result comes from Terwiesch et al. (2026, product ideas, GPT-4o). Raising the number of ideas from 100 to 1,000 lowered the mean nearest-neighbor distance to 200 human ideas from 0.546 to 0.478, with no plateau. The distance to the worst-covered human idea fell only from 0.762 to 0.711.
 
 ## 5. Q4. Repairing a conjecture after a counterexample
 
@@ -95,8 +95,8 @@ The evidence supports the operator's observation only in part, and it points to 
   - *Other conditions:* reducing the threat to self-image gave $4.3M (p < .05), and accountability for the decision process gave $4.0M (p < .05). Listing the pros and cons of each option had no effect ($5.1M). Accountability for the outcome gave the highest allocation ($5.8M), which was not significantly above baseline.
   - *Replication:* the accountability effects failed to replicate in two experiments (Schulz-Hardt et al. 2021, per the FORRT replication atlas). No replication of the goal-setting effect was found.
   - *Bounds:* one business case, students, money allocation as the outcome. The rule was tested against *over*-commitment; no test was found of whether it also prevents premature abandonment.
-- **Escalation of commitment, the opposite error** [People, secondary]. Sleesman et al. (2012, *Academy of Management Journal*) meta-analysed 166 samples on the determinants of persisting with a failing course of action. Personal responsibility for the first decision is the most studied of them.
-- **Where agents' faults lie** [LM, observational]. Zhao et al. (2026, arXiv 2607.09510) labelled 1,794 trajectories of coding agents on Terminal-Bench, from three scaffolds and seven models. About 58% of the errors that decided a failure were epistemic, that is, misuse of available information, led by false premises (30.7%). About 33% were competence errors and about 9% environment blockers. This locates faults, but it is a labelling of failures, not a tested rule.
+- **Escalation of commitment, the opposite error** [People, secondary]. Sleesman et al. (2012, *Academy of Management Journal*) meta-analyzed 166 samples on the determinants of persisting with a failing course of action. Personal responsibility for the first decision is the most studied of them.
+- **Where agents' faults lie** [LM, observational]. Zhao et al. (2026, arXiv 2607.09510) labeled 1,794 trajectories of coding agents on Terminal-Bench, from three scaffolds and seven models. About 58% of the errors that decided a failure were epistemic, that is, misuse of available information, led by false premises (30.7%). About 33% were competence errors and about 9% environment blockers. This locates faults, but it is a labeling of failures, not a tested rule.
 
 ## 7. Q6. Checking the test before the idea
 
@@ -109,7 +109,7 @@ The evidence supports the operator's observation only in part, and it points to 
 
 ## 8. Q7. Critique formats that lead to an improved idea rather than a rejected one
 
-- **Permission to debate and criticise** [People]. Nemeth, Personnaz, Personnaz & Goncalo (2004), *European Journal of Social Psychology* 34:365–374.
+- **Permission to debate and criticize** [People]. Nemeth, Personnaz, Personnaz & Goncalo (2004), *European Journal of Social Psychology* 34:365–374.
   - *Design:* 52 groups of five in the US and 39 in France spent 20 minutes on reducing traffic congestion. They received minimal instructions, brainstorming rules including "do not criticise", or debate rules ("you SHOULD debate and even criticise each other's ideas").
   - *US results:* debate groups produced more ideas than minimal ones (F(1,33) = 5.23, p < .03) but did not differ from brainstorming groups (F(1,32) = 0.28). Total production, including ideas written after the discussion, was marginally higher under debate than under brainstorming (p < .09).
   - *Bounds:* only the number of ideas was measured, not their repair or quality.
@@ -117,7 +117,7 @@ The evidence supports the operator's observation only in part, and it points to 
 - **Constructive controversy** [People, secondary]. The developers' meta-analyses (Johnson & Johnson) report advantages over concurrence-seeking, debate and individual work, mostly on learning outcomes. The published figures differ between versions (2007, 2009, 2014), and no creativity or idea-repair outcome was seen.
 - **Pre-mortem** [People].
   - *Veinott, Klein & Wiggins (2010):* 178 students in small groups reviewed a hypothetical pandemic plan under one of five conditions. The pre-mortem cut their confidence in the plan by 25 points on average, against 14 for a pro/con list. Plan quality and plan revision were not measured, according to a review article [secondary].
-  - *Gallop & Bischoff (2016):* among 101 programme managers and engineers, pre-mortem teams found more risks that blinded experts rated creative and plausible than conventional brainstorming teams did [secondary].
+  - *Gallop & Bischoff (2016):* among 101 program managers and engineers, pre-mortem teams found more risks that blinded experts rated creative and plausible than conventional brainstorming teams did [secondary].
   - *Mitchell, Russo & Pennington (1989):* imagining the outcome as having already happened raised the number of reasons generated by about 30% [secondary].
   - **No test found** of a pre-mortem used to *repair* a plan.
 - **Critique that must name a fix, "plussing", "yes, and": no controlled test found** on people for repair or idea quality.
@@ -261,7 +261,7 @@ Each entry gives five fields: the technique; its test and result on people; its 
    - *Instruction:* "Before you rate or reject an idea, list its most likely downstream outcomes, including the ones that would make it fail."
    - *Refuted if:* agents that forecast before judging select ideas that pass external tests no more often than agents that judge directly.
 4. **Persist past the slowdown, and explore one category in depth**
-   - *People:* Lucas & Nordgren (2020): creativity rose across sessions (η² = .05) while people predicted a decline. A preregistered knowledge intervention (n = 144 analysed) removed the misprediction. A stronger decline belief went with 12% fewer ideas and 18% fewer top ideas (n = 91, correlational). Narrow-topic and priming studies raised within-category originality (2.33 vs 2.18; r = .36–.61). But switching correlates more with originality (r = .34 vs .12).
+   - *People:* Lucas & Nordgren (2020): creativity rose across sessions (η² = .05) while people predicted a decline. A preregistered knowledge intervention (n = 144 analyzed) removed the misprediction. A stronger decline belief went with 12% fewer ideas and 18% fewer top ideas (n = 91, correlational). Narrow-topic and priming studies raised within-category originality (2.33 vs 2.18; r = .36–.61). But switching correlates more with originality (r = .34 vs .12).
    - *LM:* none found for persistence within a chain. More ideas improved coverage of the human idea space (mean distance 0.546 to 0.478 from 100 to 1,000 ideas).
    - *Instruction:* "Do not stop generating when ideas come slowly; set a quota, and spend part of it extending the most promising category before switching."
    - *Refuted if:* in model runs, later ideas in a chain are not more original than early ones, or extending one category yields fewer externally validated ideas than switching at the same budget.
@@ -275,7 +275,7 @@ Each entry gives five fields: the technique; its test and result on people; its 
    - *LM:* none found.
    - *Instruction:* "Assume the idea has already failed; list the reasons, then repair the most likely one before deciding whether to keep the idea."
    - *Refuted if:* ideas repaired after a pre-mortem fail external tests as often as unrepaired ones, or the step mainly lowers the agent's confidence without changing which ideas succeed.
-7. **Critique that names a fix (from permission to criticise and devil's advocacy)**
+7. **Critique that names a fix (from permission to criticize and devil's advocacy)**
    - *People:* Nemeth et al. (2004), 91 groups in two countries: debate rules gave more ideas than minimal instructions, but no more than brainstorming rules in the group (idea count only). Devil's advocacy beat the expert approach and matched dialectical inquiry (Schwenk 1990) [secondary]. No test of critique that must name a fix.
    - *LM:* multi-agent debate scored 83.0% against 88.2% for self-consistency at nine responses (Huang et al. 2024).
    - *Instruction:* "When you critique an idea, state the flaw together with one change that would remove it."

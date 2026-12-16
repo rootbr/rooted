@@ -42,7 +42,7 @@ Priority = load-bearing (yes 3) + severity (major 2, minor 1) + confidence (high
 | 7 | ACH7: "a predictor a reading cannot recover" overreaches; Lundh's own Discussion names choices a reading sees | blindspots | yes | major | high | 7 | Restrict C38 to external tests and to a model grading itself. Read Lundh's Analysis 5.7 and Makel's discussion |
 | 8 | LOG6: "such tests replicate at about one half" states as fact a link that Open questions calls unmeasured | logic | yes | major | high | 7 | Mark F7.2 and bullet 6 as a transfer whose link is unmeasured. Code SCORE or OSC originals against rule 4. Look for ML and LLM base rates |
 | 9 | ACH8: the replication rate is read as the filter's error rate, though a failed replication does not show the original false | blindspots | yes | major | high | 7 | Read Tyner et al. pp. 147–148 directly. Restate F7.2 as "about half of significant original effects reach significance again" |
-| 10 | ASM6: "the path joins standing to force" gives no case of harm, and the report's own F12.9 shows force without standing | assumptions | yes | major | high | 7 | Add F12.9 to D10 and split D10 into two branches. Look for a rule whose force followed its standing against the owner's judgement. Restate conclusion 7 |
+| 10 | ASM6: "the path joins standing to force" gives no case of harm, and the report's own F12.9 shows force without standing | assumptions | yes | major | high | 7 | Add F12.9 to D10 and split D10 into two branches. Look for a rule whose force followed its standing against the owner's judgment. Restate conclusion 7 |
 | 11 | ACH10: "a history its author can rewrite" turns on an unchecked fact, whether another party holds the commits | blindspots | yes | major | high | 7 | For each registering commit (e.g. `97a86d6`), check the remote's push record before the result, the force-push policy and whether the repository is public |
 | 12 | BEN1: the "public, dated, frozen" standard comes partly from registry operators whose registries do not meet it without exception | beneficiaries | yes | major | high | 7 | Quote OSF's withdrawal, embargo and update rules and AsPredicted's privacy rule beside F6.1. Source each adjective separately. Restate row C61 |
 | 13 | RED3: the report never applies its own cost-and-reversibility bar to its 106 changes | blindspots | yes | major | high | 7 | Give each row its stakes class, its cost per record and the error it prevents. Make the heavy rows conditional. Pilot the format on 3–5 records. Compare with narrowing the scope |
@@ -71,7 +71,7 @@ Priority = load-bearing (yes 3) + severity (major 2, minor 1) + confidence (high
 | 36 | EV13: "locates the failing step 14.2%" measures a different task | data | no | minor | med | 2 | Drop the figure from the summary, or describe it as failure attribution in multi-agent logs |
 | 37 | SRC8: Carlisle's 44% against 2% compares two sets of trials | data | no | minor | med | 2 | Present the figures as rates in two sets. Cite the Ioannidis editorial for detectability |
 | 38 | ASM13: "failed runs go unrecorded at the author's desk" transfers journal incentives to one maintainer | assumptions | no | minor | med | 2 | Ground row C42 on auditability and drop the implication of suppression here |
-| 39 | ASM17: "practices adopted untested often fail" generalises from practices doubted enough to be tested | assumptions | no | minor | med | 2 | Mark F9.7's figure as conditional on selection for testing |
+| 39 | ASM17: "practices adopted untested often fail" generalizes from practices doubted enough to be tested | assumptions | no | minor | med | 2 | Mark F9.7's figure as conditional on selection for testing |
 
 ## Reassessment of each main conclusion
 
@@ -112,7 +112,7 @@ Each entry gives the finding id, its method source as the adjudicator records it
 - Re-check: as in the top table.
 
 **SRC7: drift of a service, not of a pinned model** (merged from SRC7 and ACH6; EV5, ASM5 and LOG5 agree). Minor, load-bearing, high.
-- Evidence: Chen, Zaharia and Zou speak of "the 'same' LLM service". Narayanan & Kapoor find the change to be one of default behaviour. F8.2 already says this, but the summary and F3.12 still say "model".
+- Evidence: Chen, Zaharia and Zou speak of "the 'same' LLM service". Narayanan & Kapoor find the change to be one of default behavior. F8.2 already says this, but the summary and F3.12 still say "model".
 - Re-check: restate the summary and F3.12, and look for a measurement of one pinned snapshot over time.
 
 **SRC2: "55%–67% of model judges' labels" misreads the source** (merged from SRC2, EV11, ASM15 and LOG10). Major, high. Load-bearing corrected to no.
@@ -176,7 +176,7 @@ Each entry gives the finding id, its method source as the adjudicator records it
 - Unchecked by the adjudicator: RED5's claim that `temperature`, `top_p` and `top_k` are removed in API version `2026-10-21`, which would leave row C63's decoding-settings field unfillable.
 
 **ACH7: "cannot recover" overreaches** (merged from ACH7, ASM8 and EV6). Major, load-bearing, high.
-- Evidence: Lundh's Discussion, p. 19, retrieved by ACH7, says the bias "may be partially mediated by such factors as the choice of comparators, dosing… selective reporting". Rules 3, 4 and 6 read those choices. The LLM sources measure a judge favouring its own outputs, a different mechanism. The repository's own tests never vary their author.
+- Evidence: Lundh's Discussion, p. 19, retrieved by ACH7, says the bias "may be partially mediated by such factors as the choice of comparators, dosing… selective reporting". Rules 3, 4 and 6 read those choices. The LLM sources measure a judge favoring its own outputs, a different mechanism. The repository's own tests never vary their author.
 - Effect: row C47 survives as a disclosure, not as proof that reading fails.
 
 **ACH8: replication rate read as the filter's error rate** (merged from ACH8 and RED4). Major, load-bearing, high.
@@ -194,7 +194,7 @@ Each entry gives the finding id, its method source as the adjudicator records it
 - Evidence: F8.7 shows adherence falling with density, with a "bias towards earlier instructions". `method.md` is read every session (117 lines, 1,552 words by RED2's count). LOG12 lists rows C23, C26, C35, C41, C45, C56–C59, C63, C75, C76, C79 and C88 as adding to it. The size of the effect at 1,500–4,000 words is unmeasured.
 
 **RED6: the count of "missing" verdicts measures a gap-seeking search** (merged from RED6, LOG13 and ASM16). Major, high. Load-bearing corrected to no.
-- Evidence: 84 of the 148 verdicts are "missing" and 24 "keeps", on a vocabulary with one positive label against five defect labels. No arm argued sufficiency. The report demands a comparison when it judges the method (F12.5), but its own judgement of fit has none.
+- Evidence: 84 of the 148 verdicts are "missing" and 24 "keeps", on a vocabulary with one positive label against five defect labels. No arm argued sufficiency. The report demands a comparison when it judges the method (F12.5), but its own judgment of fit has none.
 
 **ACH9: S-4 already bounds compliance against benefit** (ACH9 only). Minor, high. ACH9 quotes S-4: "a test of compliance is never presented as a test of benefit". Re-check: restate row C54 as carrying S-4 into a field.
 
@@ -221,7 +221,7 @@ Each entry gives the finding id, its method source as the adjudicator records it
 
 **LOG4: one test's pass rate read as the admission rate** (LOG4 only). Minor, load-bearing, low. See [What the critic could not resolve](#what-the-critic-could-not-resolve).
 
-**LOG2: a difference of unit** (merged from LOG2 and ACH2). Minor, high. Kuhn and Lakatos speak of paradigms and programmes, while rule 7 withdraws single low-level claims. F3.8 already concedes this.
+**LOG2: a difference of unit** (merged from LOG2 and ACH2). Minor, high. Kuhn and Lakatos speak of paradigms and programs, while rule 7 withdraws single low-level claims. F3.8 already concedes this.
 
 **LOG16: "every result carries error rates both ways" is too wide** (LOG16 only). Minor, high. F2.9's existential claims and F2.11's proofs have no error rates.
 
@@ -242,7 +242,7 @@ No debate verdict was `uncertain`. The one debate, ASM4, ended with a split ruli
 - **RED5: the time from a first failure to a possible rerun,** and whether H-06's pinned model is still served. *Settled by* the repository's records against the deprecation dates. RED5's report of sampling parameters removed in API version `2026-10-21` is also unchecked.
 - **BEN4: who coordinated OSC 2015.** This is the adjudicator's recollection, unverified.
 - **Med-confidence minors** that no second method corroborated: EV13, SRC8, ASM13, ASM17, LOG14. Each is settled by the re-check in its row.
-- **RED6's null arm and the diff-by-diff reading.** The report names both as unanswered (lines 653, 656). Until one of them is done, "fits with additions on nearly every rule" cannot be told apart from an artefact of the search.
+- **RED6's null arm and the diff-by-diff reading.** The report names both as unanswered (lines 653, 656). Until one of them is done, "fits with additions on nearly every rule" cannot be told apart from an artifact of the search.
 
 ## Strengths confirmed
 

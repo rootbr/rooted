@@ -24,7 +24,7 @@ good: "Return JSON to a request whose Accept header is application/json, and pla
 Targets implicit conditionals — prose that signals a branch ("usually X", "in most cases", "for typical inputs") without naming the alternative. Format defaults the model infers reliably are explicitly out of scope; spelling those out adds tokens without adding reliability.
 
 ## Validator
-Find prose that implies a conditional ("usually", "in most cases", "for typical inputs", "normally") but does not name the alternative branch. For each, propose naming the alternative branch and the situation that selects each branch, in whatever sentence form reads plainest — a qualifier or relative clause as well as an if-clause. The judgement of whether prose hides an unstated branch is the semantic call.
+Find prose that implies a conditional ("usually", "in most cases", "for typical inputs", "normally") but does not name the alternative branch. For each, propose naming the alternative branch and the situation that selects each branch, in whatever sentence form reads plainest — a qualifier or relative clause as well as an if-clause. The judgment of whether prose hides an unstated branch is the semantic call.
 
 ## Patch output
 When prose implies a conditional without naming both branches, emit one patch (`rule_id: R-67`, `location` set to the heading and line hint, `current` = the implicit-conditional prose, severity medium) proposing both branches named, each with the situation that selects it; set `needs_human: true` when the alternative branch's behavior is unknown.

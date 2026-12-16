@@ -16,7 +16,7 @@ severity_default: minor
 When at least one operand of an equality test is a `double` or `float` that came out of arithmetic — a sum, a product, a division, a parsed decimal — the test is `Math.abs(a - b) < epsilon` with an epsilon suited to the magnitude, not `a == b`, `a.equals(b)`, `Double.compare(a, b) == 0`, or an `assertEquals` without a delta.
 
 ## Rationale
-Floating-point arithmetic rounds at every operation, so two computations of the same mathematical quantity by different routes — `0.1 + 0.2` and `0.3`, a total summed in two orders — differ in the last bits. An exact comparison then reports them unequal, and code that branches on equality takes the wrong path for inputs a test never used. Comparison "within some range" is the form the analysers recommend; a value that must be exact belongs in `BigDecimal` rather than in a tighter epsilon.
+Floating-point arithmetic rounds at every operation, so two computations of the same mathematical quantity by different routes — `0.1 + 0.2` and `0.3`, a total summed in two orders — differ in the last bits. An exact comparison then reports them unequal, and code that branches on equality takes the wrong path for inputs a test never used. Comparison "within some range" is the form the analyzers recommend; a value that must be exact belongs in `BigDecimal` rather than in a tighter epsilon.
 
 ## Example
 ```java

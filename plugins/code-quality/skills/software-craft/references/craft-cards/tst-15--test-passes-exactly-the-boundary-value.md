@@ -13,7 +13,7 @@ severity_default: minor
 # When the code under test compares an input with a boundary value, a test passes exactly that boundary value, not only values clearly on either side of it
 
 ## Thesis
-When the behaviour under test turns on a comparison of an input with a boundary, such as a threshold, a limit or the end of a range, its tests include a case whose input is the boundary value itself and whose assertion checks the result expected at that value, in addition to cases on each side.
+When the behavior under test turns on a comparison of an input with a boundary, such as a threshold, a limit or the end of a range, its tests include a case whose input is the boundary value itself and whose assertion checks the result expected at that value, in addition to cases on each side.
 
 ## Rationale
 Many faults tend to concentrate near the extreme values of an input's domain, which is why boundary-value analysis chooses test cases on or near the boundaries. Changing a strict comparison to its non-strict form, such as greater-than to greater-or-equal, changes the result for the boundary input only. Inputs clearly above and clearly below the boundary return identical results under both operators, so a suite that checks only them cannot tell the operators apart: the boundary-shift mutant survives, and the shifted comparison would reach production with no test catching it. At the boundary value the two operators return different results, and that difference is what kills the mutant. In the documented case a threshold of 5 tested only with the inputs 10 and 2 leaves one of its two comparison mutants alive, a mutation score of 50.0%; one added test that passes 5 raises the score to 100.0%.

@@ -12,7 +12,7 @@
 - Standing: two or more independent sources
 - For the method (my inference): missing — a `law` record should name what differed between its tests (model family, task, reader, grader, data) and what they shared. Tests count as independent only when, were the claim false, passing all of them would have been improbable.
 
-### F4.2 IPCC and GRADE treat "robust" and "independent" as a documented judgement, not a count
+### F4.2 IPCC and GRADE treat "robust" and "independent" as a documented judgment, not a count
 
 - Answers: 2
 - Evidence:
@@ -58,7 +58,7 @@
 - Standing: two or more independent sources
 - For the method (my inference): missing — `supported` ignores prior odds and power. Rule 3 ("decided before the test, by the cost of an error") sets the sample size but does not weigh how implausible the claim was. The record should state prior plausibility (a decision); a surprising claim should need a repeated pass.
 
-### F4.7 Treating every origin as equal throws away information: sponsor bias survives a reading of the test, and LLM judges favour their own outputs
+### F4.7 Treating every origin as equal throws away information: sponsor bias survives a reading of the test, and LLM judges favor their own outputs
 
 - Answers: 11
 - Evidence:

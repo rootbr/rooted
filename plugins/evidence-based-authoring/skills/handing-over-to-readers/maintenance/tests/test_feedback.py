@@ -57,11 +57,11 @@ EXAMPLES = {
 
 # A good card of the card form, as in test_check_question.py.
 GOOD = {
-    "question": "The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?",
+    "question": "The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?",
     "header": "Timeout",
     "options": [
         {"label": "250 ms", "description": "Fewer retries; at a p99 spike some jobs go to retry, cost of error: a duplicate job."},
-        {"label": "400 ms", "description": "Almost no retries; the acknowledgement arrives 150 ms later, cost of error: a missed update."},
+        {"label": "400 ms", "description": "Almost no retries; the acknowledgment arrives 150 ms later, cost of error: a missed update."},
     ],
 }
 BARE = {"question": "Which one?", "options": [{"label": "A", "description": "a"}]}
@@ -414,7 +414,7 @@ class ScriptEvents(Workspace):
     def test_reader_find(self):
         self.records("reader", "add", "--topic", "retry policy of the payment client", "--basis", "b")
         self.assertEqual(self.records("reader", "find", "--topic", "retry policy of the payment client")[0], 0)
-        self.assertEqual(self.records("reader", "find", "--topic", "colour of the dashboard header")[0], 1)
+        self.assertEqual(self.records("reader", "find", "--topic", "color of the dashboard header")[0], 1)
         self.assertEqual(self.events()[1:], [{"event": "reader_find", "found": True}, {"event": "reader_find", "found": False}])
 
     def test_reader_add(self):
@@ -445,7 +445,7 @@ class ScriptEvents(Workspace):
     def test_ledger_find(self):
         self.write_ledger(GOOD["question"])
         self.records("ledger", "find", "--question", GOOD["question"])
-        self.records("ledger", "find", "--question", "What colour should the dashboard header have?")
+        self.records("ledger", "find", "--question", "What color should the dashboard header have?")
         self.assertEqual(self.events(), [{"event": "ledger_find", "found": 1}, {"event": "ledger_find", "found": 0}])
 
     def test_ledger_add(self):

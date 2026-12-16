@@ -1,0 +1,110 @@
+[
+  {
+    "term": "один термин для одного понятия",
+    "pos": "construction",
+    "is": "within one text a concept is named by one term, and that term names only that concept: not сервер, узел and машина for one host",
+    "not": [],
+    "why": "GOST R 2.105 5.2.3 and GOST 1.5 4.1.5 bar near-synonymous terms for one concept; R 50.1.075 5.4 requires one term per concept and one concept per term; Minjust p. 84, ГОСТ 19.106 2.2.1 and СТБ 2595 5.5.1 agree.",
+    "source": [
+      "gost-r-2.105",
+      "gost-1.5-2001",
+      "minjust-mu-2023",
+      "r-50.1.075",
+      "gost-19.106",
+      "stb-2595"
+    ],
+    "standing": "norm"
+  },
+  {
+    "term": "проанализировать",
+    "pos": "verb",
+    "is": "проанализировать / анализировать: examine data or measures to draw a conclusion",
+    "not": [
+      "провести анализ",
+      "осуществить анализ"
+    ],
+    "why": "The Accounts Chamber guide 3.3 states goals with verbs, rewriting «Анализ мер…» as «Проанализировать меры…», and 5.3 prefers a verb to a phrase.",
+    "source": [
+      "ach-2022"
+    ],
+    "standing": "advice"
+  },
+  {
+    "term": "провести",
+    "pos": "verb",
+    "is": "провести / проводить: carry out an action whose noun has no common single verb («провести инвентаризацию»)",
+    "not": [
+      "организовать проведение",
+      "обеспечить проведение",
+      "осуществить проведение"
+    ],
+    "why": "The Accounts Chamber guide 5.1 rewrites «организовать проведение инвентаризации» as «провести инвентаризацию».",
+    "source": [
+      "ach-2022"
+    ],
+    "standing": "advice"
+  },
+  {
+    "term": "изменить",
+    "pos": "verb",
+    "is": "изменить / изменять: make a file, setting, value or text different; putting one item in place of another is «заменить»",
+    "not": [
+      "внести изменения",
+      "внести изменение",
+      "произвести изменение",
+      "поменять",
+      "поменял*",
+      "поменяй*",
+      "модифицир*",
+      "скорректир*",
+      "откорректир*",
+      "внести правки",
+      "внёс правки",
+      "внес правки"
+    ],
+    "why": "The Accounts Chamber guide 5.3 prefers a verb to a phrase; «внести изменения» stays only in legal acts that amend acts. «Модифицировать», «скорректировать» and «поменять» are twins of «изменить» in reports on edits.",
+    "source": [
+      "ach-2022",
+      "ste100-dictionary"
+    ],
+    "standing": "proposal"
+  },
+  {
+    "term": "вызвать",
+    "pos": "verb",
+    "is": "вызвать / вызывать: call a function, a method or an API endpoint; causing a result is «привести к»",
+    "not": [
+      "дёрн*",
+      "дерн*"
+    ],
+    "why": "«Дёрнуть метод» is engineering jargon, which ГОСТ Р 58049-2017 8.2.3.5 bars; «вызвать» is the programming term for the act, so a cause takes another verb.",
+    "source": [
+      "gost-r-58049-8.2"
+    ],
+    "standing": "proposal"
+  },
+  {
+    "term": "так как",
+    "pos": "conjunction",
+    "is": "introduces a cause stated by a clause",
+    "not": [
+      "вследствие того, что",
+      "ввиду того, что",
+      "в связи с тем, что",
+      "поскольку",
+      "учитывая, что",
+      "с учётом того, что",
+      "принимая во внимание, что",
+      "исходя из того, что"
+    ],
+    "why": "The Microsoft guide maps «вследствие того, что» and «поскольку» to «так как»; Rozental § 213 rewrites a verbal-noun cause with «так как»; openers such as «учитывая, что» say the same at three times the length.",
+    "source": [
+      "ms-ru-2024",
+      "rozental-1997",
+      "andreeva-2023",
+      "trki-b1-2015",
+      "gost-r-58049-8.2"
+    ],
+    "standing": "advice"
+  }
+]

@@ -21,7 +21,7 @@ good: the hard rules first and in brief; the full statement one file read away
 ```
 
 ## Limits
-Covers a block that loads on every turn. A rule governing every answer has no event to route on, so residency is forced for that class and the check is the block's size and order rather than whether it should exist at all. The drops are averages across models with a per-model breakdown whose figures read them as differences in accuracy points, and the ordering effect, about 5–7% in a single round and about 25% over several rounds, is reported with no statistical test. Which rule counts as hard is a judgement about the target's own work.
+Covers a block that loads on every turn. A rule governing every answer has no event to route on, so residency is forced for that class and the check is the block's size and order rather than whether it should exist at all. The drops are averages across models with a per-model breakdown whose figures read them as differences in accuracy points, and the ordering effect, about 5–7% in a single round and about 25% over several rounds, is reported with no statistical test. Which rule counts as hard is a judgment about the target's own work.
 
 ## Validator
 Count the constraints the block holds simultaneously and read its order. Check that the hardest and most load-bearing sit first, that each rule appears in operative form rather than in full exposition, and that the long form is reachable by one file read instead of inlined. Flag a resident block ordered by topic or alphabetically, and a block that inlines the full statement of a rule its core only needs to name. Validator question: is every rule here worth the compliance it costs the others?

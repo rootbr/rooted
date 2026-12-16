@@ -138,7 +138,7 @@ The tool set of each stage is set by its agent type, both defined in the plugin'
 
 | Symptom | Diagnosis | Fix |
 |--|--|--|
-| `outputs/NN-*.md` exists but no `<!-- COMPLETE -->` | Agent crashed or was cancelled mid-run | Dispatcher re-dispatches agent NN on next invocation |
+| `outputs/NN-*.md` exists but no `<!-- COMPLETE -->` | Agent crashed or was canceled mid-run | Dispatcher re-dispatches agent NN on next invocation |
 | `outputs/NN-*.md` has the marker but output is thin / missing sections | Agent stubbed its own verification | Re-run with `force_redispatch: NN` flag; fix the agent prompt if the pattern repeats |
 | Prompt file exists but output never appeared | Background agent failed to start | Check the dispatcher's session log; re-dispatch |
 | `run.md` missing | Dispatcher was interrupted before any work | Re-invoke with the same topic — dispatcher rebuilds `run.md` from defaults |

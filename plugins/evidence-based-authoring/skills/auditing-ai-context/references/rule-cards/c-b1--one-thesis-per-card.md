@@ -27,4 +27,4 @@ One idea does not mean a thin idea: the preconditions, trade-offs, and bounds th
 Read the card for more than one independently-actable claim: could a consumer want one without the other, or cite one alone? If the card states two separable theses, flag it for splitting into a linked pair. Validator question: is there a single idea here, captured whole — or two ideas sharing a file?
 
 ## Patch output
-When auditing a card carrying a second distinct thesis, emit one patch (`rule_id: C-B1`, severity medium) proposing the split into a linked pair. Deciding whether two claims are truly separable is a judgement, so set `needs_human: true`.
+When auditing a card carrying a second distinct thesis, emit one patch (`rule_id: C-B1`, severity medium) proposing the split into a linked pair. Deciding whether two claims are truly separable is a judgment, so set `needs_human: true`.

@@ -78,7 +78,7 @@
 - Standing: one source for the inflation figure; two for anytime-valid control
 - For the method (my inference): missing — rule 6 should require the stopping rule (fixed `runs` or a named sequential procedure) recorded with the threshold, and rule 3 may admit anytime-valid designs as severe.
 
-### F5.9 Gains over weak baselines often vanish over strong ones, and when the technique changes the course of the work, the comparison that keeps randomisation is by assigned arm, not by path taken.
+### F5.9 Gains over weak baselines often vanish over strong ones, and when the technique changes the course of the work, the comparison that keeps randomization is by assigned arm, not by path taken.
 
 - Answers: 2, 3
 - Evidence:

@@ -4,7 +4,7 @@ Question Q3 of the test-selection study: what makes tests slow, how tests stay f
 
 ## Answer
 
-Tests are slow through a few mechanisms — waiting on real time (sleeps, timers, media playback), starting processes, servers, browsers or DOM environments, and touching a database, the network or the disk — and the strongest evidence ties real-time waiting to flakiness as well as to slowness. Asynchronous waits are the leading root cause of fixed flaky tests (Luo et al. FSE 2014: 74 of 161, 45%, a third of them enforcing order with a time delay), developers overestimate such delays, which makes tests slow, and under CPU contention the same timing assumptions break (Silva et al.: 283 of 608 flaky tests in 52 projects change failure rate with the resources available). Start-up cost dominates fast tests: one JVM per test added 618% on average and up to 4,153% to suite time across 20 Java projects (Bell and Kaiser ICSE 2014), and Vitest documents 200–500 ms per jsdom import, paid again for every isolated test file. The sources share one remedy, which is to remove real time and heavy dependencies instead of waiting faster: a fake or virtual clock the code reads (Jest and Sinon fake timers, Reactor `withVirtualTime`, Go `testing/synctest`, an injected `java.time.Clock`, Playwright's page clock), in-memory fakes (Meszaros puts database tests at about 50 times slower, a figure he does not measure), and a Humble Object that moves browser, thread or media logic into synchronous functions behind one thin end-to-end check. jsdom implements neither media `play`/`pause`, layout nor navigation, so real playback can be checked only in a real browser, in a separate slow tier. The speed figures are practitioner and tool figures, not measurements: Feathers calls 0.1 s a slow unit test, How Google Tests Software sets under 100 ms for a small test (relayed), Seemann asks for a TDD suite under 10 s, runner defaults for "slow" range from 75 ms (Mocha) through 300 ms (Vitest) to 5 s (Jest), and Bazel's 60/300/900/3600 s are kill limits, not goals. Parallel execution needs tests that share no mutable process-global state, files, ports or data, and the runners make that contract explicit (JUnit `@ResourceLock`, Go refusing `t.Parallel` beside `t.Setenv`, xdist running session fixtures once per worker), while the studies of parallel speed-up I could read only in abstracts. On feedback time, a blind Google experiment found that builds faster by a few seconds at the median changed developers' behaviour within three months, with no threshold below which speed stopped mattering (relayed, paper not opened). A controlled student experiment found that continuous background testing tripled on-time completion (Saff and Ernst ISSTA 2004, 22 and 17 participants). One field study cuts against "a slower suite gets run less": in 2,443 developers' IDEs the median test run took 0.42 s in Eclipse and 0.47 s in IntelliJ, and duration did not predict how often developers ran tests (Beller et al. TSE 2019).
+Tests are slow through a few mechanisms — waiting on real time (sleeps, timers, media playback), starting processes, servers, browsers or DOM environments, and touching a database, the network or the disk — and the strongest evidence ties real-time waiting to flakiness as well as to slowness. Asynchronous waits are the leading root cause of fixed flaky tests (Luo et al. FSE 2014: 74 of 161, 45%, a third of them enforcing order with a time delay), developers overestimate such delays, which makes tests slow, and under CPU contention the same timing assumptions break (Silva et al.: 283 of 608 flaky tests in 52 projects change failure rate with the resources available). Start-up cost dominates fast tests: one JVM per test added 618% on average and up to 4,153% to suite time across 20 Java projects (Bell and Kaiser ICSE 2014), and Vitest documents 200–500 ms per jsdom import, paid again for every isolated test file. The sources share one remedy, which is to remove real time and heavy dependencies instead of waiting faster: a fake or virtual clock the code reads (Jest and Sinon fake timers, Reactor `withVirtualTime`, Go `testing/synctest`, an injected `java.time.Clock`, Playwright's page clock), in-memory fakes (Meszaros puts database tests at about 50 times slower, a figure he does not measure), and a Humble Object that moves browser, thread or media logic into synchronous functions behind one thin end-to-end check. jsdom implements neither media `play`/`pause`, layout nor navigation, so real playback can be checked only in a real browser, in a separate slow tier. The speed figures are practitioner and tool figures, not measurements: Feathers calls 0.1 s a slow unit test, How Google Tests Software sets under 100 ms for a small test (relayed), Seemann asks for a TDD suite under 10 s, runner defaults for "slow" range from 75 ms (Mocha) through 300 ms (Vitest) to 5 s (Jest), and Bazel's 60/300/900/3600 s are kill limits, not goals. Parallel execution needs tests that share no mutable process-global state, files, ports or data, and the runners make that contract explicit (JUnit `@ResourceLock`, Go refusing `t.Parallel` beside `t.Setenv`, xdist running session fixtures once per worker), while the studies of parallel speed-up I could read only in abstracts. On feedback time, a blind Google experiment found that builds faster by a few seconds at the median changed developers' behavior within three months, with no threshold below which speed stopped mattering (relayed, paper not opened). A controlled student experiment found that continuous background testing tripled on-time completion (Saff and Ernst ISSTA 2004, 22 and 17 participants). One field study cuts against "a slower suite gets run less": in 2,443 developers' IDEs the median test run took 0.42 s in Eclipse and 0.47 s in IntelliJ, and duration did not predict how often developers ran tests (Beller et al. TSE 2019).
 
 ## Findings
 
@@ -38,7 +38,7 @@ Google's test-size table forbids network, database, file system, external system
 - Quote: "These include a requirement that tests can be run in any order (they frequently are!) which in turn means that tests need high isolation --- you can’t rely on some other test leaving data behind."
 - Kind: industrial practice report (blog).
 - Numbers: table row "Time limit (seconds) 60 300 900+"; small: no network, no database, no file system, no multiple threads, no sleep statements; medium: localhost network only; a Java security manager enforces the limits per size.
-- Strength: moderate — the practice of one large organisation, stated without data; the figures are enforced limits, not targets.
+- Strength: moderate — the practice of one large organization, stated without data; the figures are enforced limits, not targets.
 - Contradicted by: none found.
 
 ### F4 — How Google Tests Software: small tests run in seconds or less; the book's goal is under 100 ms (relayed)
@@ -87,7 +87,7 @@ Seemann sets 10 seconds on the developer's machine as the ceiling of the suite r
 
 ### F8 — Fowler, "Unit Test": expert figures range from a 300 ms compile suite to a ten-minute commit suite
 
-Fowler records how far practitioners' speed standards diverge and reduces them to one criterion: a suite fast enough that it is run often enough to localise a bug quickly.
+Fowler records how far practitioners' speed standards diverge and reduces them to one criterion: a suite fast enough that it is run often enough to localize a bug quickly.
 
 - Source: Martin Fowler, "Unit Test", bliki, 5 May 2014, https://martinfowler.com/bliki/UnitTest.html — § "Speed" and note 4.
 - Quote: "David Heinemeier Hansson is happy with a compile suite that takes a few seconds and a commit suite that takes a few minutes. Gary Bernhardt finds that unbearably slow, insisting on a compile suite of around 300ms and Dan Bodart doesn't want his commit suite to be more than ten seconds"
@@ -129,7 +129,7 @@ Nielsen's three response-time limits, which he traces to Miller (1968) and Card 
 - Strength: moderate for interactive response times; the transfer to waiting on a test run is an inference that no source here tests.
 - Contradicted by: F34 (Beller et al. saw little practical difference between a 0.1 s and a 5 s test); F31 (no threshold found for build latency).
 
-### F12 — SEG ch. 11: tests slow down through booting systems, emulators, large data, waiting on synchronisation and embedded sleeps
+### F12 — SEG ch. 11: tests slow down through booting systems, emulators, large data, waiting on synchronization and embedded sleeps
 
 SEG names the causes of slow tests and reports that engineers work around a slow suite by skipping it.
 
@@ -267,7 +267,7 @@ Meszaros's Humble Object extracts all logic from a component coupled to a framew
 
 - Source: Gerard Meszaros, "Humble Object", xunitpatterns.com, draft of xUnit Test Patterns (p. 695), http://xunitpatterns.com/Humble%20Object.html — § "How It Works".
 - Quote: "We extract all the logic from the hard-to-test component into a component that is testable via synchronous tests. [...] The Humble Object code is typically so simple that we often don't bother writing tests for it because it can be quite difficult to set up the environment need to run it."
-- Kind: practitioner book (pattern catalogue).
+- Kind: practitioner book (pattern catalog).
 - Numbers: none.
 - Strength: moderate — an established pattern with no measured comparison.
 - Contradicted by: none found.
@@ -307,7 +307,7 @@ Parallel runners in Python and JavaScript start one worker per core; session-wid
 
 ### F28 — JUnit and Go make shared process state an explicit barrier to parallel execution
 
-JUnit runs tests sequentially unless parallel execution is enabled, and serialises tests that declare a shared resource; Go panics when a parallel test changes the environment or working directory.
+JUnit runs tests sequentially unless parallel execution is enabled, and serializes tests that declare a shared resource; Go panics when a parallel test changes the environment or working directory.
 
 - Source: JUnit User Guide, "Parallel Execution", § "Synchronization", `documentation/modules/ROOT/pages/writing-tests/parallel-execution.adoc`, https://github.com/junit-team/junit-framework; Go `src/testing/testing.go`, `parallelConflict` and `(*T).Parallel`, and `src/cmd/go/alldocs.go` flag `-parallel`, https://github.com/golang/go.
 - Quote: "If the tests in the following example were run in parallel _without_ the use of `{ResourceLock}`, they would be _flaky_. Sometimes they would pass, and at other times they would fail due to the inherent race condition of writing and then reading the same JVM System Property." (JUnit)
@@ -316,25 +316,25 @@ JUnit runs tests sequentially unless parallel execution is enabled, and serialis
 - Strength: strong as tool facts.
 - Contradicted by: none found.
 
-### F29 — Projects rarely parallelise costly suites, mainly from concurrency concerns, and many suites are unsafe to parallelise (abstracts only)
+### F29 — Projects rarely parallelize costly suites, mainly from concurrency concerns, and many suites are unsafe to parallelize (abstracts only)
 
-Studies of Java and C projects find parallel test execution underused, held back by fear of concurrency problems, and unsafe for most of the C suites analysed, though fast where it is safe.
+Studies of Java and C projects find parallel test execution underused, held back by fear of concurrency problems, and unsafe for most of the C suites analyzed, though fast where it is safe.
 
 - Source: Jeanderson Candido, Luis Melo, Marcelo d'Amorim, "Test suite parallelization in open-source projects: A study on its usage and impact", ASE 2017, DOI 10.1109/ASE.2017.8115695 (abstract only, via OpenAlex); Oliver Schwahn, Nicolas Coppik, Stefan Winter, Neeraj Suri, "Assessing the state and improving the art of parallel testing for C", ISSTA 2019, DOI 10.1145/3293882.3330573 (abstract only, via OpenAlex).
 - Quote: "Considering a set of 468 popular Java projects we analyzed, we found that 24% of the projects contain costly test suites but parallelization features still seem underutilized in practice - only 19.1% of costly projects use parallelization. The main reported reason for adoption resistance was the concern to deal with concurrency issues." (Candido et al.)
 - Kind: observational study and measurement.
-- Numbers: Candido: 468 Java projects, 24% with costly suites, 19.1% of those parallelised; developers "prefer high predictability than high performance". Schwahn: 9 C projects, "most of them cannot safely execute tests in parallel due to unsafe test code or unsafe usage of shared variables or files", parallel execution "shows a significant acceleration over sequential execution for most projects", multi-threading "rarely outperforms multi-processing". I did not open the speed-up figures themselves.
+- Numbers: Candido: 468 Java projects, 24% with costly suites, 19.1% of those parallelized; developers "prefer high predictability than high performance". Schwahn: 9 C projects, "most of them cannot safely execute tests in parallel due to unsafe test code or unsafe usage of shared variables or files", parallel execution "shows a significant acceleration over sequential execution for most projects", multi-threading "rarely outperforms multi-processing". I did not open the speed-up figures themselves.
 - Strength: moderate — peer-reviewed, read in abstract only.
 - Contradicted by: none found.
 
-### F30 — Jaspan and Green (Google): builds a few seconds faster changed behaviour, and no latency threshold was found (relayed)
+### F30 — Jaspan and Green (Google): builds a few seconds faster changed behavior, and no latency threshold was found (relayed)
 
 At Google, a blind experiment that gave 15% of developers slightly faster builds produced more builds, more code and faster small and medium changes after three months, and log analysis found no build-latency threshold below which developers stay on task.
 
 - Source: Ciera Jaspan, Collin Green, "Developer Productivity for Humans, Part 4: Build Latency, Predictability, and Developer Productivity", IEEE Software 40(4), 2023, DOI 10.1109/MS.2023.3275268. Abstract opened at https://research.google/pubs/developer-productivity-for-humans-part-4-build-latency-predictability-and-developer-productivity/; the paper was not opened. Its conclusion is relayed verbatim by EngFlow (https://blog.engflow.com/2025/04/07/not-all-builds-are-made-equal-using-priorities-to-expedite-remote-execution-of-the-builds-and-tests-that-matter-most/) and its figures by Abi Noda, "Build Times and Developer Productivity", DX newsletter (https://newsletter.getdx.com/p/build-times-and-developer-productivity).
 - Quote (relayed by EngFlow): "Through experimentation, we’ve confirmed that even moderate improvements to build latency result in changes to developer behavior that indicate greater productivity: more builds, more lines of code written, and faster completion times for small/medium changes."
 - Kind: controlled field experiment and log analysis (industrial), relayed.
-- Numbers (DX relay): 15% of developers on upgraded build machines, 85% control; median improvement "just a few seconds"; no behavioural change in months one and two; in month three about one more build and 24 more lines per week, small and medium changes 11% faster in active time and 14% in wall-clock time; self-reported productivity, velocity and satisfaction higher, statistically significant; the effect held over two further months; the authors "did not discover a specific magic number".
+- Numbers (DX relay): 15% of developers on upgraded build machines, 85% control; median improvement "just a few seconds"; no behavioral change in months one and two; in month three about one more build and 24 more lines per week, small and medium changes 11% faster in active time and 14% in wall-clock time; self-reported productivity, velocity and satisfaction higher, statistically significant; the effect held over two further months; the authors "did not discover a specific magic number".
 - Strength: moderate — a blind experiment at scale, but read through relays, and it measures build latency, not test latency.
 - Contradicted by: F7 and F11, which posit a 10-second threshold.
 
@@ -346,7 +346,7 @@ Students who had their tests run continuously in the background while editing we
 - Quote: "The experiment indicates that the tool has a statistically significant effect on success in completing a programming task, but no such effect on time worked. Participants using continuous testing were three times more likely to complete the task before the deadline than those without."
 - Kind: controlled experiment.
 - Numbers: MIT 6.170 students; 22 participants for the first task, 17 for the second; continuous compilation doubled completion; every student "could run the tests in five seconds with a single keypress", so the effect came from asynchronous feedback, not from a faster suite.
-- Strength: moderate — randomised, but small and on students.
+- Strength: moderate — randomized, but small and on students.
 - Contradicted by: none found.
 
 ### F32 — Saff and Ernst: the longer a regression goes unnoticed, the longer it takes to fix (one developer)
@@ -356,7 +356,7 @@ In one developer's recorded work, the time a regression stayed unnoticed correla
 - Source: David Saff, Michael D. Ernst, "Reducing wasted development time via continuous testing", ISSRE 2003, https://homes.cs.washington.edu/~mernst/pubs/wasted-time-issre2003.pdf — abstract, § 4.3, § 5.1.
 - Quote: "User studies on real development projects indicate that these two sources of wasted time account for 10–15% of development time."
 - Kind: observational case study with a model.
-- Numbers: one developer, a Perl and a Java dataset; positive correlation between "ignorance time" and fix time at over 95% confidence, sub-linear; the developer ran the Perl suite every 5 minutes and the Java suite every 11; modelled savings: test ordering 4–41%, run frequency 31–82%, continuous testing 92–98%.
+- Numbers: one developer, a Perl and a Java dataset; positive correlation between "ignorance time" and fix time at over 95% confidence, sub-linear; the developer ran the Perl suite every 5 minutes and the Java suite every 11; modeled savings: test ordering 4–41%, run frequency 31–82%, continuous testing 92–98%.
 - Strength: weak — n = 1, savings are model predictions.
 - Contradicted by: none found.
 
@@ -407,8 +407,8 @@ Resuming an interrupted programming task usually takes more than a minute, which
 ## Candidate rules
 
 1. A test waits on no real clock: it advances a fake or virtual clock that the code under test reads (fake timers, a virtual-time scheduler, a synctest bubble, an injected `Clock`, the page clock), and a diff that adds `sleep`, a `setTimeout`-based wait, `waitForTimeout` or any fixed-duration wait to a test is a finding (rests on F12, F13, F14, F15, F20, F21, F23).
-2. Code under test that reads the current time or schedules a delay receives its clock or scheduler as a dependency, or runs inside a runtime that virtualises time, so a diff that adds a direct wall-clock read or a hard sleep to production code without that seam is a finding (rests on F15, F21, F22).
-3. Where a test must wait for real asynchronous work that it cannot virtualise, it waits on the completion condition under an upper bound, so it returns as soon as the condition holds, and it carries the project's larger-test label (rests on F14, F15; the polling rule of SEG ch. 14 in the prior note).
+2. Code under test that reads the current time or schedules a delay receives its clock or scheduler as a dependency, or runs inside a runtime that virtualizes time, so a diff that adds a direct wall-clock read or a hard sleep to production code without that seam is a finding (rests on F15, F21, F22).
+3. Where a test must wait for real asynchronous work that it cannot virtualize, it waits on the completion condition under an upper bound, so it returns as soon as the condition holds, and it carries the project's larger-test label (rests on F14, F15; the polling rule of SEG ch. 14 in the prior note).
 4. Logic inside browser, media, thread or framework code lives in plain functions or a humble object that a synchronous test calls without starting a browser, a player or a thread, and the remaining adapter only delegates (rests on F24, F13, F25).
 5. A test that starts a real browser, plays real media or lets real time pass is a single thin end-to-end check per user-visible path, carries the slow or large marker, and stays out of the per-change suite, because DOM emulators implement no media playback and larger tests flake more (rests on F25, F17, F26, F3, F5, F9).
 6. A small test opens no network connection, database, file, subprocess, server or browser; a test that does carries the size label or marker the runner filters on (rests on F1, F3, F6, F12, F13).
@@ -424,7 +424,7 @@ Resuming an interrupted programming task usually takes more than a minute, which
 ## Not opened
 
 - Michael Feathers, Working Effectively with Legacy Code, ch. 2: the O'Reilly page answered "Access Denied", and the Pearson sample PDF holds only the table of contents. The 1/10-second sentence is relayed (F2).
-- How Google Tests Software, Table 2.1 "Goals and Limits of Test Execution Time by Test Size": outside the publisher's sample; a full copy on docshare.tips was not used because it is not an authorised copy. The figures are relayed by Henrik Warne (F4).
+- How Google Tests Software, Table 2.1 "Goals and Limits of Test Execution Time by Test Size": outside the publisher's sample; a full copy on docshare.tips was not used because it is not an authorized copy. The figures are relayed by Henrik Warne (F4).
 - Jaspan and Green, IEEE Software 2023, full text: the Google Research page carries only the abstract. The DPE 2024 keynote slides (`dpe.org/wp-content/uploads/2024/06/Ciera-Jaspan-and-Collin-Green-Keynote-Google.pdf`) returned an HTML page instead of the PDF to curl and HTTP 404 to WebFetch. The figures are relayed by the DX newsletter (F30).
 - Candido et al. ASE 2017 and its UFPE master's dissertation (`repositorio.ufpe.br/.../DISSERTAÇÃO Jeanderson Barros Cândido.pdf`): the download failed and WebFetch timed out; only the abstract was read. A search result attributes a 3.53× average speed-up to the dissertation, which I could not check.
 - Schwahn et al. ISSTA 2019 (`ssg.lancs.ac.uk/wp-content/uploads/olli-assessing.pdf`): the download failed and WebFetch timed out; only the abstract was read.

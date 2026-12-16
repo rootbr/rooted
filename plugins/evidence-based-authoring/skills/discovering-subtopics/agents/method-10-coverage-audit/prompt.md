@@ -48,7 +48,7 @@ For each, count total questions, which tags are present, and whether the file en
 Compare coverage against these dimensions:
 - 5W1H coverage (all six vectors populated across methods 01–02)
 - Temporal coverage (past / present / future populated, primarily from 05)
-- Scale ladder populated (individual → civilisation, from 05)
+- Scale ladder populated (individual → civilization, from 05)
 - Stakeholder breadth (from 02 and 09)
 - Pre-mortem lens completeness (all three lenses in 03)
 - Cross-domain breadth (distinct fields in 02 + 08)

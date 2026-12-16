@@ -1,5 +1,5 @@
 ---
-title: Code whose correctness depends on a real dependency's behaviour, such as a query, a schema mapping or a wire format, is run by at least one test against that dependency or a stand-in of the same product and not only against doubles
+title: Code whose correctness depends on a real dependency's behavior, such as a query, a schema mapping or a wire format, is run by at least one test against that dependency or a stand-in of the same product and not only against doubles
 rule_id: TST-34
 domain: tests
 step: [test]
@@ -10,7 +10,7 @@ check_kind: semantic
 severity_default: minor
 ---
 
-# Code whose correctness depends on a real dependency's behaviour, such as a query, a schema mapping or a wire format, is run by at least one test against that dependency or a stand-in of the same product and not only against doubles
+# Code whose correctness depends on a real dependency's behavior, such as a query, a schema mapping or a wire format, is run by at least one test against that dependency or a stand-in of the same product and not only against doubles
 
 ## Thesis
 Code whose correctness depends on how a real dependency behaves, such as a database query or its schema mapping, a message or wire format exchanged with another component, or a client for a store or a queue, is run by at least one test against that dependency or against a throwaway instance of the same product. That test comes in addition to the tests of the code on its own, which may replace the dependency with a double.
@@ -36,7 +36,7 @@ The small tests of the same code keep their doubles; the integrated test is cove
 Where the real dependency is a third-party server or site the team does not control, the rule does not require a test against it: the tests run on every change replace that server at its boundary with a response the test guarantees.
 
 ## Validator
-Grep the hunk for query strings, mapping annotations, driver or engine calls and serialization calls, and for doubles of repository, client, connection, session, producer or consumer types in test files. For each changed query, mapping, client or format, open its callers and follow them into the tests that reach it. Trace whether any of those tests runs it against the real dependency or an instance of the same product (a container, a local instance of the same engine, a test deployment of the service), as opposed to a mock, a stub, a fake or an engine of a different product; a contract double whose interactions the provider's own tests verify against the real provider counts as the real dependency. Validator question: **Does the change add or alter code whose correctness depends on a real dependency's behaviour while every test that reaches it replaces that dependency with a double?** Yes → flag.
+Grep the hunk for query strings, mapping annotations, driver or engine calls and serialization calls, and for doubles of repository, client, connection, session, producer or consumer types in test files. For each changed query, mapping, client or format, open its callers and follow them into the tests that reach it. Trace whether any of those tests runs it against the real dependency or an instance of the same product (a container, a local instance of the same engine, a test deployment of the service), as opposed to a mock, a stub, a fake or an engine of a different product; a contract double whose interactions the provider's own tests verify against the real provider counts as the real dependency. Validator question: **Does the change add or alter code whose correctness depends on a real dependency's behavior while every test that reaches it replaces that dependency with a double?** Yes → flag.
 
 ## Finding output
 When the validator answers yes, the finder emits one finding (`rule_id: TST-34`, severity minor, `file`, `symbol`, `code` = the changed query, mapping, client call or serialization line quoted verbatim from the diff, `fix` = a test that runs that code against the real dependency or a throwaway instance of the same product, in the file's language, `rationale` = the integration point that only doubles exercise and the interaction they leave unverified).

@@ -27,4 +27,4 @@ Covers the retrieval vocabulary of the grep fields. The number of terms is a gui
 Read the grep fields against the thesis: do they include the words a practitioner would search before learning the canonical term, or only the source's terminology? Flag a card whose terms are all author/source vocabulary with no everyday symptom phrasing. Validator question: would a consumer who knows the situation but not the canonical name still retrieve this card?
 
 ## Patch output
-When auditing a card whose grep terms lack consumer-vocabulary or symptom phrasing, emit one patch (`rule_id: C-A4`, `location.field` = the grep field, severity high). This is a semantic judgement of which lay terms apply, so set `needs_human: true`.
+When auditing a card whose grep terms lack consumer-vocabulary or symptom phrasing, emit one patch (`rule_id: C-A4`, `location.field` = the grep field, severity high). This is a semantic judgment of which lay terms apply, so set `needs_human: true`.

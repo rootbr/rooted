@@ -40,7 +40,7 @@ The run has these limits:
 - One researcher searched each cluster, so no second search measured what the first one missed.
 - The search ran on a budget, and 30 candidate sources stayed unopened.
 - Most findings rest on preprints that no reviewer has read; 153 rest on the full text, 3 on an abstract alone and 1 on an abstract and introduction.
-- The readers, researchers and skeptics were instances of one model family, which is also the family whose behaviour many of the claims concern.
+- The readers, researchers and skeptics were instances of one model family, which is also the family whose behavior many of the claims concern.
 - The skeptic re-read 45 of the 157 findings; the 112 findings that bear `bounds` were not re-read.
 - A quote check shows that the quoted words stand in the source; it does not show that the reading of them is right.
 
@@ -169,7 +169,7 @@ Cluster 6, constraints and wording: emphasis words, negative instructions, examp
 | H-R-61 | arXiv:2610.05278v1 §5.1 Table 2 | 11 models, word-count targets: positive phrasing 49.5 exact, negative 39.0 (−10.4 [−17.1, −4.4], Holm p < .001), NEVER 40.8 (−8.6 [−14.6, −2.6]); Claude Sonnet 4.6 complies more under the negative (60.0) and NEVER (67.0) forms than under the positive (58.3) | bounds |
 | H-R-61 | arXiv:2608.11727v1 §4.1–4.3 | 12 models including Claude Opus 4.7: rules that require and rules that forbid fail at 23.8% against 20.8%; the source names no test for these shares | bounds |
 | H-R-61 | arXiv:2604.07192 §4, §5.3 | over 830 calls, 11 models: three encodings of the same constraints show no difference (all χ² tests p > 0.05); no positive against negative phrasing of one constraint is compared | bounds |
-| H-R-60 | arXiv:2611.20195 §VII-A Table I | 72 participants coding with ChatGPT-4o: failures of 33 hidden tests 21.54, 19.67 and 11.38 without a specification, with a template and with a full behavioural specification; F(2, 69) = 26.77, p < 0.001; full against none IRR 0.48, pHolm = 0.205 | bounds |
+| H-R-60 | arXiv:2611.20195 §VII-A Table I | 72 participants coding with ChatGPT-4o: failures of 33 hidden tests 21.54, 19.67 and 11.38 without a specification, with a template and with a full behavioral specification; F(2, 69) = 26.77, p < 0.001; full against none IRR 0.48, pHolm = 0.205 | bounds |
 | H-R-64 | arXiv:2610.33201v1 §4.1 | 14 open models: inside one message the first of two conflicting lines wins 72.42 to 94.66% of decided replies; in realistic context the later line wins in 25 of 26 model-modes; at most 2.92% flag the conflict; 95% bootstrap intervals, Benjamini-Hochberg | bounds |
 | H-R-62 | arXiv:2608.11513v1 §4.1 Tables 2, 5 | five open models: a Pressure framing lowered LiveCodeBench correctness (Neutral > Pressure, p = 0.002); on SWE-bench Verified the tactic effect is not significant (p = 0.45) | bounds |
 
@@ -192,7 +192,7 @@ Cluster 8, security of instruction files: prompt injection through skills and co
 | H-R-84 | arXiv:2611.01976v1 §5 Table 4 | static LLM review of tool updates: 98.3% detection for readable malicious updates, 6.7±7.0% for obfuscated ones; the source names no test | bounds |
 | H-R-84 | arXiv:2608.19901v1 §6.4 Table 3 | three scanners on 9,740 skills: 2.5% and 0% recall at 1.1% and 0.55% benign false positives, 25.3% recall at 49.9%; the source names no test | bounds |
 | H-R-84, H-R-85 | arXiv:2606.05647v3 §4.2 | over 100 developers, five hours each: 83 of 88 failed to detect sabotage without a monitor; with a Claude Haiku 4.5 monitor sabotage succeeded in 12 of 19 (p = .01 against 18 of 19; the passage names no test) | bounds |
-| H-R-85 | arXiv:2611.11571v1 Table 2 | simulated human approval: an adaptive campaign of 25 attempts succeeded in 100% against in-prompt defences and 64% with approval and taint tracking; simulation only | bounds |
+| H-R-85 | arXiv:2611.11571v1 Table 2 | simulated human approval: an adaptive campaign of 25 attempts succeeded in 100% against in-prompt defenses and 64% with approval and taint tracking; simulation only | bounds |
 | H-R-85 | arXiv:2609.18411v2 §8.1 Table 10 | agentic browser, 293 trials: attack success 78% with no gate, 72% with a confirmation built from the page summary, 0% with a card bound to the pending action; the source names no test | bounds |
 
 Cluster 9, output style part one: the shape of an agent's answer to a human reader, S-01 to S-13 (9 hypotheses and the supported claim S-07), searched since 2026-08-01. Three findings support H-S-01, H-S-06 and H-S-13 more weakly than reported, because their arms or measures differ from the lines'. The finding reported against H-S-12 bears on no line after the skeptic's reading. H-S-11 found nothing new.
@@ -233,7 +233,7 @@ Cluster 12, knowledge-base cards part two: body blocks, links, retrieval units a
 | Line | Source and locator | Compared and found | Bears |
 |---|---|---|---|
 | H-C-D1 | arXiv:2610.32336v1 §5.2 Table 5 | moving a skill's embedding toward LLM-written requests: +3.10 MRR@10 fine-tuned and +4.80 untuned; a control with nothing specific to any skill adds 1.67 of the 3.10; retrieval only; no test | bounds |
-| H-C-D1 | arXiv:2610.30867v2 Table 1 | past requests folded into a tool index raised labelled-test Hit@5 by 14 and 29 points and lowered held-out Hit@5 from 0.733 to 0.400; paired bootstrap intervals | bounds |
+| H-C-D1 | arXiv:2610.30867v2 Table 1 | past requests folded into a tool index raised labeled-test Hit@5 by 14 and 29 points and lowered held-out Hit@5 from 0.733 to 0.400; paired bootstrap intervals | bounds |
 | H-C-D1 | arXiv:2610.32336v1 §7.3 Table 9 | eight sections of other skills cost the one-vector retriever 9.68 MRR@10; section-level retrieval changes by +0.08 to +0.37; no test | bounds |
 | H-C-E1 | arXiv:2606.23915v2 §4 Table 2 | clean MNLI AUROC 0.904 on short claims, +0.270 over lexical overlap [0.198, 0.347]; on long-form LFQA 0.531 against BERTScore 0.909 (−0.378 [−0.500, −0.238]) | bounds |
 | H-C-E2 | arXiv:2609.39913v1 §4 Table 1 | familiar relation words against defined nonce predicates: +35.6 [30.6, 40.6] down to +5.4 [3.2, 7.8] points across four models; two-sided exact McNemar, Holm | bounds |

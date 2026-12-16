@@ -190,7 +190,7 @@ def staged_path(name: bytes) -> str:
 
 
 def staged_added_lines(root: Path) -> Iterator[Line]:
-    """Every line the staged diff in root adds, labelled with its root-relative path and numbered as
+    """Every line the staged diff in root adds, labeled with its root-relative path and numbered as
     in the staged file. Raises InputError when git fails.
 
     A hunk is read by the line counts of its header, so an added line whose text starts with "++ "

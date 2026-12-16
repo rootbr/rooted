@@ -19,7 +19,7 @@ Three results matter most for an agent:
 2. **A technique's specific content is often not what helps.** Inventive principles picked at random worked as well as principles picked with the TRIZ contradiction matrix ([Du et al. 2015](https://www.cambridge.org/core/journals/design-science/article/review-of-supporting-and-refuting-evidence-for-innovation-engineering-practices/213FA29D4BD75506887B7433655BBF5B)). [LLM] Prompts built from complex methods such as C-K theory or SCAMPER did not necessarily raise novelty beyond simpler prompts ([IDEAFix 2026](https://arxiv.org/abs/2606.00875)).
 3. **Rated novelty is the wrong final outcome.** [LLM] LLM research ideas were rated more novel than experts' ideas. After about 100 hours of execution each, they lost significantly more on every shared metric, and the ranking flipped, though the flipped differences were not significant ([Si et al. 2024](https://arxiv.org/abs/2409.04109); [Si et al. 2025](https://arxiv.org/abs/2506.20803)).
 
-On people, the components with the strongest support are cognitive strategies, above all problem identification, together with realistic and ample practice. These are associations across studies, not tests of single techniques. Interactive group brainstorming is contradicted by its own literature: interacting groups produce less than the same number of people working alone. Durability and transfer are barely measured. Only 14 % of training studies ran a delayed post-test. Divergent-thinking scores correlate with real-life achievement at r = .17–.22, and organisational training shows no significant effect on job behaviour (g = 0.34).
+On people, the components with the strongest support are cognitive strategies, above all problem identification, together with realistic and ample practice. These are associations across studies, not tests of single techniques. Interactive group brainstorming is contradicted by its own literature: interacting groups produce less than the same number of people working alone. Durability and transfer are barely measured. Only 14 % of training studies ran a delayed post-test. Divergent-thinking scores correlate with real-life achievement at r = .17–.22, and organizational training shows no significant effect on job behavior (g = 0.34).
 
 ## 3. Q1 What counts as evidence, and how to grade a technique
 
@@ -31,8 +31,8 @@ On people, the components with the strongest support are cognitive strategies, a
   - Haase et al. likewise report that "the vast majority of studies assessed divergent thinking", and that quality was rarely assessed and "showed almost no enhancement effect" ([Haase et al. 2023](https://repository.essex.ac.uk/34344/1/CreativityEnhancementMethods_accepted.pdf)).
   - None of the meta-analyses read here codes patents or adopted products as outcomes. *No test found* that grades a technique by patents or adoption.
 - **The effect depends on the outcome.**
-  - In Scott et al., training produced Δ = .84 on problem solving and .75 on DT (90 % CI .56–.93, 37 effect sizes), but only .35 on performance or product criteria (90 % CI .16–.54, n = 16) and .24 on attitudes and behaviour (90 % CI .01–.47, n = 16) ([Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf), Table 1).
-  - In organisational training, learning outcomes reach g = 0.73 while on-the-job behaviour reaches g = 0.34, which is not significant ([McKay et al. 2024](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1111/caim.12605?fields=title,abstract,year,authors,venue)).
+  - In Scott et al., training produced Δ = .84 on problem solving and .75 on DT (90 % CI .56–.93, 37 effect sizes), but only .35 on performance or product criteria (90 % CI .16–.54, n = 16) and .24 on attitudes and behavior (90 % CI .01–.47, n = 16) ([Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf), Table 1).
+  - In organizational training, learning outcomes reach g = 0.73 while on-the-job behavior reaches g = 0.34, which is not significant ([McKay et al. 2024](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1111/caim.12605?fields=title,abstract,year,authors,venue)).
   - [LLM] For research ideas, rated novelty and executed outcome rank LLM and human ideas in opposite orders (see Q6).
 - **Novelty is often scored against the study's own pool.** In the engineering-design tradition, novelty is computed from how rare an idea is within the ideas the participants collected, not against prior art. Hernandez et al. used this formula ([Hernandez et al. 2012](https://peer.asee.org/experimental-assessment-of-triz-effectiveness-in-idea-generation.pdf), §5.3). It is a cheap, internal measure.
 - **Cheapest to collect.** The sources document that DT tests dominate but do not measure why. The causes (cost, tradition, the interests of test publishers) are question 11 of the map, which the other dispatch covers.
@@ -44,7 +44,7 @@ On people, the components with the strongest support are cognitive strategies, a
 
 | Meta-analysis | Studies | Overall effect (interval) | Bias finding |
 |--|--|--|--|
-| Scott, Leritz & Mumford 2004 | 70 effect sizes (4,210 participants per Sio) | Δ = .68, SE .09, 90 % CI .55–.81; .64 with outliers removed | Fail-safe N = 168, a method Sio et al. report as widely criticised for understating bias |
+| Scott, Leritz & Mumford 2004 | 70 effect sizes (4,210 participants per Sio) | Δ = .68, SE .09, 90 % CI .55–.81; .64 with outliers removed | Fail-safe N = 168, a method Sio et al. report as widely criticized for understating bias |
 | Haase, Hanel & Gronau 2023 (adults) | 84 papers, 332 effect sizes, 4,557 participants | g = 0.53, 95 % CI [0.44, 0.61], 95 % PI [−0.84, 1.90] | None detected: Egger z = 1.03, p = .30; trim-and-fill added 0 studies; weight-function adjusted g = 0.55 |
 | Sio & Lortie-Forgues 2024 | 169 studies, 844 effect sizes, 18,486 participants, 48 unpublished | g = 0.53, 95 % CI [0.47, 0.59], 95 % PI [−0.58, 1.63] | Strong: published g = 0.58 vs unpublished 0.38 (p = .006); RoBMA BF₁₀ = 64.56; adjusted 0.29–0.32 |
 
@@ -67,7 +67,7 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
   - Imagery, metaphors, expressive activities and "illumination" related negatively (expressive activities r = −.27, illumination β = −.38).
   - These are correlations across about 70 effect sizes with no correction for bias.
   - Sio & Lortie-Forgues confirm the broad contrast: cognitive training beat non-cognitive training (B = 0.40, p = .022), and combined training did too (B = 0.49, p = .012). This holds with standard error and publication status in the model.
-  - A companion paper clustering 156 programmes into 11 types found idea-production and cognitive training most effective and imagery training less so ([Scott et al. 2004b, ERIC abstract](https://eric.ed.gov/?id=EJ948814)).
+  - A companion paper clustering 156 programs into 11 types found idea-production and cognitive training most effective and imagery training less so ([Scott et al. 2004b, ERIC abstract](https://eric.ed.gov/?id=EJ948814)).
 - **Realistic practice.** Realistic practice correlated r = .31 with effect size, and amount of practice r = .24 (β = .32). Applying a general model of creativity rather than an ad hoc set of techniques correlated r = .39 (β = .46) (Scott et al., Table 8).
 - **Instructions to be original.** See Q7. Explicit instructions raise originality (0.83) but not fluency (0.02).
 - **Motivation and attitude.** These are Scott et al.'s weakest criterion (Δ = .24). Haase et al. found that methods addressing personality were as effective as other methods.
@@ -75,7 +75,7 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 
 ## 5. Q3 Reviews and venues that test methods, and where they call the evidence weakest
 
-**Finding.** The engineering-design and TRIZ communities summarise methods mainly through student experiments and case collections. Their own reviews say controlled evidence is thin. No review from DCC, ICED, ASME IDETC, the ETRIA TRIZ Future Conference or TRIZfest that pools controlled comparisons was found.
+**Finding.** The engineering-design and TRIZ communities summarize methods mainly through student experiments and case collections. Their own reviews say controlled evidence is thin. No review from DCC, ICED, ASME IDETC, the ETRIA TRIZ Future Conference or TRIZfest that pools controlled comparisons was found.
 
 - **Shah, Vargas-Hernandez & Smith 2003 (Design Studies)** wrote: "Despite several claims and much anecdotal evidence about the usefulness of these methods, little formal experimental evidence exists currently to indicate that these methods are effective in engineering design." They add that the rules of many methods "seem to have been specified arbitrarily" ([Shah et al. 2003](https://web.mit.edu/sloan2/dese/readings/week02/shahHernandezSmith03.pdf), p. 113). The paper proposed four outcome metrics, quantity, quality, novelty and variety, which later studies adopted.
 - **Du, Miller, MacDonald & Gormley 2015 (Design Science)** screened over 1,600 abstracts and more than 300 studies, giving priority to test-versus-control experiments. They note:
@@ -88,7 +88,7 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 - **Creativity psychology.** The field's summaries of training are the meta-analyses in Q2. Sio & Lortie-Forgues call its weakest points:
   - publication bias;
   - no active control in 65 % of studies;
-  - cluster randomisation analysed at the individual level;
+  - cluster randomization analyzed at the individual level;
   - 7 % of studies powered for the adjusted effect;
   - 9 replications, 7 of them before 2010;
   - one preregistration;
@@ -106,7 +106,7 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
   - Shah et al. describe two traditions: cognitive psychologists' "highly controlled lab experiments" and design theorists' "experiments in simulated design environments".
 - **TRIZ's custodians.**
   - The Design Science 2021 article says TRIZ was not developed through standard scientific validation and that attempts at standards such as VDI 4521 are "still insufficient".
-  - A 2026 article in the International TRIZ Association's journal, seen only in a search-result excerpt, says expert certification "frequently occurs within closed commercial associations" without external academic oversight. It also calls inflated counts of analysed patents an "illusion of 'infallible empirical statistics'". The PDF could not be read.
+  - A 2026 article in the International TRIZ Association's journal, seen only in a search-result excerpt, says expert certification "frequently occurs within closed commercial associations" without external academic oversight. It also calls inflated counts of analyzed patents an "illusion of 'infallible empirical statistics'". The PDF could not be read.
   - The questions that fall between communities remain unaddressed here. These include who tests TRIZ under a control group, and who tests discovery heuristics prospectively. See Open questions.
 
 ## 7. Q5 Which version of brainstorming and TRIZ was tested
@@ -145,9 +145,9 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 
 - **Samples:** in Sio & Lortie-Forgues, 68 studies used university students, 59 children in US grades 1–8, 15 preschoolers and 18 non-student adults. The median total training time was 360 minutes and the median duration 21 days. They flag non-student adults as under-represented.
 - Haase et al. found that occupational and student samples benefited similarly. Scott et al. had only 3 occupational effect sizes (Δ = 1.41).
-- **Real work:** in organisational settings, training effects on job behaviour or transfer were g = 0.34, not significant ([McKay et al. 2024](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1111/caim.12605?fields=title,abstract,year,authors,venue)).
+- **Real work:** in organizational settings, training effects on job behavior or transfer were g = 0.34, not significant ([McKay et al. 2024](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1111/caim.12605?fields=title,abstract,year,authors,venue)).
 - **Experts:** Linsey et al. 2010, as reported by Du et al. 2015, found that example designs fixated even experienced designers.
-- *No test found* of a creativity technique on a research programme lasting months.
+- *No test found* of a creativity technique on a research program lasting months.
 
 **[LLM] Against which human baseline.**
 
@@ -181,7 +181,7 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 - **Active vs inactive control.** 59 of 169 studies (35 %) had an active control. Control type did not moderate effect size (B = −0.06, SE 0.09, p = .489) ([Sio & Lortie-Forgues 2024](https://eprints.whiterose.ac.uk/id/eprint/209749/), Table 8). The authors note that without an active control, "motivation and expectation for improvement" cannot be ruled out.
 - **"Be creative" as the natural active control.** First shown by Christensen, Guilford & Wilson in 1957, the effect has been replicated about 20 times (Harrington 1975 among them), according to Nusbaum et al.
   - In Nusbaum, Silvia & Beaty, 141 students each did one task under "be creative" instructions (ideas that are "clever, unusual, interesting, uncommon, humorous, innovative, or different", new rather than remembered, quality over quantity) and one under "be fluent".
-  - Creativity ratings rose (b = .169, SE .024, standardised β = .47).
+  - Creativity ratings rose (b = .169, SE .024, standardized β = .47).
   - Participants gave about 2.1 fewer ideas (β = −.32).
   - Fluid intelligence predicted creativity more strongly under "be creative" ([Nusbaum et al. 2014](https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/122043/files/2020/08/2014b_Nusbaum_PACA.pdf)).
 - **Meta-analysis of instructions** (Said-Metwaly, Fernández-Castilla, Kyndt & Van den Noortgate; 38 studies, 165 effect sizes):
@@ -197,21 +197,21 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 - **[LLM] Analogue.**
   - IDEAFix tested 5 models (Llama-3.1-70B, Qwen3-30B, Gemini-2.5-Flash, GPT-4o, Grok-4.1-fast) on 81 design briefs in 567 variants: 14,350 prompts, 3 runs each, 25 prompting strategies, embedding metrics only.
   - "All method-inspired prompts significantly outperformed the control prompts."
-  - Prompts inspired by complex methods "such as C-K theory or SCAMPER do not necessarily improve the novelty". TRIZ prompts came close to or exceeded the best simple alternatives, and homogenisation persisted across models ([IDEAFix](https://arxiv.org/html/2606.00875.pdf)).
+  - Prompts inspired by complex methods "such as C-K theory or SCAMPER do not necessarily improve the novelty". TRIZ prompts came close to or exceeded the best simple alternatives, and homogenization persisted across models ([IDEAFix](https://arxiv.org/html/2606.00875.pdf)).
   - In Goes et al. (GPT-4, temperature 0, 5 objects, 5 responses per prompt, GPT-4 grading its own answers 1–5), replacing "common" with "creative" in the prompt raised the mean score from 1.04 to 2.00. A prompt with an expert definition and heuristics reached 2.28 ([Goes et al. 2023](https://kar.kent.ac.uk/101551/1/Pushing_the_Limits_of_GPT_s_Creativity_for_Alternative_Uses_and_Torrence_Tests.pdf)). The judge is the generator, so this is weak evidence.
 
 ## 10. Q8 Adequately powered, preregistered, actively controlled trials
 
-**Finding.** In the human creativity-training literature, *no trial was found* that is adequately powered, preregistered and actively controlled. The single preregistered study had a non-randomised passive control, and originality did not improve. Scott et al.'s finer ranking of training types has not been re-tested under bias adjustment. Only its coarse cognitive-versus-non-cognitive contrast survives.
+**Finding.** In the human creativity-training literature, *no trial was found* that is adequately powered, preregistered and actively controlled. The single preregistered study had a non-randomized passive control, and originality did not improve. Scott et al.'s finer ranking of training types has not been re-tested under bias adjustment. Only its coarse cognitive-versus-non-cognitive contrast survives.
 
-- **Quality criteria.** Sio & Lortie-Forgues used four: individual randomisation, an active control, a pretest, and power to detect 0.3 SD.
+- **Quality criteria.** Sio & Lortie-Forgues used four: individual randomization, an active control, a pretest, and power to detect 0.3 SD.
   - No study met all four.
   - The 19 studies (11 %) meeting three gave g = 0.28, 95 % CI [0.15, 0.42], 95 % PI [−0.36, 0.92]. That is 47 % below the overall 0.53. Bias adjustment lowered it to 0.09–0.13, which is 75–83 % below.
   - 30 % of studies had 80 % power for d = 0.53, and 5–7 % for d = 0.29–0.32.
-  - Only 1 of 82 individually randomised studies reached N = 350.
+  - Only 1 of 82 individually randomized studies reached N = 350.
   - Of 72 verbal-DT studies, 29 reported only some of fluency, flexibility and originality, which the authors read as suggestive of selective reporting.
 - **The one preregistered study.** Ritter, Gu, Crijns & Biekens 2020 (PLoS ONE, osf.io/znw5h):
-  - Design: an "Applied Creativity" course of about 140 hours over two semesters. 198 students were recruited (133 training, 65 control) and 78 analysed (57 vs 21). The control was non-enrolled students, not randomised.
+  - Design: an "Applied Creativity" course of about 140 hours over two semesters. 198 students were recruited (133 training, 65 control) and 78 analyzed (57 vs 21). The control was non-enrolled students, not randomized.
   - Fluency rose (interaction F(2,152) = 7.62, ηp² = .092), and so did flexibility (ηp² = .086).
   - Originality did not change (F = 0.023, p = .977), and rated usefulness fell from 3.85 to 3.16. There was no follow-up ([Ritter et al. 2020](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0229773)).
 - **Haase et al.'s contrary bias result** (no bias, adjusted g = 0.55) comes from a different set: adult studies, more than half single-session manipulations such as meditation or drugs. Sio & Lortie-Forgues excluded it for that reason. Their direct comparison with 48 unpublished studies (g = 0.38 vs 0.58 published) is the stronger test of bias for training.
@@ -220,20 +220,20 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 
 ## 11. Q9 Durability of gains, and skill versus priming
 
-**Finding.** Durability is rarely measured. Where it is, results conflict: one adult meta-analysis shows persistence, while an organisational meta-analysis shows the effect roughly halving after a delay. The way effects fade cannot yet tell a taught skill from a primed mode, because single-session manipulations are never followed up for long or repeated.
+**Finding.** Durability is rarely measured. Where it is, results conflict: one adult meta-analysis shows persistence, while an organizational meta-analysis shows the effect roughly halving after a delay. The way effects fade cannot yet tell a taught skill from a primed mode, because single-session manipulations are never followed up for long or repeated.
 
 - Only 23 of 169 studies (14 %) used a delayed post-test. Post-test timing did not moderate effects (8 days or longer: B = −0.13, p = .397, 8 studies) ([Sio & Lortie-Forgues 2024](https://eprints.whiterose.ac.uk/id/eprint/209749/)).
 - In Haase et al., same-day effects (g = 0.45, k = 233) and later ones (0.56, k = 89) did not differ.
   - Training measured after more than 100 days gave g = 0.74, 95 % CI [0.44, 1.06], k = 28, 95 % PI [−0.69, 2.55].
   - "No manipulation study employed a follow-up measurement with such a delay", and no manipulation study used repeated exposure.
-- **Organisational training.** Delayed assessment gave a smaller effect than immediate assessment (McKay et al. 2024 abstract, confirmed via Semantic Scholar). A search-result excerpt of the abstract gives the values as g = 0.40 vs 0.86, a 53 % drop.
+- **Organizational training.** Delayed assessment gave a smaller effect than immediate assessment (McKay et al. 2024 abstract, confirmed via Semantic Scholar). A search-result excerpt of the abstract gives the values as g = 0.40 vs 0.86, a 53 % drop.
 - In Ritter et al. 2020, gains in fluency and flexibility plateaued after the first semester, with no follow-up.
 - **[LLM-adjacent, people].** In two preregistered experiments with 1,100 people, LLM assistance gave short-term boosts during assisted tasks but "may inadvertently hinder independent creative performance" afterwards ([arXiv 2410.03703](https://arxiv.org/abs/2410.03703)).
 - **For an agent (inference).** A model carries no state between sessions unless its context does. The human layer that maps onto in-context instruction is single-session manipulation and explicit instruction, not multi-week courses. Durability for an agent is a question of whether the instruction is present in every session, which no human study tests.
 
 ## 12. Q10 Transfer beyond divergent-thinking tests
 
-**Finding.** Gains are measured mostly on tasks like the training. DT tests predict real achievement weakly, and transfer to products and job behaviour is smaller, or absent where measured.
+**Finding.** Gains are measured mostly on tasks like the training. DT tests predict real achievement weakly, and transfer to products and job behavior is smaller, or absent where measured.
 
 - **Divergent thinking and real achievement.**
   - Kim 2008: r = .216 between DT scores and creative achievement across 27 studies (47,197 participants), against r = .167 for IQ across 17 studies ([ERIC abstract](https://eric.ed.gov/?id=EJ894235)).
@@ -242,7 +242,7 @@ Sources: [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/semi
 - **Transfer within training studies.**
   - Haase et al. report positive effects for assessments not trained directly, with trainings beating manipulations there (B = .18, p = .03), but "almost no" effect on idea quality.
   - Ritter et al. 2020 found transfer to the Remote Associates Test (ηp² = .045). There was none to idea selection, and usefulness fell.
-- **Products and jobs.** Scott et al.: performance criteria Δ = .35 vs DT .75. McKay et al.: job behaviour g = 0.34, not significant.
+- **Products and jobs.** Scott et al.: performance criteria Δ = .35 vs DT .75. McKay et al.: job behavior g = 0.34, not significant.
 - **[LLM].** Rated novelty did not transfer to executed quality (Si et al. 2025, Q6). The Scientific Reports version of Bellemare-Pepin et al. reports that the Divergent Association Task tracked creative-writing performance across LLMs, as convergent validity across tasks; this was seen only in a search-result excerpt. *No test found* linking an LLM's AUT or DAT score to inventions or adopted designs.
 
 ## 13. Test register: every technique this cluster touches
@@ -374,11 +374,11 @@ Each entry gives the test on people, the test on language models, the technique 
 - *People:* no human analogue tested.
 - *Language models:* GPT-4, product ideas: chain-of-thought gave the highest diversity of the prompts evaluated, close to groups of people (Meincke, Mollick & Terwiesch 2024; abstract-level numbers only).
 - *Instruction:* "Generate ideas one at a time. Before each new one, state in a phrase how it differs from all previous ones."
-- *Refuted for an agent if* the diversity gain does not appear under human judgement of distinctness, or if the top ideas are no better than those from a single-shot list.
+- *Refuted for an agent if* the diversity gain does not appear under human judgment of distinctness, or if the top ideas are no better than those from a single-shot list.
 
 **9. Outcome-based selection over rated novelty (left open; a criterion for every row)**
 
-- *People:* DT scores predict real achievement at r = .17–.22, and job-behaviour transfer of training is g = 0.34 (not significant).
+- *People:* DT scores predict real achievement at r = .17–.22, and job-behavior transfer of training is g = 0.34 (not significant).
 - *Language models:* LLM research ideas rated more novel (5.64 vs 4.84) lost significantly more after about 103 hours of execution (overall −1.98 vs −0.63, p = .004). The best LLM judge agreed with human reviewers 53.3 % of the time, against 56.1 % between humans (Si 2024; 2025).
 - *Instruction:* "Judge a generated idea by the result of the cheapest test that could fail it, not by how novel it reads. Record which technique produced each idea that passed."
 - *Refuted for an agent if,* across tasks, ideas ranked by cheap tests fare no better on later execution than ideas ranked by rated novelty.

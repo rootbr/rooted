@@ -1,8 +1,8 @@
 # Output-style rules — evidence report
 
-The programme establishes that both rule sets can enter `/auditing-ai-context`, in one specific shape — a small ordered resident core plus the long form as rule cards, enforced by an audit over produced text — because a rule that governs every answer has no routable trigger and residency alone does not deliver compliance. Twelve topics closed. 25 sources were verified first-hand; 23 were reached only through a search summary and may not be cited on a card. One finding recurred across three literatures and outranks the rest: the output's shape is applied after reasoning completes, never as a constraint on it.
+The program establishes that both rule sets can enter `/auditing-ai-context`, in one specific shape — a small ordered resident core plus the long form as rule cards, enforced by an audit over produced text — because a rule that governs every answer has no routable trigger and residency alone does not deliver compliance. Twelve topics closed. 25 sources were verified first-hand; 23 were reached only through a search summary and may not be cited on a card. One finding recurred across three literatures and outranks the rest: the output's shape is applied after reasoning completes, never as a constraint on it.
 
-This file carries the whole programme in one place: the report, the twelve topic notes it was compiled from, the first-hand verification of six relayed sources, and the hook design that came out of it. [Topic map](#topic-map) is the entry point.
+This file carries the whole program in one place: the report, the twelve topic notes it was compiled from, the first-hand verification of six relayed sources, and the hook design that came out of it. [Topic map](#topic-map) is the entry point.
 
 ## What was investigated and why
 
@@ -21,7 +21,7 @@ The gap in one sentence: every one of the 78 existing rule cards addresses an **
 
 ## Method
 
-The programme was run local-corpus-first. Each topic began by re-reading the repository's own verified findings — [`2026-04-18_context-engineering-research.md`](2026-04-18_context-engineering-research.md), its corrections in [`2026-07-05_context-engineering-update.md`](2026-07-05_context-engineering-update.md), and the critical-thinking note — before any web search. Search was targeted only at what the local corpus could not answer: D1 needed whether style-class constraints survive as instructions, D2 needed judge behaviour on style specifically, and clusters A, B, C and E sat outside the corpus entirely.
+The program was run local-corpus-first. Each topic began by re-reading the repository's own verified findings — [`2026-04-18_context-engineering-research.md`](2026-04-18_context-engineering-research.md), its corrections in [`2026-07-05_context-engineering-update.md`](2026-07-05_context-engineering-update.md), and the critical-thinking note — before any web search. Search was targeted only at what the local corpus could not answer: D1 needed whether style-class constraints survive as instructions, D2 needed judge behavior on style specifically, and clusters A, B, C and E sat outside the corpus entirely.
 
 Before any number was used, the primary source was fetched first-hand. Where text extraction failed, the numbers were read from the scanned page images: Haviland & Clark 1974 for the given–new comprehension times, Gibson 2000 for the open-dependency series. Every claim that arrived through a search summary rather than a fetched source is marked **relay only** in its note and in the source list below, and is barred from citing on a rule card until fetched.
 
@@ -42,7 +42,7 @@ Applied and outstanding:
 | `references/rule-cards-taxonomy.md` Source-block schema | **fixed** — the "book + §" permission is removed and replaced by the three classes |
 | The three comment-craft rules drafted from Clean Code and Ousterhout | do not ship as cited cards; they survive only if the migrated eval seeds carry them as hands-on evidence |
 | `references/rule-cards-provenance.md:100` — C-B1 rested on Ahrens 2017, zettelkasten.de and Matuschak | **fixed, and no exception was needed.** Both web pages were fetched and are live, and both self-describe as convention rather than evidence — "not a rigid law, but a guiding compass" and "no clear litmus test or correct answer here". C-B1 now rests on Dense X Retrieval 2312.06648, already in the corpus for C-A1 and a genuinely different claim from it (title form vs card scope). The two live pages stay, named as the formulation the rule follows. Ahrens 2017 is dropped |
-| `references/kb-card-specification.md:177, 231–233` | outstanding — the same three appear in the spec's numbered evidence list and must be relabelled as formulation there too |
+| `references/kb-card-specification.md:177, 231–233` | outstanding — the same three appear in the spec's numbered evidence list and must be relabeled as formulation there too |
 
 A second axis surfaced while resolving this and is worth its own rule: **a citation nobody can open cannot be re-verified by anyone, the audit included.** Online resolvability is independent of evidence class — a live practitioner page fails the class test while passing the openability test, and a trade book fails both. Where a resolvable source carries the same formulation, the unresolvable one is dropped rather than kept beside it.
 
@@ -90,9 +90,9 @@ Three verification passes read the relay-only sources first-hand and corrected t
 |--|--|--|
 | Diagrams and graphical perception | Larkin & Simon 1987; Cleveland & McGill 1984 | [Verification](#verification--larkin--simon-1987-cleveland--mcgill-1984) |
 | Multimedia and speech | Mayer's redundancy and modality principles; speech transience | [Verification](#verification--mayers-principles-and-speech-transience) |
-| Structure and drift | Lang 1989; Wolfer 2016; Ferreira 2021; Wen 2019 | [Verification](#verification--news-structure-nominalisation-passive-voice-comment-drift) |
+| Structure and drift | Lang 1989; Wolfer 2016; Ferreira 2021; Wen 2019 | [Verification](#verification--news-structure-nominalization-passive-voice-comment-drift) |
 
-One design came out of the programme rather than out of a topic: [a Stop hook that checks the finished answer](#appendix--a-stop-hook-for-the-finished-answer) against the mechanically decidable half of § Screen and § Voice.
+One design came out of the program rather than out of a topic: [a Stop hook that checks the finished answer](#appendix--a-stop-hook-for-the-finished-answer) against the mechanically decidable half of § Screen and § Voice.
 
 ## Findings by cluster
 
@@ -100,17 +100,17 @@ One design came out of the programme rather than out of a topic: [a Stop hook th
 
 Residency is forced, and it does not buy obedience. A rule governing every answer has no trigger event to route on, skill bodies are injected lazily on invocation, routing on name and description alone already costs 31.4–44.0 pp Hit@1, and similarity retrieval systematically misses causally essential content that is textually unrelated to the query. Cost is not the binding constraint — prompt caching breaks even at n\*=2 reuses. Compliance decay is: SEQUOR measures >11% accuracy loss as a conversation grows, >40% under multiple simultaneous constraints, and >9% when constraints are added or replaced mid-conversation. Hence the three-part shape, with the resident core ordered hard-to-easy. [D1](#d1--where-output-style-rules-must-live)
 
-Verification splits into two jobs with opposite bias exposure. The per-rule audit poses one binary question per card — the architecture the corpus already has; per-requirement validators reached 95.6% human agreement over 1,095 validations, and binary decomposition raises cross-model agreement by 0.45. The eval harness comparing corpus-on against corpus-off is where the biases bite: style bias dominates at 0.10–0.76 and favours markdown over plain text, while Claude's verbosity bias runs toward brevity (−0.12) where Gemini and Llama run long. Because § Style is mostly cutting rules and the audit runs on Claude, the systematic error is over-flagging deletions; the residual-fact test is the corrective. The best cheap judge configuration reached 71.0% agreement (κ = 0.549), which keeps `needs_human` on every semantic card. [D2](#d2--how-a-style-rule-is-verified)
+Verification splits into two jobs with opposite bias exposure. The per-rule audit poses one binary question per card — the architecture the corpus already has; per-requirement validators reached 95.6% human agreement over 1,095 validations, and binary decomposition raises cross-model agreement by 0.45. The eval harness comparing corpus-on against corpus-off is where the biases bite: style bias dominates at 0.10–0.76 and favors markdown over plain text, while Claude's verbosity bias runs toward brevity (−0.12) where Gemini and Llama run long. Because § Style is mostly cutting rules and the audit runs on Claude, the systematic error is over-flagging deletions; the residual-fact test is the corrective. The best cheap judge configuration reached 71.0% agreement (κ = 0.549), which keeps `needs_human` on every semantic card. [D2](#d2--how-a-style-rule-is-verified)
 
 Merging beats declared precedence. An unresolved contradiction fails silently — Claude-4.5-Sonnet detects conflicts at 87.3% F1 and DeepSeek-R1 at 91.5%, yet models rarely notify the user or ask for clarification. Declared hierarchy is unreliable even where it is best trained: instruction-hierarchy compliance across 37 models spans 98.2% down to 20.5%, and Wallace's contribution is the training that produces compliance, not the declaration. Conflict type outweighs model scale, so a stronger model will not absorb corpus contradictions. Precedence that must hold is executed, never declared — `GROUP_PRIORITY` is the corpus's own instance of the correct pattern. [D3](#d3--precedence-or-merging-for-a-corpus-of-100-rules)
 
 ### A — Reader-side prose
 
-The two ordering rules of § Style do not share evidence. Given–new at sentence scale is measured and confound-controlled: 835 vs 1016 ms with a direct antecedent versus an indirect one (Δ181 ms, minF'(1,36) = 6.47, p < .025, n = 16), and 1031 vs 1168 ms with lexical repetition controlled (Δ137 ms, minF'(1,23) = 15.7, p < .001, n = 10). Document-scale answer-first has no comprehension support and no comprehension disadvantage either: the counter-finding attributed to Lang 1989 turned out to be Sternadori's 2008 dissertation, whose recognition and recall results are null and whose comprehension result trends *toward* the inverted pyramid. What that dissertation does measure in the rule's favour is processing cost — 396.4 ms against 412.7 ms secondary-task reaction time. [A1](#a1--order-of-exposition)
+The two ordering rules of § Style do not share evidence. Given–new at sentence scale is measured and confound-controlled: 835 vs 1016 ms with a direct antecedent versus an indirect one (Δ181 ms, minF'(1,36) = 6.47, p < .025, n = 16), and 1031 vs 1168 ms with lexical repetition controlled (Δ137 ms, minF'(1,23) = 15.7, p < .001, n = 10). Document-scale answer-first has no comprehension support and no comprehension disadvantage either: the counter-finding attributed to Lang 1989 turned out to be Sternadori's 2008 dissertation, whose recognition and recall results are null and whose comprehension result trends *toward* the inverted pyramid. What that dissertation does measure in the rule's favor is processing cost — 396.4 ms against 412.7 ms secondary-task reaction time. [A1](#a1--order-of-exposition)
 
 Reading load is driven by the peak number of simultaneously open dependencies, not by length — Gibson's worked series holds 1, 3 and 5 open dependencies, and his Japanese pair reorders the same words out of a nesting and becomes easier, which is exactly § Style's long-left-to-right rule. No score can serve as the check: readability formulas, NLP methods, commercial education systems and frontier LLMs are all poor predictors of eye-tracked reading ease. Gopen & Swan 1990 is settled as an expert essay with no experiment and cannot back a card. [A2](#a2--sentence-load)
 
-Verbosity is a reward-model artifact — a purely length-based reward reproduces most of RLHF's downstream gains over supervised fine-tuning — so the cutting rules correct a known bias rather than impose taste. Compression meets a per-task floor ("token complexity"), and that floor sits in the reasoning, not the prose, so the cutting rules scope to the delivered answer only. Response length is invalid as a success metric. Nominalisations were verified to slow *reading* (β = 0.131, t = 8.911) with no measured comprehension gain, and the passive is not banned: flag an agentless passive only where the agent is known and material. [A3](#a3--what-may-be-cut)
+Verbosity is a reward-model artifact — a purely length-based reward reproduces most of RLHF's downstream gains over supervised fine-tuning — so the cutting rules correct a known bias rather than impose taste. Compression meets a per-task floor ("token complexity"), and that floor sits in the reasoning, not the prose, so the cutting rules scope to the delivered answer only. Response length is invalid as a success metric. Nominalizations were verified to slow *reading* (β = 0.131, t = 8.911) with no measured comprehension gain, and the passive is not banned: flag an agentless passive only where the agent is known and material. [A3](#a3--what-may-be-cut)
 
 First-person hedging is the form that works. In a pre-registered N=404 experiment, first-person uncertainty raised participant accuracy by reducing overreliance on wrong answers, while the impersonal form's effects were weaker and not statistically significant. Separately, longer explanations raise reader confidence without raising accuracy, which gives the cutting rules a calibration rationale and a severity above ordinary style. [A4](#a4--calibrated-uncertainty)
 
@@ -118,9 +118,9 @@ First-person hedging is the form that works. In a pre-registered N=404 experimen
 
 A diagram earns its place by lowering the cost of inference, not by carrying more information, so `R-23` (arrow text for an agent) and § Screen (drawn trees for a terminal) are the same rule under different consumers and need the consumer named rather than a rewrite. Larkin & Simon carry the qualifier the title's "sometimes" announces: a diagram fails without the operators to read it. The larger result outgrew the topic: output shape taxes the reasoning producing it — Haiku −36.2 pp (p < 0.0001, largely truncation), GPT-4o-mini −28.0 pp (p < 0.001, capacity competition), Sonnet on MATH-Hard unaffected (88.7 ± 4.0% JSON vs 89.3 ± 1.7% CoT), and Opus 4.7 on AIME 96.2% → 91.0% (−5.3 pp). Reasoning freely before formatting recovers 80–87% of the loss. [B1](#b1--form-for-a-human-reader)
 
-Colour redundancy is normative, not preference: WCAG 2.2 SC 1.4.1 at Level A states that colour is not used as the only visual means of conveying information. This is the corpus's first conformance-grade citation, and it stands alone — Cleveland & McGill exclude colour hue as categorical and never showed saturation to a subject. One assumption was corrected: UAX #11 says display width cannot be resolved from the character code and explicitly disclaims use by modern terminal emulators, so the aligned-block rule is about glyph determinacy, not about counting columns. The six-rank perceptual ordering is *hypothesized*; what is measured is position against length — errors 40–250% larger, 5.3× the rate of gross errors — which is exactly why a magnitude row prints its number. [B2](#b2--terminal-rendering-and-accessibility)
+Color redundancy is normative, not preference: WCAG 2.2 SC 1.4.1 at Level A states that color is not used as the only visual means of conveying information. This is the corpus's first conformance-grade citation, and it stands alone — Cleveland & McGill exclude color hue as categorical and never showed saturation to a subject. One assumption was corrected: UAX #11 says display width cannot be resolved from the character code and explicitly disclaims use by modern terminal emulators, so the aligned-block rule is about glyph determinacy, not about counting columns. The six-rank perceptual ordering is *hypothesized*; what is measured is position against length — errors 40–250% larger, 5.3× the rate of gross errors — which is exactly why a magnitude row prints its number. [B2](#b2--terminal-rendering-and-accessibility)
 
-§ Voice's screen/speech split divides content across channels rather than duplicating it, and the completeness rule that duplicates the conclusion needs no defence: Mayer names "the material lacks graphics" as a condition under which the redundancy effect is eliminated or reversed, and a spoken span has no graphics. The graphics-free experiment favours the redundant presentation at 0.78 retention, 1.62 transfer, 0.39 matching. The blunt transience claim is refuted for competent adults — listening against reading is not reliably different (g = 0.07, p = 0.23, 46 studies, N = 4,687) — while nesting in heard sentences is measured at about nine accuracy points per embedded clause. Cyrillic transliteration is reclassified as a workaround for a missing pronunciation lexicon; W3C PLS 1.0 defines the standard mechanism and `terms.tsv` already is one. [B3](#b3--writing-for-the-ear)
+§ Voice's screen/speech split divides content across channels rather than duplicating it, and the completeness rule that duplicates the conclusion needs no defense: Mayer names "the material lacks graphics" as a condition under which the redundancy effect is eliminated or reversed, and a spoken span has no graphics. The graphics-free experiment favors the redundant presentation at 0.78 retention, 1.62 transfer, 0.39 matching. The blunt transience claim is refuted for competent adults — listening against reading is not reliably different (g = 0.07, p = 0.23, 46 studies, N = 4,687) — while nesting in heard sentences is measured at about nine accuracy points per embedded clause. Cyrillic transliteration is reclassified as a workaround for a missing pronunciation lexicon; W3C PLS 1.0 defines the standard mechanism and `terms.tsv` already is one. [B3](#b3--writing-for-the-ear)
 
 ### C — Language of operation
 
@@ -128,7 +128,7 @@ English is the models' internal pivot — the abstract concept space lies closer
 
 ### E — Prose attached to code
 
-The empirical base for purging stale prose exists and beats the books the personal skill currently cites — but it is narrower than the programme first claimed. Comments and code mostly do not co-evolve: 13% to 20% of code changes trigger a comment change, verified first-hand across 1.3 billion AST-level changes in 1,500 Java systems. The drift-tracks-defects half does *not* ship: the ~1.5× bug-introducing figure is not in Wen 2019 at all, belongs to a non-peer-reviewed 2024 preprint whose own table yields 1.417, and the upstream study it displaces runs the other way. Independently and first-hand: code-element references survive in documentation after every source instance is deleted, and most of 3,000+ GitHub projects carry at least one at some point. For an agent reader a stale line is a distractor carrying the same authority as the current rule. [E1](#e1--stale-comments-and-history-artifacts)
+The empirical base for purging stale prose exists and beats the books the personal skill currently cites — but it is narrower than the program first claimed. Comments and code mostly do not co-evolve: 13% to 20% of code changes trigger a comment change, verified first-hand across 1.3 billion AST-level changes in 1,500 Java systems. The drift-tracks-defects half does *not* ship: the ~1.5× bug-introducing figure is not in Wen 2019 at all, belongs to a non-peer-reviewed 2024 preprint whose own table yields 1.417, and the upstream study it displaces runs the other way. Independently and first-hand: code-element references survive in documentation after every source instance is deleted, and most of 3,000+ GitHub projects carry at least one at some point. For an agent reader a stale line is a distractor carrying the same authority as the current rule. [E1](#e1--stale-comments-and-history-artifacts)
 
 Deliberation residue is defensible as relocation, not deletion. Rationale is first-class — an architecture is a set of explicit design decisions — so a rule that removed it would be wrong, and the card must name the destination. Storage location "has a massive influence on perceived usefulness" (relay only). The ADR template scoring best overall, Nygard's, is the concise one and carries no considered-alternatives section, which is consistent with dissolving those tables rather than propagating them. [E2](#e2--deliberation-residue-and-the-home-of-rationale)
 
@@ -150,7 +150,7 @@ Stated once: **the output's shape is applied after reasoning completes, never as
 |--|--|--|
 | Document-level answer-first | comprehension and recall | lower processing cost at no cost to recall (Sternadori 2008: 396.4 vs 412.7 ms) |
 | Russian-to-English **Prompt:** restatement | better model accuracy in English | an explicit interpretation the user can correct before work starts — an underspecification control |
-| Deliberation residue | delete the residue | relocate it: the living document keeps the decision and its determining reason, catalogues move to a dedicated record |
+| Deliberation residue | delete the residue | relocate it: the living document keeps the decision and its determining reason, catalogs move to a dedicated record |
 
 Two consequences follow. Each card states the justification that survived, not the one the rule was written with. And § Style's premise→conclusion exception stays a **house heuristic**: the clause that justified it — complex material fares better in sequential order — was that dissertation's H3, reported disconfirmed.
 
@@ -166,17 +166,17 @@ Two consequences follow. Each card states the justification that survived, not t
 
 ## What the verification round caught
 
-Six relay-only sources were read first-hand. Every claim below had been asserted by the programme and was corrected in its topic note; this is what the relay-only marking was for.
+Six relay-only sources were read first-hand. Every claim below had been asserted by the program and was corrected in its topic note; this is what the relay-only marking was for.
 
 | Claim as written | What verification found |
 |--|--|
-| Cleveland & McGill rank the perceptual tasks "by measured accuracy" | They **hypothesize** the ordering (§3 *Theory*, p. 537). Only position-vs-length and position-vs-angle were measured. Colour hue is excluded at p. 532; saturation was never shown to a subject. The colour rule now rests on WCAG alone |
+| Cleveland & McGill rank the perceptual tasks "by measured accuracy" | They **hypothesize** the ordering (§3 *Theory*, p. 537). Only position-vs-length and position-vs-angle were measured. Color hue is excluded at p. 532; saturation was never shown to a subject. The color rule now rests on WCAG alone |
 | Inconsistent comments are ~1.5× more likely to precede a bug-introducing commit (Wen 2019) | **Not in Wen 2019 at all** — no bug analysis, no SZZ, no odds ratio. The sentence is from [arXiv:2409.10781](https://arxiv.org/abs/2409.10781), a non-peer-reviewed preprint; its own Table 4 gives a pooled 1.417, not 1.52. Ibrahim 2012, cited by Wen, runs the other way. The drift-tracks-defects argument does not ship |
 | Lang 1989 is a counter-finding against document-level answer-first | The PDF was **the wrong document** — Sternadori's 2008 dissertation. That dissertation contradicts the relay: recognition and recall null, comprehension trending *toward* the inverted pyramid (p = .08), and the "complex topics favour chronological" clause was its disconfirmed H3 |
-| Nominalisations slow comprehension (Freiburg corpus) | They slow **reading** (β = 0.131, t = 8.911); comprehension showed no gain (84 / 88 / 87%). Wolfer says so himself |
+| Nominalizations slow comprehension (Freiburg corpus) | They slow **reading** (β = 0.131, t = 8.911); comprehension showed no gain (84 / 88 / 87%). Wolfer says so himself |
 | *In Defense of the Passive Voice* supports the "hides who acts" scope | Ferreira 2021 is a review essay with no new data, and holds that omitting the agent is usually correct. The defensible rule narrows further: flag an agentless passive only where the agent is known and material |
 | Larkin & Simon's two definitions | Confirmed verbatim at p. 67, but four relayed quotes were stitched and one dropped the clause that gives the concept meaning. The paper runs to p. 100 and carries no pulley-problem search count, so no speedup ratio may be quoted |
-| § Voice's completeness rule sits in tension with Mayer's redundancy principle | **No tension exists — the rule is the measured-better arrangement.** Mayer names "the material lacks graphics" as a condition that reverses the effect (ch. 12, p. 299), and a spoken span has none. Moreno & Mayer 2002, graphics-free, favours the redundant presentation at 0.78 / 1.62 / 0.39. The modality principle stops being citable here: four of its boundary conditions hold at once |
+| § Voice's completeness rule sits in tension with Mayer's redundancy principle | **No tension exists — the rule is the measured-better arrangement.** Mayer names "the material lacks graphics" as a condition that reverses the effect (ch. 12, p. 299), and a spoken span has none. Moreno & Mayer 2002, graphics-free, favors the redundant presentation at 0.78 / 1.62 / 0.39. The modality principle stops being citable here: four of its boundary conditions hold at once |
 | The redundancy effect size is 0.69 | Real but stale — Mayer & Moreno 2003, a median of three comparisons. Mayer's current figure is 0.86 over 16 of 16 tests. A card must carry the year |
 | Speech is transient, therefore harder | Refuted for competent adults: listening against reading is "not reliably different" (g = 0.07, p = 0.23; 46 studies, N = 4,687). What is measured is nesting in *heard* sentences — about nine accuracy points per embedded clause (Peelle 2010). "No forward references" stays a house convention |
 
@@ -204,14 +204,14 @@ Every source named in a topic note's Sources section is listed. Leads the notes 
 | [2502.11150](https://arxiv.org/abs/2502.11150) — Shubi et al. | A2 | formulas, systems and LLMs are poor readability predictors |
 | [2310.03716](https://arxiv.org/abs/2310.03716) — Singhal | A3 | length-only reward reproduces most RLHF gains |
 | [2503.01141](https://arxiv.org/abs/2503.01141) — token complexity | A3 | per-task compression floor; adaptive compression |
-| [Wolfer 2016](https://langsci-press.org/catalog/view/108/298/512-1) | A3 | nominalisations slow reading (β=0.131, t=8.911); comprehension unchanged |
+| [Wolfer 2016](https://langsci-press.org/catalog/view/108/298/512-1) | A3 | nominalizations slow reading (β=0.131, t=8.911); comprehension unchanged |
 | [Ferreira 2021](https://psycnet.apa.org/manuscript/2020-19385-001.pdf) | A3 | review essay; agent omission usually legitimate |
 | [2405.00623](https://arxiv.org/abs/2405.00623) — Kim, FAccT 2024 | A4 | N=404; first-person hedging raises reader accuracy |
 | [2401.13835](https://arxiv.org/abs/2401.13835) — Steyvers, NMI | A4 | length inflates confidence, not accuracy |
 | [Larkin & Simon 1987](https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf) | B1 | informational vs computational equivalence; three failure conditions (page images) |
 | [2408.02442](https://arxiv.org/abs/2408.02442) — Tam | B1 | reasoning declines under format restrictions |
 | [2606.09410](https://arxiv.org/abs/2606.09410) — Capacity, Not Format | B1 | −36.2 pp; Opus 4.7 −5.3 pp; recovery 80–87% |
-| [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | B2 | colour redundancy, Level A — normative |
+| [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) | B2 | color redundancy, Level A — normative |
 | [UAX #11](https://www.unicode.org/reports/tr11/) | B2 | display width not computable; terminal use disclaimed |
 | [Cleveland & McGill 1984](https://www.math.pku.edu.cn/teachers/xirb/Courses/biostatistics/Biostatistics2016/GraphicalPerception_Jasa1984.pdf) | B2 | ordering hypothesized; position vs length measured (page images) |
 | [Mayer & Fiorella 2014, ch. 12](https://edtechuvic.ca/wp-content/uploads/sites/11/2022/09/principles-for-reducing-extraneous-processing-in-multimedia-learning-coherence-signaling-redundancy-spatial-contiguity-and-temporal-contiguity-principles.pdf) | B3 | redundancy 16/16, d=0.86; boundary conditions p. 299 |
@@ -253,7 +253,7 @@ Every source named in a topic note's Sources section is listed. Leads the notes 
 
 ## What this licenses
 
-Each topic note ends in its own "What this licenses" section; together they authorize a second consumer axis in the taxonomy, the merge shape stated at the top of this report, one corpus-level shape-after-reasoning rule referenced by every shape card, and the eval harness the repository does not yet have — binary per-rule checklists, conflict cases, format held constant across compared variants, length control on scores, and a judge from a different provider family than the author. Two rules gain the strongest backing in the corpus: colour redundancy on a Level A conformance criterion, and shape-after-reasoning on a −36.2 pp measurement.
+Each topic note ends in its own "What this licenses" section; together they authorize a second consumer axis in the taxonomy, the merge shape stated at the top of this report, one corpus-level shape-after-reasoning rule referenced by every shape card, and the eval harness the repository does not yet have — binary per-rule checklists, conflict cases, format held constant across compared variants, length control on scores, and a judge from a different provider family than the author. Two rules gain the strongest backing in the corpus: color redundancy on a Level A conformance criterion, and shape-after-reasoning on a −36.2 pp measurement.
 
 Four things are barred. No card may cite a relay-only source until it is fetched. The two parked claims from the D3 search summary and the dropped o1-preview figure may not be cited at all. Response length is invalid as a success metric, and a readability score is invalid as a style check. No card may claim an accuracy gain from Russian-to-English restatement.
 
@@ -263,7 +263,7 @@ Established in the comparison of the two skills; blocked on the topics above onl
 
 - New target types `doc` (README / spec) and `code` (source comments) in `TARGET_TYPES` (`scripts/audit-workflow.js`), in `rule-cards-taxonomy.md` `applies_to_target`, and in the Phase 0 classification table.
 - A new card group (prefix `D-`, group `G10`) with its branch in `groupOf()` and its tier in `GROUP_PRIORITY`.
-- Temporal / deliberation markers and identifier smells (`*V2`, `New*`, `Legacy*`) added to `scripts/static-audit.py` as candidate hits requiring human judgement.
+- Temporal / deliberation markers and identifier smells (`*V2`, `New*`, `Legacy*`) added to `scripts/static-audit.py` as candidate hits requiring human judgment.
 - A purge-pass dispatch mode beside gate mode: the scan set is built from a `git diff` (old symbol names + marker grep), git-dependent parts going to `main_agent_followups`.
 - The description budget: the auditor's description value is 932 of 1,024 characters (`R-02`), leaving 92 — measured as characters, not bytes; a byte count reads 947 because the value contains a multi-byte character; the new triggers must fit, and the "rather than human documentation" NOT-clause must be rewritten.
 - The personal skill's 8 evals (seed files with absent/present assertions) migrate as hands-on evidence; `research/` currently has no eval harness at all.
@@ -523,7 +523,7 @@ types. Measured bias magnitudes:
 
 | Bias | Magnitude | Direction |
 |--|--|--|
-| Style | **0.10–0.76** | favours markdown over plain text |
+| Style | **0.10–0.76** | favors markdown over plain text |
 | Verbosity | +0.24…+0.44 (Pro, Flash, Llama); −0.12 (Claude); −0.04 (GPT-4o) | heterogeneous by family |
 | Position | ≤ 0.04 | minor |
 
@@ -554,7 +554,7 @@ survives, or the patch is a recommendation rather than an edit.
 #### 4. The audit's blind spot is the model's own default style
 
 Self-preference is established in the repo's doctrine: Zheng 2306.05685 (a model
-rates text in its own style more favourably; corroborated by 2410.21819), with
+rates text in its own style more favorably; corroborated by 2410.21819), with
 sycophancy (Sharma 2310.13548) and the finding that pure self-reflection can
 worsen results (Huang et al. 2023, ICLR 2024) — which is why the skill already
 demands a fresh session (G-05).
@@ -689,7 +689,7 @@ conflicting constraints."
 Consequence for a rule corpus: a contradiction between two cards does not raise an
 error. The model detects it, silently picks one, and produces a plausible answer.
 Nothing in the output marks the arbitrary choice. This upgrades `R-70` from a
-house procedure to measured behaviour, and it independently justifies an existing
+house procedure to measured behavior, and it independently justifies an existing
 house convention — the audit's Phase 2a conflict flagging with `needs_human` —
 because the *audit* must surface what the runtime model will not.
 
@@ -757,7 +757,7 @@ agree in direction and neither gives a numeric spread.
   hold, it is executed rather than declared. `GROUP_PRIORITY` in
   `scripts/audit-workflow.js` is the corpus's own instance of the correct pattern
   and now has a justification rather than being a bare house convention.
-- **§ Style's collision clause is re-labelled** when the section is restructured
+- **§ Style's collision clause is re-labeled** when the section is restructured
   for the merge: it is guidance to the maintainer about which rule survives an
   edit, not an instruction the model obeys at runtime.
 - **The eval harness gains conflict cases** (PRIME) — an addition to D2's design.
@@ -868,7 +868,7 @@ of technical documents is an extrapolation.
 #### 2. Document-level answer-first has no comparable support — and a counter-finding
 
 **The counter-finding did not survive verification.** See
-[§ Verification — news structure and comment drift](#verification--news-structure-nominalisation-passive-voice-comment-drift).
+[§ Verification — news structure and comment drift](#verification--news-structure-nominalization-passive-voice-comment-drift).
 
 Two failures. First, the PDF I relied on is not Lang (1989) at all — it is
 Sternadori's 2008 University of Missouri dissertation, which cites Lang in text.
@@ -883,7 +883,7 @@ toward the *inverted pyramid* (F(1,49) = 3.20, p = .08). Its H3 — the "complex
 topics favour chronological" clause I relayed — was disconfirmed.
 
 So there is no measured comprehension advantage for the inverted pyramid, and no
-measured disadvantage either. What the dissertation does measure in its favour is
+measured disadvantage either. What the dissertation does measure in its favor is
 processing cost: secondary-task reaction time 396.4 ms against 412.7 ms for
 chronological (F(1,44) = 3.92, p = .05). The answer-first order costs the reader
 less to process while costing nothing on recall — and that, not scanning, is what
@@ -1156,7 +1156,7 @@ load-bearing — and fails in the form it avoids: a length target.
 
 ### Findings
 
-#### 1. Verbosity is an artifact of reward modelling
+#### 1. Verbosity is an artifact of reward modeling
 
 Singhal et al., arXiv:2310.03716 (abstract, fetched first-hand): "optimizing for
 response length is, much more than previously thought, a significant factor behind
@@ -1207,13 +1207,13 @@ already encodes.
 #### 4. Nominalization: supported in direction, with the qualifier doing real work
 
 **Verified first-hand, with two corrections.** See
-[§ Verification — news structure and comment drift](#verification--news-structure-nominalisation-passive-voice-comment-drift).
+[§ Verification — news structure and comment drift](#verification--news-structure-nominalization-passive-voice-comment-drift).
 
 Wolfer (2016), on the Freiburg Legalese Reading Corpus, measures a strong and
 confirmed *reading-time* effect — total reading time β = 0.131, t = 8.911;
-nominalisation estimate 0.053 against 0.016 for finite verbs. But his
+nominalization estimate 0.053 against 0.016 for finite verbs. But his
 comprehension questions showed no gain at all (84% / 88% / 87%), and he says so.
-So the claim is that nominalisations slow **reading**, not that they harm
+So the claim is that nominalizations slow **reading**, not that they harm
 comprehension; my earlier wording overstated it.
 
 The counterweight is Ferreira (2021), *In Defense of the Passive Voice*,
@@ -1260,7 +1260,7 @@ Fetched first-hand:
 
 Relayed, **not** verified — verify before citing on a card:
 
-- [Freiburg Legalese Reading Corpus case study](https://langsci-press.org/catalog/view/108/298/512-1) — nominalisation and comprehension
+- [Freiburg Legalese Reading Corpus case study](https://langsci-press.org/catalog/view/108/298/512-1) — nominalization and comprehension
 - [In Defense of the Passive Voice](https://psycnet.apa.org/manuscript/2020-19385-001.pdf), American Psychologist
 - [Do LLMs Overthink Basic Math Reasoning? (2507.04023)](https://arxiv.org/abs/2507.04023) and [Stop Overthinking (2503.16419)](https://arxiv.org/abs/2503.16419) — the relayed 28% / 18.75-point figures
 - [One Step at a Time: active, be-passive and get-passive forms](https://journalofcognition.org/articles/10.5334/joc.36)
@@ -1336,7 +1336,7 @@ softener ("maybe", "it seems"), and keep the epistemic marker because "cutting o
 falsely changes the certainty or the scope". The evidence supports exactly that
 split — what reduced overreliance was a specific first-person hedge attached to a
 real uncertainty, not generic vagueness. The card must carry both halves or it
-will be read as licence to hedge everywhere.
+will be read as license to hedge everywhere.
 
 ### What this licenses
 
@@ -1395,7 +1395,7 @@ apparent conflict between `R-23` and § Screen.
 
 The larger one: shaping the output constrains the reasoning that produces it, and
 the penalty is measurable and capacity-dependent. This is the third topic in the
-programme to land on the same principle, so it belongs at corpus level rather than
+program to land on the same principle, so it belongs at corpus level rather than
 on one card — see "The cross-cutting rule" below.
 
 ### Findings
@@ -1465,7 +1465,7 @@ format constraints generally lead to greater performance degradation in reasonin
 tasks". The abstract carries no figures.
 
 The refinement does, and it is the strongest quantitative result in this
-programme so far — arXiv:2606.09410, *Capacity, Not Format* (abstract, fetched
+program so far — arXiv:2606.09410, *Capacity, Not Format* (abstract, fetched
 first-hand). Design: "information-matched prose controls and a four-level schema
 complexity gradient … across 4 models and 5 benchmarks with 0% parse failures".
 
@@ -1576,15 +1576,15 @@ one correction to my assumption about column alignment.
 
 | § Screen convention | Status |
 |--|--|
-| A word or prefix carries what the colour shows | **normative** — WCAG 2.2 SC 1.4.1, Level A |
+| A word or prefix carries what the color shows | **normative** — WCAG 2.2 SC 1.4.1, Level A |
 | Magnitude bars, each row carrying its number | **supported** — length ranks 3rd of 6; the printed number is what makes it sound |
-| Meaning never rides on colour alone | **doubly supported** — WCAG, and colour saturation ranks last for accuracy |
+| Meaning never rides on color alone | **doubly supported** — WCAG, and color saturation ranks last for accuracy |
 | One glyph source per line; aligned blocks | supported, but by a different argument than assumed — width is not computable |
 | Aligned block within 100 columns | house convention — no source located |
 
 ### Findings
 
-#### 1. Colour redundancy is a Level A conformance criterion
+#### 1. Color redundancy is a Level A conformance criterion
 
 WCAG 2.2, Success Criterion 1.4.1 *Use of Color* (Level A), verbatim: "Color is
 not used as the only visual means of conveying information, indicating an action,
@@ -1619,7 +1619,7 @@ determinate width inside an aligned block, which is what "draw one line from one
 glyph source" already achieves for the wrong stated reason. The card states
 determinacy, not counting.
 
-#### 3. Length beats colour for reading a magnitude — and the number beats both
+#### 3. Length beats color for reading a magnitude — and the number beats both
 
 **Corrected after first-hand verification** — see
 [§ Verification — Larkin & Simon, Cleveland & McGill](#verification--larkin--simon-1987-cleveland--mcgill-1984).
@@ -1654,9 +1654,9 @@ scanning aid over exact values. That hedge is what makes the convention
 defensible, and the card must keep the number mandatory rather than optional.
 
 It does **not** give an independent second reason for finding 1, as I first wrote.
-Colour *hue* is explicitly excluded from the list at p. 532 as a categorical
-encoding, and colour *saturation* was never illustrated to a subject, let alone
-measured. The colour-redundancy card rests on WCAG 2.2 SC 1.4.1 alone; Cleveland &
+Color *hue* is explicitly excluded from the list at p. 532 as a categorical
+encoding, and color *saturation* was never illustrated to a subject, let alone
+measured. The color-redundancy card rests on WCAG 2.2 SC 1.4.1 alone; Cleveland &
 McGill may be named beside it only for saturation and shading, and only as a
 hypothesis.
 
@@ -1666,7 +1666,7 @@ rather than decorative.
 
 ### What this licenses
 
-- **A colour-redundancy card** citing WCAG 2.2 SC 1.4.1 Level A — the corpus's
+- **A color-redundancy card** citing WCAG 2.2 SC 1.4.1 Level A — the corpus's
   first rule backed by a conformance criterion rather than a study.
 - **An aligned-block card** stating glyph determinacy: inside an aligned block,
   use characters whose width does not depend on context; ambiguous-width
@@ -1729,7 +1729,7 @@ research recommends: divide content across modalities rather than duplicate it.
 Verification changed two of this note's three findings. The tension I recorded
 between § Voice's completeness rule and the redundancy principle **does not
 exist** — a spoken span has no graphics, which is a condition Mayer names as
-reversing the effect, and the graphics-free experiments favour carrying the
+reversing the effect, and the graphics-free experiments favor carrying the
 conclusion in both channels. And the blunt transience claim is refuted for
 competent adults, though nesting in heard sentences is measured.
 
@@ -1776,10 +1776,10 @@ once here.
 Where the case has been measured directly, redundancy wins. Moreno & Mayer (2002),
 74 college students, narration against narration plus identical on-screen text with
 no concurrent animation: effect sizes 0.78 retention, 1.62 transfer, 0.39 matching
-— **favouring the redundant presentation**. Adesope & Nesbit's 57-study
+— **favoring the redundant presentation**. Adesope & Nesbit's 57-study
 meta-analysis agrees, moderated by materials without pictures.
 
-So the rule needs no condition attached and no defence. The modality principle
+So the rule needs no condition attached and no defense. The modality principle
 also stops being citable here: four of its own boundary conditions — knowledgeable
 learner, self-paced, technical terms, no graphics — hold simultaneously.
 
@@ -1895,7 +1895,7 @@ multilingual language models trained on unbalanced, English-dominated corpora us
 English as an internal pivot language". Method: layer-by-layer analysis of
 embedding transformations on non-English prompts with unique single-token
 continuations. Three phases emerge — embeddings first move away from output token
-embeddings, middle layers decode semantically but favour English token versions,
+embeddings, middle layers decode semantically but favor English token versions,
 and a final phase converges on input-language-specific regions.
 
 The conclusion the card would rest on: "the abstract 'concept space' lies closer
@@ -2007,7 +2007,7 @@ the complete history of 1,500 systems. Reported results:
 - "in most of the cases, code and comments do not co-evolve" — roughly 20% of the
   time.
 **Verified first-hand; the third figure was wrong.** See
-[§ Verification — news structure and comment drift](#verification--news-structure-nominalisation-passive-voice-comment-drift).
+[§ Verification — news structure and comment drift](#verification--news-structure-nominalization-passive-voice-comment-drift).
 The first two are exact — the dataset line appears in the abstract and again in
 §III-A p. 4 (a 476 GB database), the 13–20% in §IV-A p. 6 and the RQ1 box p. 7 —
 and both need a Java-only qualifier.
@@ -2018,7 +2018,7 @@ taxonomy of fixed inconsistencies): no bug-proneness analysis, no SZZ, no odds
 ratio. The sentence comes from the abstract of
 [Radmanesh et al. 2024, arXiv:2409.10781](https://arxiv.org/abs/2409.10781) §4.2,
 whose provenance is materially weaker — a preprint, not peer-reviewed;
-inconsistency labelled by a fine-tuned GPT-3.5; "bug-introducing" derived from
+inconsistency labeled by a fine-tuned GPT-3.5; "bug-introducing" derived from
 GitCProc plus SZZ; 32 Apache Java projects; no confidence interval, no
 significance test. Recomputing the pooled 7-day odds ratio from its own Table 4
 gives **1.417**, not the stated 1.52, which is a per-repository "Total" row whose
@@ -2133,7 +2133,7 @@ Defensible, provided the rule is read as *relocation* and not deletion. The
 architectural-knowledge literature makes rationale first-class rather than
 optional, so a rule that removed it would be wrong. What the literature adds is
 that **where** it lives decides whether it is useful — and that the ADR template
-scoring best overall is the concise one that carries no alternatives catalogue.
+scoring best overall is the concise one that carries no alternatives catalog.
 
 ### Findings
 
@@ -2146,7 +2146,7 @@ decisions and their rationale are the architecture, not commentary on it.
 *Relayed from search summaries.*
 
 This sets the boundary for the skill's rule. "The search is not the design" may
-strip candidate catalogues and decidedness announcements from a living document;
+strip candidate catalogs and decidedness announcements from a living document;
 it may not strip the decision or its determining reason, and the destination must
 be named. The skill already does this — its "What to leave alone" list keeps ADRs
 as history's home — and this finding is why that clause is load-bearing rather
@@ -2165,7 +2165,7 @@ and a dedicated record. The residue is not harmful because it is history — it 
 harmful because it sits in the artifact whose job is to describe the present, and
 moving it makes it more useful, not less.
 
-#### 3. The best-scoring ADR template carries no alternatives catalogue
+#### 3. The best-scoring ADR template carries no alternatives catalog
 
 *One Size Fits All? An Empirical Comparison of ADR Templates regarding
 Comprehension, Usability, and Ease of Adoption*, arXiv:2604.27333 (abstract,
@@ -2179,14 +2179,14 @@ Nygard's template is Context / Decision / Status / Consequences — it has no
 considered-alternatives section, where MADR does. The abstract does not claim the
 alternatives section hindered anything, and the participants were students, so
 this is a ranking rather than a causal result about that section. Stated at the
-strength the evidence supports: the concise template without a candidate catalogue
-scored best overall, which is consistent with dissolving such catalogues rather
+strength the evidence supports: the concise template without a candidate catalog
+scored best overall, which is consistent with dissolving such catalogs rather
 than propagating them.
 
 ### What this licenses
 
 - **A deliberation-residue card** whose thesis is relocation: the living document
-  keeps the decision and its determining reason; candidate catalogues, decidedness
+  keeps the decision and its determining reason; candidate catalogs, decidedness
   announcements and "alternatives considered" tables move to a dedicated record or
   go.
 - **Naming the destination on the card**, since storage location governs
@@ -2270,7 +2270,7 @@ Pulley problem, sentential solution (p. 77, Table 2, read as an image): "Total E
 
 The diagrammatic solution is never counted (p. 80): "Compared with the 138 considerations of elements for the sentential representation (see Table 2), the diagrammatic representation provides a large saving." No ratio may be quoted from this paper. Geometry problem (p. 90): "the costs of developing the perceptual elements are evident in Table 5 which includes 40 elements in part (b) (compared with just 5 in part (c) added by the geometry program) … In this form the given data structure has 15 elements, the perceptual productions add 78 more in 41 steps, and the geometry productions just 10 more in five steps." Search cost, same page: "an average of 48/2 = 24 tests." Its diagrammatic counterpart (p. 91) is a formula, not a measurement — `n*(48/2)` for a production spanning `n` locations against `N*(48/2)` for `N` elements sententially.
 
-#### What the programme must change
+#### What the program must change
 
 Four edits in § B1 finding 1.
 
@@ -2312,7 +2312,7 @@ Larkin & Simon 1987, Cognitive Science 11(1):65-100 · p. 67 informational
 > 5. Volume, curvature
 > 6. Shading, color saturation"
 
-The programme's ordering matches item for item. Two naming corrections: rank 2 is plural, "Position**s** along **nonaligned** scales" (Figure 1's tile hyphenates it as "POSITION NON-ALIGNED SCALES"); rank 6 is spelled "color saturation". Ten tasks give six ranks because three are ties (p. 537): "Three of the ranks—3, 5, and 6—have more than one task; at the moment there is not enough information to separate the ties."
+The program's ordering matches item for item. Two naming corrections: rank 2 is plural, "Position**s** along **nonaligned** scales" (Figure 1's tile hyphenates it as "POSITION NON-ALIGNED SCALES"); rank 6 is spelled "color saturation". Ten tasks give six ranks because three are ties (p. 537): "Three of the ranks—3, 5, and 6—have more than one task; at the moment there is not enough information to separate the ties."
 
 #### Measured or asserted — asserted, then tested in part
 
@@ -2326,21 +2326,21 @@ What the experiments cover (p. 538): "We began checking the hypothesized orderin
 
 Position-length: 55 subjects, 51 usable, five judgment types over five bar-chart forms, three position judgments and two length judgments; values `10 × 10^((i−1)/12)` for `i = 1..10`, spanning 10 to 56.2, ratios .18 to .83; 50 graphs per packet in random order; subjects told to make "a quick visual judgment and not try to make precise measurements". Position-angle: 54 subjects, 51 usable, pie chart against ordinary bar chart, ten sets of five numbers summing to 100, 20 graphs, 80 judged ratios spanning 10.0% to 99.7%.
 
-Accuracy is `log2(|judged percent − true percent| + 1/8)`, summarised per unit by the midmean, with confidence intervals bootstrapped from 1,000 resamples of the 51 subjects. Results (p. 541): "the average errors for length judgments are 40%-250% larger than those for position judgments"; for angle, "The difference is .97 on the log scale, which is a factor of 2^.97 = 1.96". Gross errors (p. 542): 78% fell on length judgments, a rate 5.3 times the position rate; 88% fell on angle judgments, 7.3 times. All pairs of the five position-length means differ at .05 "except for Judgment Types 2 and 3". The experiments also revise the theory (p. 552): position should become a continuum, since horizontal separation rose 0 → 2.8 → 5.6 cm across Types 1–3 and errors rose with it.
+Accuracy is `log2(|judged percent − true percent| + 1/8)`, summarized per unit by the midmean, with confidence intervals bootstrapped from 1,000 resamples of the 51 subjects. Results (p. 541): "the average errors for length judgments are 40%-250% larger than those for position judgments"; for angle, "The difference is .97 on the log scale, which is a factor of 2^.97 = 1.96". Gross errors (p. 542): 78% fell on length judgments, a rate 5.3 times the position rate; 88% fell on angle judgments, 7.3 times. All pairs of the five position-length means differ at .05 "except for Judgment Types 2 and 3". The experiments also revise the theory (p. 552): position should become a continuum, since horizontal separation rose 0 → 2.8 → 5.6 cm across Types 1–3 and errors rose with it.
 
 #### The stated guideline (pp. 531, 544, 552)
 
 Abstract: "The theory provides a guideline for graph construction: Graphs should employ elementary tasks as high in the ordering as possible." Section 5 restates it as "elementary perceptual tasks as high in the hierarchy as possible". The authors bound it (p. 552): "The ordering of the perceptual tasks does not provide a complete prescription for how to make a graph. Rather, it provides a set of guidelines that must be used with judgment in designing a graph."
 
-#### Where colour sits
+#### Where color sits
 
-Colour **saturation** shares last place with shading, rank 6 of 6. Colour **hue** is not on the list at all (p. 532): "color hue and texture (Bertin 1973) are two elementary tasks excluded from the list because they do not have an unambiguous single method of ordering from small to large and thus might be regarded as better for encoding categories rather than real variables." Saturation was never shown to a subject either (p. 532): "(Color saturation is not illustrated, to avoid the nuisance and expense of color reproduction.)" Its rank is inherited from the shading argument, and the applied case against shading is a map critique (pp. 547–548), not an experiment.
+Color **saturation** shares last place with shading, rank 6 of 6. Color **hue** is not on the list at all (p. 532): "color hue and texture (Bertin 1973) are two elementary tasks excluded from the list because they do not have an unambiguous single method of ordering from small to large and thus might be regarded as better for encoding categories rather than real variables." Saturation was never shown to a subject either (p. 532): "(Color saturation is not illustrated, to avoid the nuisance and expense of color reproduction.)" Its rank is inherited from the shading argument, and the applied case against shading is a map critique (pp. 547–548), not an experiment.
 
-#### What the programme must change
+#### What the program must change
 
 § B2 finding 3 says the paper ranks the tasks "by measured accuracy". Replace with *hypothesized* ordering, partially validated: position beats length by 1.4–2.5× and angle by 1.96×, measured; the rest is psychophysical theory plus prior experiments. Its provenance line carries the same wording and needs the same fix.
 
-The colour-redundancy card must not lean on Cleveland & McGill for hue — the paper excludes hue as categorical, ranks saturation, and measures neither. [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) stays the load-bearing citation, with Cleveland & McGill a hypothesized second reason confined to saturation and shading. Card S-21 (a magnitude row carries its printed number) survives intact and gets stronger: bar length is rank 3, and the measured 40–250% error penalty with a 5.3× rate of gross errors is exactly why the printed number, not the bar, must carry the value. Check S-8 in the appendix may now cite the paper, with the ordering labelled as hypothesis.
+The color-redundancy card must not lean on Cleveland & McGill for hue — the paper excludes hue as categorical, ranks saturation, and measures neither. [WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) stays the load-bearing citation, with Cleveland & McGill a hypothesized second reason confined to saturation and shading. Card S-21 (a magnitude row carries its printed number) survives intact and gets stronger: bar length is rank 3, and the measured 40–250% error penalty with a 5.3× rate of gross errors is exactly why the printed number, not the bar, must carry the value. Check S-8 in the appendix may now cite the paper, with the ordering labeled as hypothesis.
 
 #### Citation, ready for `rule-cards-provenance.md`
 
@@ -2403,7 +2403,7 @@ sixteen, ranging 0.19 to 1.91.
 > The modality principle is that people learn more deeply from a multimedia message when the words are spoken rather
 > than printed. This principle was supported in 53 out of 61 experimental tests, yielding a median effect size of 0.76.
 
-Page 336 carries the form the programme paraphrased: "people tend to learn better from graphics and spoken text than
+Page 336 carries the form the program paraphrased: "people tend to learn better from graphics and spoken text than
 from graphics and printed text, with a median effect size of d = 0.76."
 
 #### The 0.69 figure
@@ -2420,7 +2420,7 @@ reads "Redundancy effect: Better transfer when words are presented as narration 
 Redundancy, ch. 12, p. 299: "Three important boundary conditions are that the redundancy effect can be eliminated or
 even reversed when the learners are experienced, the on-screen text is short, or the material lacks graphics."
 Experienced learners give expertise reversal. Short text next to the graphic reverses the sign on retention — Mayer &
-Johnson (2008), d = 0.47 and d = 0.70 favouring the redundant group, with no transfer difference. Without graphics,
+Johnson (2008), d = 0.47 and d = 0.70 favoring the redundant group, with no transfer difference. Without graphics,
 "adding on-screen text does not create split attention … because there is no other material to process in the visual
 channel"; redundancy also "can hurt learning of a second language when the verbal material is lengthy" (p. 300).
 
@@ -2437,16 +2437,16 @@ along with the printed and spoken words (d = 0.06)." The primary experiment behi
 [Moreno & Mayer (2002), *JEP* 94(1), 156–163](https://tecfa.unige.ch/tecfa/teaching/methodo/MorenoMayer2002.pdf).
 Seventy-four college students aged 18–26 heard a lightning explanation as narration alone or as narration plus identical
 on-screen text, with no concurrent animation. Adding the printed text helped: "the redundancy effect sizes were 0.78 for
-the retention test, 1.62 for the transfer test, and 0.39 for the matching test" (p. 158), all favouring the redundant
+the retention test, 1.62 for the transfer test, and 0.39 for the matching test" (p. 158), all favoring the redundant
 presentation, "provided there was no other concurrent visual material" (abstract). The
 [Adesope & Nesbit (2012) meta-analysis](https://rex.libraries.wsu.edu/esploro/outputs/journalArticle/Verbal-Redundancy-in-Multimedia-Learning-Environments/99900601157101842)
 agrees across 57 studies of mostly postsecondary learners, moderated by "materials without pictures".
 
 A `[SAY]` span is spoken while its own text is printed, with no graphics anywhere — the configuration Moreno & Mayer
-tested and found favourable. The redundancy principle is therefore **outside** its scope here, and the evidence at that
+tested and found favorable. The redundancy principle is therefore **outside** its scope here, and the evidence at that
 boundary points the opposite way from the note's current reading.
 
-#### What the programme must change
+#### What the program must change
 
 1. Delete the tension in § B3 finding 2: with no graphics competing for the visual channel,
    duplicating the conclusion across speech and screen is the measured-better arrangement, needing no condition.
@@ -2481,7 +2481,7 @@ studies and N = 4,687, "the overall difference between reading and listening com
 experimenter-paced g = −0.32, n.s.) and where questions require inference (g = 0.36, p = .02; literal g = −0.01, n.s.).
 
 Syntactic embedding costs accuracy in heard sentences: [Peelle, Troiani, Wingfield & Grossman (2010), *Cerebral Cortex* 20(4), 773–782](https://pmc.ncbi.nlm.nih.gov/articles/PMC2837088/).
-Twenty adults aged 19–27 and twenty aged 60–77 heard six-word sentences with a centre-embedded relative clause. "There
+Twenty adults aged 19–27 and twenty aged 60–77 heard six-word sentences with a center-embedded relative clause. "There
 was a main effect of Syntax, reflecting the extra difficulty of the object-relative sentences, F1,38 = 45.47,
 MSE = 0.011, P < 0.001 (subject-relative: M = 0.935 proportion correct [SE = 0.007]; object-relative M = 0.843
 proportion correct [SE = 0.016])" — nine accuracy points for one embedded clause, collapsed across age groups, worsening
@@ -2493,7 +2493,7 @@ assistant's spoken summary. The nearest measured constructs are syntactic embedd
 length, whose cognitive-load experiments use school-age samples. The strong form — speech comprehended worse because it
 cannot be rewound — is refuted for connected prose in competent adults by the null g = 0.07.
 
-#### What the programme must change
+#### What the program must change
 
 1. Restate transience as costly where integration is required and where the listener cannot set the pace, not as a
    general comprehension penalty for speech.
@@ -2510,14 +2510,14 @@ Peelle, Troiani, Wingfield & Grossman 2010 (Cerebral Cortex 20(4), 773–782, PM
 "no forward references" · house convention · evidence = operator's own hook usage; no primary source measures forward reference in spoken prose
 ```
 
-## Verification — news structure, nominalisation, passive voice, comment drift
+## Verification — news structure, nominalization, passive voice, comment drift
 
-Four sources the programme relays from search summaries, each read first-hand from the PDF via PyMuPDF. Every number below was read in the source text, not in a summary of it.
+Four sources the program relays from search summaries, each read first-hand from the PDF via PyMuPDF. Every number below was read in the source text, not in a summary of it.
 
 | Source | Verdict |
 |---|---|
 | Lang (1989), cognitive processing of news as a function of structure | **not verified** |
-| Wolfer (2016), nominalisations, Freiburg Legalese Reading Corpus | **confirmed with correction** |
+| Wolfer (2016), nominalizations, Freiburg Legalese Reading Corpus | **confirmed with correction** |
 | Ferreira (2021), *In Defense of the Passive Voice* | **confirmed with correction** |
 | Wen et al. (2019), code-comment inconsistencies | **confirmed with correction** |
 
@@ -2527,7 +2527,7 @@ The single load-bearing figure — inconsistent changes ~1.5x more likely to lea
 
 ### 1. Lang (1989) — news structure
 
-**Verdict: not verified.** The candidate URL is a different document by a different author, and Lang (1989) itself is a broadcast-news study that the programme applies to printed text.
+**Verdict: not verified.** The candidate URL is a different document by a different author, and Lang (1989) itself is a broadcast-news study that the program applies to printed text.
 
 The PDF at [pdfs.semanticscholar.org/f2eb/…](https://pdfs.semanticscholar.org/f2eb/ad1fa4020d0647314314457ec2c003516087.pdf) is a 137-page 2008 PhD dissertation, not a 1989 journal article. Its title page reads: "COGNITIVE PROCESSING OF NEWS AS A FUNCTION OF STRUCTURE: A COMPARISON BETWEEN INVERTED PYRAMID AND CHRONOLOGY … by Miglena Sternadori … University of Missouri-Columbia … DECEMBER 2008" (p. 1). Lang (1989) is cited inside it but has no entry in its bibliography; the reference list jumps from Lang et al. (1999) to Lang (2000) (pp. 120–121).
 
@@ -2535,18 +2535,18 @@ Lang (1989) exists and is confirmed by Crossref: Annie Lang, "Effects of chronol
 
 The medium is **broadcast television, not print**. The dissertation states it twice: Lang (1989) "found in an exploratory study of television stories" (p. 18), and its own stimuli were built "in approach similar to the one Lang (1989) applied to broadcast news stories" (p. 37). Lang's stimuli were also topic-restricted to a single domain: "Lang (1989), who used only stories related to law enforcement" (p. 74).
 
-The dissertation is the closest existing test of the transfer the programme wants to make — inverted pyramid versus chronology in **printed** text — and it does not support it. Design: 2 (Structure) x 2 (Story) x (Sex) mixed, four newspaper stories of ~300 words each rewritten into both structures, matched on Flesch score, sentence count and concept count (p. 37).
+The dissertation is the closest existing test of the transfer the program wants to make — inverted pyramid versus chronology in **printed** text — and it does not support it. Design: 2 (Structure) x 2 (Story) x (Sex) mixed, four newspaper stories of ~300 words each rewritten into both structures, matched on Flesch score, sentence count and concept count (p. 37).
 
 - Attention: chronological stories were read with *slower* secondary-task reaction times, F(1,44)=3.92, p=.05, partial η²=.08, means 412.7 ms chronological vs 396.4 ms inverted pyramid (p. 48, Table 1).
 - Recognition memory: no effect, F(1,50)=.01, p=.94, partial η²<.01, means .82 inverted pyramid vs .81 chronology (p. 48, Table 2).
 - Cued recall: no effect, F(1,50)=1.32, p=.26, partial η²=.03, means .57 inverted pyramid vs .54 chronology (p. 49, Table 3).
-- Comprehension (Sentence Verification Technique): trended in the **opposite** direction to the programme's claim, F(1,49)=3.20, p=.08, partial η²=.06, "this effect was opposite the hypothesized direction such that inverted pyramid stories elicited higher SVT scores than chronological stories did" (p. 49, means .66 vs .64, Table 4).
+- Comprehension (Sentence Verification Technique): trended in the **opposite** direction to the program's claim, F(1,49)=3.20, p=.08, partial η²=.06, "this effect was opposite the hypothesized direction such that inverted pyramid stories elicited higher SVT scores than chronological stories did" (p. 49, means .66 vs .64, Table 4).
 
-The abstract summarises it: "No differences emerged for the memory and enjoyment measures, and a marginally significant difference favoring the inverted pyramid structure was observed on the text comprehension measure" (p. vii).
+The abstract summarizes it: "No differences emerged for the memory and enjoyment measures, and a marginally significant difference favoring the inverted pyramid structure was observed on the text comprehension measure" (p. vii).
 
 The "complex topics → chronological reading gives more accurate interpretations" claim is, in this literature, a *hypothesis* rather than a finding. The dissertation derives it from Kintsch's construction-integration model — "Assuming that most readers lack sufficient prior knowledge on complex topics in the news, it is likely that they can better derive accurate interpretations (measured through SVT) from reading chronological rather than inverted pyramid texts" (p. 24) — states it as H3, and then reports H3 disconfirmed.
 
-#### What the programme must change
+#### What the program must change
 
 - Stop citing the semanticscholar PDF as Lang (1989). It is Sternadori (2008).
 - Drop the counter-finding, or restate it with three qualifiers: broadcast television, law-enforcement stories only, exploratory.
@@ -2561,7 +2561,7 @@ The "complex topics → chronological reading gives more accurate interpretation
 
 ---
 
-### 2. Wolfer (2016) — nominalisations, Freiburg Legalese Reading Corpus
+### 2. Wolfer (2016) — nominalizations, Freiburg Legalese Reading Corpus
 
 **Verdict: confirmed with correction.** The reading-time effect is real and strong. The word "comprehension" in the relay overstates what was measured.
 
@@ -2569,7 +2569,7 @@ Source: Sascha Wolfer, "The impact of nominalisations on the reading process: A 
 
 Method: eye-tracking while reading, not self-paced reading. "I used an SR Research EyeLink 1000 for data collection. The eye-tracker measured gaze position of the participants with a rate of 1000 Hz" (p. 171). Analysis is linear mixed-effects models in `lme4`, with word length, unigram/bigram/trigram frequency, orthographic familiarity, sentence position, embedding depth and screen-presentation factors regressed out first, and participant and text as random intercepts (pp. 174–175). Participants: "Reading data was collected from 80 human readers (40 for each corpus part)", all students at the University of Freiburg, "It was made sure that none of the participants had an educational background in law", 51 female (p. 171). Genre: German jurisdictional texts — court decisions, press releases and newspaper articles (12,769 tokens), plus 30 excerpts from decisions with moderately and strongly reformulated versions (2,898 tokens), reformulated with a legal expert who preserved semantic content (pp. 167–168).
 
-Measured effects, Table 3 (p. 177), nominalisation versus other nouns:
+Measured effects, Table 3 (p. 177), nominalization versus other nouns:
 
 | Reading variable | Estimate | SE | t/z |
 |---|---|---|---|
@@ -2579,13 +2579,13 @@ Measured effects, Table 3 (p. 177), nominalisation versus other nouns:
 | Probability of being skipped | -0.536 | 0.033 | -16.087 (p < .0001) |
 | Probability of a regressive saccade | 0.059 | 0.035 | 1.662 (p = 0.10) |
 
-Effect magnitude against other word classes, on total reading time (pp. 178–179): nominalisations β=0.053, t=6.80; finite verbs β=0.016, t=2.55; nouns in general β=-0.066, t=-15.15. Nouns are read faster than other words; nominalisations reverse that.
+Effect magnitude against other word classes, on total reading time (pp. 178–179): nominalizations β=0.053, t=6.80; finite verbs β=0.016, t=2.55; nouns in general β=-0.066, t=-15.15. Nouns are read faster than other words; nominalizations reverse that.
 
 Resolution by verbal transformation is confirmed but weaker than the relay implies. Under the full baseline model there is no significant effect: "If the reading times for the baseline models are used, no significant effects can be shown" (p. 179). Under a reduced model, first-pass reading time on nouns improves (β=-0.076, t=-2.05) while total reading time does not (β=-0.080, t=-1.22). Complexity does not shift onto the new verbs: no effect on first-pass (β=-0.011, t=-0.20) or total (β=-0.106, t=-1.65) reading times for verbs and participles. At text level, strong reformulations are read faster than originals (β=-0.157, t=-2.58); moderate reformulations are not (β=-0.109, t=-1.79).
 
 **The correction.** Comprehension did not improve. "84% of all questions after original excerpts were answered correctly … this figure only rose marginally to 88% for moderately reformulated texts and 87% correctly answered questions for strongly reformulated texts" (p. 182). Wolfer says so himself in the conclusion: "Just because some parts of the texts are read considerably slower does not mean that they are not comprehended at all … if this is also associated with a better understanding of text content remains to be shown" (p. 182). He also failed to replicate the comprehension gain reported by Hansen et al. (2006) (85% vs 75% vs 78%).
 
-#### What the programme must change
+#### What the program must change
 
 - Replace "slower comprehension" with "slower reading, measured by eye-tracking". The conclusion sentence in the paper uses "comprehension processes", but the paper's own comprehension test found no gain.
 - Name the genre limit: German court decisions read by non-lawyers. Nothing here is about English or about technical prose.
@@ -2601,7 +2601,7 @@ Resolution by verbal transformation is confirmed but weaker than the relay impli
 
 ### 3. Ferreira (2021) — *In Defense of the Passive Voice*
 
-**Verdict: confirmed with correction.** The paper argues what the programme says it argues. It is a review essay, not a new empirical study, and its year and citation need fixing.
+**Verdict: confirmed with correction.** The paper argues what the program says it argues. It is a review essay, not a new empirical study, and its year and citation need fixing.
 
 Source: Fernanda Ferreira, "In defense of the passive voice", *American Psychologist* 76(1), 145–153, January 2021, [doi:10.1037/amp0000620](https://doi.org/10.1037/amp0000620). The candidate URL is the [2020 accepted manuscript](https://psycnet.apa.org/manuscript/2020-19385-001.pdf); the version of record is 2021. Basis: **argument built on prior empirical work, with no new data.** The abstract names "Three motivations for the use of the passive voice based on findings from psycholinguistic research" (p. 1). The evidence cited is other people's: Ferreira (1994), four sentence-production experiments with undergraduates showing more passives with theme-experiencer verbs (p. 8); Haviland & Clark (1974) and V. Ferreira & Yoshita (2003) on the Given-New strategy (p. 15); Forster & Olbrei (1973) on animate-subject passives being as easy as their actives (p. 21); Pullum (2014) on prescriptivist misidentification (p. 12).
 
@@ -2612,11 +2612,11 @@ The four arguments, in the paper's order:
 3. Non-equivalence. "Passives, then, are not simply inferior versions of active sentences" (p. 19); the get-passive and the be-passive differ in meaning, and active paraphrases can distort.
 4. Unenforceability. Writers cannot reliably spot passives: "none of the elements of the heuristic is necessary and all of them are jointly insufficient to reliably identify passives" (p. 12).
 
-**On the programme's narrower scope.** Ferreira addresses the "hides who acts" charge directly and rejects it as a general test. "For some prescriptivists, the ability to leave out the by-phrase is one of the passive's evil features, as it is claimed that it permits agents and perpetrators of actions and events to be left unnamed (as in the classic *Mistakes were made*). However, sometimes the agent is not relevant or is unknown, and in these cases, a structure allowing it to be omitted may be useful" (p. 17). She gives *Stonehenge was built in several stages* as a case where "there is no agent to specify" (p. 11), and notes that for verbs like *impress*, *startle* and *please* the agentless passive *promotes* the human: "a short passive leaves the animate argument to occur alone (e.g., *The reviewers were pleased*), thus spotlighting it" (p. 18).
+**On the program's narrower scope.** Ferreira addresses the "hides who acts" charge directly and rejects it as a general test. "For some prescriptivists, the ability to leave out the by-phrase is one of the passive's evil features, as it is claimed that it permits agents and perpetrators of actions and events to be left unnamed (as in the classic *Mistakes were made*). However, sometimes the agent is not relevant or is unknown, and in these cases, a structure allowing it to be omitted may be useful" (p. 17). She gives *Stonehenge was built in several stages* as a case where "there is no agent to specify" (p. 11), and notes that for verbs like *impress*, *startle* and *please* the agentless passive *promotes* the human: "a short passive leaves the animate argument to occur alone (e.g., *The reviewers were pleased*), thus spotlighting it" (p. 18).
 
 So the source supports the narrower scope only partially. It concedes the deliberate-evasion case by naming *Mistakes were made* without defending it. It does not endorse "hides who acts" as the trigger, because agent omission is, on her account, usually legitimate. Her prescription is a positive one: "when the expository circumstances call for the passive voice, then scientific writers should use it without embarrassment or apology" (p. 22).
 
-#### What the programme must change
+#### What the program must change
 
 - Cite the version of record: *American Psychologist* 76(1), 145–153, 2021, not 2020.
 - Label it a review essay grounded in psycholinguistics, not an experiment. It carries no measurement of its own.
@@ -2637,15 +2637,15 @@ So the source supports the narrower scope only partially. It concedes the delibe
 
 Source: Fengcai Wen, Csaba Nagy, Gabriele Bavota, Michele Lanza, "A Large-Scale Empirical Study on Code-Comment Inconsistencies", *ICPC 2019*, 53–64, [doi:10.1109/ICPC.2019.00019](https://doi.org/10.1109/ICPC.2019.00019) ([preprint](https://csnagy.github.io/research/pdfs/2019/Wen2019-preprint.pdf)). Read from the 12-page preprint on disk.
 
-**Figure 1 — confirmed.** Abstract, p. 1: "The study has been performed by mining 1.3 Billion AST-level changes from the complete history of 1,500 systems." Restated in Section III-A, p. 4: "Overall, we extracted 1.3 Billion AST-level changes, resulting in a 476 GB database (excluding indexes) we make publicly available". Scope qualifier the programme should carry: all 1,500 systems are **Java** projects on GitHub, each with ≥500 commits and ≥10 stars; Table I, p. 3, gives 1,599,323 Java files, 162,243,714 effective LOC and 3,323,198 commits analysed. The authors name the language limit themselves under threats to external validity (p. 10).
+**Figure 1 — confirmed.** Abstract, p. 1: "The study has been performed by mining 1.3 Billion AST-level changes from the complete history of 1,500 systems." Restated in Section III-A, p. 4: "Overall, we extracted 1.3 Billion AST-level changes, resulting in a 476 GB database (excluding indexes) we make publicly available". Scope qualifier the program should carry: all 1,500 systems are **Java** projects on GitHub, each with ≥500 commits and ≥10 stars; Table I, p. 3, gives 1,599,323 Java files, 162,243,714 effective LOC and 3,323,198 commits analyzed. The authors name the language limit themselves under threats to external validity (p. 10).
 
-**Figure 2 — confirmed.** Section IV-A, p. 6: "according to our data, 13% to 20% of code changes trigger a comment change in the class and/or in the methods' comments: 13% in case there is complete overlap between the two sets of changes …, 20% in case they are completely disjointed." The RQ1 answer box on p. 7 repeats it: "We confirm previous findings in the literature [12], showing that between 13% and 20% of code changes trigger comment updates." The underlying per-target rates are 7% for method comments and 13% for class comments (p. 6). The paper adds a guard the programme should keep: "This does not imply that in the remaining ~80% of cases code-comment inconsistencies are introduced, but they represent a possibility" (p. 7).
+**Figure 2 — confirmed.** Section IV-A, p. 6: "according to our data, 13% to 20% of code changes trigger a comment change in the class and/or in the methods' comments: 13% in case there is complete overlap between the two sets of changes …, 20% in case they are completely disjointed." The RQ1 answer box on p. 7 repeats it: "We confirm previous findings in the literature [12], showing that between 13% and 20% of code changes trigger comment updates." The underlying per-target rates are 7% for method comments and 13% for class comments (p. 6). The paper adds a guard the program should keep: "This does not imply that in the remaining ~80% of cases code-comment inconsistencies are introduced, but they represent a possibility" (p. 7).
 
-**Figure 3 — not in this paper.** Wen et al. (2019) has two research questions, RQ1 (co-evolution rates) and RQ2 (a taxonomy of inconsistencies fixed by developers, 500 commits labelled, 362 non-false-positives). It contains no bug-proneness analysis, no SZZ, no odds ratio, and the string "1.5" appears only inside a quoted JDK version list. The nearest statement is in related work, Section II-A, p. 2, describing someone else's result: "Ibrahim et al. [14] studied the relationship between comment update practices and bug introduction. Their findings show that abnormal comment update behavior … leads to a higher probability of introducing bugs." No ratio is given.
+**Figure 3 — not in this paper.** Wen et al. (2019) has two research questions, RQ1 (co-evolution rates) and RQ2 (a taxonomy of inconsistencies fixed by developers, 500 commits labeled, 362 non-false-positives). It contains no bug-proneness analysis, no SZZ, no odds ratio, and the string "1.5" appears only inside a quoted JDK version list. The nearest statement is in related work, Section II-A, p. 2, describing someone else's result: "Ibrahim et al. [14] studied the relationship between comment update practices and bug introduction. Their findings show that abnormal comment update behavior … leads to a higher probability of introducing bugs." No ratio is given.
 
 I checked that upstream source too. [Ibrahim, Bettenburg, Adams & Hassan (2012)](https://sailresearch.github.io/sail-website/data/pdfs/JSS_OnTheRelationshipBetweenCommentUpdatePracticesAndSoftwareBugs.pdf), *JSS* 85(10), 2293–2304, contains no "1.5" figure and runs the opposite way on the headline: "Our findings suggest that inconsistent changes are not necessarily correlated with more bugs. Instead, a change in which a function and its comment are suddenly updated inconsistently, whereas they are usually updated consistently (or vice versa), is risky" (abstract, p. 1).
 
-The 1.5x figure belongs to [Radmanesh, Imani, Ahmed & Moshirpour (2024)](https://arxiv.org/abs/2409.10781), "Investigating the Impact of Code Comment Inconsistency on Bug Introducing", arXiv:2409.10781. Its abstract carries the programme's sentence almost word for word: "Our findings reveal that inconsistent changes are around 1.5 times more likely to lead to a bug-introducing commit" (p. 1).
+The 1.5x figure belongs to [Radmanesh, Imani, Ahmed & Moshirpour (2024)](https://arxiv.org/abs/2409.10781), "Investigating the Impact of Code Comment Inconsistency on Bug Introducing", arXiv:2409.10781. Its abstract carries the program's sentence almost word for word: "Our findings reveal that inconsistent changes are around 1.5 times more likely to lead to a bug-introducing commit" (p. 1).
 
 Exact figures from that paper:
 
@@ -2655,11 +2655,11 @@ Exact figures from that paper:
 - **No confidence intervals and no significance test are reported.** The 2x2 tables give the raw counts. Table 4 (7-day window): 2710 / 36672 / 2342 / 44907, which yields a pooled odds ratio of **1.417**, not 1.52. Table 5 (14-day): 7021 / 102076 / 6654 / 110542, yielding 1.143, matching the stated 1.14. The 1.52 comes from Table 6's per-repository "Total" row (1.5195), whose eight per-repository values range from 0.72 to 2.68 — one of them below 1.
 - Status: **arXiv preprint, not peer-reviewed.** The page footer reads "Manuscript submitted to ACM"; OpenAlex records the only version as a 2024 arXiv preprint.
 
-#### What the programme must change
+#### What the program must change
 
 - Keep both Wen figures, and add the Java-only and ≥500-commit/≥10-star selection qualifiers.
 - Move the 1.5x claim off Wen entirely. As cited it is a misattribution.
-- If the claim is kept, it must be re-cited to Radmanesh et al. 2024 and downgraded: preprint, LLM-based inconsistency labelling, SZZ-derived ground truth, 32 Apache Java projects, no confidence interval, pooled 7-day odds ratio 1.42 against a stated 1.52, and per-repository values crossing 1.0. That is weaker evidence than a rule card should rest on without a note.
+- If the claim is kept, it must be re-cited to Radmanesh et al. 2024 and downgraded: preprint, LLM-based inconsistency labeling, SZZ-derived ground truth, 32 Apache Java projects, no confidence interval, pooled 7-day odds ratio 1.42 against a stated 1.52, and per-repository values crossing 1.0. That is weaker evidence than a rule card should rest on without a note.
 - Do not route the claim through Ibrahim et al. 2012 instead. That paper explicitly declines the correlation.
 
 #### Citation lines
@@ -2711,7 +2711,7 @@ confirms it everywhere load-bearing. `MessageDisplay` fires "While assistant
 message text is displayed" and `displayContent` "replaces the displayed text on
 screen" — display only; other rewrite fields cover tool payloads alone
 (`PreToolUse.updatedInput`, `PostToolUse.updatedToolOutput`). A silent repaint
-would desynchronise the transcript from what the user read, so I reject that
+would desynchronize the transcript from what the user read, so I reject that
 path on those grounds, not on capability.
 
 **Limits.** Command-hook timeout defaults to 600 s and `Stop` does not lower it.
@@ -2806,7 +2806,7 @@ operation that fixes the finding rather than the defect alone, per
 | Candidate | Reason |
 |--|--|
 | Exactly one `[SAY]` span | Contradicts the rule it claims to enforce — § Voice hard rule 3: "extra spans are a choice, not a limit". Refined into S-2, presence. |
-| A language tag on every code/config fence | "When the content is code or config" is a judgement, not a test: § Screen prescribes *untagged* fences for trees, chains and bar charts, and separating those from a config snippet is the semantic call D2 excludes. |
+| A language tag on every code/config fence | "When the content is code or config" is a judgment, not a test: § Screen prescribes *untagged* fences for trees, chains and bar charts, and separating those from a config snippet is the semantic call D2 excludes. |
 | Untagged fence with a code signature | Narrowed but still left out: firing on `#!/`, `import `, `package `, `def `, `<?xml` in the first non-blank line is high precision and low recall, and the yield does not justify another warning line per turn. |
 | "Where colour carries meaning, a word carries it too", general form | The hook cannot see what the terminal paints, so the general criterion has no decision procedure. S-7 is all of it that is decidable. |
 | Any semantic § Style rule — answer-first, one claim per sentence, dead openers | Not mechanically decidable; stays with the human-reviewed audit under D2's `needs_human` default. |

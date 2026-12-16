@@ -22,7 +22,7 @@ A critic that only re-reads a report and reflects on it is unreliable. The empir
 
 - **Intrinsic self-correction does not reliably improve reasoning and can degrade it.** When a model revises using only its own knowledge — no external feedback, no oracle — performance often does not improve and sometimes drops; earlier apparent gains leaked oracle information.
 - **Sycophancy.** Assistants tend to tell the user what confirms the user's stated view, and convincingly-written agreement is sometimes preferred over correctness.
-- **Self-preference.** In some tests a model rates text it produced more favourably, and in others no such preference is found; LLM judges also carry position and verbosity bias.
+- **Self-preference.** In some tests a model rates text it produced more favorably, and in others no such preference is found; LLM judges also carry position and verbosity bias.
 
 Therefore every agent in this skill obeys four **design invariants**, and each method prompt must restate them:
 
@@ -142,7 +142,7 @@ Answer "who benefits?" in its formal forms. **Retrieval-grounded.**
 Enumerate who gains and who loses if the reader follows the recommendation; check whether the source of a recommendation is also its beneficiary. Stakeholder = any party who can affect or is affected by the matter.
 
 ### Sponsorship-bias check
-For each pivotal source, find who funded it and whether the conclusion serves the funder's interest. Industry-sponsored drug and device studies are significantly more likely to report favourable efficacy results (RR 1.27, 95% CI 1.17–1.37) and favourable conclusions (RR 1.34, 95% CI 1.19–1.51), while harms results do not differ; restricting to the meta-research papers of low risk of bias strengthens the association for efficacy results, not significantly for conclusions, and reverses it for harms.
+For each pivotal source, find who funded it and whether the conclusion serves the funder's interest. Industry-sponsored drug and device studies are significantly more likely to report favorable efficacy results (RR 1.27, 95% CI 1.17–1.37) and favorable conclusions (RR 1.34, 95% CI 1.19–1.51), while harms results do not differ; restricting to the meta-research papers of low risk of bias strengthens the association for efficacy results, not significantly for conclusions, and reverses it for harms.
 
 ### Conflict-of-interest & purpose
 Check for a disclosure statement (its absence where expected is itself a red flag; ICMJE requires financial-tie disclosure for 36 months prior) and the source's purpose — inform, teach, sell, entertain or persuade (CRAAP-Purpose). Note: CRAAP inspects a source in isolation and is fooled by polish — use only alongside c02 lateral reading, never instead of it.

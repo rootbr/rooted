@@ -41,7 +41,7 @@
 - Standing: `my inference`
 - For the method (my inference): `keeps: rule 4` — S-5 requires an independent reader; method.md line 117 should say that severity, the match of bounds to use, and what a failure refutes are judged by that reader alone.
 
-### F12.5 Testing the method by its own standard is a recognised but disputed position, and "withdrawn less often" alone points the wrong way
+### F12.5 Testing the method by its own standard is a recognized but disputed position, and "withdrawn less often" alone points the wrong way
 
 - Answers: 7, 8, 9, 10, 11; frontier 2
 - Evidence:

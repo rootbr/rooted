@@ -45,7 +45,7 @@ Detail: [idea-generation/02-measuring-novelty.md](idea-generation/02-measuring-n
 
 Detail: [idea-generation/03a-techniques-tested-on-people.md](idea-generation/03a-techniques-tested-on-people.md) (questions 1–10), [idea-generation/03b-techniques-tested-on-people.md](idea-generation/03b-techniques-tested-on-people.md) (questions 11–20).
 
-**The firmest condition is how ideas are pooled, not which technique is used. Packaged techniques shift the profile of output more than rated creativity. For an agent the evidence favours bringing new content or relational structure into context, and writing ideas before reading examples, over instructions to think more broadly.**
+**The firmest condition is how ideas are pooled, not which technique is used. Packaged techniques shift the profile of output more than rated creativity. For an agent the evidence favors bringing new content or relational structure into context, and writing ideas before reading examples, over instructions to think more broadly.**
 
 - [People] Pooled individuals beat interacting groups, d = 1.395 on quantity and 1.344 on quality (Mullen et al. 1991, § 1); Design Heuristics and morphological analysis did not beat brainstorming on creativity, 102 students ([Daly et al. 2016](https://websites.umich.edu/~gonzo/papers/daly-comparing-ideation.pdf)); incubation gave d = 0.29 [0.21, 0.39] ([Sio & Ormerod 2009](https://gwern.net/doc/psychology/writing/2009-sio.pdf)).
 - Analogy distance is unsettled: far sources d = 0.56 ([Chan et al. 2011](http://joelchan.me/assets/pdf/2011-jmd-distancecommonness.pdf)) and −0.82 for the best idea ([Fu et al. 2013](https://joelchan.github.io/files/2013-jmd-nearfar.pdf)). [LLM] GPT-4 chose a structural analogy over a surface lure 29.1 % of the time, people 91.4 % ([Sourati et al. 2024](https://arxiv.org/html/2310.00996v3)). [People] A diagnosis checklist holding the answer raised accuracy to 0.75; a generic "list them all" prompt gave 0.53 against 0.49 ([Kämmer et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC9290564/)).
@@ -108,7 +108,7 @@ Detail: [idea-generation/09-computational-discovery.md](idea-generation/09-compu
 
 Detail: [idea-generation/10-investigating-beyond-search.md](idea-generation/10-investigating-beyond-search.md).
 
-**No controlled study compares an agent that experiments, derives or asks with a search-only agent, and no rule for choosing a method is tested. Narrow comparisons favour producing evidence, which changes the type of error rather than removing it.**
+**No controlled study compares an agent that experiments, derives or asks with a search-only agent, and no rule for choosing a method is tested. Narrow comparisons favor producing evidence, which changes the type of error rather than removing it.**
 
 - [LLM] Execution feedback raised data-science tasks solved from 16.7 % to 32.4 % ([ScienceAgentBench](https://arxiv.org/abs/2410.05080)). [People] Designers who could test built vessels surviving 6.1 ft against 3.3 ft, n = 28 ([Dow et al. 2009](http://www.cs.cmu.edu/afs/cs/Web/People/spdow/files/Prototyping-Iteration-CC09.pdf)).
 - [LLM] Persona alone moved support for a hypothesis by 34–66 points across 4,946 analyst runs ([Many AI Analysts](https://arxiv.org/abs/2602.18710)); five planted texts steered retrieval-augmented answers 90 % of the time ([PoisonedRAG](https://arxiv.org/abs/2402.07867)); o3 beat virologists on tacit troubleshooting ([VCT](https://arxiv.org/abs/2504.16137)).
@@ -126,7 +126,7 @@ Detail: [idea-generation/11-self-produced-evidence.md](idea-generation/11-self-p
 
 Detail: [idea-generation/12-collective-effects.md](idea-generation/12-collective-effects.md).
 
-**A model raises one person's rated quality while many people's ideas grow alike, and agents show the same split; interaction design moves the trade-off without removing it, and organisation-level evidence is observational or missing.**
+**A model raises one person's rated quality while many people's ideas grow alike, and agents show the same split; interaction design moves the trade-off without removing it, and organization-level evidence is observational or missing.**
 
 - [People + LLM] Quality g = 0.273 and diversity g = −0.863, the latter from 6 observations ([Holzner et al. 2025](https://arxiv.org/html/2505.17241v1)); a model that only asked questions kept diversity higher than one that rewrote, d = 0.76 ([Maier et al. 2026](https://arxiv.org/html/2510.23324v3)).
 - No study reports an adoption threshold, and the edge of partially connected groups ([Derex & Boyd 2016](https://www.eurekalert.org/news-releases/645016)) is contradicted by 256 experiments ([Mason & Watts 2012](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1073/pnas.1110069108&resultType=core&format=json)).
@@ -275,12 +275,12 @@ Standing codes: **people + models** — supported on people and on models; **mod
 **G3. List, then make the ideas differ** · 01a 01b 06 07 12 · *models only*
 - "List many short idea titles, rewrite them so each differs in mechanism from all before it, then elaborate."
 - People: no change in human fixation, n = 83 (Deng 2026). Models: most diverse GPT-4 prompt, cosine 0.255 against 0.377 (Meincke 2024); on GPT-4o 0.679 → 0.698 (Terwiesch 2026).
-- Bounds: embeddings; gain shrinks on newer models. Refuted if: it vanishes under human judgement.
+- Bounds: embeddings; gain shrinks on newer models. Refuted if: it vanishes under human judgment.
 
 **G4. Partition the solution space** · 02 07 09 · *models only*
 - "Name a few directions or axes, generate within each, and fill empty ones before selecting."
 - People: no test found. Models: semantic distance +0.13 to +0.25 (Ibrahim 2026); [program] novelty search 39 of 40 against 3 of 40 (Lehman & Stanley 2011).
-- Bounds: automatic proxies. Refuted if: no more human-labelled distinct ideas at equal tokens.
+- Bounds: automatic proxies. Refuted if: no more human-labeled distinct ideas at equal tokens.
 
 **G5. Verbalized sampling** · 07 · *models only*
 - "Generate k ideas with your estimated probability for each, including unlikely ones."
@@ -612,7 +612,7 @@ Standing codes: **people + models** — supported on people and on models; **mod
 
 **E8. Debug by hypothesis and test** · 11 · *people + models*
 - "When code fails, check the actual state at one point, change one thing, and undo what did not help."
-- People: errors fixed 2 → 4 of 9, d = 0.69, not randomised (Michaeli & Romeike 2019). Models: Self-Debugging up to +12 % (Chen 2023).
+- People: errors fixed 2 → 4 of 9, d = 0.69, not randomized (Michaeli & Romeike 2019). Models: Self-Debugging up to +12 % (Chen 2023).
 - Bounds: small sample. Refuted if: fresh sampling fixes as many faults.
 
 **E9. Machine-check derivations** · 11 · *models only*
@@ -633,7 +633,7 @@ Standing codes: **people + models** — supported on people and on models; **mod
 **E12. Label claims; declare how made** · 09 11 12 · *no test found*
 - "Tag each claim by its kind of evidence, declare the data and scorer chosen, and verify references."
 - People: no test of labels; curated data let students rediscover Kepler's law (Qin & Simon 1990). Models: none found.
-- Bounds: none stated. Refuted if: readers judge labelled claims no better.
+- Bounds: none stated. Refuted if: readers judge labeled claims no better.
 
 **E13. Sign-off outside the sandbox** · 11 · *no test found*
 - "Ask the user before contacting people, spending money or acting outside the sandbox."
@@ -722,7 +722,7 @@ No cluster was left unresearched: all thirteen clusters of the plan have reports
 - **Measurement:** human-judged diversity of LLM populations, contamination of creativity-test items, and a validated stall detector (02, 07, 09).
 - **Durability:** how fast single-session instructions fade, and whether a Socratic agent raises later unaided creativity (01a, 12).
 - **Selection and asking:** a winner's-curse audit, a stopping rule and a budget split (08); a cost rule for asking a person (05).
-- **Institutions:** an adoption threshold and rollout evidence for TRIZ and design-thinking programmes (12).
+- **Institutions:** an adoption threshold and rollout evidence for TRIZ and design-thinking programs (12).
 - **Sources not reached:** the Russian-language TRIZ record (01a, 04) and full texts named in the reports, such as Arlitt et al. 2012 and DeRosa et al. 2007 (01a, 03a, 04).
 - **Freshness:** many LLM findings are 2026 preprints, and results should carry their model version and a re-test date (06, 11).
 

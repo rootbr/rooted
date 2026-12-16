@@ -206,7 +206,7 @@ function topicBlock() {
   return `Topic: ${T.title} (slug ${T.slug}; group ${T.group}; domain ${T.domain}; id prefix ${T.prefix}).
 Owns: ${T.owns || '(see the candidates)'}.
 Main catalogs: ${T.catalogs || '(see the candidates)'}.
-Notes (ownership between neighbouring topics, scope): ${T.notes || '(none)'}.`
+Notes (ownership between neighboring topics, scope): ${T.notes || '(none)'}.`
 }
 
 function candidateBlock(c) {
@@ -339,7 +339,7 @@ Rules of a card:
 - The Thesis, Rationale, Limits and Validator may name Python and its modules; they name no other language. The Example is one fenced block tagged python, a bad: line group and a good: line group, at most ten lines in total, generic names, no diff markers; the good half parses once each { ... } or ... elision gets a body. Check it: write the good half under your scratch work/ and run python3 -c "import ast,sys; ast.parse(open(sys.argv[1]).read())" <file>.
 - Every threshold, condition and qualifier of the rule is in the Thesis or the Rationale, with the number the evidence gives; positive framing; at most three all-caps prohibition markers in the whole card, ideally none.
 - Self-contained: no other card id (PY-NN or a universal id), no "the skill", "this checklist", "see above"; no author, book, blog, talk or course named anywhere in the card: a practitioner text goes to the provenance line as the formulation.
-- Attribution-free prose: Thesis, Rationale, Limits and Validator name a tool, a PEP, a library or a style guide only as the subject of a fact the card depends on (a configuration key the Validator reads, a version floor, the documented behaviour of the library the card governs) and never as the holder of a position ("Ruff says", "PEP 8 recommends", "this card follows"); a split between sources is stated as positions without their holders, and the provenance line carries the holders.
+- Attribution-free prose: Thesis, Rationale, Limits and Validator name a tool, a PEP, a library or a style guide only as the subject of a fact the card depends on (a configuration key the Validator reads, a version floor, the documented behavior of the library the card governs) and never as the holder of a position ("Ruff says", "PEP 8 recommends", "this card follows"); a split between sources is stated as positions without their holders, and the provenance line carries the holders.
 - Faithful: the Thesis follows from the evidence as the evidence states it — no inversion, no stripped precondition, no conditional flattened to an absolute; a contested rule states the rule where the evidence holds and carries the separating condition in Limits with each side's evidence.
 - Validator: imperatives to the finder — what to grep in the hunk, what to open at the card's scope, what to trace — ending in one bold binary question whose "yes" is the finding, then "Yes → flag."
 - Finding output: the one sentence in the exemplar's shape, naming the rule's rule_id and severity.

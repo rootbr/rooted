@@ -24,7 +24,7 @@ good: [Raining?] --yes--> [Umbrella]   [Raining?] --no--> [Sunglasses]
 Covers diagrams that hold a fork: a decision, a branch, a state with two or more exits. A label too long for its edge stands on the edge in a short form, with a legend keyed by that label. The measurement is of learners reading text placed with or apart from a picture, never of edge labels in a character diagram, and no study compares a label on an arrow with one in a caption or a legend.
 
 ## Validator
-Find every fork in the target's diagrams: a node with two or more outgoing edges. Check that each outgoing edge carries the value or condition that selects it. Flag a fork whose edges are bare, or labelled only in the prose or a caption. Validator question: can the reader choose a branch at every fork from the diagram alone?
+Find every fork in the target's diagrams: a node with two or more outgoing edges. Check that each outgoing edge carries the value or condition that selects it. Flag a fork whose edges are bare, or labeled only in the prose or a caption. Validator question: can the reader choose a branch at every fork from the diagram alone?
 
 ## Patch output
-When auditing a target whose fork leaves its deciding value off the edges, emit one patch (`rule_id: S-39`, `location.section` + `line_hint`, `current` = the fork's lines, `proposed` = the same lines with each edge labelled by the condition the prose states, severity low). Where the prose states no condition for an edge, set `proposed: null` and `needs_human: true`.
+When auditing a target whose fork leaves its deciding value off the edges, emit one patch (`rule_id: S-39`, `location.section` + `line_hint`, `current` = the fork's lines, `proposed` = the same lines with each edge labeled by the condition the prose states, severity low). Where the prose states no condition for an edge, set `proposed: null` and `needs_human: true`.

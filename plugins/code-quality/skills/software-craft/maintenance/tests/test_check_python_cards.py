@@ -306,7 +306,7 @@ class Checks(Fixture):
 
     def test_an_unrecognised_citation_fails(self):
         self.save(draft(provenance_line=provenance(CITATIONS + "; a book I once read, fetched — \"a line of that book\"")))
-        self.assertIn("source: locator not recognised: a book I once read", self.failures())
+        self.assertIn("source: locator not recognized: a book I once read", self.failures())
 
     def test_a_card_draft_without_a_provenance_line_fails(self):
         self.save(draft(provenance_line=""))

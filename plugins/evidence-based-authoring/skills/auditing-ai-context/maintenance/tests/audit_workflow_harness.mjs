@@ -3,7 +3,7 @@
 // Usage: node audit_workflow_harness.mjs <audit-workflow.js> <scenario.json>
 //
 // The scenario is { args, index, answers: { <label>: [answer, ...] }, empty_slots: [n, ...],
-// rejected_thunks_as_empty: bool }. The stub of agent() answers the call labelled
+// rejected_thunks_as_empty: bool }. The stub of agent() answers the call labeled
 // "index-cards" with `index` and every other call with the next answer queued under its
 // label, or with { patches: [] } once that queue is empty; an answer { "reject": "<message>" }
 // makes the call reject with that message. parallel() runs every thunk at once and returns

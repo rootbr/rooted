@@ -34,7 +34,7 @@
 - Standing: two or more independent sources
 - For the method (my inference): keeps: rule 3. Two changes would follow. `references/record-format.md` has `threshold` ("the size of difference fixed before the test") and `runs`, but no field for the cost of each error, the error rates accepted, or who set them, so a reader cannot check "decided before the test, by the cost of an error". And M-3 could record that rule 3 takes the Neyman–Pearson side.
 
-### F9.4 Whose costs set the evidential threshold is disputed: Rudner and Douglas make the acceptable inductive risk a value judgement, while Jeffrey and Levi keep values out of acceptance.
+### F9.4 Whose costs set the evidential threshold is disputed: Rudner and Douglas make the acceptable inductive risk a value judgment, while Jeffrey and Levi keep values out of acceptance.
 
 - Answers: 3, 2
 - Evidence:
@@ -43,7 +43,7 @@
 - Standing: disputed. Rudner and Douglas hold that accepting a claim weighs whose harms count. Jeffrey holds that the scientist assigns probabilities and the person who acts weighs the costs.
 - For the method (my inference): missing. Rule 3 gives the cost of an error to the owner but does not say whose costs: the maintainer's, the users' or third parties'. On Jeffrey's side, the standing reports the test and the perspective is stated in the decision to act (F9.1), as GRADE asks of panels.
 
-### F9.5 Panels that read the same evidence often disagree, and GRADE handles this by publishing each panel's judgements, not by a rule that picks one.
+### F9.5 Panels that read the same evidence often disagree, and GRADE handles this by publishing each panel's judgments, not by a rule that picks one.
 
 - Answers: 4, 2
 - Evidence:
@@ -87,7 +87,7 @@
 - Standing: one source
 - For the method (my inference): missing. Putting a rule in force in order to test it fits rule 3, since it is an intervention, but the acceptance path has no branch for it, and the record has no place for what is traded for the information. Reversibility, the guide's precondition, is never named in method.md.
 
-### F9.10 For catastrophic or irreversible outcomes, maximising expected utility is itself contested, and precautionary and regret rules compete with it.
+### F9.10 For catastrophic or irreversible outcomes, maximizing expected utility is itself contested, and precautionary and regret rules compete with it.
 
 - Answers: 13, 15, 16
 - Evidence:
@@ -109,7 +109,7 @@
 
 - Question 8, on burden: when a classification is challenged, does the challenger or the owner carry the burden? I searched no further than the SEP "Decision Theory" §5.3 material on precaution, which addresses decision rules, not burden of proof.
 - Question 9: whether a "taste" recorded under the owner's name hides a claim a test would fail. I made no search beyond the inductive-risk material of F9.4, which does not address it.
-- Question 10, as behaviour: reluctance to run the arm without a rule that is working. F9.7 gives the reversal rate and the disincentive at the level of the system, but no measure of individual reluctance.
+- Question 10, as behavior: reluctance to run the arm without a rule that is working. F9.7 gives the reversal rate and the disincentive at the level of the system, but no measure of individual reluctance.
 - How agent and prompt evaluation separates an evaluation result from a deployment decision. One arXiv search (2025–2026) returned adjacent papers (arXiv 2608.08709, 2604.03216); none opened.
 
 ## Sources opened

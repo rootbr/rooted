@@ -132,7 +132,7 @@ class Passing(Root):
                                           LAW, CONTESTED, REFUTED), [])
 
     def test_free_text_before_kind_is_not_read(self):
-        self.assertEqual(self.check_lines(line("D-2", ("kind", "definition"), ("term", "card"), free="colour: red · loose words")), [])
+        self.assertEqual(self.check_lines(line("D-2", ("kind", "definition"), ("term", "card"), free="color: red · loose words")), [])
 
     def test_the_example_lines_of_the_description_pass(self):
         shutil.copy(RECORD_FORMAT, self.root / "record-format.md")
@@ -319,7 +319,7 @@ class Validity(Root):
         self.assertEqual(self.check_lines(claim("V-7", "hypothesis", ("validity", "unchecked"), prediction=PREDICTION[:4])), [])
 
 
-NEIGHBOUR = (("beside", f"{FIRST_HAND}; {RELAY}"), ("beside-result", "a neighbouring question pointing the claim's way"),
+NEIGHBOUR = (("beside", f"{FIRST_HAND}; {RELAY}"), ("beside-result", "a neighboring question pointing the claim's way"),
              ("beside-bounds", "students reading pairs of sentences"))
 
 
@@ -498,7 +498,7 @@ class Review(Root):
         cases = {
             "a retired date that is no date": "- **X** · retired: 2026-11-31 · source: s",
             "retired without source": "- **X** · retired: 2026-11-30",
-            "a key outside the list's keys": "- **X** · colour: red",
+            "a key outside the list's keys": "- **X** · color: red",
             "a key written twice": "- **X** · id: x · id: y",
             "words glued to the name": "- **X** soon",
             "a name given twice": "- **X**\n- **x**",
@@ -946,6 +946,103 @@ class Reason(GitModes):
         said = '"my word", 2026-12-10, in a working session'
         self.assertEqual(self.check_lines(self.decision("C-2", REASON, ("said", said))), ["FIELD"])
         self.assertEqual(self.reason_codes(self.decision("C-2", ("said", said))), [("5", "FIELD"), ("5", "REASON")])
+
+
+SPELLING = ('"""The spelling check."""', "",
+            "WORD_FAMILIES = (",
+            '    ("behaviour", "behavior", "- s al"),',
+            '    ("judgement", "judgment", "- s"),',
+            ")")
+# A British form stands in a literal of its own: a string without white space is an identifier to the
+# repository's spelling check, which would otherwise respell these cases.
+BEHAVIOUR, JUDGEMENT = "behaviour", "judgement"
+OLD_PLAIN = f"- **U-2** · the {BEHAVIOUR} the caller sees, no record"
+OLD_DECISION = line("C-2", ("kind", "decision"), ("owner", "the repository owner"), ("goal", f"a {JUDGEMENT} the owner can check"))
+
+
+class Respelling(Root):
+    """A line that differs from its base line only by British forms in their American form is no changed line."""
+
+    git = GitModes.git
+    commit = GitModes.commit
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "-q")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.write("pending-evidence.md")
+        self.spelling(*SPELLING)
+        self.write("rules-provenance.md", NORM, UNRECORDED, OLD_PLAIN, OLD_DECISION)
+        self.commit("old lines with British forms")
+
+    def spelling(self, *lines: str) -> None:
+        (self.root / "check-spelling.py").write_text("".join(l + "\n" for l in lines), encoding="utf-8")
+
+    def staged_codes(self, *rules: str) -> list[tuple[str, str]]:
+        self.write("rules-provenance.md", NORM, UNRECORDED, *rules)
+        self.git("add", "-A")
+        return [(f["line"], f["code"]) for f in self.findings("--staged")]
+
+    def test_a_respelled_line_without_a_record_passes(self):
+        self.assertEqual(self.staged_codes(OLD_PLAIN.replace("behaviour", "behavior"), OLD_DECISION), [])
+
+    def test_a_respelled_old_decision_is_not_held_to_reason(self):
+        self.assertEqual(self.staged_codes(OLD_PLAIN, OLD_DECISION.replace("judgement", "judgment")), [])
+
+    def test_a_form_respells_in_its_case(self):
+        for old, new in (("Behaviour", "Behavior"), ("BEHAVIOUR", "BEHAVIOR"), ("behaviours", "behaviors")):
+            with self.subTest(old):
+                self.write("rules-provenance.md", NORM, UNRECORDED, OLD_PLAIN.replace("behaviour", old), OLD_DECISION)
+                self.commit(old)
+                self.assertEqual(self.staged_codes(OLD_PLAIN.replace("behaviour", new), OLD_DECISION), [])
+
+    def test_a_changed_case_or_a_mix_of_cases_is_a_change(self):
+        for old, new in (("behaviour", "Behavior"), ("BeHaviour", "BeHavior")):
+            with self.subTest(old):
+                self.write("rules-provenance.md", NORM, UNRECORDED, OLD_PLAIN.replace("behaviour", old), OLD_DECISION)
+                self.commit(old)
+                self.assertEqual(self.staged_codes(OLD_PLAIN.replace("behaviour", new), OLD_DECISION),
+                                 [("5", "NORECORD")])
+
+    def test_a_respelling_beside_another_edit_is_a_change(self):
+        edited = OLD_PLAIN.replace("behaviour", "behavior").replace("caller", "user")
+        self.assertEqual(self.staged_codes(edited, OLD_DECISION.replace("judgement", "judgment").replace("check", "test")),
+                         [("5", "NORECORD"), ("6", "REASON")])
+
+    def test_a_pair_the_commit_adds_is_not_used(self):
+        self.spelling(*SPELLING[:-1], '    ("caller", "user", "-"),', ")")
+        self.assertEqual(self.staged_codes(OLD_PLAIN.replace("caller", "user"), OLD_DECISION), [("5", "NORECORD")])
+
+    def test_without_a_readable_list_at_the_base_a_respelling_is_a_change(self):
+        for name, source in (("no script", None), ("no list", ("OTHER = ()",)), ("not a literal", ("WORD_FAMILIES = tuple()",)),
+                             ("not three strings", ('WORD_FAMILIES = (("behaviour", "behavior"),)',)),
+                             ("no Python", ("WORD_FAMILIES = (",))):
+            with self.subTest(name):
+                if source is None:
+                    (self.root / "check-spelling.py").unlink(missing_ok=True)
+                else:
+                    self.spelling(*source)
+                self.write("rules-provenance.md", NORM, UNRECORDED, OLD_PLAIN, OLD_DECISION)
+                self.commit(name)
+                self.assertEqual(self.staged_codes(OLD_PLAIN.replace("behaviour", "behavior"), OLD_DECISION),
+                                 [("5", "NORECORD")])
+
+    def test_a_respelled_prediction_is_equal_to_its_hypothesis(self):
+        british = replace(PREDICTION, "measure", f"share of runs whose {BEHAVIOUR} reads the file first")
+        self.write("pending-evidence.md", claim("H-1", "hypothesis", ("runs", "ten per arm"), ("test", "own evals/a.json"),
+                                                prediction=british))
+        self.commit("hypothesis")
+        american = replace(PREDICTION, "measure", "share of runs whose behavior reads the file first")
+        self.write("pending-evidence.md", claim("H-1", "supported", *OWN_RESULT, prediction=american))
+        self.assertEqual(self.codes("--changed"), [])
+        edited = replace(PREDICTION, "measure", "share of runs whose behavior reads the files first")
+        self.write("pending-evidence.md", claim("H-1", "supported", *OWN_RESULT, prediction=edited))
+        self.assertEqual(self.codes("--changed"), ["PREDICTION"])
+
+    def test_plain_mode_reads_no_list(self):
+        self.write("rules-provenance.md", NORM, OLD_PLAIN.replace("behaviour", "behavior"))
+        self.assertEqual(self.codes("--require"), ["NORECORD"])
 
 
 class OutsideGit(Root):

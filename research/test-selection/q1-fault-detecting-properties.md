@@ -2,7 +2,7 @@
 
 ## Answer
 
-The property that most consistently predicts whether a test detects real faults is whether its oracle notices a change to the behaviour it executes, measured as mutants killed on that code; how much code the test runs and how many tests the suite holds predict little once that is known. Mutant detection correlates with real-fault detection independently of statement coverage over 357 real faults (F6), and live mutants on code the existing tests already covered were coupled to 70% of 1,502 high-priority Google bugs (F8). Suites ranked highest by mutation score detect 8–46% more real faults than random suites of the same size, although the correlation of mutation score with real faults is weak once size is fixed (F5, F7), so mutants guide what to add better than they grade a whole suite. Coverage separates executed from unexecuted code and little more: with size controlled its correlation with mutant detection falls to low–moderate and to about zero in some projects (F1), coverage-directed generated suites found up to 40.6% fewer faults than random suites of equal size (F4), and covered methods whose body can be deleted without any test failing are 9% of methods across 21 projects and over a third under system tests (F13, F14); one cross-project study contradicts the weak correlation (F2). Test count predicts neither value nor cost: the number of test methods is an unreliable proxy for both (F3), and for LLM-generated suites size correlates only weakly with mutation score, while tests generated from buggy code assert the bug (F15). Redundancy measured by coverage is not redundancy for faults: coverage-based reduction loses much fault detection while mutant-based reduction mostly keeps it (F16), and on 1,478 real failed CI builds reduced suites missed 10–26% of the builds even under the most favourable failure-to-fault mapping (F17). Industrial data show that most executed tests add run time without signal: 91% of 5.5 million affected Google test targets never failed, and targets more than 10 dependency edges from the change hardly ever broke (F18); almost 99.9% of Meta's dependency-selected tests pass (F19). Flakiness, the second cost, grows with test size more than with tool: 14% of Google's large tests flaked against 0.5% of small ones, and binary size and memory predicted flakiness better than the use of WebDriver (F22). Asynchronous waiting causes about 45% of flaky tests in both general and UI suites, and 78% of flaky tests were flaky from the commit that added them (F24, F25). Larger tests did not buy different detection: in 17 Java projects unit and integration tests showed no significant difference in killing mutants of any of five defect types (F26), and not every surviving mutant deserves a test, because a test pinning an unproductive mutant is a change detector (F9).
+The property that most consistently predicts whether a test detects real faults is whether its oracle notices a change to the behavior it executes, measured as mutants killed on that code; how much code the test runs and how many tests the suite holds predict little once that is known. Mutant detection correlates with real-fault detection independently of statement coverage over 357 real faults (F6), and live mutants on code the existing tests already covered were coupled to 70% of 1,502 high-priority Google bugs (F8). Suites ranked highest by mutation score detect 8–46% more real faults than random suites of the same size, although the correlation of mutation score with real faults is weak once size is fixed (F5, F7), so mutants guide what to add better than they grade a whole suite. Coverage separates executed from unexecuted code and little more: with size controlled its correlation with mutant detection falls to low–moderate and to about zero in some projects (F1), coverage-directed generated suites found up to 40.6% fewer faults than random suites of equal size (F4), and covered methods whose body can be deleted without any test failing are 9% of methods across 21 projects and over a third under system tests (F13, F14); one cross-project study contradicts the weak correlation (F2). Test count predicts neither value nor cost: the number of test methods is an unreliable proxy for both (F3), and for LLM-generated suites size correlates only weakly with mutation score, while tests generated from buggy code assert the bug (F15). Redundancy measured by coverage is not redundancy for faults: coverage-based reduction loses much fault detection while mutant-based reduction mostly keeps it (F16), and on 1,478 real failed CI builds reduced suites missed 10–26% of the builds even under the most favorable failure-to-fault mapping (F17). Industrial data show that most executed tests add run time without signal: 91% of 5.5 million affected Google test targets never failed, and targets more than 10 dependency edges from the change hardly ever broke (F18); almost 99.9% of Meta's dependency-selected tests pass (F19). Flakiness, the second cost, grows with test size more than with tool: 14% of Google's large tests flaked against 0.5% of small ones, and binary size and memory predicted flakiness better than the use of WebDriver (F22). Asynchronous waiting causes about 45% of flaky tests in both general and UI suites, and 78% of flaky tests were flaky from the commit that added them (F24, F25). Larger tests did not buy different detection: in 17 Java projects unit and integration tests showed no significant difference in killing mutants of any of five defect types (F26), and not every surviving mutant deserves a test, because a test pinning an unproductive mutant is a change detector (F9).
 
 ## Findings
 
@@ -20,7 +20,7 @@ Once the number of test methods is controlled, the correlation between coverage 
   - Statement, decision and MC coverage correlate with each other at τ 0.91–0.92 (Table 5).
   - Suite size versus effectiveness gives r² 0.26–0.97 normalized and 0.69–0.99 raw (Answer 1).
   - In HSQLDB "the suites with higher coverage contain test cases that run a lot of code but do not kill many mutants in that code" (§ 4.2).
-- **Strength:** moderate. The measure is mutants on 5 systems, not real faults, and the random-subset design is the one F3 and F11 criticise.
+- **Strength:** moderate. The measure is mutants on 5 systems, not real faults, and the random-subset design is the one F3 and F11 criticize.
 - **Contradicted by:**
   - F2: across projects, statement coverage predicts mutation kills with R² 0.94, and suite size is unimportant.
   - F3: size is not a confounder, and random-subset selection is a flawed design.
@@ -54,7 +54,7 @@ Test-set size is neither a confounder nor a valid cost proxy. Coverage-adequate 
   - § 7 adds two points:
     - A test method can be "unit tests to system tests, executing just a few instructions or millions of instructions".
     - "Test execution cost can and should be directly measured as run time of a test".
-- **Strength:** moderate. The faults are real and the analysis is careful, but the data are one benchmark and the results are simulated selections rather than developer behaviour.
+- **Strength:** moderate. The faults are real and the analysis is careful, but the data are one benchmark and the results are simulated selections rather than developer behavior.
 - **Contradicted by:**
   - F1 and F7 treat size as a confounder.
   - F3 argues that their random-selection design produces the effect.
@@ -86,7 +86,7 @@ Among statement, branch, weak and strong mutation, only strong mutation raises r
   - Statement and branch differ from random by only 0.9–5.5 points.
   - 21 faults are coupled only to strong mutation.
 - **Strength:** moderate. The faults are real and the method avoids the clean-program assumption, but there are 4 C utilities and 61 faults.
-- **Contradicted by:** none found. F7 agrees on the threshold behaviour.
+- **Contradicted by:** none found. F7 agrees on the threshold behavior.
 
 ### F6 Mutant detection tracks real-fault detection independently of coverage
 
@@ -112,7 +112,7 @@ With test-suite size controlled, mutation score correlates only weakly with real
 - **Kind:** observational study on open-source projects. The data are Defects4J (5 Java programs) and CoREBench (4 C programs), real faults and developer plus generated test pools (1,375,341 generated tests).
 - **Numbers:**
   - Top-ranked suites improve detection by 8% and 11% (Defects4J) and 18% and 46% (CoREBench).
-  - About 1% of all mutants have behaviour similarity to a fault above 0.5 (Ochiai). The authors attribute the weak correlation to "irrelevant mutants".
+  - About 1% of all mutants have behavior similarity to a fault above 0.5 (Ochiai). The authors attribute the weak correlation to "irrelevant mutants".
 - **Strength:** moderate–strong. The faults are real, two languages are covered, and the design is size-controlled.
 - **Contradicted by:**
   - F6, a correlation that holds independently of coverage but without size control.
@@ -223,7 +223,7 @@ Pseudo-tested methods occur in every project studied and are significantly less 
 
 ### F15 For LLM-generated tests, suite size barely predicts mutant detection, and tests from buggy code encode the bug
 
-For LLM-generated tests, suite size barely predicts mutant detection. When the code under test is already buggy, coverage no longer indicates whether the tests detect the bug, because the model asserts the buggy behaviour.
+For LLM-generated tests, suite size barely predicts mutant detection. When the code under test is already buggy, coverage no longer indicates whether the tests detect the bug, because the model asserts the buggy behavior.
 
 - **Source:** Junda Zhao, Shurui Zhou, Eldan Cohen, "Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)", Proc. ACM Softw. Eng. 3, ISSTA, Article ISSTA002, 2026, https://arxiv.org/pdf/2607.22880 — Abstract; § 4.4–4.5 (RQ1); § 5.4–5.5 (RQ2); § 6.3 (RQ3).
 - **Quote:** "A major reason is that LLMs can be misled by the buggy implementation and generate tests that assert the erroneous behavior of the buggy code rather than the intended behavior." (§ 5.4) "(1) Test suite size vs. mutation score. For LLM-generated tests, suite size is only weakly correlated with both raw and normalized mutation score, suggesting that generating more tests does not necessarily improve mutant-killing capability." (§ 4.5)
@@ -245,7 +245,7 @@ Reducing a fault-detecting test set to a coverage-adequate subset loses substant
 - **Kind:** observational study on open-source projects (simulated reduction over 231 Defects4J faults).
 - **Numbers:** These are medians in Fig. 7; the text gives no point estimates.
 - **Strength:** moderate.
-- **Contradicted by:** Wong et al. 1995/1998, which reports little loss under coverage-preserving minimisation. I did not open that paper (see Not opened). F17 partly qualifies this finding, because mutant-based reduction also loses real failures.
+- **Contradicted by:** Wong et al. 1995/1998, which reports little loss under coverage-preserving minimization. I did not open that paper (see Not opened). F17 partly qualifies this finding, because mutant-based reduction also loses real failures.
 
 ### F17 Reduced suites miss real CI failures, and traditional metrics do not predict how many
 
@@ -256,8 +256,8 @@ On real CI history, test suites reduced by coverage or by mutants fail to reveal
 - **Kind:** observational study on open-source projects. The data are 32 Java/Maven GitHub projects and 1,478 failed builds out of 27,461 on Travis.
 - **Numbers:**
   - Coverage-based reduction kept 51.9% of tests on average and mutant-based reduction kept 61.1% (§ 4.6): "almost half of the tests are redundant with respect to those criteria".
-  - Under the most favourable failure-to-fault mapping, FBDL_S is 21.3–26.1% for coverage-based and 10.5–13.1% for mutant-based reduction.
-  - Under the least favourable mapping it reaches 52.2% (Table 3).
+  - Under the most favorable failure-to-fault mapping, FBDL_S is 21.3–26.1% for coverage-based and 10.5–13.1% for mutant-based reduction.
+  - Under the least favorable mapping it reaches 52.2% (Table 3).
   - The mutant-detection loss of coverage-reduced suites was only 2.7%.
 - **Strength:** strong–moderate. The failures are real across many projects, but the projects are Java only.
 - **Contradicted by:** none found. It qualifies F16.
@@ -395,7 +395,7 @@ Unit and integration tests show no significant difference in which kinds of defe
 5. **Report pseudo-tested methods as untested.** A changed method counts as untested when the tests cover it but its body can be replaced by an empty or default return without any test failing, whatever its line coverage. (F12, F13, F14, F1)
 6. **Use coverage as a pointer, not a target.** Coverage of the changed lines points to code no test executes. It is never a pass threshold or a goal for generating tests. (F1, F3, F4, F15)
 7. **Measure cost as run time and flakiness, not test count.** The cost of the tests a change adds is reported as their measured run time and their flakiness under repeated runs, not as their number. A review rejects a test on that measured cost or under rule 2, never on a count limit. (F3, F15, F11)
-8. **Test at the smallest level that can observe the behaviour.** A browser, emulator or multi-process test is added only for a fault that smaller tests cannot exercise. The test is admitted once a mutant or reproduced failure shows that the smaller tests miss that fault. Flakiness grows with test size, while unit and integration tests detect the same defect types. (F13, F22, F25, F26)
+8. **Test at the smallest level that can observe the behavior.** A browser, emulator or multi-process test is added only for a fault that smaller tests cannot exercise. The test is admitted once a mutant or reproduced failure shows that the smaller tests miss that fault. Flakiness grows with test size, while unit and integration tests detect the same defect types. (F13, F22, F25, F26)
 9. **Repeat new tests before accepting them.** A new test runs repeatedly, including in shuffled order, before it is accepted. A test that passes and fails on unchanged code is fixed or quarantined before it can gate a merge. Most flaky tests are flaky when written, and flaky results make up most pass-to-fail transitions. (F21, F23, F24)
 10. **Wait on conditions, not time.** An asynchronous test, including every UI test, waits for the condition it asserts rather than for elapsed time, because async wait is the largest flaky-test root cause in both unit and UI suites. (F24, F25)
 11. **Gate each change on nearby, historically failing tests.** The per-change run takes tests close to the changed code in the dependency graph and tests with a history of failing. Tests more than about 10 dependency edges away, and tests that have never failed, move to a later and less frequent stage. Delaying them delayed a small share of defects rather than losing them. (F18, F19, F20)

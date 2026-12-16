@@ -30,7 +30,7 @@ good: SSLContext ctx = SSLContext.getDefault();                  // platform tru
 ```
 
 ## Limits
-Applies to production code paths. A self-signed or internal CA is handled by a `TrustManagerFactory` initialised with a `KeyStore` holding that CA, or by a certificate pin, both of which still validate the chain; that form is correct. A trust-all manager or verifier confined to a test source set, or behind a flag the project context documents as development-only, is out of scope. A custom manager that delegates to the default manager and adds a check (revocation, pinning) is correct when the delegate call is present.
+Applies to production code paths. A self-signed or internal CA is handled by a `TrustManagerFactory` initialized with a `KeyStore` holding that CA, or by a certificate pin, both of which still validate the chain; that form is correct. A trust-all manager or verifier confined to a test source set, or behind a flag the project context documents as development-only, is out of scope. A custom manager that delegates to the default manager and adds a check (revocation, pinning) is correct when the delegate call is present.
 
 ## Validator
 On the triggered hunk read the body of each `checkServerTrusted`, `checkClientTrusted` and `verify`, and each trust strategy or verifier passed to a client builder. Flag an empty or log-only body, an unconditional `return true`, `getAcceptedIssuers` returning an empty array beside such a body, and `NoopHostnameVerifier` or `TrustAllStrategy`. Open the file to confirm the object is installed into an `SSLContext`, an `HttpClient`, an `HttpsURLConnection` or a framework client used outside tests. Validator question: **does this manager or verifier accept a peer it has not validated?** Yes → flag.

@@ -181,7 +181,7 @@ Grounded in the Socratic "question about the question" type (the sixth Socratic 
 
 After methods 1–9 run, explicitly identify which dimensions, stakeholders, time scales, or analogies received zero or few questions. Name those gaps as either **open questions** for future iteration or **candidate re-runs** where a specific method should be re-dispatched. Prevents the illusion of completeness.
 
-This method has no new theory — it is a meta-application of the *Scope / Routed / Open* labelling pattern to the aggregated output of the other nine methods.
+This method has no new theory — it is a meta-application of the *Scope / Routed / Open* labeling pattern to the aggregated output of the other nine methods.
 
 ---
 

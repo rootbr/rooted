@@ -1,5 +1,5 @@
 ---
-title: Behaviour that computes from an object's fields lives on that object, not in another class that reads them through getters
+title: Behavior that computes from an object's fields lives on that object, not in another class that reads them through getters
 rule_id: JAVA-229
 domain: design
 step: [design, refactor]
@@ -10,13 +10,13 @@ check_kind: semantic
 severity_default: minor
 ---
 
-# Behaviour that computes from an object's fields lives on that object, not in another class that reads them through getters
+# Behavior that computes from an object's fields lives on that object, not in another class that reads them through getters
 
 ## Thesis
-A method that reads two or more fields of another object (through its getters or record accessors) to compute a result about that object — a total from its lines, a conflict from its start and end, a status from its flags — is a method of that object; a class that consists of fields with getters and setters and no behaviour, while other classes compute from its data, gains that behaviour.
+A method that reads two or more fields of another object (through its getters or record accessors) to compute a result about that object — a total from its lines, a conflict from its start and end, a status from its flags — is a method of that object; a class that consists of fields with getters and setters and no behavior, while other classes compute from its data, gains that behavior.
 
 ## Rationale
-When the computation sits outside the object, every rule about the object's state is enforced in the classes that read it, and a change to the representation — a field renamed, a unit changed, a derived field added — breaks each of them; the data class exposes its internals to make that possible, so encapsulation is gone and the design is brittle. The detection strategy names the shape: a data class reveals most of its state and has few operations of its own, and its behaviour is defined elsewhere. Moving the method to the data puts the rule next to the state it depends on.
+When the computation sits outside the object, every rule about the object's state is enforced in the classes that read it, and a change to the representation — a field renamed, a unit changed, a derived field added — breaks each of them; the data class exposes its internals to make that possible, so encapsulation is gone and the design is brittle. The detection strategy names the shape: a data class reveals most of its state and has few operations of its own, and its behavior is defined elsewhere. Moving the method to the data puts the rule next to the state it depends on.
 
 ## Example
 ```java

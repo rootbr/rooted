@@ -5,7 +5,7 @@
 
 The script settles the deterministic half of re-verifying a citation: whether the quoted words
 occur in the cited source. Whether the passage supports the rule that cites it stays a reader's
-judgement.
+judgment.
 
 Input. CITATIONS.json is a UTF-8 JSON array of objects, each holding three non-empty strings:
   id      unique in the file, e.g. `M-3/2`
@@ -26,7 +26,7 @@ unescaped and every tag boundary read as a space: a body of type text/html or
 application/xhtml+xml, or a body of a text/* type or with no Content-Type whose first character
 after white space is `<`. Any other text/* body is taken as it is.
 
-Matching. The source text and the quote are normalised alike: Unicode NFKC; curly quotation
+Matching. The source text and the quote are normalized alike: Unicode NFKC; curly quotation
 marks, primes and guillemets to straight quotes; every dash (Unicode category Pd) and minus sign
 to `-`; soft hyphens and zero-width characters removed; runs of white space to one space;
 stripped. The fragments are searched in order, each search starting where the previous fragment
@@ -44,7 +44,7 @@ words.
 
 Output on stdout: one line per citation in the order of the file, `<id>: <STATUS>: <detail>`.
 The detail of FOUND and NEAR is the context: the matched words with --context N characters of
-the normalised source on each side (200 by default), windows of distant fragments joined by
+the normalized source on each side (200 by default), windows of distant fragments joined by
 ` ... `; of ABSENT the best similarity; of UNREADABLE the Content-Type; of UNFETCHED the HTTP
 status or the error. The last line, `<a> not found, <u> not read, of <m>`, counts the citations
 whose quote the source lacks (NEAR, ABSENT) apart from those whose source was not read
@@ -149,7 +149,7 @@ def normalise(text: str) -> str:
 
 
 def fragments(quote: str) -> tuple[str, ...]:
-    """The normalised parts of a quote between its ellipses, empty parts dropped."""
+    """The normalized parts of a quote between its ellipses, empty parts dropped."""
     parts = (part.strip() for part in ELLIPSIS.split(normalise(quote)))
     return tuple(part for part in parts if part)
 
@@ -206,7 +206,7 @@ class Words:
 
 
 class SourceText:
-    """A normalised source text; its word index is built on the first window search."""
+    """A normalized source text; its word index is built on the first window search."""
 
     def __init__(self, text: str) -> None:
         self.text = text
@@ -465,7 +465,7 @@ class Sources:
 
 def reading_of(body: bytes, content_type: str | None, http_status: int | None = None,
                final_url: str | None = None) -> Reading:
-    """The normalised text of a body, or UNREADABLE when its Content-Type is neither HTML nor text/*."""
+    """The normalized text of a body, or UNREADABLE when its Content-Type is neither HTML nor text/*."""
     fields = {"content_type": content_type, "http_status": http_status, "final_url": final_url}
     text = body_text(body, content_type)
     if text is None:

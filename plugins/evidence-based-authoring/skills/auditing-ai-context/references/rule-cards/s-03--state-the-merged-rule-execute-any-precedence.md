@@ -1,23 +1,23 @@
 ---
-title: A working file states the merged rule; a precedence that must hold is executed, never declared between peer rules
+title: A working file states the merged rule, and a precedence that must hold is executed by code, never declared between peer rules
 rule_id: S-03
 applies_to_target: [context-file, skill, agent-prompt, doc]
 check_kind: semantic
 severity_default: medium
 ---
 
-# A working file states the merged rule; a precedence that must hold is executed, never declared between peer rules
+# A working file states the merged rule, and a precedence that must hold is executed by code, never declared between peer rules
 
 ## Thesis
-Where two rules in a file prescribe different actions for the same case, the file states one merged rule carrying the condition that separates them. A precedence between peer rules is not written as a resolution clause; a precedence that must hold is executed by the code that applies the rules.
+Where two rules in a file prescribe different actions for the same case, the file states one merged rule carrying the condition that separates them. A precedence between peer rules is not written as a resolution clause. A precedence that must hold is executed by the code that applies the rules.
 
 ## Rationale
-An unresolved contradiction fails silently. Models detect a conflict inside a set of instructions well — the highest measured average F1 scores are 91.5% and 87.3% — yet they rarely notify the reader of the conflict or ask for clarification. One side is chosen, the answer looks plausible, and nothing in the output marks the arbitrary choice. Declaring an order repairs this only in part: compliance with a declared hierarchy spans 97.8% down to 32.9% across 32 model configurations, and strengthening the wording raises mean compliance from 78.3% to 93.2% while some failures persist at every strictness level. Training a model on the hierarchy makes it more robust than an untrained baseline, and no test sets that training against a document announcing the order; that a clause ranking two peer rules inside a file has nothing enforcing it is a house inference.
+An unresolved contradiction fails silently. Models detect a conflict inside a set of instructions well — the highest measured average F1 scores are 91.5% and 87.3% — yet they rarely notify the reader of the conflict or ask for clarification. One side is chosen, the answer looks plausible, and nothing in the output marks the arbitrary choice. Declaring an order repairs this only in part: compliance with a declared hierarchy spans 97.8% down to 32.9% across 32 model configurations, and strengthening the wording raises mean compliance from 78.3% to 93.2% while some failures persist at every strictness level. Training a model on the hierarchy makes it more robust than an untrained baseline, and no test sets that training against a document announcing the order. That a clause ranking two peer rules inside a file has nothing enforcing it is a house inference.
 
 ## Example
 ```
 bad:  "Book the cheapest flight." … "Book the direct flight." … "The earlier rule wins."
-good: "Book the direct flight; take the cheapest one when no direct flight exists."
+good: "Book the direct flight. When no direct flight exists, book the cheapest one."
 ```
 
 ## Limits

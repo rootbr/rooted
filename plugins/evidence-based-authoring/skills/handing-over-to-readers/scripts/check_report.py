@@ -3,55 +3,93 @@
 
     check_report.py [--profile operator|client] [--root DIR] [--json] [--strict] [--lexicon FILE] FILE|-
 
-Profile `operator` (default): a report to the operator of the session, who opens files and runs
-commands himself. The report is a story in plain words closed by the list "Where to look".
-Errors: no "Where to look" heading; a code span or an exit code in the story above that heading;
-a `path:line` anchor whose file or line does not exist under --root, or whose fragment (the next
-code span on the same line) is not on that line, the message naming the lines of the file where
-it stands or that it stands nowhere; a run, workflow or agent identifier in the text.
-Warnings: an opening paragraph of fewer than three sentences; a story sentence of more than twenty
-words; a story sentence with three or more numbers; a story sentence, list items included, with a
-vague word and no number (VAGUE); a self-report in the story while no exit code stands under
-"Where to look"; more than five lines under "Where to look"; more than 300 words of prose outside
-fences and tables; an anchor without a fragment, or one whose fragment stands within two lines of
-the anchor instead of on it; the pictures below.
+Profile `operator`, the default, checks a report to the operator of the session, who opens files
+and runs commands themselves. The report is a story in plain words, closed by the list "Where to
+look". Its errors:
+  - no "Where to look" heading,
+  - a code span or an exit code in the story above that heading,
+  - a `path:line` anchor whose file or line does not exist under --root, or whose fragment (the
+    next code span on the same line) is not on that line, the message naming the lines of the file
+    where the fragment stands or saying that it stands nowhere,
+  - a run, workflow or agent identifier in the text.
+Its warnings:
+  - an opening paragraph of fewer than three sentences,
+  - a story sentence of more than twenty words (STORY-SENTENCE),
+  - a story paragraph of more than six sentences (PARAGRAPH-LONG),
+  - a story sentence with three or more numbers,
+  - a story sentence, list items included, with a vague word and no number (VAGUE),
+  - a semicolon in the story (SEMICOLON),
+  - an abbreviation of the LATIN_ABBREV key of WORDS in the story (LATIN-ABBREV),
+  - a self-report in the story while no exit code stands under "Where to look",
+  - more than five lines under "Where to look",
+  - more than 300 words of prose outside fences and tables,
+  - an anchor without a fragment, or one whose fragment stands within two lines of the anchor
+    instead of on it,
+  - the pictures below.
+
+The blocks of the story. The checks of sentence and paragraph length read the story above "Where
+to look" by blocks. A block is a paragraph, or a list item with its continuation lines, without its
+list marker. A list item starts a block, and a blank line, a heading, a fence and a table row end
+one. The lines of a block are joined, so a sentence wrapped across them counts whole. A sentence
+ends at white space after ".", "!" or "?", and the end of a block ends its last sentence. So each
+list item counts against the cap of twenty words, and the lead-in of a list counts up to the colon
+that opens the list. STORY-SENTENCE stands at the line where the sentence starts, one finding a
+line for its longest sentence. A list item counts as a paragraph, and PARAGRAPH-LONG stands at the
+first line of its block.
+
+SEMICOLON and LATIN-ABBREV read each line of the story outside fenced blocks and table rows,
+headings and list items included, after its code spans are taken off. Each gives one finding a
+line. A character reference such as "&amp;" holds no semicolon. LATIN-ABBREV names the first
+abbreviation of the line: "e.g.", "i.e.", "etc.", "и т. д.", "т. е." or "т. к.", in any case and
+with or without a space after an inner period.
 
 The pictures of the operator profile. A part runs from a heading above "Where to look" to the next
-heading; the opening paragraph is no part. OVERVIEW-MISSING: two parts or more and no fenced block
-or table row above the first part heading, before or after the opening paragraph, at that
-heading. PART-NO-PICTURE: a part whose prose, outside fences and tables and with code spans and a
-list marker taken off, holds three numbers or more and that holds no fenced block and no table
-row, at its heading. FIG-WIDE: a line inside a fenced block wider than 100 columns, a character
-of East Asian width W or F counting two and a combining mark none. FIG-GLYPH: a line inside a
-fenced block, or a table row, that holds a character of East Asian width W or F or the emoji
-variation selector U+FE0F; one finding a line, naming its first such character, an emoji by the
-character the selector follows and the selector.
+heading, and the opening paragraph is no part.
+  - OVERVIEW-MISSING: two parts or more and no fenced block or table row above the first part
+    heading, before or after the opening paragraph, at that heading.
+  - PART-NO-PICTURE: a part whose prose, outside fences and tables and with code spans and a list
+    marker taken off, holds three numbers or more and that holds no fenced block and no table
+    row, at its heading.
+  - FIG-WIDE: a line inside a fenced block wider than 100 columns, a character of East Asian width
+    W or F counting two and a combining mark none.
+  - FIG-GLYPH: a line inside a fenced block, or a table row, that holds a character of East Asian
+    width W or F or the emoji variation selector U+FE0F. It gives one finding a line and names the
+    line's first such character, an emoji by the character that the selector follows and the
+    selector.
 
 Both profiles warn about a terminal escape, the character U+001B, one finding a line (RAW-ESCAPE).
 
-Profile `client`: the list reaches an addressee who opens nothing of ours. Errors: a file path,
-a section reference, a date or deadline, an effort estimate, a contract reference, an identifier
-or hash; a list item without its one question mark at the end. Warnings: a sentence with three or
-more numbers, a prose sentence with a vague word and no number (VAGUE), two items on one topic. A
-section whose heading names the internal block is exempt.
+Profile `client` checks a list that reaches an addressee who opens nothing of ours. A section whose
+heading names the internal block is exempt. Its errors:
+  - a file path, a section reference, a date or deadline, an effort estimate, a contract reference,
+    an identifier or hash,
+  - a list item without its one question mark at the end.
+Its warnings:
+  - a sentence with three or more numbers,
+  - a prose sentence with a vague word and no number (VAGUE),
+  - two items on one topic.
 
-VAGUE: a sentence holds a word of the VAGUE key of WORDS ("most", "several", "often", "likely")
-and neither a number in figures nor a word of the NUMBER_WORDS key ("three", "half", "none"),
-each matched as a whole word in any case, after code spans and a list marker are taken off; one
-finding a line, naming its first such word. It reads the prose outside fences, tables and
-headings: in the operator profile the story above "Where to look", in the client profile every
-section but the internal one.
+VAGUE warns about a sentence that holds a word of the VAGUE key of WORDS ("most", "several",
+"often", "likely") and neither a number in figures nor a word of the NUMBER_WORDS key ("three",
+"half", "none"). Each word is matched as a whole word in any case, after code spans and a list
+marker are taken off. The check gives one finding a line and names the line's first such word. It
+reads the prose outside fences, tables and headings: in the operator profile the story above
+"Where to look", in the client profile every section but the internal one.
 
-Warnings exit 0 unless --strict. The headings and words the checks match are English. A lexicon
-adds those of another language: `--lexicon FILE`, or the file
-`$XDG_CONFIG_HOME/handing-over-to-readers/lexicon.json` when it exists — a JSON object with one
-section per script, each from a key of its WORDS to extra regex alternatives:
-{"check_report": {"WHERE_TO_LOOK": ["Evidence"]}, "check_question": {...}}.
+Warnings exit 0 unless --strict is given. The headings and words that the checks match are English,
+and the LATIN_ABBREV key holds the three Russian abbreviations as well. A lexicon adds the headings
+and words of another language: `--lexicon FILE`, or the file
+`$XDG_CONFIG_HOME/handing-over-to-readers/lexicon.json` when it exists. The lexicon is a JSON object
+with one section per script, and each section maps a key of that script's WORDS to extra regex
+alternatives: {"check_report": {"WHERE_TO_LOOK": ["Evidence"]}, "check_question": {...}}.
 
 Output: one line per finding, `FILE:LINE: LEVEL CODE: message`, or a JSON array with --json.
-Exit: 0 no error; 1 at least one error (or a warning under --strict); 2 unreadable input or
-lexicon. With the usage journal of feedback.py turned on, a run that checked a text adds to it one
-line: the profile, the counts of errors and warnings and the count of each finding code.
+Exit:
+  - 0: no error,
+  - 1: at least one error, or a warning under --strict,
+  - 2: unreadable input or lexicon.
+With the usage journal of feedback.py turned on, a run that checked a text adds one line to the
+journal: the profile, the counts of errors and warnings, and the count of each finding code.
 """
 from __future__ import annotations
 
@@ -98,6 +136,7 @@ WORDS: dict[str, list[str]] = {
               "almost certainly", "significantly", "substantially", "considerably", "slightly"],
     "NUMBER_WORDS": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
                      "half", "third", "quarter", "dozen", "hundred", "thousand", "both", "none", "zero"],
+    "LATIN_ABBREV": [r"e\.\s*g\.", r"i\.\s*e\.", r"etc\.", r"и\s+т\.\s*д\.", r"т\.\s*е\.", r"т\.\s*к\."],
 }
 LEXICON_FILE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "handing-over-to-readers" / "lexicon.json"
 
@@ -107,7 +146,8 @@ LEXICON_SECTION = "check_report"
 
 
 def read_lexicon(path: Path, required: bool) -> dict[str, list[str]]:
-    """This script's section of a lexicon file: extra alternatives per key of WORDS; a missing optional file is empty."""
+    """Return this script's section of a lexicon file: the extra alternatives for each key of WORDS. A missing optional
+    file gives an empty section."""
     if not required and not path.is_file():
         return {}
     try:
@@ -123,7 +163,7 @@ def read_lexicon(path: Path, required: bool) -> dict[str, list[str]]:
         raise ValueError(f"{path}: {LEXICON_SECTION} must map a key to a list of strings")
     unknown = sorted(set(section) - set(WORDS))
     if unknown:
-        raise ValueError(f"{path}: unknown keys {', '.join(unknown)} in {LEXICON_SECTION}; known: {', '.join(WORDS)}")
+        raise ValueError(f"{path}: unknown keys {', '.join(unknown)} in {LEXICON_SECTION}. The known keys are {', '.join(WORDS)}")
     return section
 
 
@@ -131,9 +171,9 @@ def build_patterns(extra: dict[str, list[str]] | None = None) -> None:
     """Compile the language-bound patterns from WORDS plus the lexicon's alternatives.
 
     The patterns are module globals rebuilt in place, so a caller that imported one by name keeps
-    the English pattern; read it from the module after apply_lexicon.
+    the English pattern. Such a caller reads the pattern from the module after apply_lexicon.
     """
-    global LOOK_HEADING, SECTION_INTERNAL, EXIT_CODE, SELF_REPORT, VAGUE, NUMBER_WORDS
+    global LOOK_HEADING, SECTION_INTERNAL, EXIT_CODE, SELF_REPORT, VAGUE, NUMBER_WORDS, LATIN_ABBREV
     global CLIENT_SECTION_REF, CLIENT_DATE, CLIENT_DEADLINE, CLIENT_EFFORT, CLIENT_AS_AGREED
     words = {k: v + (extra or {}).get(k, []) for k, v in WORDS.items()}
 
@@ -147,6 +187,7 @@ def build_patterns(extra: dict[str, list[str]] | None = None) -> None:
         SELF_REPORT = re.compile(f"({alt('SELF_REPORT')})", re.IGNORECASE)
         VAGUE = re.compile(rf"\b(?:{alt('VAGUE')})\b", re.IGNORECASE)
         NUMBER_WORDS = re.compile(rf"\b(?:{alt('NUMBER_WORDS')})\b", re.IGNORECASE)
+        LATIN_ABBREV = re.compile(rf"(?<!\w)(?:{alt('LATIN_ABBREV')})", re.IGNORECASE)
         CLIENT_SECTION_REF = re.compile(rf"(?:{alt('SECTION_REF')})\s*\d", re.IGNORECASE)
         CLIENT_DATE = re.compile(
             rf"\b\d{{1,2}}[./]\d{{1,2}}[./]\d{{2,4}}\b|\b\d{{4}}-\d{{2}}-\d{{2}}\b|\b\d{{1,2}}\s+(?:{alt('MONTHS')})\w*", re.IGNORECASE
@@ -177,14 +218,16 @@ CLIENT_HASH = re.compile(r"\b[0-9a-f]{7,40}\b")
 CLIENT_PATH = re.compile(r"(?<![\w/])(?:[\w.-]+/)+[\w.-]+|\b[\w-]+\.(?:md|py|java|kt|ts|js|json|ya?ml|toml|xml|sh|sql|csv|gradle)\b")
 QUESTION_TAIL = re.compile(r"[\s*)»\"'\]_]+$")
 
-REPORT_WORDS = 300  # prose outside fences and tables; a house limit
-LOOK_LINES = 5  # lines under "Where to look"; a house limit
-FRAGMENT_LINES_LISTED = 5  # lines a misplaced anchor fragment's message names; a house limit
+REPORT_WORDS = 300  # the words of prose outside fences and tables, a house limit
+LOOK_LINES = 5  # the lines under "Where to look", a house limit
+FRAGMENT_LINES_LISTED = 5  # the lines that the message of a misplaced anchor fragment names, a house limit
 STORY_OPENING_SENTENCES = 3  # the task, how it ended, the problem with its cause and what is needed take at least three
-STORY_SENTENCE_WORDS = 20  # headroom over 16, the longest sentence of a narration read as clear; the written story of the same case, read as tangled, reaches 40
-OVERVIEW_PARTS = 2  # parts that call for the overall picture; a house value
-PART_NUMBERS = 3  # numbers in a part's prose that call for its picture; a house value
-FIG_COLUMNS = 100  # display columns of a line in a picture; a house value
+STORY_SENTENCE_WORDS = 20  # headroom over 16, the longest sentence of a narration read as clear. The written story of the same case, read as tangled, reaches 40.
+STORY_PARAGRAPH_SENTENCES = 6  # the paragraph cap of ASD-STE100 and of ГОСТ Р 58049-2017 section 8.2
+CHARACTER_REFERENCE = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")  # its semicolon is no punctuation
+OVERVIEW_PARTS = 2  # the parts that call for the overall picture, a house value
+PART_NUMBERS = 3  # the numbers in a part's prose that call for its picture, a house value
+FIG_COLUMNS = 100  # the display columns of a line in a picture, a house value
 WIDE = frozenset(("W", "F"))  # East Asian widths no documented terminal default draws one cell wide
 EMOJI_PRESENTATION = "\ufe0f"  # the variation selector that turns the character before it into an emoji
 ESCAPE = "\x1b"
@@ -231,7 +274,7 @@ def prose_lines(lines: list[str]):
 
 
 def list_items(lines: list[str]) -> list[Item]:
-    """List items with their continuation lines joined, outside fenced blocks."""
+    """Return the list items with their continuation lines joined, outside fenced blocks."""
     items: list[Item] = []
     current: Item | None = None
     for i, line, section in prose_lines(lines):
@@ -250,7 +293,8 @@ def has_three_numbers(text: str) -> bool:
 
 
 def vague_finding(index: int, line: str) -> Finding | None:
-    """The VAGUE warning of one prose line: its first vague word that stands in a sentence with no number, in figures or in words.
+    """Return the VAGUE warning of one prose line: its first vague word that stands in a sentence with no number, in
+    figures or in words.
 
     A list marker and code spans are taken off first, so "1." of a numbered item is no number.
     """
@@ -263,8 +307,9 @@ def vague_finding(index: int, line: str) -> Finding | None:
 
 
 def opening_sentences(lines: list[str]) -> int:
-    """Sentences of the first prose paragraph; fenced blocks and table rows before it are passed over, so a picture
-    placed before or right after the opening does not empty it; a report that opens on a heading or a list has none.
+    """Count the sentences of the first prose paragraph. Fenced blocks and table rows before it are passed over, so a
+    picture placed before or right after the opening does not empty it. A report that opens on a heading or a list has
+    no opening paragraph.
 
     A fence left open to the end of the text holds no paragraph.
     """
@@ -287,7 +332,7 @@ def opening_sentences(lines: list[str]) -> int:
 
 @dataclass
 class Part:
-    """A part of the story: from a heading above "Where to look" to the next heading."""
+    """A part of the story runs from a heading above "Where to look" to the next heading."""
 
     line: int
     title: str
@@ -297,14 +342,14 @@ class Part:
 
 @dataclass
 class Layout:
-    """The pictures and parts of the story above "Where to look"."""
+    """A layout holds the pictures and the parts of the story above "Where to look"."""
 
     opening_pictures: list[int]  # each picture above the first part heading, by its rows: a fence's non-blank lines, a table's rows past its header and separator
     parts: list[Part]
 
 
 def story_layout(lines: list[str]) -> Layout:
-    """The pictures above the first part heading and the parts of the story, read up to "Where to look"."""
+    """Return the pictures above the first part heading and the parts of the story, read up to "Where to look"."""
     layout = Layout([], [])
     fenced = False
     table_rows: list[str] = []
@@ -347,8 +392,91 @@ def story_layout(lines: list[str]) -> Layout:
     return layout
 
 
+@dataclass
+class Block:
+    """A block is a paragraph of the story, or one list item with its continuation lines, without its list marker."""
+
+    lines: list[tuple[int, str]]  # (line number, the line's text stripped), one entry a line it spans
+
+    def sentences(self) -> list[tuple[int, str]]:
+        """Return the block's sentences in order, each with the number of the line where it starts. The lines are joined
+        by one space, so a sentence wrapped across them counts whole. A sentence ends at white space after ".", "!" or
+        "?", and the end of the block ends its last sentence, so the lead-in of a list counts up to the colon that opens
+        the list."""
+        text = " ".join(piece for _, piece in self.lines)
+        starts, offset = [], 0
+        for number, piece in self.lines:
+            starts.append((offset, number))
+            offset += len(piece) + 1
+        cuts = [(match.start(), match.end()) for match in SENTENCE_END.finditer(text)]
+        spans = zip([0] + [end for _, end in cuts], [start for start, _ in cuts] + [len(text)])
+        return [(next(number for offset, number in reversed(starts) if offset <= begin), text[begin:end]) for begin, end in spans]
+
+
+def story_blocks(lines: list[str]) -> list[Block]:
+    """Return the paragraphs and list items of the story above "Where to look", outside fenced blocks, tables and
+    headings.
+
+    A list item starts a block of its own, so a lead-in ends where its list starts. A line that follows a block's line
+    with no blank line between them continues that block, an item's unindented line included, as Markdown reads it. A
+    blank line, a heading, a fence and a table row end a block.
+    """
+    blocks: list[Block] = []
+    current: Block | None = None
+    fenced = False
+    for i, line in enumerate(lines):
+        if FENCE.match(line):
+            fenced = not fenced
+            current = None
+            continue
+        if fenced:
+            continue
+        if LOOK_HEADING.match(line):
+            break
+        if not line.strip() or HEADING.match(line) or TABLE_ROW.match(line):
+            current = None
+        elif LIST_ITEM.match(line) or current is None:
+            current = Block([(i + 1, LIST_ITEM.sub("", line).strip())])
+            blocks.append(current)
+        else:
+            current.lines.append((i + 1, line.strip()))
+    return blocks
+
+
+def check_blocks(lines: list[str]) -> list[Finding]:
+    """Check the sentence cap and the paragraph cap over the blocks of the story. A list item counts as a paragraph. A
+    sentence counts at the line where it starts, and each line gives one finding for its longest sentence."""
+    findings: list[Finding] = []
+    for block in story_blocks(lines):
+        sentences = block.sentences()
+        longest: dict[int, int] = {}
+        for number, sentence in sentences:
+            count = len(sentence.split())
+            if count > STORY_SENTENCE_WORDS:
+                longest[number] = max(longest.get(number, 0), count)
+        for number, count in longest.items():
+            findings.append(Finding(number, WARNING, "STORY-SENTENCE", f"a sentence of {count} words in the story, past {STORY_SENTENCE_WORDS}: one claim per sentence, the way it is said aloud"))
+        if len(sentences) > STORY_PARAGRAPH_SENTENCES:
+            findings.append(Finding(block.lines[0][0], WARNING, "PARAGRAPH-LONG", f"the paragraph holds {len(sentences)} sentences, more than {STORY_PARAGRAPH_SENTENCES}: start a new paragraph where the topic changes"))
+    return findings
+
+
+def punctuation_findings(index: int, line: str) -> list[Finding]:
+    """Return the SEMICOLON and LATIN-ABBREV warnings of one line of the story, at most one of each. The code spans
+    of the line are taken off first."""
+    prose = strip_code(line)
+    findings = []
+    if ";" in CHARACTER_REFERENCE.sub(" ", prose):
+        findings.append(Finding(index + 1, WARNING, "SEMICOLON", "the story holds a semicolon: write the clauses that it joins as separate sentences, or write a series of long items as a list"))
+    abbreviation = LATIN_ABBREV.search(prose)
+    if abbreviation:
+        findings.append(Finding(index + 1, WARNING, "LATIN-ABBREV", f'"{abbreviation.group(0)}" is an abbreviation: write its words in full, or give every item of the list that it shortens'))
+    return findings
+
+
 def check_story(lines: list[str]) -> list[Finding]:
-    """The story above "Where to look" in plain words, the list itself short and carrying the checks."""
+    """Check that the story above "Where to look" is in plain words, and that the list itself is short and carries the
+    checks."""
     findings: list[Finding] = []
     fenced = False
     look_at: int | None = None
@@ -372,12 +500,9 @@ def check_story(lines: list[str]) -> list[Finding]:
             continue
         if CODE_SPAN.search(line) or EXIT_CODE.search(line):
             findings.append(Finding(i + 1, ERROR, "STORY-CODE", "a code span or an exit code inside the story: name the thing by its role, the anchor goes under Where to look"))
+        findings += punctuation_findings(i, line)
         if HEADING.match(line):
             continue
-        if not LIST_ITEM.match(line):
-            longest = max((len(sentence.split()) for sentence in SENTENCE_END.split(line.strip())), default=0)
-            if longest > STORY_SENTENCE_WORDS:
-                findings.append(Finding(i + 1, WARNING, "STORY-SENTENCE", f"a sentence of {longest} words in the story, past {STORY_SENTENCE_WORDS}: one claim per sentence, the way it is said aloud"))
         if has_three_numbers(line):
             findings.append(Finding(i + 1, WARNING, "NUMBERS", "three or more numbers in one sentence: one number per claim, the rest in a picture or a table (rule 17)"))
         vague = vague_finding(i, line)
@@ -385,6 +510,7 @@ def check_story(lines: list[str]) -> list[Finding]:
             findings.append(vague)
         if SELF_REPORT.search(line):
             self_reports.append(i)
+    findings += check_blocks(lines)
     if not look_has_exit_code:
         for i in self_reports:
             findings.append(Finding(i + 1, WARNING, "SELF-REPORT", "self-report while no check with its exit code stands under Where to look: not evidence"))
@@ -399,7 +525,8 @@ def check_story(lines: list[str]) -> list[Finding]:
 
 
 def check_pictures(lines: list[str]) -> list[Finding]:
-    """The overall picture of a story of several parts, and a picture for each part that gives its values in numbers."""
+    """Check that a story of several parts has its overall picture, and that each part that gives its values in numbers
+    has a picture."""
     layout = story_layout(lines)
     findings: list[Finding] = []
     parts = layout.parts
@@ -412,13 +539,14 @@ def check_pictures(lines: list[str]) -> list[Finding]:
 
 
 def display_width(text: str) -> int:
-    """Terminal cells of a line: a character of East Asian width W or F takes two, a combining mark none, any other one."""
+    """Count the terminal cells of a line. A character of East Asian width W or F takes two cells, a combining mark
+    takes none, and any other character takes one."""
     return sum(0 if unicodedata.category(ch) in ("Mn", "Me") else 2 if unicodedata.east_asian_width(ch) in WIDE else 1 for ch in text)
 
 
 def wide_glyph(text: str) -> str | None:
-    """The first character of the line of an East Asian width W or F, or drawn as an emoji, with the character the emoji
-    variation selector turns; None when the line has none."""
+    """Return the line's first character of East Asian width W or F, or the first one drawn as an emoji, given as the
+    character that the emoji variation selector turns followed by the selector. Return None when the line has none."""
     for k, ch in enumerate(text):
         if unicodedata.east_asian_width(ch) in WIDE:
             return ch
@@ -428,7 +556,8 @@ def wide_glyph(text: str) -> str | None:
 
 
 def check_figures(lines: list[str]) -> list[Finding]:
-    """A picture stays within FIG_COLUMNS columns, and a picture or a table holds only glyphs drawn one cell wide."""
+    """Check that a picture stays within FIG_COLUMNS columns, and that a picture or a table holds only glyphs drawn one
+    cell wide."""
     findings: list[Finding] = []
     fenced = False
     for i, line in enumerate(lines):
@@ -443,17 +572,17 @@ def check_figures(lines: list[str]) -> list[Finding]:
         glyph = wide_glyph(line)
         if glyph:
             codes = " ".join(f"U+{ord(ch):04X}" for ch in glyph)
-            findings.append(Finding(i + 1, WARNING, "FIG-GLYPH", f'"{glyph}" ({codes}) in a picture or a table is drawn two cells wide or as an emoji: no documented terminal default draws it one cell, so the columns after it may shift; use a word or an ASCII mark'))
+            findings.append(Finding(i + 1, WARNING, "FIG-GLYPH", f'"{glyph}" ({codes}) in a picture or a table is drawn two cells wide or as an emoji: no documented terminal default draws it one cell, so the columns after it may shift. Use a word or an ASCII mark'))
     return findings
 
 
 def check_escapes(lines: list[str]) -> list[Finding]:
-    return [Finding(i + 1, WARNING, "RAW-ESCAPE", "a terminal escape in the report: write the role (a word, a + or - line), not the colour")
+    return [Finding(i + 1, WARNING, "RAW-ESCAPE", "a terminal escape in the report: write the role (a word, a + or - line), not the color")
             for i, line in enumerate(lines) if ESCAPE in line]
 
 
 def check_length(lines: list[str]) -> list[Finding]:
-    """The report's prose, outside fenced blocks and tables, stays within one screen."""
+    """Check that the report's prose, outside fenced blocks and tables, stays within one screen."""
     words = sum(len(line.split()) for _, line, _ in prose_lines(lines) if not TABLE_ROW.match(line))
     if words > REPORT_WORDS:
         return [Finding(1, WARNING, "LENGTH", f"{words} words of prose, past {REPORT_WORDS}: cut what answers no question of the reader")]
@@ -494,21 +623,21 @@ def check_anchors(lines: list[str], root: Path) -> list[Finding]:
                 findings.append(Finding(i + 1, WARNING, "ANCHOR-FRAGMENT", f"`{span}`: fragment found within two lines of the anchor, not on it"))
             else:
                 elsewhere = [number for number, text in enumerate(target_lines, 1) if needle in text]
-                findings.append(Finding(i + 1, ERROR, "ANCHOR-FRAGMENT", f"`{span}`: fragment `{needle}` is not on that line; {fragment_place(elsewhere)}"))
+                findings.append(Finding(i + 1, ERROR, "ANCHOR-FRAGMENT", f"`{span}`: fragment `{needle}` is not on that line. {fragment_place(elsewhere)}"))
     return findings
 
 
 def fragment_place(numbers: list[int]) -> str:
-    """Where in the anchored file a fragment stands, by its line numbers, at most FRAGMENT_LINES_LISTED of them."""
+    """Say where in the anchored file a fragment stands, by its line numbers, at most FRAGMENT_LINES_LISTED of them."""
     if not numbers:
-        return "it stands nowhere in the file"
+        return "It stands nowhere in the file"
     if len(numbers) == 1:
-        return f"it stands on line {numbers[0]}"
+        return f"It stands on line {numbers[0]}"
     listed = [str(number) for number in numbers[:FRAGMENT_LINES_LISTED]]
     rest = len(numbers) - len(listed)
     if rest:
-        return f"it stands on lines {', '.join(listed)} and {rest} more"
-    return f"it stands on lines {', '.join(listed[:-1])} and {listed[-1]}"
+        return f"It stands on lines {', '.join(listed)} and {rest} more"
+    return f"It stands on lines {', '.join(listed[:-1])} and {listed[-1]}"
 
 
 def check_questions(items: list[Item]) -> list[Finding]:
@@ -522,7 +651,7 @@ def check_questions(items: list[Item]) -> list[Finding]:
         if marks == 0:
             findings.append(Finding(item.line, ERROR, "QUESTION", "item without a question: a message goes to the registry or is dropped (rule 19)"))
         elif marks > 1:
-            findings.append(Finding(item.line, ERROR, "QUESTION", f"item with {marks} questions; one topic, one question (rules 8, 19)"))
+            findings.append(Finding(item.line, ERROR, "QUESTION", f"item with {marks} questions: one topic, one question (rules 8, 19)"))
         elif not body.endswith("?"):
             findings.append(Finding(item.line, ERROR, "QUESTION", "the question is not the last sentence of the item (rule 19)"))
     return findings
@@ -625,7 +754,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=".", help="directory anchors resolve against")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--strict", action="store_true", help="a warning fails the check too")
-    parser.add_argument("--lexicon", help=f"lexicon JSON, section {LEXICON_SECTION}: extra alternatives per key of WORDS; default: {LEXICON_FILE} when it exists")
+    parser.add_argument("--lexicon", help=f"lexicon JSON, section {LEXICON_SECTION}: extra alternatives per key of WORDS. The default is {LEXICON_FILE} when it exists")
     args = parser.parse_args(argv)
     try:
         apply_lexicon(args.lexicon)
@@ -665,7 +794,7 @@ def journal(event: str, **fields: object) -> None:
 
 
 def utf8_streams() -> None:
-    """The standard streams carry UTF-8 on every platform; Python gives a pipe the system code page on Windows."""
+    """Make the standard streams carry UTF-8 on every platform. Python gives a pipe the system code page on Windows."""
     for stream in (sys.stdin, sys.stdout, sys.stderr):
         reconfigure = getattr(stream, "reconfigure", None)
         if reconfigure:

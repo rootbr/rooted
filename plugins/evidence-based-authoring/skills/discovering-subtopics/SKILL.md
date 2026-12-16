@@ -120,7 +120,7 @@ To force a specific agent to re-run, delete its output file. The saved spawn pro
 | Anti-pattern | Fix |
 |--|--|
 | Dispatcher reads / rewrites an agent's `outputs/NN-*.md` | Don't — each agent is the sole writer of its own output; sole exception is G-06's pre-restart cleanup of a stale output lacking the completion marker |
-| Agent writes `<!-- COMPLETE -->` before finalising the body | Marker MUST be last; write it only after Verification passes |
+| Agent writes `<!-- COMPLETE -->` before finalizing the body | Marker MUST be last; write it only after Verification passes |
 | Dispatching agent 10 before all of 01–09 are complete | Agent 10 audits the aggregate — missing inputs defeat its purpose |
 | Dispatching Synthesis before Agent 10 completes | Synthesis relies on the audit's Frontier / Gaps / Duplicate flags |
 | Running two dispatchers in the same run directory | Race condition on outputs — see checkpointing-protocol.md §Failure modes |

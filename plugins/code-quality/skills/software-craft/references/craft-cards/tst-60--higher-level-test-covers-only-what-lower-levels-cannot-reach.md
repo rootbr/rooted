@@ -31,7 +31,7 @@ good: test.each(["", "a@", "@b.c", "a b@c.d"])("isValidEmail rejects %j", (e) =>
 ```
 
 ## Limits
-The test levels are contested: some practitioners give integration and browser tests the most weight, and one notes that where high-level tests are fast, reliable and cheap to modify, lower-level tests are not needed. A behaviour that exists only across a process or user-interface boundary keeps its higher-level test. An edge case whose wrong handling fails the application on its first execution, without corrupting data, needs no integration test, while the precondition that makes it fail fast has a unit test.
+The test levels are contested: some practitioners give integration and browser tests the most weight, and one notes that where high-level tests are fast, reliable and cheap to modify, lower-level tests are not needed. A behavior that exists only across a process or user-interface boundary keeps its higher-level test. An edge case whose wrong handling fails the application on its first execution, without corrupting data, needs no integration test, while the precondition that makes it fail fast has a unit test.
 
 ## Validator
 Grep the hunk for integration, API and end-to-end tests the change adds. For each case such a test asserts, open the lower-level tests of the same code and check whether one already asserts that case. Trace whether the higher-level test reaches an out-of-process dependency or a boundary that no lower-level test reaches. Validator question: **Does a higher-level test the change adds assert a conditional branch or edge case that a lower-level test already asserts, or that a lower-level test could reach?** Yes → flag.

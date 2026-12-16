@@ -11,21 +11,21 @@
 
 Curiosity research on people offers an agent two things it can use: measurable signals that can be computed explicitly, and a few tested procedures. Curiosity as a felt state is not something it can use. The procedures with the best evidence on both people and models concern how to ask questions, not how to feel curious.
 
-1. **A falsification move outperforms confirmation, in people and in models.** People trained to "think in opposites" found the hidden rule of Wason's 2-4-6 task 78 % of the time, against 37 % of untrained controls (n = 120, randomised). [LLM] The same instruction, given as a prompt, raised rule discovery for every one of eleven model configurations, and the mean rose from 42 % to 56 %.
+1. **A falsification move outperforms confirmation, in people and in models.** People trained to "think in opposites" found the hidden rule of Wason's 2-4-6 task 78 % of the time, against 37 % of untrained controls (n = 120, randomized). [LLM] The same instruction, given as a prompt, raised rule discovery for every one of eleven model configurations, and the mean rose from 42 % to 56 %.
 2. **A question's informativeness can be scored before it is asked, and scoring helps models more than it helps the best people.** [LLM] Raw LLM questions in Battleship were often uninformative: 33–40 % carried zero expected information, often because they asked about what was already visible. Sampling ten questions and keeping the one with the highest expected information gain (EIG) raised the mean above the human mean, though it stayed below the best human questions. In a collaborative version, Bayesian question and move selection took a small model's win rate against people from 8 % to 82 %. Asking high-EIG questions alone did not secure good play.
-3. **Models under-ask because of their behaviour policy, not only because they misjudge their own knowledge.** [LLM] Asked directly, ten models judged ambiguity well above chance on at least one class of question. Yet in question answering they asked a clarifying question in at most about 5 % of responses. Retrieved context lowered that rate further. In people, by contrast, some knowledge raises curiosity. Deep-search agents stop early at measured rates of up to 75 % of tasks (GPT-5-mini on XBench-DS).
+3. **Models under-ask because of their behavior policy, not only because they misjudge their own knowledge.** [LLM] Asked directly, ten models judged ambiguity well above chance on at least one class of question. Yet in question answering they asked a clarifying question in at most about 5 % of responses. Retrieved context lowered that rate further. In people, by contrast, some knowledge raises curiosity. Deep-search agents stop early at measured rates of up to 75 % of tasks (GPT-5-mini on XBench-DS).
 4. **Asking a person improves the outcome only when the question is good.** On people, high-quality clarifying questions improved search performance and satisfaction, while low- and mid-quality ones harmed both. [LLM] LM-generated questions elicited preferences as well as or better than user-written prompts in most settings (388 participants). On underspecified coding tasks, interaction raised performance by up to 74 %, against a simulated user.
-5. **The human evidence on curiosity itself is mostly correlational, and it favours learning progress over raw uncertainty as the signal that keeps exploration productive.** People who chose tasks by learning progress avoided an unlearnable task more and mastered more tasks: 64 % against 35 % mastered all three learnable tasks. That grouping was post hoc. Curiosity follows perceived knowledge rather than actual knowledge, so a confidently wrong learner stops asking.
+5. **The human evidence on curiosity itself is mostly correlational, and it favors learning progress over raw uncertainty as the signal that keeps exploration productive.** People who chose tasks by learning progress avoided an unlearnable task more and mastered more tasks: 64 % against 35 % mastered all three learnable tasks. That grouping was post hoc. Curiosity follows perceived knowledge rather than actual knowledge, so a confidently wrong learner stops asking.
 6. **Unguided discovery loses to guided inquiry.** Unassisted discovery is worse than explicit instruction (d = −0.38, 580 comparisons). Guidance improves inquiry activities (d = 0.66) and learning outcomes (d = 0.50). By analogy, an agent's investigation needs explicit structure and feedback, not an instruction to "explore".
 
-The theory shifts the question asks about rest less on decisive experiments than on reviews and psychometrics. The test of Loewenstein's reinterpretation found here, with neural and behavioural data, came in 2009, fifteen years after the theory was published. Litman's split into interest-type and deprivation-type curiosity rests on factor analyses of questionnaires. No source in this pass tested the three kinds of question to an expert (goal, tacit know-how, challenge) against one another. No source tested an agent's cost rule for asking a person, or its behaviour when a person's answer contradicts its sources.
+The theory shifts the question asks about rest less on decisive experiments than on reviews and psychometrics. The test of Loewenstein's reinterpretation found here, with neural and behavioral data, came in 2009, fifteen years after the theory was published. Litman's split into interest-type and deprivation-type curiosity rests on factor analyses of questionnaires. No source in this pass tested the three kinds of question to an expert (goal, tacit know-how, challenge) against one another. No source tested an agent's cost rule for asking a person, or its behavior when a person's answer contradicts its sources.
 
 ## 3. Q1 From Berlyne to Loewenstein and Litman; one construct or several
 
 **Finding.** In the sources found, each theory shift was driven more by reinterpretation and questionnaire factor analysis than by a decisive experiment. The current consensus treats curiosity as several related constructs. An investigating agent maps best onto the specific, gap-closing kind: deprivation-type curiosity. Idea generation maps onto the broad, interest-type kind.
 
 - **Berlyne's line.** Oudeyer (2018) places Berlyne's "intermediate novelty" (1960) in a family of ideas with Hunt's optimal incongruity and Csikszentmihalyi's optimal challenge. All of them hold that interest is engaged by what lies just beyond current knowledge ([Oudeyer 2018](https://arxiv.org/abs/1802.10546), p. 2).
-- **Loewenstein's information gap (1994).** Curiosity arises from a gap between what one knows and what one wants to know. The theory assumes that the aspired level of knowledge rises sharply with a small gain in knowledge, so the gap grows at first. When one knows enough, the gap shrinks and curiosity falls. A small "priming dose" of information raises the hunger ([Kang et al. 2009](https://neuroecon.berkeley.edu/public/papers/Psychol%20Sci%202009%20Kang.pdf), introduction, summarising Loewenstein).
+- **Loewenstein's information gap (1994).** Curiosity arises from a gap between what one knows and what one wants to know. The theory assumes that the aspired level of knowledge rises sharply with a small gain in knowledge, so the gap grows at first. When one knows enough, the gap shrinks and curiosity falls. A small "priming dose" of information raises the hunger ([Kang et al. 2009](https://neuroecon.berkeley.edu/public/papers/Psychol%20Sci%202009%20Kang.pdf), introduction, summarizing Loewenstein).
 - **A test of those predictions came fifteen years later.** In Kang et al. (2009), 19 Caltech students rated their curiosity about 40 trivia questions while being scanned (fMRI).
   - Curiosity was an inverted-U function of confidence, peaking near P = .50.
   - Curiosity correlated with uncertainty P(1−P) at r = .44, p < .0005. Three quarters of subjects peaked between .45 and .55.
@@ -41,7 +41,7 @@ The theory shifts the question asks about rest less on decisive experiments than
   - Most scored at or above human norms on information seeking: GPT-4o 6.39 and DeepSeek-V3.1 6.47, against 4.79 for humans.
   - All scored below humans on thrill seeking: Gemini-2.5-Flash 1.58, against 4.93 for humans.
   - Bound: these are self-reports by models, and the authors report sensitivity to small prompt changes.
-- **[LLM] Behaviour differs from people's.** In a self-directed learning task taken from cognitive science, five models (GPT-5, Gemini 2.5 Pro, Claude Sonnet 4.5, Qwen3 32B, Centaur) diverged substantially from people ([Molinaro et al. 2026](https://arxiv.org/abs/2603.03295), abstract).
+- **[LLM] Behavior differs from people's.** In a self-directed learning task taken from cognitive science, five models (GPT-5, Gemini 2.5 Pro, Claude Sonnet 4.5, Qwen3 32B, Centaur) diverged substantially from people ([Molinaro et al. 2026](https://arxiv.org/abs/2603.03295), abstract).
   - Most either exploited one solution they had found or performed poorly.
   - Instances of the same model varied little.
   - Chain-of-thought and persona steering improved this only slightly.
@@ -70,14 +70,14 @@ Each can be computed or estimated explicitly by an agent. The reward of resoluti
   - An agent can state its confidence in a candidate answer.
   - It can estimate a question's expected information gain (§ 14).
   - It can log whether its error rate or uncertainty is falling across attempts, which is learning progress.
-  - Caudate reward, pupil dilation and the felt itch of deprivation have no counterpart in a prompt-only agent. Once curiosity is a behavioural policy, they describe nothing it can act on.
+  - Caudate reward, pupil dilation and the felt itch of deprivation have no counterpart in a prompt-only agent. Once curiosity is a behavioral policy, they describe nothing it can act on.
 
 ## 5. Q3 Does curiosity switch itself off; premature closure
 
 **Finding.** Curiosity falls as subjective certainty rises. Kang's curve shows the lowest curiosity at full confidence, and Wade and Kidd tie curiosity to *perceived* knowledge. The switch-off therefore tracks felt certainty, not correctness, and a person who is confident and wrong stops asking. In agents, early stopping is measured, frequent and model-dependent. Among the sources found, rollback of commitments is the one intervention with a tested effect.
 
 - **People.**
-  - In Kang et al., normalised curiosity was lowest at confidence 1 ([Kang et al. 2009](https://neuroecon.berkeley.edu/public/papers/Psychol%20Sci%202009%20Kang.pdf), Fig. 1c).
+  - In Kang et al., normalized curiosity was lowest at confidence 1 ([Kang et al. 2009](https://neuroecon.berkeley.edu/public/papers/Psychol%20Sci%202009%20Kang.pdf), Fig. 1c).
   - Need for cognitive closure has two motives: urgency, the push to reach an answer quickly, and permanence, the push to keep it. It can be a lasting trait or a state set off by the situation ([Kruglanski & Webster 1996](https://doi.org/10.1037/0033-295X.103.2.263), abstract via Europe PMC).
   - No intervention against closure was tested in the sources of this pass, apart from the falsification training of § 8.
 - **[LLM] Agents.**
@@ -96,16 +96,16 @@ Each can be computed or estimated explicitly by an agent. The reward of resoluti
   - Wade and Kidd tie curiosity to believed prior knowledge, and learning to curiosity plus objective knowledge ([Wade & Kidd 2019](https://doi.org/10.3758/s13423-019-01598-6), abstract).
   - Bound: these are trivia tasks within one session. The cumulative claim that each answer opens further questions is not tested by them.
 - **[LLM] Models as context grows.**
-  - **Retrieved context.** Ten models answered 1,000 AmbigQA items. With retrieved context, they asked clarifying questions on ambiguous questions in 0.2–0.7 % of responses for most models. Claude-3.5-Sonnet reached 2.3 % and Claude-3.5-Haiku 4.9 %. Context slightly lowered the clarification rate further. The authors suggest that passages act as a cue that a question is answerable ([Su & Cardie 2026](https://arxiv.org/abs/2605.25284), Table 6). Bounds: one dataset, behaviour labels assigned by LLM judges, and some table labels inconsistent.
+  - **Retrieved context.** Ten models answered 1,000 AmbigQA items. With retrieved context, they asked clarifying questions on ambiguous questions in 0.2–0.7 % of responses for most models. Claude-3.5-Sonnet reached 2.3 % and Claude-3.5-Haiku 4.9 %. Context slightly lowered the clarification rate further. The authors suggest that passages act as a cue that a question is answerable ([Su & Cardie 2026](https://arxiv.org/abs/2605.25284), Table 6). Bounds: one dataset, behavior labels assigned by LLM judges, and some table labels inconsistent.
   - **Longer dialogues.** Clarification accuracy fell as dialogues grew longer ([ClarifyMT-Bench 2025](https://arxiv.org/abs/2512.21120), abstract).
 - **Inference.** An agent will not ask more questions as its context grows unless something in its instructions or loop makes it do so. The human "rich get curiouser" pattern does not transfer by default.
 
 ## 7. Q5 Teaching people to ask and to inquire; guided against minimally guided discovery
 
-**Finding.** Teaching students to generate their own questions improves comprehension of new material. The median effect is 0.36 on standardised tests and 0.86 on tests written by the experimenters. The popular Question Formulation Technique has only developer-reported evidence. Unguided discovery loses to explicit instruction, and guided discovery wins. For an agent this argues for structured inquiry with feedback.
+**Finding.** Teaching students to generate their own questions improves comprehension of new material. The median effect is 0.36 on standardized tests and 0.86 on tests written by the experimenters. The popular Question Formulation Technique has only developer-reported evidence. Unguided discovery loses to explicit instruction, and guided discovery wins. For an agent this argues for structured inquiry with feedback.
 
-- **Question-generation training.** In a review of intervention studies that taught students to generate questions about what they read, the median effect size was 0.36 (64th percentile) on standardised tests and 0.86 (81st percentile) on experimenter-developed comprehension tests. All tests used new material. Skill-based instruction and reciprocal teaching gave similar results ([Rosenshine, Meister & Chapman 1996](https://doi.org/10.3102/00346543066002181), abstract via OpenAlex). A later review reports the largest effects for generic question stems, at 1.12 (search excerpt only).
-- **Question Formulation Technique (QFT).** The Right Question Institute cites a randomised study (Fernand 2016, a doctoral dissertation) in which QFT users scored higher on persuasive writing (search excerpt only). The measure was writing, not question quality, and the evidence comes from the method's developer. No independent controlled test of QFT on question quality was found.
+- **Question-generation training.** In a review of intervention studies that taught students to generate questions about what they read, the median effect size was 0.36 (64th percentile) on standardized tests and 0.86 (81st percentile) on experimenter-developed comprehension tests. All tests used new material. Skill-based instruction and reciprocal teaching gave similar results ([Rosenshine, Meister & Chapman 1996](https://doi.org/10.3102/00346543066002181), abstract via OpenAlex). A later review reports the largest effects for generic question stems, at 1.12 (search excerpt only).
+- **Question Formulation Technique (QFT).** The Right Question Institute cites a randomized study (Fernand 2016, a doctoral dissertation) in which QFT users scored higher on persuasive writing (search excerpt only). The measure was writing, not question quality, and the evidence comes from the method's developer. No independent controlled test of QFT on question quality was found.
 - **Discovery against instruction.** A meta-analysis of 164 studies ([Alfieri et al. 2011](https://doi.org/10.1037/a0021017), abstract via OpenAlex) found:
   - unassisted discovery against explicit instruction: d = −0.38, 95 % CI [−0.44, −0.31], 580 comparisons;
   - enhanced or assisted discovery against other instruction: d = 0.30 [0.23, 0.36], 360 comparisons;
@@ -129,13 +129,13 @@ Each can be computed or estimated explicitly by an agent. The reward of resoluti
 - testing only cases one's hypothesis predicts;
 - asking what one could already see or compute.
 
-All three occur in people. All three occur in models, often more. The falsification move has a randomised test on people and a prompted test on models.
+All three occur in people. All three occur in models, often more. The falsification move has a randomized test on people and a prompted test on models.
 
 - **Hypothesis-scanning against constraint-seeking (people).** Younger children (7–8), older children (9–11) and young adults (17–18) asked questions to explain an event. Reliance on hypothesis-scanning questions declined with age. All ages asked more constraint-seeking questions when the solution was one of many equally likely alternatives or the problem was difficult ([Ruggeri & Lombrozo 2015](https://doi.org/10.1016/j.cognition.2015.07.004), abstract). Sample sizes were not seen.
 - **[LLM] Twenty questions.**
   - In Bertolazzi et al. (2023), ChatGPT asked mostly constraint-seeking questions, 73.77 % (search excerpt only).
-  - A follow-up describes LLM questions in the game as low in informativeness. Its fix used direct preference optimisation (DPO) on expected information gain, applied to Llama-2-chat 7B on 8-item sets. Success rose from 56.7 % to 68.9 %, mean questions fell from 7.1 to 5.2, and EIG rose from 0.34 to 0.45. No human comparison was made ([Mazzaccara et al. 2024](https://arxiv.org/abs/2406.17453)).
-- **Confirmatory testing (people).** In Wason's original data, as reported by Jhaveri et al., participants who announced the right rule first had a mean ratio of falsifying to confirming tests of 1.79, against 0.24 for those who were wrong ([Jhaveri et al. 2026](https://arxiv.org/abs/2604.02485)). In a randomised study of 120 adults, training in "thinking in opposites" was compared with no training ([Branchini et al. 2023](https://europepmc.org/article/PMC/PMC10219317), full text). The training told people to list the properties of a triple, then test each one with a triple that has the opposite property.
+  - A follow-up describes LLM questions in the game as low in informativeness. Its fix used direct preference optimization (DPO) on expected information gain, applied to Llama-2-chat 7B on 8-item sets. Success rose from 56.7 % to 68.9 %, mean questions fell from 7.1 to 5.2, and EIG rose from 0.34 to 0.45. No human comparison was made ([Mazzaccara et al. 2024](https://arxiv.org/abs/2406.17453)).
+- **Confirmatory testing (people).** In Wason's original data, as reported by Jhaveri et al., participants who announced the right rule first had a mean ratio of falsifying to confirming tests of 1.79, against 0.24 for those who were wrong ([Jhaveri et al. 2026](https://arxiv.org/abs/2604.02485)). In a randomized study of 120 adults, training in "thinking in opposites" was compared with no training ([Branchini et al. 2023](https://europepmc.org/article/PMC/PMC10219317), full text). The training told people to list the properties of a triple, then test each one with a triple that has the opposite property.
   - Rule discovery was 78.33 % against 36.66 %, χ²(1, N = 120) = 22.07, p < .001.
   - Training took longer, F(1, 67) = 10.63.
   - Bound: the opposites step was not separated from the two preceding training steps.
@@ -149,7 +149,7 @@ All three occur in people. All three occur in models, often more. The falsificat
 
 ## 9. Q7 Questions put to experts
 
-**Finding.** Controlled comparisons of elicitation techniques favour interviews, preferably structured, over card sorting, ranking and think-aloud. In a direct comparison seen only as a search excerpt, protocol analysis was the least efficient technique. Training built on cognitive task analysis, which is structured probing of experts' decisions, beats training built without it. No study was found that compares the three question types the map names (clarifying the goal, drawing out tacit know-how, challenging a draft) against one another.
+**Finding.** Controlled comparisons of elicitation techniques favor interviews, preferably structured, over card sorting, ranking and think-aloud. In a direct comparison seen only as a search excerpt, protocol analysis was the least efficient technique. Training built on cognitive task analysis, which is structured probing of experts' decisions, beats training built without it. No study was found that compares the three question types the map names (clarifying the goal, drawing out tacit know-how, challenging a draft) against one another.
 
 - **Requirements elicitation.** A systematic review found interviews, preferably structured, among the most effective techniques. Card sorting, ranking and thinking aloud tended to be less effective than interviews, analyst experience did not appear to matter, and intermediate representations had no significant positive effect. The authors call these preliminary findings, because the underlying studies were not replicated ([Davis et al. 2006](https://openalex.org/works/W2108410964), abstract via OpenAlex).
 - **Knowledge elicitation.** Burton et al. compared a structured interview, protocol analysis, card sort and laddered grid in two classification domains with eight experts each. Protocol analysis was the least efficient (search excerpt only; [Burton et al. 1990](https://doi.org/10.1016/S1042-8143(05)80010-X)).
@@ -162,7 +162,7 @@ All three occur in people. All three occur in models, often more. The falsificat
 **Finding.** Oudeyer (2018) states the causal links between curiosity and learning as bidirectional. He lists the design of experimental paradigms as a challenge ([Oudeyer 2018](https://arxiv.org/abs/1802.10546), abstract). The studies fetched here handle the problem only partly.
 
 - **Kang et al. (2009).** Curiosity was rated before the answer and recall tested 11–16 days later. Recall of answers to questions first guessed wrong rose with curiosity: high against low curiosity t(10) = 3.13, d = 1.11. Figure 4b reads about 38 % against about 66 % ([Kang et al. 2009](https://neuroecon.berkeley.edu/public/papers/Psychol%20Sci%202009%20Kang.pdf), Exp. 2, n = 16, of whom 12 returned). Curiosity was measured, not manipulated, so this direction is correlational.
-- **Ten et al. (2021).** The study randomised only the instruction: a learning goal or none. It included an unlearnable activity, which separates learning progress from mere uncertainty. The LP-driven grouping that predicted better learning was assigned after the fact ([Ten et al. 2021](https://europepmc.org/articles/PMC8514490)).
+- **Ten et al. (2021).** The study randomized only the instruction: a learning goal or none. It included an unlearnable activity, which separates learning progress from mere uncertainty. The LP-driven grouping that predicted better learning was assigned after the fact ([Ten et al. 2021](https://europepmc.org/articles/PMC8514490)).
 - **Wade & Kidd (2019).** The study separated perceived from objective knowledge statistically, not experimentally ([Wade & Kidd 2019](https://doi.org/10.3758/s13423-019-01598-6)).
 - **Measurement.** A comment on Poli et al. (2024) argues that there is no canonical formula for learning progress, so experiments should compare its versions (search excerpt only).
 - **What a separating design would need. Inference:**
@@ -172,7 +172,7 @@ All three occur in people. All three occur in models, often more. The falsificat
 
 ## 11. Q9 Formalisations of curiosity in AI
 
-**Finding.** AI adopted four formalisations:
+**Finding.** AI adopted four formalizations:
 - prediction error, which fails under noise;
 - learning progress;
 - compression progress;
@@ -186,7 +186,7 @@ Learning progress and compression progress are both derivatives: they reward the
 - **Expected information gain.** [LLM] BED-LLM chooses each question by EIG computed from the model's own predictive distributions. The authors report substantial gains over prompting-only questioning in twenty questions and preference elicitation (ICLR 2026; the abstract gives no figures) ([Choudhury et al. 2025](https://arxiv.org/abs/2508.21184)).
 - **Is uncertainty reduction bedrock?** The evidence points both ways.
   - For: people resolve uncertainty even when they expect harm, and Hsee and Ruan conclude that the desire to resolve uncertainty is independent of consequences ([Hsee & Ruan 2016](https://doi.org/10.1177/0956797616631733)).
-  - Against: people did not simply maximise uncertainty in Ten et al. LP-driven participants avoided the random activity, and a model with LP fitted better than one with percent correct alone.
+  - Against: people did not simply maximize uncertainty in Ten et al. LP-driven participants avoided the random activity, and a model with LP fitted better than one with percent correct alone.
   - Inference: uncertainty reduction looks primitive in people's motivation. Progress in reducing it is what separates productive from wasted exploration.
 - **What was lost in the move to an objective function. Inference:**
   - the interest/deprivation distinction and social curiosity (§ 3);
@@ -203,14 +203,14 @@ Learning progress and compression progress are both derivatives: they reward the
   - Study 1 (54 students): people clicked about 5 pens of uncertain outcome, against about 1 safe and 2 shocking pens when the outcome was known.
   - Study 3: about 39 clicks against about 28 on aversive sounds, and the uncertain group felt worse.
   - Final study: participants who first predicted how they would feel clicked fewer images and felt happier. No sample size is reported in the coverage.
-- **People: a learning goal drew time to an unlearnable task.** Participants told to maximise learning spent about 37 % of their time on the random, unlearnable activity, against 23 % for those with no goal ([Ten et al. 2021](https://europepmc.org/articles/PMC8514490)). LP-driven participants preferred the unlearnable activity less.
+- **People: a learning goal drew time to an unlearnable task.** Participants told to maximize learning spent about 37 % of their time on the random, unlearnable activity, against 23 % for those with no goal ([Ten et al. 2021](https://europepmc.org/articles/PMC8514490)). LP-driven participants preferred the unlearnable activity less.
 - **Reinforcement learning: the noisy-TV problem.** Prediction-error rewards break down in stochastic settings ([Burda et al. 2018](https://arxiv.org/abs/1808.04355)). Compression progress is zero for white noise ([Schmidhuber](https://people.idsia.ch/~juergen/creativity.html)).
 - **[LLM] Agents.** A "rabbit hole trap" appears as a named error class in the taxonomy of deep-search failures ([Yu et al. 2026](https://arxiv.org/abs/2610.29346)). No quantitative test of an LLM agent being drawn to unlearnable novelty was found.
 - **Inference.** For an agent, the progress criterion can be written as an instruction: drop a line of inquiry that keeps yielding surprises without reducing uncertainty. It is untested as a prompt.
 
 ## 13. Q11 Can a model tell what it does not know; why agents under-ask
 
-**Finding.** Models have partial self-knowledge, below that of people. They can often recognise ambiguity when asked, yet rarely act on it. This pattern points to a behaviour policy shaped by training and evaluation, not only to misjudged knowledge. The training explanation is argued, with theory, by the people who propose it. No ablation has tested it causally.
+**Finding.** Models have partial self-knowledge, below that of people. They can often recognize ambiguity when asked, yet rarely act on it. This pattern points to a behavior policy shaped by training and evaluation, not only to misjudged knowledge. The training explanation is argued, with theory, by the people who propose it. No ablation has tested it causally.
 
 - **Self-knowledge.** On SelfAware, with 1,032 unanswerable and 2,337 answerable questions, GPT-4 reached an F1 of 75.47 % on a 100-question sample, against 84.93 % for two human volunteers. In-context examples improved davinci by 27.96 % ([Yin et al. 2023](https://arxiv.org/abs/2305.18153)). Kadavath et al. report that larger models are well calibrated on multiple-choice questions in the right format, but that their prediction of whether they know an answer is poorly calibrated on new tasks (search excerpt only; [Kadavath et al. 2022](https://arxiv.org/abs/2207.05221)).
 - **Knowing but not showing.** Ten models judged AmbigQA questions directly ([Su & Cardie 2026](https://arxiv.org/abs/2605.25284)).
@@ -226,7 +226,7 @@ Learning progress and compression progress are both derivatives: they reward the
 
 **Finding.** Yes, where a world model exists to score against. Expected information gain over a hypothesis space predicts which questions help, and sampling several questions and keeping the best lifts models above the human mean. Scoring alone does not make an agent play well, and building the world model is the hard part outside games. Rothe, Lake and Gureckis remain the one cognitive model of human questions in one game.
 
-- **Rothe, Lake & Gureckis (2017).** Questions are modelled as programs that return an answer when run on the state of the world. The model favours short programs that help the learner in its current context, and it predicts the questions people ask. It also generates new ones. Both informativeness and complexity were needed for human-like questions ([Rothe et al. 2017](https://arxiv.org/abs/1711.06351), abstract). The data: 40 participants, 18 Battleship boards, 605 questions ([Grand et al. 2024](https://arxiv.org/abs/2402.19471)).
+- **Rothe, Lake & Gureckis (2017).** Questions are modeled as programs that return an answer when run on the state of the world. The model favors short programs that help the learner in its current context, and it predicts the questions people ask. It also generates new ones. Both informativeness and complexity were needed for human-like questions ([Rothe et al. 2017](https://arxiv.org/abs/1711.06351), abstract). The data: 40 participants, 18 Battleship boards, 605 questions ([Grand et al. 2024](https://arxiv.org/abs/2402.19471)).
 - **[LLM] Sampling and scoring (LIPS).** Human questions averaged 1.27 bits of EIG, and the best human question reached 3.61 ([Grand et al. 2024](https://arxiv.org/abs/2402.19471)). The table gives mean EIG in bits.
 
   | Questions | One sample (k = 1) | Best of ten (k = 10) |
@@ -236,10 +236,10 @@ Learning progress and compression progress are both derivatives: they reward the
   | People, mean | 1.27 | — |
 
   At k = 10 both models significantly exceeded the human mean but fell short of the best human questions. Bounds: one single-turn game and 18 boards. GPT-4V shown the board did no better than models without it.
-- **[LLM] Collaborative Battleship (ICLR 2026).** The data: 42 Prolific participants, 126 human games and 931 gold-labelled questions ([Grand et al. 2026](https://arxiv.org/abs/2510.20886)).
+- **[LLM] Collaborative Battleship (ICLR 2026).** The data: 42 Prolific participants, 126 human games and 931 gold-labeled questions ([Grand et al. 2026](https://arxiv.org/abs/2510.20886)).
   - **Informativeness.** Bayesian question sampling raised EIG per question by up to 0.227 bits, 94.2 % of the information ceiling. It cut zero-information questions from 18.5 % to 0.2 % for Llama-4-Scout and from 14.6 % to 1.2 % for GPT-4o.
-  - **Play.** With full Bayesian strategies (question selection, marginalising over what answers imply, and move choice), Llama-4-Scout's win rate against people rose from 8 % to 82 %. Against GPT-5 it rose from 0 % to 67 %, at about 1 % of GPT-5's cost.
-  - **Scoring alone.** Better questions alone added only 0.021–0.026 to targeting F1. The authors describe marginalising over each question's implications as the more reliable mechanism.
+  - **Play.** With full Bayesian strategies (question selection, marginalizing over what answers imply, and move choice), Llama-4-Scout's win rate against people rose from 8 % to 82 %. Against GPT-5 it rose from 0 % to 67 %, at about 1 % of GPT-5's cost.
+  - **Scoring alone.** Better questions alone added only 0.021–0.026 to targeting F1. The authors describe marginalizing over each question's implications as the more reliable mechanism.
   - **Bound.** The method needs a generative world model, which is easy to write for Battleship and hard in general.
 - **[LLM] Twenty questions.** DPO on EIG raised informativeness and success (§ 8, [Mazzaccara et al. 2024](https://arxiv.org/abs/2406.17453)). BED-LLM raised success over prompting-only baselines ([Choudhury et al. 2025](https://arxiv.org/abs/2508.21184)). No paper in this pass compared LLMs with people on twenty questions with numbers.
 - **Leading or bundled questions.** In the EIG framework, a question whose "yes" is certain scores zero, so scoring removes it automatically. Survey methodology has tested double-barrelled questions, but the effect on measurement quality was harder to show than expected (search excerpt only, Menold, *Journal of Official Statistics*). No test of an agent's leading or bundled questions was found.
@@ -265,10 +265,10 @@ Learning progress and compression progress are both derivatives: they reward the
 
 ## 16. Q14 Asking many people at once
 
-**Finding.** For judgements non-experts can make, pooling a few independent non-expert answers matches one expert. That holds for annotation, not for tacit or specialist knowledge. Consent is governed by institutional ethics review and by platform rules, and one widely reported breach shows the cost of skipping both. No study compared the burden on respondents of an agent's questions with a person's questions.
+**Finding.** For judgments non-experts can make, pooling a few independent non-expert answers matches one expert. That holds for annotation, not for tacit or specialist knowledge. Consent is governed by institutional ethics review and by platform rules, and one widely reported breach shows the cost of skipping both. No study compared the burden on respondents of an agent's questions with a person's questions.
 
-- **Crowds against experts.** On five language-annotation tasks, Mechanical Turk labels agreed closely with expert gold labels. The paper reports that, pooled across its tasks, about 4 non-expert annotations per item matched one expert's inter-annotator agreement ([Snow et al. 2008](https://aclanthology.org/D08-1027/); the figure of 4 is a search excerpt quoting the paper). Bound: labelling tasks with a gold standard.
-- **Consent: the r/changemyview case.** University of Zurich researchers ran an AI study in r/changemyview, one of four studies in a project on AI and political polarisation. They did not tell the moderators or the commenters until data collection had ended ([Retraction Watch 2025](https://retractionwatch.com/2025/04/29/ethics-committee-ai-llm-reddit-changemyview-university-zurich/)).
+- **Crowds against experts.** On five language-annotation tasks, Mechanical Turk labels agreed closely with expert gold labels. The paper reports that, pooled across its tasks, about 4 non-expert annotations per item matched one expert's inter-annotator agreement ([Snow et al. 2008](https://aclanthology.org/D08-1027/); the figure of 4 is a search excerpt quoting the paper). Bound: labeling tasks with a gold standard.
+- **Consent: the r/changemyview case.** University of Zurich researchers ran an AI study in r/changemyview, one of four studies in a project on AI and political polarization. They did not tell the moderators or the commenters until data collection had ended ([Retraction Watch 2025](https://retractionwatch.com/2025/04/29/ethics-committee-ai-llm-reddit-changemyview-university-zurich/)).
   - The ethics committee had advised informing participants as much as possible and complying with platform rules. The advice was not binding.
   - The moderators said the study broke the subreddit's rule against undisclosed AI and Reddit's rule against deceptive impersonation.
   - The principal investigator received a formal warning, the researchers decided not to publish, and Reddit banned the accounts and said it was pursuing formal legal demands.
@@ -281,7 +281,7 @@ Learning progress and compression progress are both derivatives: they reward the
 **Finding.** No empirical study of this question was found. Two things are documented. First, the field's headline measures reward autonomous completion. Second, at least one framework treats autonomy as a design choice rather than a capability.
 
 - **Autonomy as a design choice.** Feng et al. define five levels by the user's role: operator, collaborator, consultant, approver, observer. They argue that an agent's autonomy should be set deliberately and kept separate from its capability ([Feng, McDonald & Zhang 2025](https://arxiv.org/abs/2506.12469), abstract).
-- **Headline measures reward autonomy.** METR's measure is the length of tasks agents complete autonomously with 50 % reliability. It reported that this length had doubled about every seven months since 2019 ([Kwa et al. 2025](https://arxiv.org/abs/2503.14499), abstract). Kalai et al. argue that leaderboards penalise expressions of uncertainty ([Kalai et al. 2025](https://arxiv.org/abs/2509.04664)).
+- **Headline measures reward autonomy.** METR's measure is the length of tasks agents complete autonomously with 50 % reliability. It reported that this length had doubled about every seven months since 2019 ([Kwa et al. 2025](https://arxiv.org/abs/2503.14499), abstract). Kalai et al. argue that leaderboards penalize expressions of uncertainty ([Kalai et al. 2025](https://arxiv.org/abs/2509.04664)).
 - **Who benefits. Inference, not a finding:**
   - The "failure of autonomy" framing suits developers and benchmark builders whose progress measures count tasks done without a person, and users who want hands-off delegation.
   - Its costs fall on users who receive confident answers to underspecified requests (§ 13, § 15), and on the knowledge that sits only with practitioners.
@@ -294,11 +294,11 @@ Learning progress and compression progress are both derivatives: they reward the
 
 | Technique or claim | Test on people | [LLM] test |
 |--|--|--|
-| Think in opposites (falsifying tests) | Randomised, n = 120 adults, vs no training: rule discovery 78.33 % vs 36.66 %, χ² = 22.07; opposites step not isolated (Branchini 2023) | 11 configurations, 2-4-6 task, 45 turns: improved every model; mean 42 % → 56 % (Jhaveri 2026) |
+| Think in opposites (falsifying tests) | Randomized, n = 120 adults, vs no training: rule discovery 78.33 % vs 36.66 %, χ² = 22.07; opposites step not isolated (Branchini 2023) | 11 configurations, 2-4-6 task, 45 turns: improved every model; mean 42 % → 56 % (Jhaveri 2026) |
 | Dual-goal reframing (DAX/MED) | Source: Gale & Ball 2006, not fetched here | Helped most thinking models, hurt some non-thinking ones (Qwen3-32B 0.33 → 0.10) (Jhaveri 2026) |
 | Constraint-seeking questions | All ages ask more when alternatives are equally likely or the problem is hard (Ruggeri & Lombrozo 2015); no training trial found | ChatGPT 73.77 % constraint-seeking (search excerpt); DPO on EIG: success 56.7 % → 68.9 % (Mazzaccara 2024) |
 | Score questions by EIG, keep the best | Human questions: mean 1.27 bits, best 3.61, 97 % informative (Rothe data via Grand 2024); no training trial on people found | Best of 10: 1.43–1.55 bits > human mean (Grand 2024); full Bayesian strategies: win rate vs people 8 % → 82 % (Grand 2026); BED-LLM gains, unquantified |
-| Question-generation training (self-questioning) | Review of interventions: median 0.36 (standardised), 0.86 (experimenter tests) (Rosenshine 1996) | Chain of questions vs chain-of-thought: 42.8 → 45.2 % (GPT-4o-mini, DetectBench) (Why Did Apple Fall 2025) |
+| Question-generation training (self-questioning) | Review of interventions: median 0.36 (standardized), 0.86 (experimenter tests) (Rosenshine 1996) | Chain of questions vs chain-of-thought: 42.8 → 45.2 % (GPT-4o-mini, DetectBench) (Why Did Apple Fall 2025) |
 | Question Formulation Technique | Developer-cited dissertation RCT on writing scores only (search excerpt); no independent test found | No test found |
 | Guided vs unguided discovery | Unassisted vs explicit d = −0.38; enhanced discovery d = 0.30 (Alfieri 2011); guidance d = 0.50–0.71 (Lazonder 2016) | No test found |
 | Structured interview of experts | Interviews among most effective, card sort, ranking and think-aloud less (Davis 2006, preliminary); protocol analysis least efficient (Burton 1990, search excerpt) | LLM interviewer: human-level mistake rate, substantial requirement coverage, simulated stakeholders (LLMREI 2025) |
@@ -309,7 +309,7 @@ Learning progress and compression progress are both derivatives: they reward the
 | Rollback of premature commitments | No test found | Premature commitments −59.1 %, insight recall +3.6 pp vs Open Deep Research (DeepRewind 2026) |
 | Coverage checks and adaptive stopping | No test found | Recommended, untested (Yu 2026) |
 | Ask a clarifying question | High-quality questions improve performance and satisfaction; low- and mid-quality ones harm (Zou 2023) | Real users: GATE ≥ prompts in 6–7 of 10 settings (Li 2023); simulated user: up to +74 % (Ambig-SWE 2025) |
-| Judge ambiguity or answerability before answering | Human self-knowledge F1 84.93 % (2 volunteers) as benchmark only | GPT-4 F1 75.47 % (Yin 2023); judgement present but clarification ≤ 5 % (Su & Cardie 2026) |
+| Judge ambiguity or answerability before answering | Human self-knowledge F1 84.93 % (2 volunteers) as benchmark only | GPT-4 F1 75.47 % (Yin 2023); judgment present but clarification ≤ 5 % (Su & Cardie 2026) |
 | Pool non-experts instead of one expert | About 4 non-expert labels ≈ 1 expert's agreement, annotation tasks (Snow 2008; figure from search excerpt) | No test found |
 | Information-gap or curiosity prompt ("be curious") | Not applicable | Self-report profile only (Why Did Apple Fall 2025); goal selection unlike people's, CoT and persona help little (Molinaro 2026) |
 
@@ -387,7 +387,7 @@ Each entry gives:
 
 **1. Falsify before confirming: think in opposites**
 
-- *People:* randomised, 120 adults, against no training. Rule discovery was 78.33 % against 36.66 %, χ²(1) = 22.07, p < .001. Training made solving slower. Bounds: the opposites step was not separated from the preceding steps, and the task is a laboratory one.
+- *People:* randomized, 120 adults, against no training. Rule discovery was 78.33 % against 36.66 %, χ²(1) = 22.07, p < .001. Training made solving slower. Bounds: the opposites step was not separated from the preceding steps, and the task is a laboratory one.
 - *Language models:* eleven configurations on the 2-4-6 task. The prompt improved success for every model, and mean discovery rose from 42 % to 56 %. Gains were significant for thinking models and mixed for non-thinking ones.
 - *Instruction:* "For your current hypothesis, list the properties it assumes; for each, design a test whose outcome your hypothesis predicts will be negative if that property matters, and run those tests before any test you expect to confirm it."
 - *Refuted for an agent if,* on open investigative tasks at equal budget, the instruction does not raise the rate of correct final conclusions or the share of falsifying tests, or if the extra tests cost more than the errors they prevent.
@@ -414,12 +414,12 @@ Each entry gives:
 - *Instruction:* "Before acting on a request, list the facts that would change your result; for each one you cannot get from sources or by computation, and only then, ask the person a single specific question that names the options you are choosing between."
 - *Refuted for an agent if,* with real users, results are no better than when the agent states its assumption and proceeds, or if users rate the questions as a burden that outweighs the gain.
 
-**4. Judge answerability and ambiguity explicitly, then act on the judgement**
+**4. Judge answerability and ambiguity explicitly, then act on the judgment**
 
 - *People:* no intervention test. Human self-knowledge (F1 84.93 %, two volunteers) serves only as a benchmark.
-- *Language models:* GPT-4 reached an F1 of 75.47 % on recognising unanswerable questions, and in-context examples helped. Models judge ambiguity well above chance on at least one class of question, partly through a bias toward calling queries ambiguous, yet rarely ask. Retrieved context lowers the rate of asking further.
+- *Language models:* GPT-4 reached an F1 of 75.47 % on recognizing unanswerable questions, and in-context examples helped. Models judge ambiguity well above chance on at least one class of question, partly through a bias toward calling queries ambiguous, yet rarely ask. Retrieved context lowers the rate of asking further.
 - *Instruction:* "Before searching or answering, state whether the question is answerable from any source, whether it is ambiguous, and what you will do about each (abstain, ask, or state your assumption); if retrieved text seems to answer it, check that it answers the question as asked."
-- *Refuted for an agent if* adding the explicit judgement does not raise the rate of appropriate asking or abstention, or does not lower confident wrong answers on ambiguous and unanswerable items.
+- *Refuted for an agent if* adding the explicit judgment does not raise the rate of appropriate asking or abstention, or does not lower confident wrong answers on ambiguous and unanswerable items.
 
 **5. Allocate effort by learning progress; drop lines that produce surprise without progress**
 
@@ -437,7 +437,7 @@ Each entry gives:
 
 **7. Generate your own questions before answering (self-questioning, chain of questions)**
 
-- *People:* across intervention studies, teaching students to generate questions improved comprehension of new material, with a median effect of 0.36 on standardised tests and 0.86 on experimenter tests. Generic question stems gave the largest effects (search excerpt only).
+- *People:* across intervention studies, teaching students to generate questions improved comprehension of new material, with a median effect of 0.36 on standardized tests and 0.86 on experimenter tests. Generic question stems gave the largest effects (search excerpt only).
 - *Language models:* chain-of-questions prompting beat chain-of-thought by 1.7–2.4 points on DetectBench and 0.7–2.1 points on Math for two closed models. It comes from one paper with no variance reported.
 - *Instruction:* "Before answering, write the questions an expert in this field would ask about the problem, using stems such as 'What would happen if…', 'Why does…', 'How does this differ from…', and answer each before composing your answer."
 - *Refuted for an agent if,* across tasks and models at equal tokens, chain of questions does not beat chain-of-thought, or if the gain vanishes when the comparison is matched for length.

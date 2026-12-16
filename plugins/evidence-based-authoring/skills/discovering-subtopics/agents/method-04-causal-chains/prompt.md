@@ -36,7 +36,7 @@ Map the topic as a system. Produce ≥ 1 question per element:
 - `[Systems:Balancing]` — self-correcting feedback
 - `[Systems:Reinforcing]` — self-amplifying feedback
 - `[Systems:Delay]` — lag between cause and effect
-- `[Systems:Emergent]` — behaviour at system level, not at component level
+- `[Systems:Emergent]` — behavior at system level, not at component level
 
 Also produce questions about **leverage points** (parameters, delays, feedback-loop gain, rules, goals, paradigm) — use `[Systems:Leverage]`.
 

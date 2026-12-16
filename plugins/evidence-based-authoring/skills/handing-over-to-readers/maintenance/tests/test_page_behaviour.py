@@ -1,4 +1,4 @@
-"""The built page's behaviour in a browser: the voice started part by part and moved by a sentence, the way from one card
+"""The built page's behavior in a browser: the voice started part by part and moved by a sentence, the way from one card
 to the next, the tools of a selection and the comments made from them, the questions after a part, the map of an
 explanation and the references that open in place.
 

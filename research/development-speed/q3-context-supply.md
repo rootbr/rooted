@@ -239,7 +239,7 @@ I found no study that tests a pre-selected rule-card set against browsing a rule
 - Source: Du, Tian, Ronanki, Rongali et al., "Context Length Alone Hurts LLM Performance Despite Perfect Retrieval", Findings of EMNLP 2025, arXiv 2510.05381, https://arxiv.org/abs/2510.05381 — §1; §3.2; §4.1 Table 2; §4.2.
 - Quote: "Our systematic experiments across 5 open- and closed-source LLMs on math, question answering, and coding tasks reveal that, even when models can perfectly retrieve all relevant information, their performance still degrades substantially (13.9%–85%) as input length increases but remains well within the models’ claimed lengths."
 - Kind: controlled experiment.
-- Numbers: whitespace padding 0 / 7,500 / 15,000 / 30,000 tokens. GPT-4o HumanEval 68.3, then 0.0, 0.0, −3.1; GSM8K 87.8, then −7.0, −8.5, −7.0. Row labelled "Claude-3.5" (the text names Claude-3.7-Sonnet): MMLU 82.2, then −41.7, −38.8, −67.6; HumanEval 90.2, then −0.6, −5.4, −4.8. The Claude VarSum and HumanEval rows are identical, which suggests a transcription error in the table. Open models: 48% drop for Llama on VarSum, 30% for Mistral on GSM8K.
+- Numbers: whitespace padding 0 / 7,500 / 15,000 / 30,000 tokens. GPT-4o HumanEval 68.3, then 0.0, 0.0, −3.1; GSM8K 87.8, then −7.0, −8.5, −7.0. Row labeled "Claude-3.5" (the text names Claude-3.7-Sonnet): MMLU 82.2, then −41.7, −38.8, −67.6; HumanEval 90.2, then −0.6, −5.4, −4.8. The Claude VarSum and HumanEval rows are identical, which suggests a transcription error in the table. Open models: 48% drop for Llama on VarSum, 30% for Mistral on GSM8K.
 - Strength: moderate — clean length manipulation; small set of models and synthetic tasks.
 - Contradicted by: its own closed-model results show small drops on HumanEval.
 
@@ -420,9 +420,9 @@ I found no study that tests a pre-selected rule-card set against browsing a rule
 3. A card enters the dispatch prompt without its Rationale, Example and Validator, and the developer opens a card file only for a card it applies to a named edit, listing those card ids in its report (rests on F4, F9, F31, F32).
 4. No card Example with concrete paths, names or values is placed in a dispatch prompt, because a concrete template anchors the agent against the task's explicit instructions (rests on F3).
 5. The matching script drops a card whose `applies_to`, `step` or Limits exclude the change's language, step or scope, so near-miss cards stay out of the dispatch prompt (rests on F3, F24, F27).
-6. The matching script matches on each card's Thesis and `triggers`, not its title alone, and is adopted only after a labelled set of past tasks records its recall of the applicable cards beside the script (rests on F5, F6, F27).
+6. The matching script matches on each card's Thesis and `triggers`, not its title alone, and is adopted only after a labeled set of past tasks records its recall of the applicable cards beside the script (rests on F5, F6, F27).
 7. The implementation dispatch receives the card ids and theses the confirmed brief names and does not re-list or re-select cards (rests on F5, F11, F33).
-8. The dispatch prompt names the write-zone files and their neighbours by path and carries no repository overview (rests on F1, F9, F31).
+8. The dispatch prompt names the write-zone files and their neighbors by path and carries no repository overview (rests on F1, F9, F31).
 9. The developer reads a long file by symbol search and bounded windows rather than whole, and does not re-read a file unchanged since its last read (rests on F8, F10, F11).
 10. In the dispatch prompt the card block precedes the task statement and the brief, and the instructions for the current step end the prompt (rests on F21, F34, F18).
 11. The developer prompt states a stop criterion for gathering context — stop once each edit location and the cards it applies are named — and lets the developer open a card outside the supplied set only by id after naming the code situation that needs it (rests on F11, F31, F35).

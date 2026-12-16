@@ -59,12 +59,12 @@ A claim names what is compared with what, by which measure and under which condi
 
 ### 3. Severity of the test
 
-Only a test that could have come out against the claim supports it. A test of a neighbouring question, with another comparison or another measure than the claim names, could not have come out against the claim, so it is kept beside the claim and supports nothing. A claim about the benefit of a technique takes a comparison with the same work done without the technique, and enough repetitions to tell the effect from chance. How many repetitions suffice is decided before the test, by the cost of an error. A result that compares shares names its test and gives its p-value or interval. A test supports a claim about a property only when its measure follows that property, and the record says what checked the measure: a probe changed in a known direction, labels made by a person, or the measure being the very quantity claimed. An experiment that intervenes is more severe than an observation of cases as they came. Check questions: had the claim been false, would the test have shown it? Does the measure move when what the claim is about changes?
+Only a test that could have come out against the claim supports it. A test of a neighboring question, with another comparison or another measure than the claim names, could not have come out against the claim, so it is kept beside the claim and supports nothing. A claim about the benefit of a technique takes a comparison with the same work done without the technique, and enough repetitions to tell the effect from chance. How many repetitions suffice is decided before the test, by the cost of an error. A result that compares shares names its test and gives its p-value or interval. A test supports a claim about a property only when its measure follows that property, and the record says what checked the measure: a probe changed in a known direction, labels made by a person, or the measure being the very quantity claimed. An experiment that intervenes is more severe than an observation of cases as they came. Check questions: had the claim been false, would the test have shown it? Does the measure move when what the claim is about changes?
 
 - bad: "ten runs with the paragraph all passed" — the runs without it were never made.
 - good: "nine of ten runs passed with the paragraph and four of ten without it; a one-sided exact test gives p = 0.03".
 - bad: a study that compared closed with open questions about a consent form stands as the test of a claim that retelling a mechanism finds a missing step.
-- good: the same study kept beside the claim as a neighbouring question, and the claim waiting for its test.
+- good: the same study kept beside the claim as a neighboring question, and the claim waiting for its test.
 
 ### 4. Reproducibility
 
@@ -96,7 +96,7 @@ A standing follows the tests and moves in both directions; the strongest standin
 - bad: a run whose judge read no reply, its parser failing on every one, is counted as the second failure, and the claim becomes refuted.
 - good: that run is recorded with the check its judge failed, the standing stays, and the next run that passes its checks counts.
 
-A claim about a model's behaviour — its measure is what a language model, or an agent running on one, does — at the standing `supported` or `law` also carries the term at which its record is read again: the retirement of the model version its test or bounds name, or, where they name none, a date twelve months after the latest run of its tests, the source's date standing in for runs it leaves undated. The term comes whether or not a new test arrives. It is no test, so its coming moves no standing by itself: the record is read again with the check questions of rules 5 and 7 against the versions in service, and leaves the reading with a new term, the version of a new test or a date twelve months after the reading.
+A claim about a model's behavior — its measure is what a language model, or an agent running on one, does — at the standing `supported` or `law` also carries the term at which its record is read again: the retirement of the model version its test or bounds name, or, where they name none, a date twelve months after the latest run of its tests, the source's date standing in for runs it leaves undated. The term comes whether or not a new test arrives. It is no test, so its coming moves no standing by itself: the record is read again with the check questions of rules 5 and 7 against the versions in service, and leaves the reading with a new term, the version of a new test or a date twelve months after the reading.
 
 ## A claim about one event
 
@@ -148,4 +148,4 @@ a new statement: which kind is it?
 
 A claim tested in this repository passes through a hypothesis, a test of our own and a record in the repository. An opinion enters after it is recast: a test is named for it and it becomes a hypothesis, or the owner takes it as a decision and it is presented as a choice. A rule needed before its test exists enters the same way: it is in force as a decision, and its hypothesis waits in the list for its test.
 
-The record of an accepted claim carries the statement with its measure, the refuting outcome, the test, its result, the bounds and the standing, and for a claim about a model's behaviour the term at which it is read again; `references/record-format.md` gives the fields. An independent reader answers the check questions of the seven rules, and a rerun confirms a test of our own.
+The record of an accepted claim carries the statement with its measure, the refuting outcome, the test, its result, the bounds and the standing, and for a claim about a model's behavior the term at which it is read again; `references/record-format.md` gives the fields. An independent reader answers the check questions of the seven rules, and a rerun confirms a test of our own.

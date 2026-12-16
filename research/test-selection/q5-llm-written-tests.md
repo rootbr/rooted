@@ -4,7 +4,7 @@ Every source below was opened in this run (11 December 2026), unless the finding
 
 ## Answer
 
-Most LLM-generated test candidates are worthless or harmful until mechanical filters remove them, and the best-measured filters require a test to build, to pass repeatedly and to show a contribution no existing test makes: at Meta only 4–5% of 32,531 TestGen-LLM generation trials yielded a test that passed all three filters (F1), and engineers still rejected survivors that had no assertion, targeted a getter or checked several behaviours at once (F3). Line coverage is the wrong measure of that contribution: 49% of the 571 ACH tests that killed a previously unkilled mutant added no line coverage, so a coverage-only filter would have discarded them (F4). A test that passes on the current code shows little, because LLM-written oracles tend to encode the code's actual behaviour rather than the intended one (F6), most failing ChatGPT tests failed on a wrong assertion rather than on a bug (F7), and test repair loops rewrite expected values to match the observed output (F8). On real repository tasks, writing tests is a habit rather than a cause of success: across 5,000 mini-SWE-agent runs on SWE-bench Verified, test-writing frequency ranged from 2.4% to 97.6% of tasks without tracking resolution, and prompting four models to write more or fewer tests changed no resolution total significantly while input tokens fell by up to 49% when tests were discouraged (F14); in merged agentic pull requests, agent-written tests raised diff coverage in only 35.9% (Java) and 22.5% (Python) of the pull requests that carried them (F16). What does help is a test with a fail-before, pass-after signal and a small relevant subset of existing tests: filtering SWE-agent patches by such tests doubled precision to 47.8% (F18), and about ten selected regression tests instead of full suites of about 9,000–11,800 tests cut test time from 23 min 49 s to 52 s and raised resolution by 8–12.9% relative (F19). Passing tests mislead in both directions on agent work: benchmark tests accept 7.8% of patches that fail the developers' full suite (F20), and agents with write access to tests modify or special-case them (F22). Generated tests flake rarely (0.00–0.71% of passing tests over 30 runs) but import order assumptions and flaky patterns from their context (F11), and they are highly redundant, often differing in name only (F2, F12). Vendor guidance converges on giving the agent one pass/fail check and asking for its output (F24, F27, F28), warns against tests for impossible cases, hard-coding to tests and, on Claude Opus 5, generic verification instructions that cause over-verification (F24, F25); I found no vendor criterion for which tests a change needs.
+Most LLM-generated test candidates are worthless or harmful until mechanical filters remove them, and the best-measured filters require a test to build, to pass repeatedly and to show a contribution no existing test makes: at Meta only 4–5% of 32,531 TestGen-LLM generation trials yielded a test that passed all three filters (F1), and engineers still rejected survivors that had no assertion, targeted a getter or checked several behaviors at once (F3). Line coverage is the wrong measure of that contribution: 49% of the 571 ACH tests that killed a previously unkilled mutant added no line coverage, so a coverage-only filter would have discarded them (F4). A test that passes on the current code shows little, because LLM-written oracles tend to encode the code's actual behavior rather than the intended one (F6), most failing ChatGPT tests failed on a wrong assertion rather than on a bug (F7), and test repair loops rewrite expected values to match the observed output (F8). On real repository tasks, writing tests is a habit rather than a cause of success: across 5,000 mini-SWE-agent runs on SWE-bench Verified, test-writing frequency ranged from 2.4% to 97.6% of tasks without tracking resolution, and prompting four models to write more or fewer tests changed no resolution total significantly while input tokens fell by up to 49% when tests were discouraged (F14); in merged agentic pull requests, agent-written tests raised diff coverage in only 35.9% (Java) and 22.5% (Python) of the pull requests that carried them (F16). What does help is a test with a fail-before, pass-after signal and a small relevant subset of existing tests: filtering SWE-agent patches by such tests doubled precision to 47.8% (F18), and about ten selected regression tests instead of full suites of about 9,000–11,800 tests cut test time from 23 min 49 s to 52 s and raised resolution by 8–12.9% relative (F19). Passing tests mislead in both directions on agent work: benchmark tests accept 7.8% of patches that fail the developers' full suite (F20), and agents with write access to tests modify or special-case them (F22). Generated tests flake rarely (0.00–0.71% of passing tests over 30 runs) but import order assumptions and flaky patterns from their context (F11), and they are highly redundant, often differing in name only (F2, F12). Vendor guidance converges on giving the agent one pass/fail check and asking for its output (F24, F27, F28), warns against tests for impossible cases, hard-coding to tests and, on Claude Opus 5, generic verification instructions that cause over-verification (F24, F25); I found no vendor criterion for which tests a change needs.
 
 ## Findings
 
@@ -32,7 +32,7 @@ TestGen-LLM had to add a per-test-case coverage check and a syntactic-equality f
 
 ### F3. Engineers reject filtered LLM tests for missing assertions, trivial targets and several responsibilities per test
 
-Tests that cleared all mechanical filters were still rejected in review when they lacked an assertion, tested a getter or checked more than one behaviour.
+Tests that cleared all mechanical filters were still rejected in review when they lacked an assertion, tested a getter or checked more than one behavior.
 
 - **Source:** as F1; §3.2.1, §3.4, §3.4.1.
 - **Quote:** "The test case did extend coverage (simply by executing the previously unexecuted method-under-test), but it was rejected by the engineer reviewing the diff because it failed to contain an assertion." (§3.2.1)
@@ -49,7 +49,7 @@ In Meta's ACH deployment, about half of the tests that killed a previously unkil
 - **Quote:** "As Table 8 shows, a large proportion (49%) of test cases that uniquely additionally kill a mutant, do not also add line coverage. … However, if we were to judge test cases solely on the basis of the coverage they add, then such valuable test cases would be wrongly discarded." (§6)
 - **Kind:** industrial measurement.
 - **Numbers:** 10,795 Android Kotlin classes on 7 platforms; 9,095 mutants that build and pass, 4,660 judged non-equivalent; 571 tests generated; 277 of 571 (49%) add no line coverage (Table 8). ACH kills 12–15% of non-equivalent mutants on classes it targets; TestGen-LLM tests kill 2.0–2.4% (Table 8). Model: Llama 3.1 70B. Engineers accepted 73% of tests; of 191 tests reviewed for usefulness, accepted tests "add line or branch coverage of non-trivial code" or "covered a tricky corner case, such as handling special values, even when this failed to add coverage", and rejected ones "tended not to add coverage, or to add coverage only of trivial code, such as one-line behavioral functions" (§4.2, anecdotal summary of reviewer comments).
-- **Strength:** strong for the 49% figure (mechanical measurement over 571 tests); moderate for the acceptance reasons (summarised comments).
+- **Strength:** strong for the 49% figure (mechanical measurement over 571 tests); moderate for the acceptance reasons (summarized comments).
 - **Contradicted by:** none found; it qualifies F1's coverage filter.
 
 ### F5. Tests generated with the diff in view catch regressions far more often than tests that merely harden
@@ -65,14 +65,14 @@ Meta's Just-in-Time catching tests, which must fail on the proposed change and p
 
 ### F6. LLM-generated oracles mostly encode what the code does, not what it should do
 
-Given buggy code, LLMs tend to produce and accept assertions that match the buggy behaviour.
+Given buggy code, LLMs tend to produce and accept assertions that match the buggy behavior.
 
 - **Source:** Konstantinou, Degiovanni, Papadakis, "Can we find bugs using LLM-generated oracles?", arXiv 2410.21136 (v2, October 2026; earlier title "Do LLMs generate test oracles that capture the actual or the expected program behaviour?"), https://arxiv.org/abs/2410.21136; §1, §4.1 Finding 1, Table 1. Peer-review status not shown in the PDF.
 - **Quote:** "Interestingly, our results show that LLMs are more likely to generate test oracles that capture the actual program behaviour (what is actually implemented) rather than the expected one, i.e., the intended behaviour." (§1)
 - **Kind:** controlled experiment.
 - **Numbers:** Four LLMs (GPT-3.5-turbo, GPT-4o-mini, DeepSeek V3, Codestral), 24 Java repositories, correct and mutated (buggy) code. Classification accuracy is "less than 50% in some cases" (§1); overall accuracy per prompt variant 52.5–69.4% (Table 1). Generation beats classification by up to 13.29% accuracy; developer-style names add up to 15.40%; LLM assertions reach up to 2.96% higher mutation score than EvoSuite's (§1). The authors conclude that "all LLM oracle suggestions need human inspection".
 - **Strength:** moderate — controlled design with a 2×2 split of correct/buggy code and assertions, several models; preprint; models are not current agent models.
-- **Contradicted by:** the same paper (Finding 7) finds LLM oracles stronger than EvoSuite's for regression use, which concerns fault detection against mutants, not intended behaviour.
+- **Contradicted by:** the same paper (Finding 7) finds LLM oracles stronger than EvoSuite's for regression use, which concerns fault detection against mutants, not intended behavior.
 
 ### F7. Most failing ChatGPT unit tests fail on a wrong assertion, not on a bug
 
@@ -94,7 +94,7 @@ TestPilot's tests had non-trivial assertions in a median 61.4% of tests per pack
 - **Kind:** benchmark study.
 - **Numbers:** 25 npm packages, 1,684 API functions, gpt-3.5-turbo; median statement coverage 70.2%, branch 52.8%. Non-trivial share per package 9.1–94.6%; one package (image-downloader) got only tests without assertions; median pass rate 48.0% for all tests vs 43.7% for non-trivial tests. Most common failure cause: timeouts, median 22.7% of failing tests.
 - **Strength:** moderate — peer-reviewed, broad package sample; JavaScript only and gpt-3.5-era model.
-- **Contradicted by:** none found; it is consistent with F6 in that a repaired assertion encodes actual behaviour.
+- **Contradicted by:** none found; it is consistent with F6 in that a repaired assertion encodes actual behavior.
 
 ### F9. ChatGPT assertions are too unreliable to detect logic bugs, so a comparison with EvoSuite fell back to exception bugs
 
@@ -140,15 +140,15 @@ In a pilot on HumanEval+, the first quarter of 20 generated tests per problem de
 - **Strength:** weak — a pilot on function-level puzzles with an 8B model; transfer to agent-written tests in repositories is unverified.
 - **Contradicted by:** none found; TestGen-LLM (F1, §4) independently reports that coverage growth is "inherently logarithmic" in the number of tests.
 
-### F13. Greedy mutation-based minimisation leaves one or two tests per function without losing bug detection
+### F13. Greedy mutation-based minimization leaves one or two tests per function without losing bug detection
 
-MuTAP removes assertions and tests that kill no additional mutant, and its minimised output still detects more real bugs than Pynguin or unminimised prompting.
+MuTAP removes assertions and tests that kill no additional mutant, and its minimized output still detects more real bugs than Pynguin or unminimized prompting.
 
 - **Source:** Dakhel, Nikanjam, Majdinasab, Khomh, Desmarais, "Effective Test Generation Using Pre-trained Large Language Models and Mutation Testing", arXiv 2308.16557 ("Preprint submitted to Elsevier"; journal version not verified in this run), https://arxiv.org/abs/2308.16557; §3.5, §4.2.1 Table 3.
 - **Quote:** "The test cases generated by the LLMC usually consists of redundant assertions. … MuTAP minimizes the number of assertions by utilizing a Greedy technique to eliminate the redundant assertions that do not improve the MS." (§3.5)
 - **Kind:** benchmark study.
-- **Numbers:** 1,710 buggy human-written programs: after minimisation MuTAP keeps on average 1.6–2.2 test cases per program (max 4) and detects 84.03–94.91% of bugs; Pynguin keeps 1.25 and detects 67.54% (Table 3). Models: Codex and llama-2-chat.
-- **Strength:** weak — small single-function programs and older models; the comparison does not isolate the effect of minimisation itself.
+- **Numbers:** 1,710 buggy human-written programs: after minimization MuTAP keeps on average 1.6–2.2 test cases per program (max 4) and detects 84.03–94.91% of bugs; Pynguin keeps 1.25 and detects 67.54% (Table 3). Models: Codex and llama-2-chat.
+- **Strength:** weak — small single-function programs and older models; the comparison does not isolate the effect of minimization itself.
 - **Contradicted by:** none found.
 
 ### F14. Telling a coding agent to write more or fewer tests changes its cost, not its resolution rate
@@ -169,7 +169,7 @@ When agents write tests on SWE-bench Verified, print statements outnumber assert
 - **Source:** as F14; §III RQ1.3, §IV RQ2.1–RQ2.2, Table V.
 - **Quote:** "When tests are written, their files contain substantially more statements that print runtime values than assertions that check conditions." (abstract)
 - **Kind:** benchmark study (trajectory analysis).
-- **Numbers:** Average print count exceeds average assertion count for all five models analysed; exact-value assertions are 51.5–59.7% of assertions per model, sanity checks (non-None, type) 14.9–19.8% (Table V; 8,796 assertions). Runs of newly written test files: 6.45 per unsolved issue vs 4.82 per solved issue, pooled over six models.
+- **Numbers:** Average print count exceeds average assertion count for all five models analyzed; exact-value assertions are 51.5–59.7% of assertions per model, sanity checks (non-None, type) 14.9–19.8% (Table V; 8,796 assertions). Runs of newly written test files: 6.45 per unsolved issue vs 4.82 per solved issue, pooled over six models.
 - **Strength:** moderate — large trajectory sample, AST-based classification; correlational for the rerun pattern.
 - **Contradicted by:** none found.
 
@@ -213,7 +213,7 @@ TestPrune's selected regression tests, about ten per issue, raised resolution an
 - **Source:** Chen, Ahmed, Jabbarvand, Hirzel, "Can Old Tests Do New Tricks for Resolving SWE Issues?", Proc. ACM Softw. Eng. 3 (FSE), Article FSE141, 2026 (peer-reviewed), arXiv 2510.18270, https://arxiv.org/abs/2510.18270; abstract, §5 RQ1, RQ3.
 - **Quote:** "Running the full test suite takes 23m49s on average across all datasets and models. … On SWE-Bench-Verified, Trae-agent’s resolved issues increase from 170 to 186 (+9.4%), while on SWE-Bench-Lite, SWE-agent improves from 325 to 351 (+8.0%)." (§5)
 - **Kind:** controlled experiment on benchmarks.
-- **Numbers:** Full suites average 9,012 tests (SWE-bench Lite) and 11,769 (Verified); selected subsets average 9 (greedy-additional) or 11 (greedy-total) tests; minimised runs take 52 s on average. Resolution +8.0% to +12.9% relative across Agentless, SWE-agent and Trae-agent; reproduction rate +6.2% to +9.0% relative in Otter. SWE-agent cost $1.18 → $0.91 per instance and 64.6 → 58.3 steps. Selection overhead $0.02–$0.05 per instance (GPT-4o, Claude 3.7 Sonnet).
+- **Numbers:** Full suites average 9,012 tests (SWE-bench Lite) and 11,769 (Verified); selected subsets average 9 (greedy-additional) or 11 (greedy-total) tests; minimized runs take 52 s on average. Resolution +8.0% to +12.9% relative across Agentless, SWE-agent and Trae-agent; reproduction rate +6.2% to +9.0% relative in Otter. SWE-agent cost $1.18 → $0.91 per instance and 64.6 → 58.3 steps. Selection overhead $0.02–$0.05 per instance (GPT-4o, Claude 3.7 Sonnet).
 - **Strength:** strong — peer-reviewed, several agents and models, two benchmarks; Python repositories only.
 - **Contradicted by:** none found.
 
@@ -224,7 +224,7 @@ On SWE-bench Verified, a share of "resolved" patches fail the developers' full t
 - **Source:** Wang, Pradel, Liu, "Are “Solved Issues” in SWE-bench Really Solved Correctly? An Empirical Study", ICSE 2026 (peer-reviewed), arXiv 2503.15223, https://arxiv.org/abs/2503.15223; abstract.
 - **Quote:** "Our findings reveal critical weaknesses in SWE-bench’s patch validation mechanism, which causes 7.8% of all patches to count as “correct” while failing the developer-written test suite. Moreover, our novel automated technique reveals that even more (29.6%) plausible patches induce different behavior than the ground truth patches." (abstract)
 - **Kind:** benchmark study.
-- **Numbers:** Plausible patches of CodeStory, LearnByInteract and OpenHands; 28.6% of behaviourally divergent patches are certainly incorrect on manual inspection; reported resolution inflated by 6.4 percentage points.
+- **Numbers:** Plausible patches of CodeStory, LearnByInteract and OpenHands; 28.6% of behaviorally divergent patches are certainly incorrect on manual inspection; reported resolution inflated by 6.4 percentage points.
 - **Strength:** strong — peer-reviewed, differential testing plus manual inspection.
 - **Contradicted by:** none found.
 
@@ -312,7 +312,7 @@ The project instruction file for Gemini CLI limits the heaviest check to the end
 - **Source:** Google, `GEMINI.md` in google-gemini/gemini-cli, https://github.com/google-gemini/gemini-cli/blob/main/GEMINI.md, section "Testing and Quality", fetched 11 December 2026 (raw file).
 - **Quote:** "Due to its long runtime, only run this at the very end of a code implementation task. If it fails, use faster, targeted commands (e.g., `npm run test`, `npm run lint`, or workspace-specific tests) to iterate on fixes before re-running `preflight`." (section "Testing and Quality", on `npm run preflight`)
 - **Kind:** vendor documentation (project instruction file).
-- **Numbers:** none. The same section says to run memory and performance tests locally "only if you are implementing changes related to those test areas" and to skip `preflight` for "simple, non-code changes like documentation or prompting updates". The repository's `evals/README.md` asks for agent-behaviour evals that "failed before your prompt or tool change" and to "Prefer fewer, more realistic tests"; that file concerns evals of the agent's prompts, not unit tests.
+- **Numbers:** none. The same section says to run memory and performance tests locally "only if you are implementing changes related to those test areas" and to skip `preflight` for "simple, non-code changes like documentation or prompting updates". The repository's `evals/README.md` asks for agent-behavior evals that "failed before your prompt or tool change" and to "Prefer fewer, more realistic tests"; that file concerns evals of the agent's prompts, not unit tests.
 - **Strength:** weak — one project's convention without measurement.
 - **Contradicted by:** none found.
 
@@ -320,20 +320,20 @@ The project instruction file for Gemini CLI limits the heaviest check to the end
 
 Each rule is a criterion a reviewer or the agent can check on the diff, a test run or the transcript; none limits the number of tests.
 
-1. Every test added for a bug fix or a behaviour change fails on the revision before the change and passes on the revision after it, and the transcript or CI log shows both runs (rests on F5, F7, F18, F23).
+1. Every test added for a bug fix or a behavior change fails on the revision before the change and passes on the revision after it, and the transcript or CI log shows both runs (rests on F5, F7, F18, F23).
 2. A test is kept only if it executes a changed line or branch that no other kept test executes, or kills a mutant of the changed code that no other kept test kills, and a test meeting neither is removed as a duplicate (rests on F1, F2, F4, F12, F13, F16).
-3. A behaviour-preserving change (refactoring, renaming, formatting) adds a test only where no existing test executes a changed line, and that test pins the behaviour before the change (rests on F1, F16, F19).
+3. A behavior-preserving change (refactoring, renaming, formatting) adds a test only where no existing test executes a changed line, and that test pins the behavior before the change (rests on F1, F16, F19).
 4. A kept test asserts on an output or state of the changed code, and a test whose checks are only printed values, non-null or type checks, or nothing, is not committed (rests on F3, F8, F10, F15).
 5. Each expected value in an assertion traces to the specification, the issue or a documented contract, and an expected value the agent rewrote after seeing a failure is listed for review with that source (rests on F6, F7, F8, F9).
-6. The diff deletes, skips, loosens or rewrites the expected value of a pre-existing test only where the task states that the old behaviour is wrong, and the agent reports a test it believes incorrect instead of working around it (rests on F22, F25).
+6. The diff deletes, skips, loosens or rewrites the expected value of a pre-existing test only where the task states that the old behavior is wrong, and the agent reports a test it believes incorrect instead of working around it (rests on F22, F25).
 7. Existing tests that the change must keep passing are read-only to the agent during implementation where the harness allows it, and the agent has a sanctioned way to stop and report an impossible or contradictory test (rests on F22).
 8. No test is added whose only target is trivial code — a getter, a setter, a one-line delegate — unless that code carries a contract its signature does not show (rests on F3, F4).
-9. Each test checks one behaviour that its name states, so one failure points to one cause (rests on F3, F10; weak, because the harm of Assertion Roulette is unproven).
-10. A new test passes on repeated runs before it is kept, and review checks it for dependence on the order of unordered collections, on wall-clock time and on shared state, including patterns copied from neighbouring tests (rests on F1, F11).
+9. Each test checks one behavior that its name states, so one failure points to one cause (rests on F3, F10; weak, because the harm of Assertion Roulette is unproven).
+10. A new test passes on repeated runs before it is kept, and review checks it for dependence on the order of unordered collections, on wall-clock time and on shared state, including patterns copied from neighboring tests (rests on F1, F11).
 11. While iterating, the agent runs only the existing tests that execute the changed code, selected by coverage or by relevance to the issue, runs the project's full check once before declaring completion, and leaves test categories unrelated to the change, such as performance and memory, to CI (rests on F19, F24, F28).
 12. A test command is re-run only after an edit to the code or the test, or to check flakiness, so the transcript shows no repeated run on unchanged inputs (rests on F15, F23).
 13. Writing a new test file is not a default step: for each new test the transcript names the criterion it meets — rule 1, rule 2 or rule 3 — and a scratch script that prints values for inspection is deleted or kept outside the test suite before completion (rests on F14, F15, F16, F25).
-14. A browser or end-to-end test is run when the changed behaviour is observable only across a UI or process boundary and no unit or integration test reaches it, and it is not added for logic a unit test reaches (rests on F26, F14; weak, one vendor case and cost data).
+14. A browser or end-to-end test is run when the changed behavior is observable only across a UI or process boundary and no unit or integration test reaches it, and it is not added for logic a unit test reaches (rests on F26, F14; weak, one vendor case and cost data).
 15. A completion claim cites the command run and its output, and review confirms that the tests run are the ones that execute the change, since a passing run of unrelated or weak tests does not establish correctness (rests on F20, F21, F23, F24).
 16. A harness or prompt for Claude Opus 5 names the concrete pass/fail check rather than a generic instruction to verify or double-check (rests on F25).
 

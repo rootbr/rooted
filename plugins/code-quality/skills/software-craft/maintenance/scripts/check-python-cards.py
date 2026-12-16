@@ -457,7 +457,7 @@ def resolve_citation(citation, statuses, harvest, fetcher, result):
     locator = locator_of(citation)
     kind, value, symbol = classify(locator)
     if kind is None:
-        result.fail("source", f"locator not recognised: {label}")
+        result.fail("source", f"locator not recognized: {label}")
         return None
     if kind in CATALOG_KINDS:
         if not harvest.exists(kind, value, symbol):

@@ -26,7 +26,7 @@ good: @GetMapping("/orders/{id}") Order get(@PathVariable long id, @Authenticati
 ```
 
 ## Limits
-Applies to objects that have an owner or a tenant. Reference data with no owner (a product catalogue, a public post), and administrative endpoints whose role legitimately spans all objects, are not flagged; the finding names the object type's ownership. A tenant filter applied globally (a Hibernate filter or a multitenant datasource keyed by the session) documented in the project context is the correct form and rejects the finding. A lookup that loads the object and then compares its owner to the principal before any use is correct.
+Applies to objects that have an owner or a tenant. Reference data with no owner (a product catalog, a public post), and administrative endpoints whose role legitimately spans all objects, are not flagged; the finding names the object type's ownership. A tenant filter applied globally (a Hibernate filter or a multitenant datasource keyed by the session) documented in the project context is the correct form and rejects the finding. A lookup that loads the object and then compares its owner to the principal before any use is correct.
 
 ## Validator
 On the triggered hunk find each repository lookup by an id that came from a request, and the operation performed on the result. Determine, from the entity in the file or from the repository across the codebase, whether the type has an owner or tenant field. Look for the principal in the query or an ownership comparison before the operation. Validator question: **can an authenticated user reach another user's object by changing the identifier in the request?** Yes → flag.

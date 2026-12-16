@@ -9,10 +9,10 @@ severity_default: medium
 # A history sentence is rewritten only when a self-standing present fact survives the strip, and deleted whole otherwise
 
 ## Thesis
-Strip the comparison with the past from a history sentence, then read what remains. A capability, mechanism, result, decision or contract that stands on its own is kept, stated in plain present tense. A bare negative ("does not modify the shared module"), an unchanged or absent neighbour, or a triviality that was always true survives nothing — the sentence is deleted whole rather than translated into present tense.
+Strip the comparison with the past from a history sentence, then read what remains. A capability, mechanism, result, decision or contract that stands on its own is kept, stated in plain present tense. A bare negative ("does not modify the shared module"), an unchanged or absent neighbor, or a triviality that was always true survives nothing — the sentence is deleted whole rather than translated into present tense.
 
 ## Rationale
-Translating every history sentence into the present tense launders the artifact instead of removing it. The reader gains a permanent line stating something they would never have wondered about, and every later edit must carry that line forward. The discriminating test is not the tense but the residue: what a reader with no memory of any prior version still needs from the sentence once the comparison is gone. Prose drifts from the thing it describes as the default behaviour — across Java systems only, 13%–20% of code changes trigger any change to the class or method comment — so a line nobody will maintain is a liability at whatever tense it is written in, and removal is the cheaper disposition wherever no present fact is carried.
+Translating every history sentence into the present tense launders the artifact instead of removing it. The reader gains a permanent line stating something they would never have wondered about, and every later edit must carry that line forward. The discriminating test is not the tense but the residue: what a reader with no memory of any prior version still needs from the sentence once the comparison is gone. Prose drifts from the thing it describes as the default behavior — across Java systems only, 13%–20% of code changes trigger any change to the class or method comment — so a line nobody will maintain is a liability at whatever tense it is written in, and removal is the cheaper disposition wherever no present fact is carried.
 
 ## Example
 ```

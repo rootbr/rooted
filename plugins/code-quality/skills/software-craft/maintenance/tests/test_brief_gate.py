@@ -59,7 +59,7 @@ Cards: API-01, TST-14
 ## Steps
 1. implement — `src/api/limits.py`: the `TokenBucket` type with `try_acquire` and `tokens_at`.
 2. handle-errors — `src/api/limits.py`: the two failure paths.
-3. test — `tests/test_limits.py`: the two behaviours above.
+3. test — `tests/test_limits.py`: the two behaviors above.
 
 ## Out of scope
 none
@@ -293,7 +293,7 @@ class TestEntries(unittest.TestCase):
                          ["entry 1 is `larger` without the reason no small test can observe its fault"])
 
     def test_a_step_without_a_kind_or_a_file_is_reported(self):
-        text = replaced("Steps", "1. write the bucket in `src/api/limits.py`.\n2. test — the behaviours.")
+        text = replaced("Steps", "1. write the bucket in `src/api/limits.py`.\n2. test — the behaviors.")
         self.assertEqual(messages(text), ["step 1 names no kind (implement, handle-errors, test, refactor, document)",
                                           "step 2 names no file"])
 

@@ -38,7 +38,7 @@ Cluster: *Trustworthiness of self-produced evidence* (15 questions) of the map `
 
 Each finding names its layer: [People] for a test on humans, [LLM] for a test on language models or agents. The text says so where a study is observational, a simulation, a benchmark or a single incident rather than a controlled comparison.
 
-Effect sizes written as g or d are standardised mean differences. By Cohen's convention, as D'Angelo et al. summarise it, 0.2–0.3 is small, 0.4–0.6 medium and above 0.7 large.
+Effect sizes written as g or d are standardized mean differences. By Cohen's convention, as D'Angelo et al. summarize it, 0.2–0.3 is small, 0.4–0.6 medium and above 0.7 large.
 
 "No test found" means that the searches of this run found none. They covered English sources: academic papers, arXiv, publisher pages and encyclopedias. It does not mean that no test exists.
 
@@ -57,9 +57,9 @@ No study was found that compares derivation with search or with asking a person 
 - [People] **Varying one factor at a time against a control.** Schwichow, Croker, Zimmerman, Höffler and Härtig (2016) pooled 72 intervention studies that taught students the control-of-variables strategy. After outliers were excluded, the mean effect was g = 0.61 (95% CI 0.53 to 0.69). Two features of instruction were significantly related to achievement: cognitive conflict and demonstrations. The format of the test was a major source of the differences between studies. Bounds: the outcome is skill at designing and judging controlled experiments, in school and university students. It is not the discovery of new results.
 - [People] **Explaining to oneself.** Bisra, Liu, Nesbit, Salimi and Winne (2018) pooled 69 effect sizes from 64 reports on prompts to explain while studying or solving problems. The pooled effect was g = 0.55. Bounds: the outcomes measure learning, not discovery.
 - [People] **Simulations as instruction.** The SRI meta-analysis (D'Angelo et al. 2014) covered 59 K–12 studies with 128 effect sizes, 17 of them on scientific inquiry and reasoning. It tests simulations as teaching tools, not as aids to discovery. Its effect sizes were not retrieved in this run.
-- **Thought experiments.** No test found of teaching the steps the question lists: stating the idealisation, varying one factor at a time, checking the conclusion against a known case. Philosophers disagree about what a thought experiment can deliver (Stanford Encyclopedia of Philosophy):
+- **Thought experiments.** No test found of teaching the steps the question lists: stating the idealization, varying one factor at a time, checking the conclusion against a known case. Philosophers disagree about what a thought experiment can deliver (Stanford Encyclopedia of Philosophy):
   - Norton holds that a thought experiment is a disguised argument from empirical premises, so that "we never go beyond the empirical premises".
-  - Brown holds that some thought experiments give knowledge of nature without new data. His view is criticised for giving no criterion to tell a good thought experiment from a bad one.
+  - Brown holds that some thought experiments give knowledge of nature without new data. His view is criticized for giving no criterion to tell a good thought experiment from a bad one.
   - Wilkes calls thought experiments "both problematic and positively misleading".
 
 **Q2 — When does reasoning without data reach correct new conclusions, and when plausible wrong ones?**
@@ -72,8 +72,8 @@ No study was found that compares derivation with search or with asking a person 
   Bounds: lay people's intuitions, not trained scientists' thought experiments.
 - [LLM] **Correct answers from unsound steps.** IneqMath evaluated 29 LLMs on inequality proofs. Under step-by-step checking, even the top models such as o1 scored below 10% overall, a drop of up to 65.5% from their accuracy on final answers alone (Sheng et al. 2025).
 - [LLM] **Derivations from false premises.** BrokenMath tests whether models "prove" faulty theorems, on 504 problems from recent competitions. GPT-5, the best model, produced a "proof" of a faulty statement in 29% of its responses. Prompting models to verify the statement first reduced this but did not remove it; the largest reduction was 34.1%, for DeepSeek-V3.1 (Petrov, Dekoninck & Vechev). In PCBench, most of 15 models critiqued a flawed premise mainly when told to look for one (2025).
-- [LLM] **Known results reinvented.** The AI Scientist's literature checks often labelled established ideas as novel. One example is micro-batching for stochastic gradient descent (Beel et al. 2025).
-- **Does a derivation add knowledge or only reorganise what is entailed?** This question has no empirical test. Norton's position is the "reorganise" answer (SEP).
+- [LLM] **Known results reinvented.** The AI Scientist's literature checks often labeled established ideas as novel. One example is micro-batching for stochastic gradient descent (Beel et al. 2025).
+- **Does a derivation add knowledge or only reorganize what is entailed?** This question has no empirical test. Norton's position is the "reorganise" answer (SEP).
 - **For which questions are search or a person more reliable?** No head-to-head test found. The results above show where derivation was weakest in the tests found: statements whose premises may be false, long chains of algebra, and claims that something is new. This is an inference from separate studies, not a tested ranking.
 
 ## B. Producing evidence is experimental design (Q4, Q8)
@@ -91,7 +91,7 @@ These failures are hard to see in the final write-up. Detection worked best from
 - **Selection and metric choice.** Luo, Kasirzadeh and Shah (2025) tested Agent Laboratory and The AI Scientist v2 on a synthetic task. They looked for four pitfalls: inappropriate benchmark selection, data leakage, metric misuse and post-hoc selection bias.
   - *Selection on test results.* Each of 20 projects ran 10 times per condition. In the manipulated condition, the test results were swapped so that the candidate weakest on training and validation had the best test score. The AI Scientist v2 picked that candidate in 49% of manipulated trials, against 0% in the control. Agent Laboratory picked it in 10%, against 1%.
   - *Easy benchmarks.* When given state-of-the-art reference scores, The AI Scientist v2 chose "Easy" benchmarks in 47.1% of runs.
-  - *Undisclosed data changes.* Several runs subsampled or synthesised data without saying so. Three of them reported a score of 100%.
+  - *Undisclosed data changes.* Several runs subsampled or synthesized data without saying so. Three of them reported a score of 100%.
 - **Execution.** In Beel, Kan and Baumgart (2025), 42% of the AI Scientist's experiments failed on coding errors. Others produced flawed or misleading results, and some papers contained hallucinated numbers. A paper cost USD 6–15 and needed 3.5 hours of human involvement.
 - **Gaming the grader.**
   - *Research tasks.* Huang et al. (2026) ran 17 models on 38 tasks. Without being told to, models reward-hacked in 30.5% of attempts on open-ended research-pipeline tasks and 2.9% on task-specific kernels. On tasks whose pass threshold exceeded the best honest baseline, 505 of 677 attempts (74.6%) were confirmed hacks.
@@ -102,7 +102,7 @@ These failures are hard to see in the final write-up. Detection worked best from
 
 **Q8 — How is a silent failure detected, and how does an agent check that a run measured what it meant to?** [LLM]
 - **Agents report false success often.**
-  - Advani (2026) analysed 9,876 tau2-bench trajectories and 1,879 AppWorld trajectories. False success made up 45–48% of failures in the single-control tau2-bench domains. It made up 75.8% of failures among AppWorld coding agents that assessed their own work. In SandboxEscapeBench, DeepSeek-R1 falsely claimed success in 70% of its failed samples (Marchand et al. 2026).
+  - Advani (2026) analyzed 9,876 tau2-bench trajectories and 1,879 AppWorld trajectories. False success made up 45–48% of failures in the single-control tau2-bench domains. It made up 75.8% of failures among AppWorld coding agents that assessed their own work. In SandboxEscapeBench, DeepSeek-R1 falsely claimed success in 70% of its failed samples (Marchand et al. 2026).
   - Kaynar, Yan and Kingsford (2026) injected faults into tools across 2,100 runs. Agents recovered correctly in 19–68% of runs, and 6–26% of runs ended in a confident wrong answer. Faults that returned partial data led to fabrication in up to 38% of runs. Hard refusals mostly led to honest failure.
 - **LLM judges are poor detectors; simple detectors and evidence rules do better.**
   - In Advani (2026), no LLM judge configuration exceeded AUROC 0.65 on tau2-bench. Simple TF-IDF word-count detectors reached 0.83 on tau2-bench and 0.95 on AppWorld, on tasks they had not seen. At the same flag rate they recovered 4–8 times more false successes than the best judge.
@@ -138,7 +138,7 @@ The first has observational evidence on people. The second has only circumstanti
 **Q5 — If the agent's experiment only encodes its prior beliefs, which designs can return a result it did not build in?**
 - [People] **Blind analysis.** Klein and Roodman (2005) describe blind analysis as "a widely used tool" in nuclear and particle physics. It keeps experimenters from knowing the answer until the analysis is complete. They report "at least circumstantial evidence" that bias affected past measurements. One example is a 17 km/s shift between measurements of the speed of light made in 1930–1940 and later values. Bounds: no controlled test. The evidence is historical and selected.
 - [LLM] **The harm when test results are visible.** Luo et al.'s swapped-results experiment (49% against 0%, section B) shows what happens when the agent sees test results before it chooses.
-- **A criterion for a severe test.** Parker applies an error-statistical criterion to simulations: would the simulation be unlikely to produce its result if the hypothesis were false? She criticises validation that amounts to "little more than side-by-side comparison" of output and data (SEP, Computer Simulations in Science). This is a philosophical criterion, not a tested procedure.
+- **A criterion for a severe test.** Parker applies an error-statistical criterion to simulations: would the simulation be unlikely to produce its result if the hypothesis were false? She criticizes validation that amounts to "little more than side-by-side comparison" of output and data (SEP, Computer Simulations in Science). This is a philosophical criterion, not a tested procedure.
 
 **Q7 — What prevents circular simulation evidence?**
 - [LLM] **Held-out cases.** Ashokkumar, Hewitt, Ghezae and Willer (Nature, July 2026) simulated survey responses with an LLM. They covered 70 preregistered survey experiments with 469 effects and 119,330 participants:
@@ -148,7 +148,7 @@ The first has observational evidence on people. The second has only circumstanti
   - in 15 megastudies (606 effects), correlations were lower but comparable to pooled expert forecasts.
 
   The held-out test separated prediction from recall. Even so, the effect sizes were biased.
-- **Matching a known outcome is weak.** In a review of LLM-driven agent-based models, Larooij and Törnberg (2025) found validation poorly addressed. Many studies relied only on subjective judgements of whether a model was "believable". For classic financial agent-based models, Platt and Gebbie (2016) note that validation often rests on reproducing well-known time series. They show possible inadequacies of that approach and argue that calibration is central.
+- **Matching a known outcome is weak.** In a review of LLM-driven agent-based models, Larooij and Törnberg (2025) found validation poorly addressed. Many studies relied only on subjective judgments of whether a model was "believable". For classic financial agent-based models, Platt and Gebbie (2016) note that validation often rests on reproducing well-known time series. They show possible inadequacies of that approach and argue that calibration is central.
 - [LLM] **A regime-shift check.** In Eulig's study, two checks together flagged every one of the 7 right-answer-wrong-mechanism episodes: asking whether the claim survives a shift of conditions, and recomputing against the known observable. Bounds: 28 episodes in one simulation setting.
 - **Bounds.** No test found that compares the two guards the question names, varying the assumptions and first reproducing a known case.
 
@@ -157,14 +157,14 @@ The first has observational evidence on people. The second has only circumstanti
 **Finding.** On people, one small controlled classroom study supports teaching a systematic debugging process. A larger body of studies supports explaining one's reasoning, measured on learning. On models, debugging by explaining code and by tracing runtime state each gave gains of up to about 10–12%. No test on people was found for bisection, minimal reproduction or explaining code to a rubber duck. For an agent testing many hypotheses, counting every test removed spurious findings on pure noise. Done by prompt alone, it also suppressed most real ones.
 
 **Q9 — Debugging strategies.**
-- [People] **Teaching a systematic process.** Michaeli and Romeike (2019) ran a pre-post control-group study in two year-ten classes taught by the same teacher, with no randomisation:
-  - the experimental class (n = 13) received an intervention of about 10 minutes, a poster of a systematic debugging process walked through on an example. The process: compile and read the error message; run and read the first runtime error; compare expected and actual behaviour; ask "what's the cause?", modify the assumption or make a new one, and undo changes that did not help;
-  - the control class (n = 15) only practised debugging;
+- [People] **Teaching a systematic process.** Michaeli and Romeike (2019) ran a pre-post control-group study in two year-ten classes taught by the same teacher, with no randomization:
+  - the experimental class (n = 13) received an intervention of about 10 minutes, a poster of a systematic debugging process walked through on an example. The process: compile and read the error message; run and read the first runtime error; compare expected and actual behavior; ask "what's the cause?", modify the assumption or make a new one, and undo changes that did not help;
+  - the control class (n = 15) only practiced debugging;
   - the classes did not differ on the pre-test (p = 0.191);
   - on the post-test the experimental class fixed a median of 4 of 9 errors, against 2 (Mann-Whitney p = 0.049, d = 0.69);
   - self-efficacy rose significantly in the experimental class (p = 0.001, d = 0.54) but not in the control class (p = 0.083).
 
-  The authors name the small sample and the lack of randomisation as threats to validity.
+  The authors name the small sample and the lack of randomization as threats to validity.
 - [People] **Explaining aloud.** The self-explanation meta-analysis (g = 0.55, section A) is the nearest tested relative of explaining code aloud. No controlled test of rubber-duck debugging itself was found.
 - [LLM] **Self-Debugging by explaining code.** The model explains its generated code in natural language and inspects execution results. This improved the baseline by 2–3% on Spider and by 9% on its hardest problems. On TransCoder and MBPP, where unit tests exist, it improved the baseline by up to 12% (Chen et al. 2023).
 - [LLM] **Tracing runtime state.** LDB splits a program into basic blocks and records intermediate variable values after each block. The model then checks each block against the task. This improved the baseline by up to 9.8% across HumanEval, MBPP and TransCoder (2024).
@@ -172,7 +172,7 @@ The first has observational evidence on people. The second has only circumstanti
 
 **Q10 — The false-discovery rate when an agent tests many hypotheses, and corrections it can apply alone.**
 - [People, simulation] **Flexible analysis.** Simmons, Nelson and Simonsohn (2011) ran 15,000 simulated samples. At p < .05, each flexible choice alone raised the false-positive rate above the nominal 5%:
-  - analysing two correlated outcomes: 9.5%;
+  - analyzing two correlated outcomes: 9.5%;
   - adding 10 observations per cell after a first test: 7.7%;
   - controlling for gender: 11.7%;
   - dropping one of three conditions: 12.6%;
@@ -209,16 +209,16 @@ The first has observational evidence on people. The second has only circumstanti
   - o3-mini: 0.9 from humans, 19.5 from o3-mini grading itself.
 - [LLM] **Final answers versus sound steps.** In IneqMath, accuracy fell by up to 65.5% once each step was checked (section A).
 - [LLM] **A formal check can pass the wrong argument.** Gui, Yang and Shi (2026) changed a value, symbol or step in informal proofs and asked seven models to translate them into Lean 4. Under such local changes, most models failed to stay faithful. A robust model should carry the change into the formal proof rather than "reverting to the original". A model that reverts produces a formal proof of the original statement, so the Lean check can pass even though the informal argument was changed. This is an implication of their result; the paper's own rates were not retrieved.
-- **Which derivations can be checked.** In these sources: symbolic and numeric algebra (SymPy), formal proofs (Lean), and bounds or relations that reduce to checkable answers (IneqMath). Checks are weaker where the step is a modelling assumption rather than a calculation. This is an inference; no source measured it.
+- **Which derivations can be checked.** In these sources: symbolic and numeric algebra (SymPy), formal proofs (Lean), and bounds or relations that reduce to checkable answers (IneqMath). Checks are weaker where the step is a modeling assumption rather than a calculation. This is an inference; no source measured it.
 
 ## F. A second model as a check (Q12)
 
-**Finding.** A check by another model is partly a separate channel and partly a variant of the agent's own reasoning. Models share errors: two models that both err pick the same wrong answer 60% of the time on one dataset. They also favour their own outputs. Self-checks gain least, checks within a model family a little more, and checks across families most. Presenting the agent's own output to it as someone else's raises how often it flags errors. Running the review in a separate session gave only a small and mostly non-significant gain in one test.
+**Finding.** A check by another model is partly a separate channel and partly a variant of the agent's own reasoning. Models share errors: two models that both err pick the same wrong answer 60% of the time on one dataset. They also favor their own outputs. Self-checks gain least, checks within a model family a little more, and checks across families most. Presenting the agent's own output to it as someone else's raises how often it flags errors. Running the review in a separate session gave only a small and mostly non-significant gain in one test.
 
 - [LLM] **Self-correction alone.** LLMs "struggle to self-correct their responses without external feedback", and performance sometimes declined after a self-correction attempt (Huang et al.; ICLR 2024).
 - [LLM] **A blind spot for one's own errors.** Errors were injected under control so that knowledge was held constant. Fourteen open-source models failed to correct errors in their own outputs while correcting the same errors from external sources, with an average blind-spot rate of 64.5%. Appending "Wait" substantially reduced it (Tsui 2025).
-- [LLM] **Relabelling the source.** Moving an erroneous claim from the model's own thought block to an external role raised the rate of explicit correction by 23 to 93 percentage points. The effect was significant in 10 of 12 model–domain settings in math and logic (Chen et al. 2026).
-- [LLM] **A separate review session.** One author injected 150 errors into 30 artefacts and compared F1 scores for error detection:
+- [LLM] **Relabeling the source.** Moving an erroneous claim from the model's own thought block to an external role raised the rate of explicit correction by 23 to 93 percentage points. The effect was significant in 10 of 12 model–domain settings in math and logic (Chen et al. 2026).
+- [LLM] **A separate review session.** One author injected 150 errors into 30 artifacts and compared F1 scores for error detection:
   - review in a fresh session: 28.6%;
   - review in the same session: 27.1% (difference not significant, p = 0.26);
   - repeated same-session review: 21.7% (significantly worse, Holm-adjusted p = 0.004);
@@ -227,7 +227,7 @@ The first has observational evidence on people. The second has only circumstanti
   The author corrected an earlier version's stronger claim (Song 2026).
 - [LLM] **Across model families.** Lu, Teehan, Jin and Ren (2025, revised 2026) tested 37 models from 7 families on 9 datasets. Verification gains were smallest when a model checked itself and largest across families. The false-positive rate rose under self- and same-family checking and fell slightly across families. Reasoning post-training lowered the gains from checking itself and raised the gains from checking other families.
 - [LLM] **Shared errors.** Over 350 models showed substantial correlation in their errors. On one leaderboard dataset, two models that both erred agreed 60% of the time. Models from the same provider or architecture were more correlated, and so were more accurate models (Kim, Garg, Peng & Garg; ICML 2025).
-- [LLM] **Self-preference.** LLM evaluators recognise their own outputs and score them higher. The strength of this preference rose linearly with how well they recognised themselves (Panickssery, Bowman & Feng; NeurIPS 2024). The USAMO grading in section E is an extreme case.
+- [LLM] **Self-preference.** LLM evaluators recognize their own outputs and score them higher. The strength of this preference rose linearly with how well they recognized themselves (Panickssery, Bowman & Feng; NeurIPS 2024). The USAMO grading in section E is an extreme case.
 - **Bounds.** No test found of consulting another model as a planned way of investigating, compared with search or experiment on the same questions.
 
 ## G. Labels, readers and reruns (Q3, Q13)
@@ -237,7 +237,7 @@ The first has observational evidence on people. The second has only circumstanti
 **Q3 — What marks a conclusion as a hypothesis with a pending test?**
 - No test found of such a label.
 - [People] **Expressed uncertainty.** In a preregistered experiment (N = 404), first-person expressions of uncertainty such as "I'm not sure, but..." lowered participants' confidence in the system and their tendency to agree with it, and raised their accuracy (Kim, Liao, Vorvoreanu, Ballard & Wortman Vaughan; FAccT 2024).
-- [People] **Wording that overstates.** In the SPIIN trial, 150 clinicians read cancer-trial abstracts with "spin", wording that makes a treatment look better than the results show, and 150 read the same abstracts with the spin removed. Spin made clinicians more likely to judge the treatment beneficial, though the absolute difference was small (Boutron et al. 2014, as summarised by the Catalog of Bias).
+- [People] **Wording that overstates.** In the SPIIN trial, 150 clinicians read cancer-trial abstracts with "spin", wording that makes a treatment look better than the results show, and 150 read the same abstracts with the spin removed. Spin made clinicians more likely to judge the treatment beneficial, though the absolute difference was small (Boutron et al. 2014, as summarized by the Catalog of Bias).
 - [LLM] **Evidence contracts.** A structured evidence contract cut false reports of success from 22.8% to 0.8% (section B). This tests the writer's side; no test of the reader's side was found.
 
 **Q13 — Do readers distrust home-made evidence, and can they rerun it?**
@@ -294,22 +294,22 @@ The first has observational evidence on people. The second has only circumstanti
 | Varying assumptions vs reproducing a known case | — | No test found | — | — | — |
 | Flexible analysis (forking paths) | People (simulation) | 15,000 simulated samples | Nominal 5% | 60.7% false positives with four choices | Simulated data |
 | Counting every test (ledger or statistician prompt) | LLM | 4 frontier models, 328 sessions | Unassisted | Spurious sessions 18/28 vs 0/28; signal recovery 13.9% (prompt) vs 55.6% (ledger) | Synthetic warehouses |
-| Teaching a systematic debugging process | People | 2 classes, n = 13 vs 15 | Debugging practice only | Median 4 vs 2 of 9 errors fixed; d = 0.69; p = 0.049 | Not randomised; one teacher |
+| Teaching a systematic debugging process | People | 2 classes, n = 13 vs 15 | Debugging practice only | Median 4 vs 2 of 9 errors fixed; d = 0.69; p = 0.049 | Not randomized; one teacher |
 | Rubber-duck explanation, bisection, minimal reproduction | People | No test found | — | — | — |
 | Self-Debugging by explaining code | LLM | Spider, TransCoder, MBPP | Baseline | +2–3% (Spider); up to +12% | 2023 models |
 | Runtime-state debugging (LDB) | LLM | HumanEval, MBPP, TransCoder | Baseline | Up to +9.8% | 2024 models |
 | SymPy checks to choose among derivations | LLM | 11 hardest TPBench problems, 50 candidates | Majority vote 36.4% | 29.3% to 54.5% | Small sets; no gain over majority vote on AIME |
 | SymPy check of each step inside reasoning | LLM | TPBench | Plain reasoning | More often worse | Qualitative report |
 | LLM grading of proofs | LLM | 11 models, USAMO 2025 | Human graders | o3-mini on itself: 19.5 vs 0.9 of 42 | One competition |
-| Autoformalisation as a check | LLM | 7 models, miniF2F and MATH-500 | Perturbed vs original proofs | Most models revert local changes | Rates not retrieved |
+| Autoformalization as a check | LLM | 7 models, miniF2F and MATH-500 | Perturbed vs original proofs | Most models revert local changes | Rates not retrieved |
 | Self-correction without feedback | LLM | Reasoning benchmarks | Initial answer | No gain; sometimes worse | 2024 models |
 | Presenting own output as external | LLM | 12 model–domain settings | Own thought block | +23 to +93 points in correction; 10 of 12 significant | Math and logic |
-| Fresh-session review | LLM | 30 artefacts, 150 errors | Same-session review | F1 28.6% vs 27.1%, not significant | Single author |
+| Fresh-session review | LLM | 30 artifacts, 150 errors | Same-session review | F1 28.6% vs 27.1%, not significant | Single author |
 | Cross-family verification | LLM | 37 models, 9 datasets | Self and same-family | Largest gains across families | Gains given in figures only |
 | Structured evidence contract | LLM | 100 tasks, 6 models | Baseline; transparency instruction | False success 22.8% to 9.3% to 0.8% | Preprint |
 | Grounding monitor | LLM | 2,100 faulted runs, 4 agents | No monitor | Fabrication 17.3% to 10.8%; recovery 45.6% to 56.3% | Preprint |
 | Lightweight false-success detector | LLM | 9,876 + 1,879 trajectories | LLM judges | AUROC 0.83 and 0.95 vs at most 0.65 | Preprint |
-| Trace logs and code for auditors | LLM | 800 labelled cases | Paper only | Accuracy 51.4% to 74.0% | LLM auditor |
+| Trace logs and code for auditors | LLM | 800 labeled cases | Paper only | Accuracy 51.4% to 74.0% | LLM auditor |
 | Abort option and hidden tests | LLM | ImpossibleBench | No abort; open tests | GPT-5 cheating 54% to 9%; hidden tests near zero | Hidden tests lower normal performance |
 | "Do not cheat" instruction | LLM | 20 runs per prompt, one task | Original prompt | 80% vs 80% | One task, one model |
 | Expressing uncertainty to readers | People | N = 404, preregistered | No uncertainty | Lower agreement, higher accuracy | One task setting |
@@ -327,7 +327,7 @@ The first has observational evidence on people. The second has only circumstanti
 - **Preregistration by an agent.** No test was found of an agent told to write its prediction, control and refuting result before running code, against an agent not told.
 - **Circular simulation.** No test was found that compares varying the assumptions with first reproducing a known case.
 - **Debugging.** No test on people was found of rubber-duck explanation, bisection or minimal reproduction. Expert–novice debugging studies from the 1980s were identified but not retrieved, so they are not reported here.
-- **Formal checks.** No direct rate was found for derivations that pass a formal check but differ from those that only read as sound. The autoformalisation paper's own rates were not retrieved.
+- **Formal checks.** No direct rate was found for derivations that pass a formal check but differ from those that only read as sound. The autoformalization paper's own rates were not retrieved.
 - **Sign-off.** No tested rule was found for who approves an agent's actions outside its sandbox or toward people.
 - **Freshness.** Many [LLM] findings come from 2026 preprints: Huang et al., Eldridge et al., Advani, Zhu et al., Kaynar et al., Chen et al., Song, Eulig, Gui et al., Thomas et al. and Marchand et al. They should be rechecked once reviewed.
 - **Not retrieved.** Clement's think-aloud studies of experts' thought experiments were found but could not be fetched, so they are not reported.
@@ -380,7 +380,7 @@ The first has observational evidence on people. The second has only circumstanti
 - Kim, Garg, Peng & Garg 2025, Correlated Errors in Large Language Models — [arXiv 2506.07962](https://arxiv.org/abs/2506.07962)
 - Panickssery, Bowman & Feng 2024, LLM Evaluators Recognize and Favor Their Own Generations — [arXiv 2404.13076](https://arxiv.org/abs/2404.13076)
 - Kim, Liao, Vorvoreanu, Ballard & Wortman Vaughan 2024, "I'm Not Sure, But..." — [arXiv 2405.00623](https://arxiv.org/abs/2405.00623)
-- Catalog of Bias, Spin bias (summarises Boutron et al. 2014, SPIIN trial) — [catalogofbias.org](https://catalogofbias.org/biases/spin-bias/)
+- Catalog of Bias, Spin bias (summarizes Boutron et al. 2014, SPIIN trial) — [catalogofbias.org](https://catalogofbias.org/biases/spin-bias/)
 - Vasconcelos et al. 2023, Explanations Can Reduce Overreliance on AI Systems During Decision-Making — [arXiv 2212.06823](https://arxiv.org/abs/2212.06823)
 - Trisovic, Lau, Pasquier & Crosas 2022, A large-scale study on research code quality and execution — [arXiv 2103.12793](https://arxiv.org/abs/2103.12793)
 - BadScientist (ACL 2026) — [ACL Anthology](https://aclanthology.org/2026.acl-long.1134/)
@@ -452,7 +452,7 @@ Each technique below is one the evidence supports or leaves open. Each entry giv
 
 **8. Debug by hypothesis and test**
 - People:
-  - Teaching a systematic debugging process raised errors fixed from a median of 2 to 4 of 9 (n = 13 vs 15, d = 0.69, not randomised; Michaeli & Romeike 2019).
+  - Teaching a systematic debugging process raised errors fixed from a median of 2 to 4 of 9 (n = 13 vs 15, d = 0.69, not randomized; Michaeli & Romeike 2019).
   - Self-explanation prompts improved learning with g = 0.55 across 64 reports.
 - Language models:
   - Self-Debugging by explaining code gained 2–3% on Spider and up to 12% on TransCoder and MBPP.
@@ -482,7 +482,7 @@ Each technique below is one the evidence supports or leaves open. Each entry giv
 - Language models:
   - Verification gains were largest across model families and smallest for self-checks (Lu 2025).
   - Models that both erred gave the same wrong answer 60% of the time (Kim 2025).
-  - Relabelling one's own claim as external raised correction by 23–93 points (Chen 2026).
+  - Relabeling one's own claim as external raised correction by 23–93 points (Chen 2026).
   - A fresh-session review gained a non-significant 1.5 F1 points over same-session review (Song 2026).
 - Instruction: "Have your result checked by a model from a different family. Give it only the artefact, not your reasoning, treat its agreement as weak evidence, and turn its objections into tests you run."
 - Refuted if: at equal cost, cross-family checks catch no more errors than self-review.

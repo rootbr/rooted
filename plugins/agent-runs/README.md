@@ -12,7 +12,7 @@ Each agent type starts without the user, project and local CLAUDE.md files, so i
 
 | Agent | Takes | Model and effort |
 |--|--|--|
-| `agent-runs:brief-judge` | a step whose result depends on the thinking: a verdict on a stated claim, a synthesis of given items, a reconciliation of given points with a given design, an extraction where the kind of an item has to be recognised | `opus`, `xhigh` |
+| `agent-runs:brief-judge` | a step whose result depends on the thinking: a verdict on a stated claim, a synthesis of given items, a reconciliation of given points with a given design, an extraction where the kind of an item has to be recognized | `opus`, `xhigh` |
 | `agent-runs:brief-worker` | a step that executes a finished brief: a batch of units parsed by a given schema, a record written by a given format, a comparison of two given results | `opus`, `high` |
 
 ## Installation

@@ -86,7 +86,7 @@
 - Standing: disputed: context explains failed replications (Van Bavel) against a confound of subdiscipline (Inbar, not opened); they part on whether the association holds within a subdiscipline
 - For the method (my inference): over-strict — tests on disjoint populations never met "the same bounds", so neither is contested; each holds within its bounds, and the difference enters as a moderator hypothesis with a test that crosses it.
 
-### F3.10 Keeping rival rules in force side by side has a defence
+### F3.10 Keeping rival rules in force side by side has a defense
 
 - Answers: 11
 - Evidence:
@@ -127,7 +127,7 @@
 - 7, Mayo-Wilson's reading — his review of Mayo (2018), *Philosophical Review* 130(1), returned HTTP 403; F3.6 rests on other sources.
 - 9, Lakatos's own definition of naive falsificationism and "ocean of anomalies" — absent from the SEP text searched; Lakatos 1970 not opened.
 - 13, stare decisis and the cost of withdrawing a relied-upon rule — no legal source searched within the budget.
-- 16, the number of claims at which one maintainer's work becomes a research programme — no source found that sets one.
+- 16, the number of claims at which one maintainer's work becomes a research program — no source found that sets one.
 
 ## Sources opened
 

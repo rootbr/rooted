@@ -148,7 +148,7 @@ class ValidateLanguageCorpus(CardDirectory):
         self.assert_fails_with("rule_id prefix ERR is a universal prefix; a python card takes PY", "--language", "python")
 
     def test_sibling_ids_are_caught_in_a_python_card(self):
-        self.write("PY-01", limits="PY-02 and ERR-03 own the neighbouring cases.")
+        self.write("PY-01", limits="PY-02 and ERR-03 own the neighboring cases.")
         self.assert_fails_with("names sibling rule id(s) ['ERR-03', 'PY-02']", "--language", "python")
 
     def test_example_language_distribution_is_not_reported_with_language(self):

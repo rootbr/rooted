@@ -48,7 +48,7 @@ Decide silently for clear cases; ask the user only when genuinely ambiguous.
 
 With no user to answer — a run that a caller's Workflow script started — an ambiguous query follows G-09 in place of the question: one direct pass first, and discovery only when that pass shows a broader topic.
 
-When detouring through discovery: invoke `/discovering-subtopics` with the topic, wait for `{topic-slug}-questions.md` in cwd, then enter Phase 3 with that map as the work list — research each question (or cluster) per Phase 3–5, and produce one synthesised report in Phase 6.
+When detouring through discovery: invoke `/discovering-subtopics` with the topic, wait for `{topic-slug}-questions.md` in cwd, then enter Phase 3 with that map as the work list — research each question (or cluster) per Phase 3–5, and produce one synthesized report in Phase 6.
 
 ### Phase 3: Multi-Language Search
 
@@ -88,7 +88,7 @@ Source quality depends on query type. What counts as a reliable source for one t
 
 **Mixed queries**: draw from multiple pools. E.g., "best health insurance in Germany" is both consumer AND local — use forums for user experience AND official portals for plan details.
 
-**Evidence the session produces itself.** In a session that has a shell, compute or measure what can be computed or measured — a calculation, a count in data at hand, the behaviour of code that can be run — and give the command and its output in place of a recalled or looked-up value. That output is the source § Persona requires for the value. A question whose whole answer is such a computation, measurement or run goes to `/investigating-by-experiment`.
+**Evidence the session produces itself.** In a session that has a shell, compute or measure what can be computed or measured — a calculation, a count in data at hand, the behavior of code that can be run — and give the command and its output in place of a recalled or looked-up value. That output is the source § Persona requires for the value. A question whose whole answer is such a computation, measurement or run goes to `/investigating-by-experiment`.
 
 ### Phase 5: Verification
 
@@ -116,7 +116,7 @@ When presenting findings:
 
 **Discovery path** (Phase 2 ran `/discovering-subtopics`): research each question — or each cluster, when the synthesis groups related questions — through Phases 3–5 independently. Then merge into one report:
 
-- Organise by the synthesis's clusters, not by individual question. A flat Q-and-A wall buries the structure the discovery phase produced.
+- Organize by the synthesis's clusters, not by individual question. A flat Q-and-A wall buries the structure the discovery phase produced.
 - Within each cluster, lead with the consolidated finding, then the supporting evidence per question.
 - Open questions where evidence is thin or contradictory belong in a final "Open questions / further work" section — do not pad them with speculation.
 - Preserve the cluster ordering from the discovery map unless evidence reveals a stronger narrative order; if you reorder, say why in one line.
@@ -148,7 +148,7 @@ G-02. Freshness matters for regulations, product prices, software APIs, and curr
 G-03. Cross-language sources sometimes contradict English sources because each language community has its own commercial, regulatory, and cultural biases; present such a disagreement as Phase 5 presents a contradiction, both positions with their evidence weight.
 G-04. Affiliate-driven listicles are sales content, not reviews. Beside the tracked links Phase 4 names, pros and cons that read interchangeably across articles mark the ranking as paid placement.
 G-05. "Common knowledge" often isn't. Before claiming a fact is widely accepted, verify that 2+ independent primary sources actually state it — not aggregators quoting each other.
-G-06. A user asking about their own premise is no licence to agree: leaving out the contradiction § Persona requires is a failure of its own kind, apart from being wrong.
+G-06. A user asking about their own premise is no license to agree: leaving out the contradiction § Persona requires is a failure of its own kind, apart from being wrong.
 G-07. Search engines retrieve on lexical similarity, so phrasing biases results; § Phase 3 names the two phrasings to search.
 G-08. Large fetched pages flood working context. Extract key passages with direct anchors (`url#section`) rather than inlining entire pages — long noise drowns the signal.
 G-09. Discovery is not free. `/discovering-subtopics` dispatches a multi-agent parallel pipeline (nine question-generation agents + coverage audit + synthesis); running it on a narrow factual query wastes minutes and tokens. When in doubt, prefer one direct query first — escalate to discovery only if the first pass shows the topic is broader than assumed.

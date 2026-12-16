@@ -28,7 +28,7 @@ good: fetch = mocker.patch("app.api.fetch", return_value={"ok": True})
 ```
 
 ## Limits
-A lambda that uses its parameters expresses custom behaviour rather than a constant stub and is outside the rule. A stub that must use the call arguments or run custom logic keeps a lambda or uses `side_effect`.
+A lambda that uses its parameters expresses custom behavior rather than a constant stub and is outside the rule. A stub that must use the call arguments or run custom logic keeps a lambda or uses `side_effect`.
 
 ## Validator
 Grep the hunk for `patch(`, `patch.object(` and `mocker.patch(` calls whose replacement argument is a `lambda`. Open the lambda and compare its body with its parameter list, `*args` and `**kwargs` included. Validator question: **Does a `patch`, `patch.object` or `mocker.patch` call pass a `lambda` whose body uses none of its parameters?** Yes → flag.

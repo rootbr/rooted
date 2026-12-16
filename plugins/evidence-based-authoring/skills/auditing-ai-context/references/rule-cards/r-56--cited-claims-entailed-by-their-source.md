@@ -22,7 +22,7 @@ good: "Single-run evals are unstable; run 3–5 repetitions per task (Gao 2510.1
 ```
 
 ## Limits
-Concerns faithfulness to the source, not number presence (a separate check) or locator stability. Entailment is a semantic judgement; when the source cannot be fetched during the audit, the check cannot be completed mechanically and must be escalated rather than resolved.
+Concerns faithfulness to the source, not number presence (a separate check) or locator stability. Entailment is a semantic judgment; when the source cannot be fetched during the audit, the check cannot be completed mechanically and must be escalated rather than resolved.
 
 ## Validator
 For each cited claim, compare against the source's actual statement: (a) direction matches; (b) the qualifying population, model, or benchmark is carried into the claim; (c) what the file presents as the source's recommendation is one; (d) "always / never / required" in the file corresponds to an unconditional claim in the source. Validator question: would the source's authors accept this sentence as a summary of their finding, with its conditions intact?

@@ -21,7 +21,7 @@ good: # Domain / ## Component (promoted) / ### Detail (promoted)
 ```
 
 ## Limits
-Covers heading depth only. An occasional H4 is tolerable; the signal is structural drift, not a single deep heading. Whether the parent component truly warrants its own top-level section is an authoring judgement the count only prompts.
+Covers heading depth only. An occasional H4 is tolerable; the signal is structural drift, not a single deep heading. Whether the parent component truly warrants its own top-level section is an authoring judgment the count only prompts.
 
 ## Validator
 Count headings by level to build a histogram (`H1=N, H2=N, H3=N, H4=N, ...`). If any H4 or deeper heading appears, examine the parent H3: would it work as a top-level component (H2) with its H4s promoted to H3? Flag each H4+ occurrence.

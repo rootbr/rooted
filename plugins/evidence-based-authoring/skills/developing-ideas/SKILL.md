@@ -58,7 +58,7 @@ Where no test is possible within the budget, mark the ranking as provisional and
   - bad: "Keep repairing until the benchmark passes."
   - good: "Three attempts; the idea is dropped if the third still misses the 2 s target by more than 10 %."
 - **DI-07 Revise against the opposite standard.** Revise an idea the judge rates high on originality and low on value for feasibility before dropping it. Revise an idea rated high on value and low on originality for originality before accepting it. The ratings set only the direction of this one revision: the revised version takes the test of DI-04, and DI-08 chooses between it and the original.
-- **DI-08 Repair on an outside signal.** Beyond the one revision of DI-07, revise an idea only on a signal from outside the reviser's own judgement: a test result, an execution, a verifier, or a person. Repair an idea whose test came close to passing; an idea far from passing gives way to a fresh idea. Keep every version with the signal that prompted it, and choose the best version of the whole chain, not the last. Without an outside signal, a fresh idea replaces the revision.
+- **DI-08 Repair on an outside signal.** Beyond the one revision of DI-07, revise an idea only on a signal from outside the reviser's own judgment: a test result, an execution, a verifier, or a person. Repair an idea whose test came close to passing; an idea far from passing gives way to a fresh idea. Keep every version with the signal that prompted it, and choose the best version of the whole chain, not the last. Without an outside signal, a fresh idea replaces the revision.
   - bad: "Version 3 reads better than version 2, so version 3 is kept."
   - good: "Version 2 missed the load target by 4 %; version 3 changes the batch size, passes the same test, and is kept beside versions 1 and 2."
 - **DI-09 No verdict changes on doubt alone.** A challenge or a second reading that brings no new fact changes neither a verdict nor an idea. Name the new fact behind every change: a test result, a source, or a person's answer.
@@ -85,7 +85,7 @@ Close the reply with the selected idea, its test result, and the path of the ver
 
 ## Gotchas
 
-- **DI-12 A model judge is lenient.** A model judge rates generously, and most generously the weakest work. A favourable rating alone decides nothing: an idea is kept on a test result, and a rating without one stays provisional.
+- **DI-12 A model judge is lenient.** A model judge rates generously, and most generously the weakest work. A favorable rating alone decides nothing: an idea is kept on a test result, and a rating without one stays provisional.
 - **DI-13 The winner's score overstates it.** The winning idea's score on the criterion it was chosen by is inflated by the choice itself. Before reporting the winner, score it once more on a test, data or a judge that played no part in the choice, and report that score.
 - **DI-14 Rated novelty can reverse.** An idea rated novel before it is carried out can lose that rating once it is carried out. Use rated novelty only to break a tie between ideas whose tests came out alike.
 

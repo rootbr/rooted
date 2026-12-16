@@ -6,7 +6,7 @@ What the readings and the pilot yield:
 
 - The defect has a definition. A denial is in place where the denied proposition is stated in the text, expected by its reader or inferable from what the text says; the defect is a denial whose target is none of the three.
 - By wording alone a script finds every candidate and rules on none: the seven rarest markers of denial stand in 24 of 35 ordinary commits of this repository.
-- The judgement of licence is moderately reliable in people — agreement between trained annotators lies between 0.47 and 0.58 on the nearest published tasks — and weak in automatic judges.
+- The judgment of license is moderately reliable in people — agreement between trained annotators lies between 0.47 and 0.58 on the nearest published tasks — and weak in automatic judges.
 - A model reviewer leans towards accepting. The measured gains come from handing it candidates a deterministic step proposed, from showing it the reference it lacks, from asking for evidence, and from combining several readings by a rule tilted towards flagging.
 - Instructions to the author do little: models wrote reader-unavailable content into a third of their outputs under an explicit instruction to leave it out.
 - No study, tool or benchmark found here measures the detection of this defect itself. The design at the end of this report is therefore a set of hypotheses, each with the outcome that would refute it.
@@ -15,7 +15,7 @@ What the readings and the pilot yield:
 
 ## What was investigated and why
 
-The owner of the repository read the rewritten `README.md` and named the defect in his own words: the text is written as an argument with some rule, and a reader cannot tell with which. The audit had read the method file once per card and flagged nothing, although two cards cover the neighbouring ground: D-06, on an alternative named as the foil of a decision, and R-61, on prohibitions addressed to an agent.
+The owner of the repository read the rewritten `README.md` and named the defect in his own words: the text is written as an argument with some rule, and a reader cannot tell with which. The audit had read the method file once per card and flagged nothing, although two cards cover the neighboring ground: D-06, on an alternative named as the foil of a decision, and R-61, on prohibitions addressed to an agent.
 
 Three things were unknown: whether the defect is a known object with a criterion, which detectors exist and how reliable they are, and what would make a reviewer — a model or a person — find it dependably.
 
@@ -31,7 +31,7 @@ Three things were unknown: whether the defect is a known object with a criterion
 
 ## What the defect is
 
-### The licence of a denial
+### The license of a denial
 
 The encyclopedia entry on negation states the ordinary use: "the prototypical use of negation is indeed as a denial of a proposition attributable to, or at least considered by, someone relevant to the discourse context", and reports that negation is easier to process when the denied proposition is in the discourse model or is a plausible addition to it [1], a result the entry takes from Wason's experiment on the contexts of plausible denial [4]. Givón's example, relayed by two sources, is "my wife is not pregnant": odd out of the blue, natural once the pregnancy has been discussed [2].
 
@@ -41,7 +41,7 @@ A reader of a denial with no context supplies the missing question. In an eye-tr
 
 Linguists have a diagnostic for content that a sentence takes for granted. A hearer may answer "Hey, wait a minute — I had no idea that …" to presupposed content that was never established, and cannot give that answer to what the sentence asserts [10]. The test responds to any content outside the point at issue [11], so it marks a foil taken for granted and marks legitimate background as well.
 
-The licence has three sources, and a stated counterpart is only one of them. In Tottie's conversation data, relayed by a handbook chapter, denials of something merely expected outnumber denials of something asserted [3]; facilitation appears for inferred propositions as for mentioned ones [5]; accommodation of an unstated presupposition is described as the rule [12]. The defect is therefore the narrow case: the denied thing is stated nowhere in the document, the document's reader has no reason to expect it, and nothing the document says implies it.
+The license has three sources, and a stated counterpart is only one of them. In Tottie's conversation data, relayed by a handbook chapter, denials of something merely expected outnumber denials of something asserted [3]; facilitation appears for inferred propositions as for mentioned ones [5]; accommodation of an unstated presupposition is described as the rule [12]. The defect is therefore the narrow case: the denied thing is stated nowhere in the document, the document's reader has no reason to expect it, and nothing the document says implies it.
 
 The style norm on the matter is a century old and cites no study: "the reader is dissatisfied with being told only what is not; he wishes to be told what is", with one allowance, the antithesis that names both sides [19].
 
@@ -49,11 +49,11 @@ The style norm on the matter is a century old and cites no study: "the reader is
 
 Flower's account of writer-based prose names the mechanism. Such prose "reflects the associative, narrative path of the writer's own confrontation with her subject" and uses "shifting but unexpressed contexts for her statements"; its fragments "are perfectly adequate for the writer" [14]. A denial aimed at the text the writer has just replaced is an unexpressed context of exactly this kind — an inference of this report from Flower's description.
 
-The writer's own reading does not repair it. Writers of every level of experience evaluate their own texts worse than texts by others [15]. People who know a term overestimate how many others know it [18]. Better-informed agents fail to reproduce the judgement of less-informed ones even when paid to; market incentives halved that bias and left the other half [17].
+The writer's own reading does not repair it. Writers of every level of experience evaluate their own texts worse than texts by others [15]. People who know a term overestimate how many others know it [18]. Better-informed agents fail to reproduce the judgment of less-informed ones even when paid to; market incentives halved that bias and left the other half [17].
 
 ### Why a model writes it
 
-The construction is a measured habit of model output. Five commercial models writing Mandarin use "not X, but Y" 2.5 to 9.2 times as densely as a human reference; in an annotated sample, 24.1% of 307 model uses reject an X for which the context gives no cue, against 12.1% of 33 human uses [21]. In English creative writing "It's not X, it's Y" runs up to 6.3 times the human rate in some models [22]. The density is low in base checkpoints and rises with supervised fine-tuning and with preference optimisation, and three of five reward models prefer the construction whether or not the correction is needed [21]. Editors of an encyclopedia list the construction among the signs of machine writing and describe its effect: the text "may seem as though it is clearing up a common misconception" [24].
+The construction is a measured habit of model output. Five commercial models writing Mandarin use "not X, but Y" 2.5 to 9.2 times as densely as a human reference; in an annotated sample, 24.1% of 307 model uses reject an X for which the context gives no cue, against 12.1% of 33 human uses [21]. In English creative writing "It's not X, it's Y" runs up to 6.3 times the human rate in some models [22]. The density is low in base checkpoints and rises with supervised fine-tuning and with preference optimization, and three of five reward models prefer the construction whether or not the correction is needed [21]. Editors of an encyclopedia list the construction among the signs of machine writing and describe its effect: the text "may seem as though it is clearing up a common misconception" [24].
 
 Models also write in what their reader lacks. Asked to generate the question a sentence answers, and told to use nothing first introduced in that sentence, three models did so in 31% to 34% of their questions; crowd workers did in 11% [29].
 
@@ -69,17 +69,17 @@ The probe on this repository agrees. Over the 35 earlier commits that add up to 
 
 Picking the deleted rule's own terms automatically, by their rarity in the repository, failed on this case: the word that mattered, "citation", stands throughout the repository's reference lists. With the terms named by hand, the list of added sentences that name a term or carry a strict marker held 36 sentences in 8 files and every sentence the owner later named.
 
-### The judgement of licence: people
+### The judgment of license: people
 
-The nearest published judgements are made by trained annotators with moderate agreement. On the Mandarin construction two annotators with a linguistics background agreed on substantive, optional or defective in 77% of 100 cases, κ = 0.58, and on seven finer labels at κ = 0.52 [21]. On whether a question uses only what the prior context gives, three annotators reached α = 0.48 [29]. On whether a sentence can be made to stand alone, experts reached κ = 0.51 and crowd workers 0.30 [30]. On implicit relations between sentences, contrast and concession among them, published expert agreement lies between 0.47 and 0.58 [36]. None of the sources opened reports agreement above about 0.6 on whether something in a sentence is supported by the text before it.
+The nearest published judgments are made by trained annotators with moderate agreement. On the Mandarin construction two annotators with a linguistics background agreed on substantive, optional or defective in 77% of 100 cases, κ = 0.58, and on seven finer labels at κ = 0.52 [21]. On whether a question uses only what the prior context gives, three annotators reached α = 0.48 [29]. On whether a sentence can be made to stand alone, experts reached κ = 0.51 and crowd workers 0.30 [30]. On implicit relations between sentences, contrast and concession among them, published expert agreement lies between 0.47 and 0.58 [36]. None of the sources opened reports agreement above about 0.6 on whether something in a sentence is supported by the text before it.
 
 Experts reading for the reader do worse than readers. Technical writers and subject experts asked to predict the problems readers had reported in a brochure predicted under 15% of them and agreed little with one another [16].
 
-### The judgement of licence: models
+### The judgment of license: models
 
 Automatic judges of the nearest criteria sit near chance. For the givenness of a question the best classifier scores 0.37 macro-F1 against 0.32 for a random baseline, and a model used as a scorer rated model-written questions above human ones [29]. On detecting a false or unverifiable assumption in a question, the best models of 2022 and 2023 reached 64% where chance is 50% [34], and 67 macro-F1 where a question-only baseline reaches 67 [33]. Two current judges asked to rate answers with a general rubric preferred the "not X, but Y" wording to an affirmative one and showed no difference between licensed and unlicensed uses: all four intervals of that difference include zero [21].
 
-A model reviewer accepts more readily than it rejects. Fourteen models judging the validity of feedback on student programs accepted valid items at above 96% and rejected invalid ones at below 25% [45]. In span-level error detection in translation the best system of 2025 recovered 11% of the error characters people had marked, at 28% precision, where a second person recovered 48% at 47% [41]. A prompted model listing error spans found 25% to 75% of the major errors at 10% to 25% precision [42], models lag people most on minor and rare errors [43], and in reasoning traces the best model of 2023 located the first mistake in 53% of cases [44]. Model code reviewers found about a quarter of seeded and real bugs and "largely detect the same bugs" [50]. One comparison is more favourable: on span annotation of data-to-text output three models "mostly reach or surpass human agreement" [53].
+A model reviewer accepts more readily than it rejects. Fourteen models judging the validity of feedback on student programs accepted valid items at above 96% and rejected invalid ones at below 25% [45]. In span-level error detection in translation the best system of 2025 recovered 11% of the error characters people had marked, at 28% precision, where a second person recovered 48% at 47% [41]. A prompted model listing error spans found 25% to 75% of the major errors at 10% to 25% precision [42], models lag people most on minor and rare errors [43], and in reasoning traces the best model of 2023 located the first mistake in 53% of cases [44]. Model code reviewers found about a quarter of seeded and real bugs and "largely detect the same bugs" [50]. One comparison is more favorable: on span annotation of data-to-text output three models "mostly reach or surpass human agreement" [53].
 
 Run-to-run flips concentrate on hard items: the fifteen questions that flipped most averaged 24% flips and the rest 3%, and switching sampling off lowered the mean flip rate from 13% to between 3% and 8% [40]. With sampling on, three judges agreed with themselves across runs at α between 0.27 and 0.79 [38]. A judge that repeats its verdict can repeat a wrong one [39].
 
@@ -87,11 +87,11 @@ The pilot fits this picture. The headline sentence was flagged in 12 of 12 readi
 
 ### What raises a model reviewer's reliability
 
-- **A deterministic step proposes, the model classifies, and a dismissal needs evidence.** Models adjudicating the alerts of static analysers reached at least 98% recall and 94.8% specificity on three suites, with each query run ten times, agreement below 80% returned as "uncertain", and uncertain treated as a weak positive because a miss costs more than a false alarm [49]. The domain has an executable ground truth that prose lacks.
+- **A deterministic step proposes, the model classifies, and a dismissal needs evidence.** Models adjudicating the alerts of static analyzers reached at least 98% recall and 94.8% specificity on three suites, with each query run ten times, agreement below 80% returned as "uncertain", and uncertain treated as a weak positive because a miss costs more than a false alarm [49]. The domain has an executable ground truth that prose lacks.
 - **The judge is shown what it lacks.** With a reference answer a judge's grading failures on 20 mathematics questions fell from 14 to 3 [48]. A study of seven benchmarks, seen by its abstract, reports that what a judge is shown mattered more than which judge was used [52]. In the pilot the shipped card flagged four sentences per file with the deleted lines beside it and one without them.
 - **Readings are combined by a rule tilted towards flagging.** Marking an item invalid when 4 of 14 judges said so rejected 30.9% of invalid items where a majority vote rejected 19.2% [45]. A majority vote over three runs of one judge adds 1 to 2.5 points of accuracy [38], and a panel of three models beats its best member by at most 0.015 κ [46].
 - **Checklists buy agreement between judges.** Yes-or-no questions raised agreement among twelve judges from α = 0.09 to 0.48 and their correlation with people by about 0.10 [47].
-- **A formal check beats a reviewer where the defect can be formalised.** Deterministic detectors caught 27 of 27 seeded defects of the classes they were built for; a single-prompt model reviewer caught 11 [51].
+- **A formal check beats a reviewer where the defect can be formalized.** Deterministic detectors caught 27 of 27 seeded defects of the classes they were built for; a single-prompt model reviewer caught 11 [51].
 
 No source found here isolates the effect of asking a judge to quote its evidence, gives a judge the difference between two versions of a document, or measures the union of repeated readings by one model on a span task.
 
@@ -117,7 +117,7 @@ Every source gives a part, and no source gives the whole. The parts, each with i
 
 1. **A script lists; it does not judge.** For a commit, the list holds every added sentence that carries a marker of denial or contrast, and every added sentence that names a term of the statements the commit deleted. Ground: cue detection is close to solved [32]; the probe's list held every sentence in question; markers fire on ordinary commits, so the list is a worklist.
 2. **The terms of the deleted statements are named by a reader of those statements.** Ground: the automatic choice failed in the probe; naming the subject of a deleted rule is a reading task of the kind models do well when shown the reference [48].
-3. **A listed sentence stays only with its licence quoted.** The reviewer answers the question the literature gives — who holds, or would expect, the thing this sentence denies, and where does this document say so — and a kept sentence carries the quoted sentence of the document that presents the denied thing, or the named expectation of its reader. A script checks that the quote stands in the document, before the kept sentence, in a sentence the list does not hold. A listed sentence with no checked licence is rewritten as what the subject does. Ground: the licence condition [1][5][6]; the question form [10][21]; the reviewer's lean towards accepting [45]; evidence for a dismissal and uncertain as a weak positive [49]; the cost of a wrong rewrite is small where the positive statement carries the content.
+3. **A listed sentence stays only with its license quoted.** The reviewer answers the question the literature gives — who holds, or would expect, the thing this sentence denies, and where does this document say so — and a kept sentence carries the quoted sentence of the document that presents the denied thing, or the named expectation of its reader. A script checks that the quote stands in the document, before the kept sentence, in a sentence the list does not hold. A listed sentence with no checked license is rewritten as what the subject does. Ground: the license condition [1][5][6]; the question form [10][21]; the reviewer's lean towards accepting [45]; evidence for a dismissal and uncertain as a weak positive [49]; the cost of a wrong rewrite is small where the positive statement carries the content.
 4. **Several independent readings, and one flag is enough.** Ground: independent teams together found 78% where one found 35% [57]; flips concentrate on borderline items [40]; the tilted rule [45]; the pilot's 12 of 12 beside 0 of 1.
 5. **A reader who holds only the document reads what is kept, and is told what to look for.** Ground: experts predict under 15% of readers' problems [16]; writers judge their own text worst [15]; a reader told to look for errors finds 57% of omissions and a reader told to read for content 34% [63].
 6. **The owner decides what the rest of the list keeps.** Whether a word belongs in a description is a matter of taste, and in this repository's method a taste is its owner's decision.
@@ -127,14 +127,14 @@ Stated as hypotheses, with the outcome that refutes each:
 - H-a: on documents with seeded sentences of this kind, the list of step 1 holds at least 95% of them. A lower share refutes it.
 - H-b: with step 3, a model reviewer leaves fewer seeded sentences in place than the same reviewer asked to find defects; an equal or higher share left in place refutes it.
 - H-c: the union of three readings removes more seeded sentences than one reading at the same false-alarm cost per kept licensed denial; no gain refutes it.
-- H-d: licensed denials — controls whose target the document presents — are kept with a checked licence in at least 80% of cases; a lower share means the design rewrites sound prose.
+- H-d: licensed denials — controls whose target the document presents — are kept with a checked license in at least 80% of cases; a lower share means the design rewrites sound prose.
 
 A test of these needs material the design was not made from: documents with planted sentences and with licensed denials as controls, since a benchmark of negated sentences can be scored by the negation word alone [35].
 
 ## Open questions
 
-- No measurement exists of the defect's detection by any method; every reliability figure above comes from a neighbouring task.
-- The licence by a reader's expectation has no script form. Agreement between people on such judgements is moderate, so step 3 will rewrite some sound denials; H-d measures how many.
+- No measurement exists of the defect's detection by any method; every reliability figure above comes from a neighboring task.
+- The license by a reader's expectation has no script form. Agreement between people on such judgments is moderate, so step 3 will rewrite some sound denials; H-d measures how many.
 - Whether a judge shown the difference between two versions finds more than a judge shown the new version alone is untested outside the pilot's single comparison.
 - How much repeated readings by one model overlap on this defect is unmeasured. Where readings share a blind spot, more of them add little: two code-review models found largely the same bugs [50].
 - Whether a marker check at the moment a file is written would be read by its author or dismissed is unmeasured; the tracker thread gives one demonstration, for code comments [27].
@@ -153,7 +153,7 @@ How each was seen: `full` — full text read by the search's reader, through an 
 7. Albu, Tsaregorodtseva & Kaup (2021). "Contrary to Expectations: Does Context Influence the Processing Cost Associated with Negation?" *Journal of Psycholinguistic Research* 50(6). [doi:10.1007/s10936-021-09799-8](https://doi.org/10.1007/s10936-021-09799-8) — `full`. Six experiments, 61 to 79 participants each; marker-only context no help, extended denial context removes the cost in one experiment.
 8. Tian, Ferguson & Breheny (2016). "Processing negation without context — why and when we represent the positive argument." *Language, Cognition and Neuroscience* 31(5). [doi:10.1080/23273798.2016.1140214](https://doi.org/10.1080/23273798.2016.1140214) — `abstract`. Spoken single sentences with pictures.
 9. Roberts (2012). "Information structure in discourse: Towards an integrated formal theory of pragmatics." *Semantics and Pragmatics* 5(6). [doi:10.3765/sp.5.6](https://doi.org/10.3765/sp.5.6) — `full`, read directly. A theory with constructed examples.
-10. von Fintel (2004). "Would you believe it? The King of France is back!", in *Descriptions and Beyond*, OUP. [web.mit.edu/fintel/fintel-2004-kof.pdf](https://web.mit.edu/fintel/fintel-2004-kof.pdf) — `full`, read directly. The "Hey, wait a minute" test, after Shanon 1976; introspective judgements on dialogues.
+10. von Fintel (2004). "Would you believe it? The King of France is back!", in *Descriptions and Beyond*, OUP. [web.mit.edu/fintel/fintel-2004-kof.pdf](https://web.mit.edu/fintel/fintel-2004-kof.pdf) — `full`, read directly. The "Hey, wait a minute" test, after Shanon 1976; introspective judgments on dialogues.
 11. Cummins, Amaral & Katsos (2012). "Backgrounding and accommodation of presuppositions: an experimental approach." [semanticsarchive.net](https://semanticsarchive.net/sub2012/CumminsAmaralKatsos.pdf) — `full`, pp. 202–203 read directly. The test responds to any content outside the point at issue.
 12. Beaver, Geurts & Denlinger (2021). "Presupposition", §5. *Stanford Encyclopedia of Philosophy.* [plato.stanford.edu/entries/presupposition](https://plato.stanford.edu/entries/presupposition/) — `full`, read directly; Karttunen 1974 relayed through it. Accommodation as the ordinary repair, with triggers that resist it.
 13. Dale & Duran (2011). "The cognitive dynamics of negated sentence verification." *Cognitive Science* 35(5). [doi:10.1111/j.1551-6709.2010.01164.x](https://doi.org/10.1111/j.1551-6709.2010.01164.x) — `abstract`.
@@ -188,7 +188,7 @@ How each was seen: `full` — full text read by the search's reader, through an 
 42. Fernandes et al. (2023). "The Devil is in the Errors: Leveraging Large Language Models for Fine-grained Machine Translation Evaluation." WMT 2023. [arXiv:2308.07286](https://arxiv.org/abs/2308.07286) — `full`. Models of 2023, one run.
 43. Almaghout, Federmann & Gao (2026). "Large Language Models for Machine Translation Quality Annotation: Humans and Models Are Both Challenged." [arXiv:2610.10918](https://arxiv.org/abs/2610.10918) — `full`.
 44. Tyen, Mansoor, Cărbune, Chen & Mak (2024). "LLMs cannot find reasoning errors, but can correct them given the error location." Findings of ACL 2024. [arXiv:2311.08516](https://arxiv.org/abs/2311.08516) — `full`. Models of 2023 and 2024.
-45. Jain, Ahmed, Sahai & Leong (2025). "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations." [arXiv:2510.11822](https://arxiv.org/abs/2510.11822) — `full`; abstract `re-opened`. 366 student programs; the veto threshold was tuned on labelled data.
+45. Jain, Ahmed, Sahai & Leong (2025). "Beyond Consensus: Mitigating the Agreeableness Bias in LLM Judge Evaluations." [arXiv:2510.11822](https://arxiv.org/abs/2510.11822) — `full`; abstract `re-opened`. 366 student programs; the veto threshold was tuned on labeled data.
 46. Verga et al. (2024). "Replacing Judges with Juries: Evaluating LLM Generations with a Panel of Diverse Models." [arXiv:2404.18796](https://arxiv.org/abs/2404.18796) — `full`. Answer correctness against a known answer.
 47. Lee et al. (2025). "CheckEval: A reliable LLM-as-a-Judge framework for evaluating text generation using checklists." EMNLP 2025. [arXiv:2403.18771](https://arxiv.org/abs/2403.18771) — `full`. Agreement between judges, not with the truth about defects.
 48. Zheng et al. (2023). "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena." NeurIPS 2023. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685) — `full`. Twenty questions for the reference result.

@@ -16,7 +16,7 @@ severity_default: major
 Every expected value in a test the change adds or edits, whether a literal, a golden file or a snapshot, traces to the specification, the issue or the caller's contract. It is never obtained by running the code under change and copying its output, and an expected value rewritten after a failing run names the source that makes the new value right.
 
 ## Rationale
-A test whose expected value was obtained by running the code under change shows that the code is consistent with itself, not that it is correct. Language models given buggy code can be misled by the buggy implementation and generate tests that assert the erroneous behavior of the buggy code rather than the intended behavior; over 101,123 generated tests, coverage then stopped indicating whether the tests detect the bug. In a controlled comparison over 24 repositories, models were more likely to generate test oracles that capture the actual program behaviour than the expected one. A generation loop that repairs failing tests updated the expected value in an assertion as per the assertion error message, so the repaired test asserts whatever the code returned.
+A test whose expected value was obtained by running the code under change shows that the code is consistent with itself, not that it is correct. Language models given buggy code can be misled by the buggy implementation and generate tests that assert the erroneous behavior of the buggy code rather than the intended behavior; over 101,123 generated tests, coverage then stopped indicating whether the tests detect the bug. In a controlled comparison over 24 repositories, models were more likely to generate test oracles that capture the actual program behavior than the expected one. A generation loop that repairs failing tests updated the expected value in an assertion as per the assertion error message, so the repaired test asserts whatever the code returned.
 
 ## Example
 ```rust
@@ -31,7 +31,7 @@ good: #[test]
 ```
 
 ## Limits
-A test that pins the present behaviour of a line no test executes, written before a refactoring of that line, takes the present output on purpose, and is outside the rule. A value that the specification leaves open is not asserted at all, so it needs no source. An expected value copied from the issue's reproduction, such as the output a reporter expected and did not get, traces to the issue and meets the rule.
+A test that pins the present behavior of a line no test executes, written before a refactoring of that line, takes the present output on purpose, and is outside the rule. A value that the specification leaves open is not asserted at all, so it needs no source. An expected value copied from the issue's reproduction, such as the output a reporter expected and did not get, traces to the issue and meets the rule.
 
 ## Validator
 Grep the hunk for assertions, expected-value assignments, golden files and snapshots the change adds or edits. Open the test at base and at head, and for each new or changed expected value find its source in the specification, the issue, a documented contract or a comment naming one. Check whether a rewritten value equals the actual value of a failing run, and whether a golden file or snapshot was written by running the code under change with no source behind its content. Validator question: **Does a test the change adds or edits hold an expected value that traces to no specification, issue or caller's contract but to the output of the code under change?** Yes → flag.

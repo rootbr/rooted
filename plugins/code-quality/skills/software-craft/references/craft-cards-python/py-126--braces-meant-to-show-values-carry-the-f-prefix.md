@@ -16,7 +16,7 @@ severity_default: major
 A Python string literal that holds `{name}` fields naming variables or expressions in scope, and is meant to show their values, carries the `f` prefix. A literal that is a template by design stays plain: a standalone string expression such as a docstring, a string with a direct method call on it such as `"{value}".format(...)`, a string in a call with argument names that match at least one of its names, and a string in a call known to expect a template, such as a `logging` or `gettext` call.
 
 ## Rationale
-Replacement fields contain expressions evaluated at run time, and expressions inside curly braces are evaluated only when the string has the `f` prefix. A plain literal holding `{name}` is an ordinary, valid string — many string literals contain f-string-like syntax without being meant as f-strings — so the braces and the name between them reach the output as text. Adding the prefix always changes the behaviour of the program, so the finding rests on intent: the literal is meant to show the values of names in scope, not to serve as a template.
+Replacement fields contain expressions evaluated at run time, and expressions inside curly braces are evaluated only when the string has the `f` prefix. A plain literal holding `{name}` is an ordinary, valid string — many string literals contain f-string-like syntax without being meant as f-strings — so the braces and the name between them reach the output as text. Adding the prefix always changes the behavior of the program, so the finding rests on intent: the literal is meant to show the values of names in scope, not to serve as a template.
 
 ## Example
 ```python

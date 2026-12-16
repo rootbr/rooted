@@ -112,7 +112,7 @@
 - Standing: two or more independent sources
 - For the method (my inference): keeps: rule 1 within H-02's bounds; transfer to people sorting free statements needs human or cross-provider readers and a draw with definitions.
 
-### F2.13 In evidence appraisal, "the test was severe" is an algorithm's proposed judgement from answers read off the paper, overridable, and slight in agreement between experts
+### F2.13 In evidence appraisal, "the test was severe" is an algorithm's proposed judgment from answers read off the paper, overridable, and slight in agreement between experts
 
 - Answers: 18
 - Evidence:

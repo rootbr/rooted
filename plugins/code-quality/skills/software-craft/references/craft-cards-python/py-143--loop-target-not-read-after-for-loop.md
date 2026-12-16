@@ -31,7 +31,7 @@ good: for user in users:
 ```
 
 ## Limits
-A name that the code also binds before the loop, such as a result initialised to None, is bound on every path and is outside the rule. A read placed after a loop whose else clause returns, raises or binds the name is safe as well, because the else suite runs whenever the loop ends by exhausting its iterator and a break skips it. The target names of a comprehension are outside the rule: a comprehension runs in a separate nested scope, so the names its target list assigns do not reach the enclosing scope.
+A name that the code also binds before the loop, such as a result initialized to None, is bound on every path and is outside the rule. A read placed after a loop whose else clause returns, raises or binds the name is safe as well, because the else suite runs whenever the loop ends by exhausting its iterator and a break skips it. The target names of a comprehension are outside the rule: a comprehension runs in a separate nested scope, so the names its target list assigns do not reach the enclosing scope.
 
 ## Validator
 List the names that the target list of each for statement in the hunk binds. Open the enclosing function, or the module for a top-level loop, and find every read of those names after the loop statement. For each read, trace the path on which the iterable is empty: check whether the name is assigned before the loop, and whether the loop's else clause returns, raises or assigns it. Validator question: **Does code after a for loop read a name that, when the iterable is empty, nothing but the loop's target list would have bound?** Yes → flag.

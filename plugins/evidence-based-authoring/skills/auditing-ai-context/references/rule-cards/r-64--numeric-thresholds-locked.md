@@ -21,7 +21,7 @@ good: "Keep files ≤ 500 lines." … later … "Split anything over 500 lines."
 ```
 
 ## Limits
-Concerns repeated references to the same threshold; distinct thresholds that legitimately differ by referent are not in scope. The check is mechanical equality within a referent group, not a judgement about whether the chosen number is correct.
+Concerns repeated references to the same threshold; distinct thresholds that legitimately differ by referent are not in scope. The check is mechanical equality within a referent group, not a judgment about whether the chosen number is correct.
 
 ## Validator
 Extract all numeric thresholds from the file and group them by referent. Within each group, every occurrence must match. If "≤ 500 lines" appears once and "≤ 600 lines" elsewhere for the same referent, flag the inconsistency and take the canonical mention as the source of truth.

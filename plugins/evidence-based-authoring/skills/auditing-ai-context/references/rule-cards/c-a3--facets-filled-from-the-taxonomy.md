@@ -21,7 +21,7 @@ accepted: phase: [design]        # exact taxonomy value
 ```
 
 ## Limits
-Covers facet values against the taxonomy and folder-to-facet agreement only. Whether the chosen facet is the semantically best fit is a judgement left to review; this check decides only membership in the allowed set.
+Covers facet values against the taxonomy and folder-to-facet agreement only. Whether the chosen facet is the semantically best fit is a judgment left to review; this check decides only membership in the allowed set.
 
 ## Validator
 For each facet field, check every value for exact membership in the store's taxonomy file; flag any value not present. Where cards are foldered by the primary facet, check that the folder name is itself a taxonomy value and matches the card's facet. Validator question: can the loader return this card for the value it claims?

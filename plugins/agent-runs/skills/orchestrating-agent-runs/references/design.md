@@ -15,13 +15,13 @@ Each rule stands under its id, and a rule that rests on another names it by that
 
 ## Code or agent
 
-- **C-10.** Give code every step whose input and output can be stated formally and an agent only the judgement; a step that is mostly prose, or costs under about 1 % of the run on the path to publication, stays with its agent.
+- **C-10.** Give code every step whose input and output can be stated formally and an agent only the judgment; a step that is mostly prose, or costs under about 1 % of the run on the path to publication, stays with its agent.
 - **C-01.** Keep a stored mark for each input source, such as the last message, commit or item read, and advance it only after the run completes, so the next run reads only the units newer than the mark.
 - **C-02.** Parse and prepare an agent's input records with a command that writes them as ready files; the agent works only from those files. For example, a command exports each tracker issue as one file with its title, description and comments in fixed fields, and the brief names the folder.
 - **C-03.** Before any agent sees a window of inputs, drop by script every unit that carries no signal, such as duplicates, items already recorded and text that only repeats a template. For example, a window of support threads loses the threads the run's own bot opened and the notices generated from one fixed form.
 - **C-04.** Cap each raw input an agent receives, such as a diff at 40,000 characters, and when it runs over, cut the largest files first.
 - **C-05.** Let a script settle every item it can decide (a link by literal id or best word match, a class by a rule, a measurable limit on generated text) and give agents only the rest, with an index narrowed to those items. For example, a linker script links every item that quotes a ticket key, and an agent gets only the items without one, with the index entries that share words with them.
-- **C-06.** Once tests or other finished artefacts exist, run them by script, spread over the available environments into one log, and wait on outside jobs such as CI or a deploy with a background command that notifies on completion.
+- **C-06.** Once tests or other finished artifacts exist, run them by script, spread over the available environments into one log, and wait on outside jobs such as CI or a deploy with a background command that notifies on completion.
 - **C-07.** Keep a run's state in the script: record each finished step as a compact summary with the path of its result file, and give an agent that needs a step's result that file's path.
 - **C-08.** Do the bookkeeping between a run's rounds by script: record each result, apply the answers the operator has already given, perform the outward writes already consented to and print the arguments that resume the run.
 - **C-09.** Have a script classify the diff of each fix, and let a fix that changes only comments, documentation or other text no build or test reads land without a re-run of the test environments; every other fix runs them.
@@ -40,13 +40,13 @@ Each rule stands under its id, and a rule that rests on another names it by that
 
 ## Executor, model and effort
 
-- **X-14.** Choose each step's executor by its work: a script for a step C-10 gives to code; `agent-runs:brief-worker` to execute a finished brief; `agent-runs:brief-judge` for one judgement whose inputs the brief holds; an agent loading the project's instruction files for work that navigates the project.
+- **X-14.** Choose each step's executor by its work: a script for a step C-10 gives to code; `agent-runs:brief-worker` to execute a finished brief; `agent-runs:brief-judge` for one judgment whose inputs the brief holds; an agent loading the project's instruction files for work that navigates the project.
 - **X-13.** Do the discovery of what a task needs, the verdict that a defect is real and a design decision in the main session; agents may gather, triage and check the evidence for each, and the session decides from their results.
 - **X-01.** The orchestrator records the tree's state before launch and, after the checks of G-07 pass, makes the commit itself.
 - **X-02.** Name the model and the effort in every agent call of a workflow: when nothing else assigns a workflow agent a model, it runs on the session's model.
 - **X-11.** Set a subagent's effort through the Agent tool's `effort` parameter, else its definition's `effort` field; the documentation names three places where typed `ultrathink` raises a turn to `xhigh`, the terminal prompt, VS Code's chat box and a local desktop Code-tab session, and no task prompt.
 - **X-03.** Before a role runs ten times or more, run it on three to five items of its real input against a reference result, and record the quality and the token cost before choosing its model and effort for the series.
-- **X-10.** Run the pilot of X-03 at two neighbouring settings of model and effort, such as the planned one and the next cheaper, on the same units, scoring both against one reference.
+- **X-10.** Run the pilot of X-03 at two neighboring settings of model and effort, such as the planned one and the next cheaper, on the same units, scoring both against one reference.
 - **X-16.** Record a measured comparison of two arms, a pilot of X-03 or X-10 or a verdict of F-06, with each arm's tokens and seconds beside any percentage, the number of runs with the smallest and largest result of each arm, and the verdict in one sentence with its interval and its n. For example: "merged, 41,200 against 58,900 tokens (−30 %) and 212 against 260 s, 5 runs each, 39,800–43,100 against 55,400–61,700 tokens; the merge costs fewer tokens, interval of the difference −19,900 to −15,500, n = 5".
 - **X-04.** Start a role's effort from its model's documented guidance, lower for a well-specified task and higher for a harder or longer one, and step it down only where a pilot on the role's own kind of input shows quality holds.
 - **X-15.** Where no pilot has set a role's effort, the owner's working start is `xhigh` for a judging role, such as a skeptic, and `high` for a role that executes a finished brief; X-04 names the documented start and the pilot that moves either.
@@ -60,7 +60,7 @@ Each rule stands under its id, and a rule that rests on another names it by that
 ## Fewer agents for the same work
 
 - **F-01.** Split work across several agents only where it divides into independent parts; keep a task whose steps run in sequence over a shared context in one agent.
-- **F-06.** When tuning a workflow, check each pair of neighbouring steps: keep apart a pair that divides, merge into one agent a pair that runs in sequence over one context, and record each verdict with its measured difference in tokens and time.
+- **F-06.** When tuning a workflow, check each pair of neighboring steps: keep apart a pair that divides, merge into one agent a pair that runs in sequence over one context, and record each verdict with its measured difference in tokens and time.
 - **F-02.** Give one agent several items of one kind, such as a pack of six claims to check, all remarks of one review or a dozen failing tests to triage, rather than one agent per item.
 - **F-07.** Split a bounded research question, one whose themes can be listed before launch, among a few researchers, one per theme, and send all their proposals to one skeptic.
 - **F-03.** When more is wanted from each source, add fields to the per-source result schema and keep the number of agents as it is.

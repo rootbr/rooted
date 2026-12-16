@@ -21,7 +21,7 @@ good: We stayed home because the road was icy.
 ```
 
 ## Limits
-Covers two adjacent statements whose relation is cause, contrast or condition. An additive relation is outside: in the cloze measurement an additive connective made answers worse. The measurements are of Dutch adolescents filling cloze tests, never of readers of a technical answer, and the causal effect fell short of the conventional threshold of p < .05; for college students who knew much but read less skilfully a text low in cohesion served better, while skilled readers who knew much gained from a cohesive one. The rule is therefore a transfer, and its benefit for a knowledgeable reader is contested.
+Covers two adjacent statements whose relation is cause, contrast or condition. An additive relation is outside: in the cloze measurement an additive connective made answers worse. The measurements are of Dutch adolescents filling cloze tests, never of readers of a technical answer, and the causal effect fell short of the conventional threshold of p < .05; for college students who knew much but read less skillfully a text low in cohesion served better, while skilled readers who knew much gained from a cohesive one. The rule is therefore a transfer, and its benefit for a knowledgeable reader is contested.
 
 ## Validator
 Read each pair of adjacent sentences, and each pair of clauses joined only by a comma, a semicolon or a dash. Ask whether the second stands to the first as its cause, effect, contrast or condition. Flag a pair whose relation is one of these and that no verb, conjunction or connective names. Validator question: is every causal, contrastive or conditional link between adjacent statements carried by a word?

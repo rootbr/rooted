@@ -53,7 +53,7 @@ The evidence behind idea-generation techniques is thinnest exactly where an agen
 
 ## 3. Q11 — Why divergent-thinking tasks remain the standard outcome
 
-**Finding.** Two causes have support: scoring cost and the habit of the field. Divergent-thinking (DT) tests are cheaper to score, and their scoring can be automated. Product rating needs experts, costs more, and yields scores that compare only within one sample. No source found in this pass measures the stake of test publishers or gifted-education programmes, so that explanation remains a hypothesis with no evidence for or against it. The choice of outcome matters, because it decides verdicts: whether a model "beats people" depends on the details of the DT protocol.
+**Finding.** Two causes have support: scoring cost and the habit of the field. Divergent-thinking (DT) tests are cheaper to score, and their scoring can be automated. Product rating needs experts, costs more, and yields scores that compare only within one sample. No source found in this pass measures the stake of test publishers or gifted-education programs, so that explanation remains a hypothesis with no evidence for or against it. The choice of outcome matters, because it decides verdicts: whether a model "beats people" depends on the details of the DT protocol.
 
 Evidence:
 
@@ -90,7 +90,7 @@ Evidence:
 
 - Few studies count costs. Two of those found price raw ideas or papers: [Girotra et al. 2023](https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2023/08/LLM-Ideas-Working-Paper.pdf) and [Beel et al. 2025](https://arxiv.org/abs/2502.14297). One reports a pipeline yield, but without a control group: [Abramov et al. 2019](https://link.springer.com/chapter/10.1007/978-3-030-32497-1_4).
 - No study was found that measures the cost per *useful* idea of a named technique against sampling more at a higher temperature with the same number of tokens. That comparison is **no test found**.
-- Harms are documented one at a time: fixation, incoherence, lower feasibility, plagiarised "novelty" and hallucinated results.
+- Harms are documented one at a time: fixation, incoherence, lower feasibility, plagiarized "novelty" and hallucinated results.
 
 **Costs:**
 
@@ -114,7 +114,7 @@ The creativity-training meta-analysis by [Scott, Leritz & Mumford (2004)](http:/
   - LLM research ideas were "judged slightly weaker on feasibility" than expert ideas ([Si, Yang & Hashimoto 2024](https://arxiv.org/abs/2409.04109)).
 - **Imported prior work presented as new [LM].**
   - Experts judged 24% of 50 LLM research proposals to be paraphrased or heavily borrowed, and automated plagiarism detectors were "inadequate" at catching them ([Gupta & Pruthi 2025](https://aclanthology.org/2025.acl-long.1249/)).
-  - The AI Scientist's novelty check labelled established ideas, such as micro-batching for SGD, as novel ([Beel et al. 2025](https://arxiv.org/abs/2502.14297)).
+  - The AI Scientist's novelty check labeled established ideas, such as micro-batching for SGD, as novel ([Beel et al. 2025](https://arxiv.org/abs/2502.14297)).
 - **Overconfidence in rated novelty.** For models, the novelty mirage of LLM judges ([Sinhahajari et al. 2026](https://arxiv.org/html/2606.12071)) and the ideation–execution drop (Q16) are the measured form of this harm. For people, this pass found no direct test of overconfidence in one's own ideas' novelty.
 
 **Implication for an agent.** The cost that matters is per idea that survives a check, not per idea generated. Generation is close to free: about USD 20 of API fees per 800 ideas in 2023. Checking is not: about 100 hours to execute a research idea, plus prior-art review. A technique that raises fluency mostly raises the checking bill.
@@ -143,24 +143,24 @@ The creativity-training meta-analysis by [Scott, Leritz & Mumford (2004)](http:/
 
 ## 6. Q14 — Evidence from developers, and what independent evaluation changed
 
-**Finding.** For card-based methods, TRIZ outcome figures and packaged innovation programmes, nearly all the evidence comes from developers, certifiers or consultants. For AI-scientist systems, the independent evaluations found report failure rates and judging errors that the developers' accounts do not. No controlled test of a design-thinking programme was found.
+**Finding.** For card-based methods, TRIZ outcome figures and packaged innovation programs, nearly all the evidence comes from developers, certifiers or consultants. For AI-scientist systems, the independent evaluations found report failure rates and judging errors that the developers' accounts do not. No controlled test of a design-thinking program was found.
 
 - **Card decks, Design Heuristics included [Developer].** A summary of Roy & Warren's (2019) review of 155 card decks states that "almost all evidence on the value of these tools comes from the academics, designers or consultants who developed them", and that "more work needs to be done in evaluating these tools in independent, scientific trials" ([Open University design blog](https://www.open.ac.uk/blogs/design/155-card-based-design-tools/)). No independent controlled replication of the 77-card Design Heuristics deck was found in this pass. The samples of the developers' own trials belong to the cluster "Boundary conditions of techniques tested on people".
 - **TRIZ.**
   - The largest outcome dataset found comes from consultants reporting on their own 138 projects, with no control group. Their claim of a "5–12×" or "at least ten times" more efficient innovation process rests on a historical benchmark, not on a concurrent comparison ([Abramov et al. 2019](https://link.springer.com/chapter/10.1007/978-3-030-32497-1_4)) [Developer].
   - The Samsung and patent-corpus figures also trace to promoters (Q13).
   - The academic controlled studies found are classroom experiments with engineering students. They show TRIZ raising novelty and variety while cutting the number of ideas ([Vargas Hernandez et al. 2012](https://peer.asee.org/experimental-assessment-of-triz-effectiveness-in-idea-generation.pdf)) [People].
-- **Packaged innovation programmes.** Innovation Engineering is a programme with tiered certification; from about 2010 to 2013 it was a primary tool of the US NIST Manufacturing Extension Partnership. It "does not provide peer-reviewed sources or adequate data to substantiate its approach". An academic compilation of test-versus-control studies on the advice it teaches found "a mix of supporting and refuting evidence" ([Du, Miller, MacDonald & Gormley 2015](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/213FA29D4BD75506887B7433655BBF5B/S2053470115000050a.pdf/div-class-title-review-of-supporting-and-refuting-evidence-for-innovation-engineering-practices-div.pdf)).
+- **Packaged innovation programs.** Innovation Engineering is a program with tiered certification; from about 2010 to 2013 it was a primary tool of the US NIST Manufacturing Extension Partnership. It "does not provide peer-reviewed sources or adequate data to substantiate its approach". An academic compilation of test-versus-control studies on the advice it teaches found "a mix of supporting and refuting evidence" ([Du, Miller, MacDonald & Gormley 2015](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/213FA29D4BD75506887B7433655BBF5B/S2053470115000050a.pdf/div-class-title-review-of-supporting-and-refuting-evidence-for-innovation-engineering-practices-div.pdf)).
 - **Design thinking.** A systematic review finds the construct "plagued by polysemy and thus threatened by 'construct collapse'", with "substantial differences between promoters and critics" on its outcomes ([Micheli et al. 2019](https://wrap.warwick.ac.uk/id/eprint/110066/)). **No controlled test found.**
 - **AI-scientist systems** — what independent evaluation changed:
   - Sakana framed its system as doing research autonomously. The independent evaluation by [Beel, Kan & Baumgart (2025)](https://arxiv.org/abs/2502.14297) found:
     - 42% of experiments failed on coding errors;
-    - established concepts were labelled novel;
+    - established concepts were labeled novel;
     - manuscripts had a median of five citations, only five of 34 from 2020 or later;
     - some manuscripts contained hallucinated numerical results.
 
     The authors liken the output to a rushed undergraduate paper. Bounds: one research domain.
-  - An independent arena with 105 researchers and more than 6,000 double-blind pairwise judgements compared 14 LLMs and 5 research-agent architectures. "Some frameworks improve on their backbone models, while others offer little benefit or underperform them" ([Chen et al. 2026](https://arxiv.org/abs/2608.29696)).
+  - An independent arena with 105 researchers and more than 6,000 double-blind pairwise judgments compared 14 LLMs and 5 research-agent architectures. "Some frameworks improve on their backbone models, while others offer little benefit or underperform them" ([Chen et al. 2026](https://arxiv.org/abs/2608.29696)).
   - In the "more novel than experts" line, the execution follow-up was run by the original group, which deserves credit for publishing a result against its own headline. The independent checks (Gupta & Pruthi; Sinhahajari et al.) both point the same way, against the pre-execution novelty claim.
 
 ## 7. Q15 — Methods the training literature rarely uses
@@ -212,8 +212,8 @@ The explanation of *why* they are rare is partly this run's inference from those
 
 **Finding.** The table's model of one row per technique runs against how the evidence was produced:
 
-- In people, training programmes are packages. The effect of a "technique" comes from cross-study correlations between what programmes emphasised and how well they worked, not from dismantling trials.
-- Programmes built on a coherent model did better than ad hoc assemblies of techniques.
+- In people, training programs are packages. The effect of a "technique" comes from cross-study correlations between what programs emphasized and how well they worked, not from dismantling trials.
+- Programs built on a coherent model did better than ad hoc assemblies of techniques.
 - In models, the measured effects are non-additive: a component's value depends on other components, on the model and on the task.
 - No dismantling study, one that removes one technique from a package with a matched control, was found for people. The LLM ablations found are scored by LLMs.
 
@@ -266,7 +266,7 @@ Evidence:
 Evidence:
 
 - **One intervention, both populations [People + LM].** [Liu et al. 2026](https://arxiv.org/html/2603.19087v2):
-  - Design: people (N = 140, Prolific) and 7 LLMs (o3, Claude-Sonnet-4, gpt-4o, gemini-2.5-pro, deepseek-v3, Llama-3.3-70b, Qwen2.5-72B) each did 10 product-design challenges, randomised to cross-domain mapping or a user-need control. Lay judges rated originality, feasibility, utility and investment-worthiness, about 10 per idea, from roughly 1,000 recruited raters. The rating study was preregistered.
+  - Design: people (N = 140, Prolific) and 7 LLMs (o3, Claude-Sonnet-4, gpt-4o, gemini-2.5-pro, deepseek-v3, Llama-3.3-70b, Qwen2.5-72B) each did 10 product-design challenges, randomized to cross-domain mapping or a user-need control. Lay judges rated originality, feasibility, utility and investment-worthiness, about 10 per idea, from roughly 1,000 recruited raters. The rating study was preregistered.
   - Result: human originality 2.93 vs 2.57; no significant average LLM benefit; most LLMs more original than people (Holm-adjusted p < .01). Humans transferred surface features, LLMs mostly structural ones.
   - Bounds: lay judges rather than experts, one-shot ideation, structural coding by one author, number of runs per model not reported.
 - **Matched baselines matter.** Giving people more time and a quantity-and-quality instruction removed the AI advantage in maximum scores ([Carolus et al. 2025](https://www.nature.com/articles/s41598-025-05745-z)). A protocol has to fix the human condition before comparing.
@@ -286,22 +286,22 @@ Every technique or method this part of the cluster touches, with the test behind
 | TRIZ (classroom) | People | Experiments at 3 universities, engineering students (graduate and undergraduate) | Control groups | Novelty and variety up, quantity down | Students; sample sizes not read | [Vargas Hernandez et al. 2012](https://peer.asee.org/experimental-assessment-of-triz-effectiveness-in-idea-generation.pdf) |
 | TRIZ (consulting outcomes) | People, Developer | 138 projects, 1994–2018 | Historical industry benchmark | 32 projects with launched products (23.2%) | No control; the authors are the consultants | [Abramov et al. 2019](https://link.springer.com/chapter/10.1007/978-3-030-32497-1_4) |
 | Design Heuristics and other card decks | People, Developer | Developer trials | — | "Almost all evidence" comes from developers | No independent controlled trial found | [OU summary of Roy & Warren 2019](https://www.open.ac.uk/blogs/design/155-card-based-design-tools/) |
-| Innovation Engineering (packaged programme) | People | Compilation of test-vs-control studies of its advice | — | Mixed support and refutation | The programme itself cites no peer-reviewed sources | [Du et al. 2015](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/213FA29D4BD75506887B7433655BBF5B/S2053470115000050a.pdf/div-class-title-review-of-supporting-and-refuting-evidence-for-innovation-engineering-practices-div.pdf) |
-| Design-thinking programmes | — | No test found | — | Construct "plagued by polysemy" | — | [Micheli et al. 2019](https://wrap.warwick.ac.uk/id/eprint/110066/) |
-| Training content: problem identification; constraint identification; brainstorming; analogies | People | Meta-regression across 70 training studies | Other programme content | r = .37 / β = .48; r = .15 / β = .07; r = .09 / β = −.03; r = .06 / β = .12 | Cross-study correlation; programmes are packages | [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf) |
-| Cross-domain mapping from a distant source | People + LM | Randomised; 140 people, 7 LLMs, 10 challenges, about 10 lay raters per idea; rating preregistered | User-need control | People 2.93 vs 2.57; LLMs no average gain; o3 and Claude-Sonnet-4 b = 0.12–0.24 for the most distant pairs | Lay judges; one-shot | [Liu et al. 2026](https://arxiv.org/html/2603.19087v2) |
+| Innovation Engineering (packaged program) | People | Compilation of test-vs-control studies of its advice | — | Mixed support and refutation | The program itself cites no peer-reviewed sources | [Du et al. 2015](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/213FA29D4BD75506887B7433655BBF5B/S2053470115000050a.pdf/div-class-title-review-of-supporting-and-refuting-evidence-for-innovation-engineering-practices-div.pdf) |
+| Design-thinking programs | — | No test found | — | Construct "plagued by polysemy" | — | [Micheli et al. 2019](https://wrap.warwick.ac.uk/id/eprint/110066/) |
+| Training content: problem identification; constraint identification; brainstorming; analogies | People | Meta-regression across 70 training studies | Other program content | r = .37 / β = .48; r = .15 / β = .07; r = .09 / β = −.03; r = .06 / β = .12 | Cross-study correlation; programs are packages | [Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf) |
+| Cross-domain mapping from a distant source | People + LM | Randomized; 140 people, 7 LLMs, 10 challenges, about 10 lay raters per idea; rating preregistered | User-need control | People 2.93 vs 2.57; LLMs no average gain; o3 and Claude-Sonnet-4 b = 0.12–0.24 for the most distant pairs | Lay judges; one-shot | [Liu et al. 2026](https://arxiv.org/html/2603.19087v2) |
 | Few-shot examples of highly rated ideas | LM | 100 vs 100 GPT-4 ideas, about 20 raters each | GPT-4 without examples | Purchase intent 0.493 vs 0.468 (p = 0.11); top-decile share 20/40 vs 15/40; top-decile novelty 0.33 vs 0.35 (students 0.45) | One consumer domain | [Girotra et al. 2023](https://mackinstitute.wharton.upenn.edu/wp-content/uploads/2023/08/LLM-Ideas-Working-Paper.pdf) |
 | Chain-of-thought "list, then make bold and different" prompt | LM | GPT-4, comparison of prompting strategies | Other prompts; human groups | Highest diversity of the prompts evaluated, close to human groups | Embedding cosine similarity; one domain | [Meincke, Mollick & Terwiesch 2024](https://arxiv.org/abs/2402.01727) |
 | Higher sampling temperature | LM | Narrative generation, fixed model and prompt | Lower temperature | Weak correlation with novelty; moderate with incoherence | One task | [Peeperkorn et al. 2024](https://arxiv.org/abs/2405.00492) |
 | AI-generated images as inspiration | People | Between-participants, N = 60 | Baseline | More fixation; fewer, less varied, less original ideas | Novices; one task | [Wadinambiarachchi et al. 2024](https://arxiv.org/abs/2403.11164) |
 | More time plus a quantity-and-quality instruction | People vs LM | 2×2; 100 people, 93 chatbot sessions | Original procedure | Human maxima match AI; AI means still higher | Not preregistered | [Carolus et al. 2025](https://www.nature.com/articles/s41598-025-05745-z) |
 | LLM research-ideation agent (a source, not a technique) | LM vs People | Blind review by over 100 NLP researchers; 43 ideas executed | Expert ideas | More novel before execution (p < 0.05); after execution AI scores fell 1.05–1.98 points, human scores changed −0.63 to +0.08 | Prompting research only | [Si et al. 2024](https://arxiv.org/abs/2409.04109); [Si et al. 2025](https://arxiv.org/html/2506.20803) |
-| Automated novelty check inside an agent | LM | Independent evaluation | — | Labelled established concepts novel; 42% of experiments failed | One research domain | [Beel et al. 2025](https://arxiv.org/abs/2502.14297) |
-| LLM-as-judge of novelty | LM | RQ-Bench, 1,434 questions; 2 experts × 50 items | Expert judgement | Judges prefer generated questions in 52–82%; experts prefer author questions in 56–78% | Two experts | [Sinhahajari et al. 2026](https://arxiv.org/html/2606.12071) |
+| Automated novelty check inside an agent | LM | Independent evaluation | — | Labeled established concepts novel; 42% of experiments failed | One research domain | [Beel et al. 2025](https://arxiv.org/abs/2502.14297) |
+| LLM-as-judge of novelty | LM | RQ-Bench, 1,434 questions; 2 experts × 50 items | Expert judgment | Judges prefer generated questions in 52–82%; experts prefer author questions in 56–78% | Two experts | [Sinhahajari et al. 2026](https://arxiv.org/html/2606.12071) |
 | Prior-art (plagiarism) check by experts | LM | 50 LLM proposals, 13 experts | — | 24% borrowed; detectors inadequate | Convenience sample of experts | [Gupta & Pruthi 2025](https://aclanthology.org/2025.acl-long.1249/) |
 | Predicting which idea works before execution | LM | 1,585 idea pairs scored against benchmark results | Human experts | Experts 48.9%; fine-tuned system 64.4% (NLP); off-the-shelf o3 at chance | AI research only | [Wen et al. 2025](https://arxiv.org/abs/2506.00794) |
 | Retrieval plus iterative planning | LM | Ablation (LLM-judged); 10-expert evaluation of the final comparison | Without planning or retrieval | Plateau without planning; 37.5% of the expert top-4 ideas | Ablation not rated by humans | [Hu et al. 2024](https://arxiv.org/html/2410.14255v2) |
-| Research-agent frameworks | LM | 105 researchers, more than 6,000 pairwise judgements | The backbone model | Some frameworks underperform their backbone | Computer science only | [Chen et al. 2026](https://arxiv.org/abs/2608.29696) |
+| Research-agent frameworks | LM | 105 researchers, more than 6,000 pairwise judgments | The backbone model | Some frameworks underperform their backbone | Computer science only | [Chen et al. 2026](https://arxiv.org/abs/2608.29696) |
 | Conventional base plus atypical combination | Obs | 17.9 million papers | Other papers | Twice as likely to reach the top 5% of citations | Correlational | [Uzzi et al. 2013](https://gwern.net/doc/psychology/novelty/2013-uzzi.pdf) |
 | Near and far analogy in working labs | Obs | 16 meetings in 4 labs | — | 99 analogies, 2 non-biological; distant ones used to explain | Molecular biology | [Dunbar](https://sites.cc.gatech.edu/classes/AY2013/cs7601_spring/papers/Dunbar.pdf) |
 | Forecast tournament against later ground truth | People vs LM | 200 resolved questions | — | Experts beat the top LLM (p < 0.001) | Forecasting, not ideation | [ForecastBench](https://arxiv.org/abs/2409.19839) |
@@ -312,11 +312,11 @@ Every technique or method this part of the cluster touches, with the test behind
 ## 13. Open questions / further work
 
 - **Samsung TRIZ figures.** No Samsung primary document was found. The cited 2003 SAIT talk and the TRIZ Journal note could not be opened.
-- **Altshuller's corpus.** Whether his patent card files survive and could be reanalysed was not searched, since it needs Russian-language sources. It belongs to the cluster on systematic invention.
+- **Altshuller's corpus.** Whether his patent card files survive and could be reanalyzed was not searched, since it needs Russian-language sources. It belongs to the cluster on systematic invention.
 - **"Outside the box" replication.** The outcome of the 2024 UPEI replication attempt is unknown (HTTP 403).
 - **Positive mood.** No bias-corrected reanalysis or registered replication of the positive-mood effect was found. Searches tried: "positive mood creativity meta-analysis publication bias … registered report".
 - **Osborn's edition claim.** Sutton & Hargadon's point that only Osborn's 1957 edition makes the "twice as many" claim remains unverified.
-- **The stake of test publishers and gifted-education programmes** in DT tests: no source found.
+- **The stake of test publishers and gifted-education programs** in DT tests: no source found.
 - **Cost against temperature.** A matched-cost comparison of any named technique against sampling more at a higher temperature, scored for useful ideas: none found.
 - **Controlled execution outcomes.** An execution outcome for any idea-generation technique, as opposed to a source of ideas, under a controlled design: none found.
 - **Design Heuristics.** An independent controlled replication of the deck: none found.
@@ -378,7 +378,7 @@ These are techniques the evidence in this part of the cluster supports or leaves
 
 **2. Map a mechanism from a distant source domain**
 
-- **Test on people:** Randomised, N = 140. Originality 2.93 vs 2.57 against a user-need control, on a 1–5 scale rated by lay judges ([Liu et al. 2026](https://arxiv.org/html/2603.19087v2)).
+- **Test on people:** Randomized, N = 140. Originality 2.93 vs 2.57 against a user-need control, on a 1–5 scale rated by lay judges ([Liu et al. 2026](https://arxiv.org/html/2603.19087v2)).
 - **Test on language models:** Same study, 7 LLMs. No average gain. For o3 and Claude-Sonnet-4, a gain only for the most distant source–target pairs: b = 0.12 for the top 50%, 0.24 for the top 10%. Originality correlated r = −0.74 with feasibility.
 - **As one instruction to an agent:** "When the obvious ideas are exhausted, pick a field far from the problem, transfer one causal or structural mechanism from it (not its surface features), and name the material difference that could break the transfer."
 - **Outcome that would refute it for an agent:** On the agent's own model, distant-source mapping fails to raise blind-rated originality over a user-need control, or lowers feasibility by more than it raises originality.
@@ -400,9 +400,9 @@ These are techniques the evidence in this part of the cluster supports or leaves
 **5. Treat the model's own novelty verdict as unverified; check prior art**
 
 - **Test on people:** 13 experts found 24% of 50 LLM research proposals borrowed from existing work ([Gupta & Pruthi 2025](https://aclanthology.org/2025.acl-long.1249/)). Experts agree with each other on non-obviousness in only 54–60% of cases.
-- **Test on language models:** LLM judges favoured generated over author research questions in 52–82%; expert–judge agreement was 22–40% ([Sinhahajari et al. 2026](https://arxiv.org/html/2606.12071)). The AI Scientist's novelty check labelled established ideas novel ([Beel et al. 2025](https://arxiv.org/abs/2502.14297)).
+- **Test on language models:** LLM judges favored generated over author research questions in 52–82%; expert–judge agreement was 22–40% ([Sinhahajari et al. 2026](https://arxiv.org/html/2606.12071)). The AI Scientist's novelty check labeled established ideas novel ([Beel et al. 2025](https://arxiv.org/abs/2502.14297)).
 - **As one instruction to an agent:** "Before calling an idea new, find and name the closest prior work; report a model's novelty judgement only as unverified."
-- **Outcome that would refute it for an agent:** On held-out ideas, LLM novelty judgements agree with blind experts as often as experts agree with each other, and prior-art checks find no more borrowed ideas than the model's own verdict flagged.
+- **Outcome that would refute it for an agent:** On held-out ideas, LLM novelty judgments agree with blind experts as often as experts agree with each other, and prior-art checks find no more borrowed ideas than the model's own verdict flagged.
 
 **6. Run a cheap test before ranking ideas by how they read**
 
@@ -413,7 +413,7 @@ These are techniques the evidence in this part of the cluster supports or leaves
 
 **7. Identify the problem and its constraints before generating**
 
-- **Test on people:** Across 70 training studies, programme emphasis on problem identification correlated r = .37 (β = .48) with effect size, and constraint identification r = .15 (β = .07). This is a cross-study correlation within packages ([Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf)).
+- **Test on people:** Across 70 training studies, program emphasis on problem identification correlated r = .37 (β = .48) with effect size, and constraint identification r = .15 (β = .07). This is a cross-study correlation within packages ([Scott et al. 2004](http://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/sources/Scott_etal_2004_Effectiveness_of_creativity_training.pdf)).
 - **Test on language models:** None found.
 - **As one instruction to an agent:** "Before proposing solutions, restate the problem in at least two forms and list its binding constraints."
 - **Outcome that would refute it for an agent:** In a matched-token comparison, adding the restatement step does not raise expert-rated quality or the execution success of the final ideas.

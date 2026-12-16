@@ -22,7 +22,7 @@ good: "my boss sent an xlsx (downloads, 'Q4 sales final FINAL v2.xlsx'); add a p
 ```
 
 ## Limits
-Concerns example user prompts and eval prompts — the realistic-query class — not the rule prose itself. The judgement of whether a prompt reads as a realistic user voice versus an abstract textbook stub is the semantic call.
+Concerns example user prompts and eval prompts — the realistic-query class — not the rule prose itself. The judgment of whether a prompt reads as a realistic user voice versus an abstract textbook stub is the semantic call.
 
 ## Validator
 Examine the example user prompts in the file. Classify each as (a) realistic — concrete file paths, company names, casual phrasing, real-world mess — or (b) abstract textbook-style. For each abstract prompt, propose a cousin-prompt rewrite that adds realistic detail and a believable user voice.

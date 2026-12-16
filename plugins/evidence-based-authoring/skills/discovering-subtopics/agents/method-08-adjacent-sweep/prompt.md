@@ -25,7 +25,7 @@ Adjacent fields see structures invisible from inside the home discipline — eit
 ## Method
 
 ### Identify 3–5 adjacent disciplines
-Pick fields sharing **structural relations** (not just vocabulary) with the topic. Candidates: biology / ecology, architecture / urban planning, law / jurisprudence, economics / game theory, history, anthropology / sociology, medicine / epidemiology, engineering, linguistics, music theory, theatre / narrative, mathematics. Pick the 3–5 most structurally relevant.
+Pick fields sharing **structural relations** (not just vocabulary) with the topic. Candidates: biology / ecology, architecture / urban planning, law / jurisprudence, economics / game theory, history, anthropology / sociology, medicine / epidemiology, engineering, linguistics, music theory, theater / narrative, mathematics. Pick the 3–5 most structurally relevant.
 
 ### For each adjacent field
 Map the shared **relation**, not surface attributes. Produce 4–5 questions that a practitioner from that field would find:

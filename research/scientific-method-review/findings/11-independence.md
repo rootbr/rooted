@@ -86,14 +86,14 @@ The method defines its reader by context alone: `method-provenance.md` S-5, "a r
 - Standing: one source (secondary, an encyclopedia's account)
 - For the method (my inference): missing — nothing says how a reader's objection is taken up or how author and reader disagreeing is settled except by the owner's word, which concentrates authority Longino wants shared.
 
-### F11.10 Evidence-based medicine and the psychology of expertise treat expert judgement as neither opinion nor proof: it decides whether evidence applies, and is reliable only where the environment is regular and feedback exists.
+### F11.10 Evidence-based medicine and the psychology of expertise treat expert judgment as neither opinion nor proof: it decides whether evidence applies, and is reliable only where the environment is regular and feedback exists.
 
 - Answers: 12, 13, 14
 - Evidence:
   - Sackett et al., 1996, Evidence based medicine: what it is and what it isn't (BMJ 312:71) — https://www.dcscience.net/sackett-BMJ-1996.pdf — full text — "it is this expertise that decides whether the external evidence applies to the individual patient at all"; expertise includes use of "patients' predicaments, rights, and preferences".
   - Kahneman, Klein, 2009, Conditions for intuitive expertise (American Psychologist 64) — http://bear.warrington.ufl.edu/brenner/mar7588/Papers/kahneman-klein-2009.pdf — full text — "Two conditions must be satisfied for skilled intuition to develop: an environment of sufficiently high validity and adequate opportunity to practice the skill".
 - Standing: two or more independent sources (1996 and 2009; not checked against later EBM revisions)
-- For the method (my inference): over-strict — "opinion: stays out" files expert judgement with a guess; rule 5 already makes transfer a decision, where Sackett places expertise, and an expert's reliability is testable by the two conditions; users' reports have no field.
+- For the method (my inference): over-strict — "opinion: stays out" files expert judgment with a guess; rule 5 already makes transfer a decision, where Sackett places expertise, and an expert's reliability is testable by the two conditions; users' reports have no field.
 
 ### F11.11 Written records lose tacit knowledge and review is mostly understanding, so a reader who "saw nothing of the work" and a successor depend on what the record makes explicit.
 
@@ -167,7 +167,7 @@ The method defines its reader by context alone: `method-provenance.md` S-5, "a r
 | Bacchelli, Bird, Modern code review | https://www.zora.uzh.ch/server/api/core/bitstreams/9d246a0d-fb01-495a-a493-3e2e78e73aed/content | full text | 2013 (ICSE) |
 | Anthropic, Model deprecations | https://docs.anthropic.com/en/docs/about-claude/model-deprecations | full text | fetched 2026-11-21 |
 | OpenAI, Deprecations | https://platform.openai.com/docs/deprecations | full text | fetched 2026-11-21 |
-| Chen, Zaharia, Zou, ChatGPT behaviour over time | https://arxiv.org/abs/2307.09009 | abstract | 2023-07-18 |
+| Chen, Zaharia, Zou, ChatGPT behavior over time | https://arxiv.org/abs/2307.09009 | abstract | 2023-07-18 |
 | Messeri, Crockett, Illusions of understanding | https://static1.squarespace.com/static/538ca3ade4b090f9ef331978/t/65f071f8fd3e3b478a4f4b86/1710256633821/Messeri&Crockett_2024_Nature.pdf | full text | 2024-03-06 |
 | Wikipedia, Krippendorff's alpha | https://en.wikipedia.org/wiki/Krippendorff%27s_alpha | secondary: Wikipedia | fetched 2026-11-21 |
 

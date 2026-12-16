@@ -8,7 +8,7 @@ Main results:
 - Three records that claimed support are the owner's decisions: R-12, one picture for each part, and a wrong model named before it is corrected, each because an independent reader found that it fails the rule of no fitting together with one or two further rules of the method.
 - Ten places of the run set say other than their sources, four in a figure or quoted wording and six in a claim, and the run set stays unchanged until the owner decides on the prepared edits.
 - Of the 49 proposals that bear for or against a line, the skeptic let 11 stand as stated, all of them against a line, and none of the 49 ran inside the scope of the line it bears on.
-- 168 cited sources stayed unopened or were read through an abstract, a catalogue record or a text that quotes them, and the provenance lines say which.
+- 168 cited sources stayed unopened or were read through an abstract, a catalog record or a text that quotes them, and the provenance lines say which.
 
 ## What was investigated and why
 
@@ -43,7 +43,7 @@ The record gives the kind and, for a claim, its standing. The ground gives the n
 | R-1 | decision | Vijayvargiya, Viswanathan & Neubig 2026, §6.4, Table 3: a model trained to ask for what the user can supply resolved 36.8 % with 3.0 questions against 35.6 % with 5.1 for GPT-5; the source names no test |
 | R-2 | decision | Jacobson, Lor, Krupp & Bowers 2017: 35.2 % would leave income blank without a reason for the item against 20 % with one (p = 0.05, 95 % CI −0.33 to 0.03), lower on four items and significant on none |
 | R-3 | decision | Zhang, Rezaeian, Ballesteros et al. 2026, §6.3: review of a question against memory and tools cut user-attention cost by 12.7 % [11.6, 13.8] (paired bootstrap p < 0.001, Holm p 0.002) and lowered reward by 0.8 points [−1.4, −0.3] |
-| R-4 | decision | Fang et al. 2026 (CONTRA), §4.6, Table 3: with the behavioural check against without, precision 36.20 against 28.04 and recall 34.56 against 38.88; one model, one run, no test |
+| R-4 | decision | Fang et al. 2026 (CONTRA), §4.6, Table 3: with the behavioral check against without, precision 36.20 against 28.04 and recall 34.56 against 38.88; one model, one run, no test |
 | R-5 | decision | Edwards & Schuster 2026, App. C.1, Table 2: resolve rate 69.40 % against 70.40 % for the interactive baseline (permutation p = 0.621), with 1,053 against 508 queries and no test for the counts |
 | R-6 | decision | Chen et al. 2026: confirmation of risky actions only against confirmation of every action left the planted problematic action uncorrected in 64.6 % against 64.6 % of sessions |
 | R-7 | decision | Fang et al. 2026 (CONTRA), the same ablation as R-4 |
@@ -118,7 +118,7 @@ The record gives the kind and, for a claim, its standing. The ground gives the n
 | Page: the check in a browser | norm | Anthropic, Best practices for Claude Code, § Give Claude a check to run, fetched 2026-11-22 |
 | Media: the part buttons behind one control | decision | Pernice & Budiu 2016: navigation used in 27 % of tasks when hidden against 48 % when visible, on desktops |
 | Media: the page is added | decision | Yılmaz et al. 2020: video against text, F(1,303) = 1.34, P = 0.248 |
-| The operator's report as labelled lines and lists | decision, no hypothesis | no test found; the clause is removed by the owner's decision and its line names the goal alone |
+| The operator's report as labeled lines and lists | decision, no hypothesis | no test found; the clause is removed by the owner's decision and its line names the goal alone |
 
 ## The records that claimed support
 
@@ -147,7 +147,7 @@ The re-opening found 67 places where the repository's text says other than its s
 | `references/evidence.md` | "an ordinary test does not explore thread schedules" | Huang, Mahmud, Pasareanu & Yang 2026 (CONCUR), §1: "unit-test-based dynamic evaluation cannot systematically explore" them |
 | `references/explaining.md` | "Technical writers and subject experts" | Lentz & De Jong 1997: "subject/audience experts" |
 | `references/explaining.md` | "835 against 1016 ms; undergraduates" | Haviland & Clark 1974: 16 Stanford University students, timed to a button press when they felt they understood |
-| `references/intake.md` | experts differed from laymen by under a tenth of a standard deviation | White, Dumais & Teevan 2009 compare search behaviour, not knowledge |
+| `references/intake.md` | experts differed from laymen by under a tenth of a standard deviation | White, Dumais & Teevan 2009 compare search behavior, not knowledge |
 | `references/intake.md` | within three months a third to a half of non-experts took up a field's vocabulary | White, Dumais & Teevan 2009, Table 8: 30.7 % to 48.6 % of non-experts with five or more weeks of data raised their weekly share of queries with domain vocabulary, against 13.6 % to 18.5 % of experts; the source names no test |
 | `references/intake.md` | tutors who judged without asking detected none | Chi, Siler & Jeong 2004: the tutors could ask, in a dialogue |
 
@@ -161,13 +161,13 @@ R-19 orders a question's facts first and the question last. Metzler, Kunz & Fuch
 
 The media line on text and page with voice sets text alone against text with a page and voice. Rogowsky, Calhoun & Tallal 2016 gave 91 participants the preface and a chapter of a non-fiction book as an audiobook, an e-text or both at once, and comprehension showed no statistically significant difference; the abstract names no test. The conditions differ: a chapter without figures, a voice laid over the same text, and general readers. The skeptic found that it bears against the voice component alone, and that the power of the null result cannot be judged from the abstract.
 
-The media line on lighting what is spoken claims that a lit fragment helps the listening reader. Gerbier, Bailly & Bosse 2018 lit words as they were spoken for 40 children of grades 3 to 5 reading while listening, and the effect was null for the spelling of pseudowords and negative for their meaning; the abstract gives no figure. The conditions differ: children, stories, single words lit and unlit words greyed out. The skeptic named the different measure, incidental memory for pseudowords, and not questions answered on a report's content.
+The media line on lighting what is spoken claims that a lit fragment helps the listening reader. Gerbier, Bailly & Bosse 2018 lit words as they were spoken for 40 children of grades 3 to 5 reading while listening, and the effect was null for the spelling of pseudowords and negative for their meaning; the abstract gives no figure. The conditions differ: children, stories, single words lit and unlit words grayed out. The skeptic named the different measure, incidental memory for pseudowords, and not questions answered on a report's content.
 
 The same line meets Brown, Knollman-Porter, Hux, Wallace & Deville 2021. 25 adults with aphasia read and heard articles of 180 to 220 words with the spoken sentence lit, the spoken word lit or nothing lit, and comprehension of 65.5 %, 67.02 % and 68.07 % did not differ (F(2,48) = 1.311, p = .274), while 22 of the 25 preferred lighting. The conditions differ: readers with aphasia, a voice paced at 145 words a minute by the software, and no figure. The skeptic found the figures as given and named that the test covers only the line's comparison of a lit sentence against nothing lit.
 
-The media line on calm figures claims that figures without decoration are answered correctly by more readers. Bateman et al. 2010 had 20 participants describe charts drawn with pictorial embellishment or plain: descriptions of the chart's subject did not differ (t19 = 0.84, p = .412), the embellished charts drew more descriptions of the value message (t19 = 3.37, p = .003), and their long-term recall was better in a follow-up with 10 participants and a one-tailed test. The skeptic named that the contrast is pictorial embellishment against plain grayscale, a neighbouring comparison, and that only the accuracy result bears on the line.
+The media line on calm figures claims that figures without decoration are answered correctly by more readers. Bateman et al. 2010 had 20 participants describe charts drawn with pictorial embellishment or plain: descriptions of the chart's subject did not differ (t19 = 0.84, p = .412), the embellished charts drew more descriptions of the value message (t19 = 3.37, p = .003), and their long-term recall was better in a follow-up with 10 participants and a one-tailed test. The skeptic named that the contrast is pictorial embellishment against plain grayscale, a neighboring comparison, and that only the accuracy result bears on the line.
 
-The same line meets Brom, Stárková & D'Mello 2018: over 33 samples (N = 2,924), emotional design with facial anthropomorphisms and pleasant colours raised retention (d+ = 0.387), comprehension (0.317) and transfer (0.327). The skeptic named that the abstract does not separate colours from faces, that faces are no part of the line, and that a moderator could not be checked without the full text.
+The same line meets Brom, Stárková & D'Mello 2018: over 33 samples (N = 2,924), emotional design with facial anthropomorphisms and pleasant colors raised retention (d+ = 0.387), comprehension (0.317) and transfer (0.327). The skeptic named that the abstract does not separate colors from faces, that faces are no part of the line, and that a moderator could not be checked without the full text.
 
 The line on what was not done or not verified claims that a stated gap is acted on. Yavchitz et al. 2014 gave 300 clinicians abstracts of systematic reviews with or without a limitations section, and their confidence was 4.4 against 4.6 (mean difference 0.2 [−0.4, 0.7], p = 0.5). The skeptic named that the measure is a 0–10 rating of confidence, which bears on the trust half of the line alone, and that the added sentences are limitations of the evidence written in the third person.
 
@@ -196,7 +196,7 @@ The other 38 proposals are weaker than stated.
 | Adds: questions batched | Fitz et al. 2019 | 237 phone users: notifications in three batches a day against control, inattention d = −0.65 (F(3,209) = 5.65, p < .001) | supports by analogy, batched against as-they-arrive |
 | Adds: questions batched | Kuo, Sergeyuk, Chen & Izadi 2026 | 229 interventions in an IDE: 52 % engaged at commit time, 31 % after a declined edit | supports; telemetry from 18 machines, not from 15 developers |
 | Adds: a self-report is not evidence | Guo, Gu, Jin & Lavaei 2026 | six model reviewers judged patches with official execution results against unchecked claims | supports; catch and over-rejection are the line's own measure |
-| Adds: a caveat class | Wickens et al. 2009 | 495 en-route conflict alerts, 45 % false (0.28 to 0.58 by centre) | against as filed; the abstract's "no evidence that" is not a finding of no effect |
+| Adds: a caveat class | Wickens et al. 2009 | 495 en-route conflict alerts, 45 % false (0.28 to 0.58 by center) | against as filed; the abstract's "no evidence that" is not a finding of no effect |
 | Adds: a caveat class | Sun et al. 2025 (BitsAI-CR) | rules kept or removed at an outdated rate near 25 % and precision near 65 % over 14 days | supports as a practice; no tested comparison |
 | Media: the page lights what is spoken | Clinton-Lisell 2023; Rogowsky, Calhoun & Tallal 2016 | 30 studies: reading while listening g = .18, p = .01; the only moderator the pacing of the reading-only arm (β = 0.42, p = .04) | against as filed; no arm of the line is text without voice |
 | Media: the page lights what is spoken | Mayer & Fiorella 2014 | 16 tests: narration without identical on-screen text beat it on transfer, median d = 0.86 | against; the line's third comparison is this one |
@@ -220,11 +220,11 @@ The other 38 proposals are weaker than stated.
 | Media: the pause | Brush et al. 2002 | 11 students: anchored comments against a board, characters 4,401 against 2,485 (paired t p < 0.001) | supports; one remark on each side is generalized |
 | `SKILL.md`: load-bearing text | Alyosify et al. 2026 | 936 elisions: 59.4 % [56.2, 62.5] lost content or form; a recoverability judge AUROC 0.53–0.64 | supports; not a rate at which an author model misses |
 | Explaining: three more kinds of picture | Barchard, Pace & Burns 2009 | 215 undergraduates: double entry more accurate than visual checking (Tukey p < .05); omnibus F(2,178) = 6.35, p = .002 | supports; the F is the omnibus test |
-| Explainer: a question after a part | Hamaker 1986 | factual postquestions: +.16 repeated, +.07 related (p < .01), +.01 unrelated (p > .20) | supports; one favourable cell of Table XII is picked |
+| Explainer: a question after a part | Hamaker 1986 | factual postquestions: +.16 repeated, +.07 related (p < .01), +.01 unrelated (p > .20) | supports; one favorable cell of Table XII is picked |
 
 ## Tests under other conditions
 
-45 proposals bound a line: each tested a neighbouring comparison under other conditions, and the skeptic found all 45 weaker than stated. None of them is support for its line.
+45 proposals bound a line: each tested a neighboring comparison under other conditions, and the skeptic found all 45 weaker than stated. None of them is support for its line.
 
 | Line | Source | What was compared and found | What differs from the claim |
 | --- | --- | --- | --- |
@@ -288,7 +288,7 @@ The other 38 proposals are weaker than stated.
 - R-13: Kronmüller & Barr 2015 attributed 33–56 % of the precedent effect to factors independent of the partner, over ten eye-tracking experiments; the source names no test for that share.
 - R-21: Bhargava & Manoli 2015 found that an added one-page flyer lowered response by 0.036 (SE 0.007, 16 %, significant at 1 %) in an IRS field experiment with 35,050 filers.
 - R-22: Munduku & Negre 2026 found 86.5 % correct comprehension answers when an explanation's sentences followed the reader's own order against 66.0 % with another reader's (OR 3.82 [2.36, 6.18], Holm p < 0.001), with 122 volunteers and six-sentence explanations.
-- R-25: Sandulu, Mesabah & Vollmer 2026 found 16 of 58 premises of decision records implicit, and premise recovery at F1 0.756 [0.697, 0.812] against 0.466 for word overlap (Holm-corrected p < 0.001, post hoc), labelled by two Claude models.
+- R-25: Sandulu, Mesabah & Vollmer 2026 found 16 of 58 premises of decision records implicit, and premise recovery at F1 0.756 [0.697, 0.812] against 0.466 for word overlap (Holm-corrected p < 0.001, post hoc), labeled by two Claude models.
 - A self-report: Zhu, Yu, Li & Chen 2026 found that withholding a GUI agent's self-report raised a trace judge's recall of dangerous misreports by 43.4 and 13.3 points (exact sign tests, p < 0.001 in three of four settings), with model judges on 465 records.
 - A caveat class: LeClerc & Joslyn 2015, §3, found compliance higher with the probability of freezing at a 64 % false-alarm level than with the threshold lowered to 60 % (1.201 against 1.097, t(74) = 3.17, p < 0.01, d = 0.74), with 354 students in a road-salting game.
 - The reader's questions first: Zheng, Zheng, Zhu & Ma 2026 found that two clarifying questions cut review time to 0.77 times (55.0 against 80.7 s, p = .003) and raised unchanged acceptance of erroneous answers to 52 % against 39 % (p = .034, Holm-corrected mixed models), with 180 participants.
@@ -378,7 +378,7 @@ Of the 15 remaining proposals, 13 bear on no line and 2 cite a norm, the IIID do
 
 Five hypotheses name no test found. H-held-rule-26 claims that an owner's instruction recorded with its quote lets a list's rules be rebuilt where a paraphrase does not; of its two sources one does not test quoting and the other is not opened. H-held-rule-27 claims that a second run of checks 3–9 over an edited question list drops or changes items that passed the first; no reinspection study is opened for it. H-held-page-scripts claims that a page whose figure no ready part can draw is built faster and with fewer defects through scripts of the author's own under a contract than through a change of the template. H-held-second-language claims that a page in two languages keeps its bodies in step when one builder builds both and a check compares them. One of the three hypotheses of the line on three more kinds of picture, that a ready part for the chart of a run draws a second mechanism with fewer lines, names no test. The four held rules and options are out of the run set until a test is run.
 
-168 cited sources stayed unopened or were read through an abstract, a catalogue record or a text that quotes them, and each provenance line names which of its sources these are. A claim of a line that rests on such a source rests on the reading the line names, not on the source's full text.
+168 cited sources stayed unopened or were read through an abstract, a catalog record or a text that quotes them, and each provenance line names which of its sources these are. A claim of a line that rests on such a source rests on the reading the line names, not on the source's full text.
 
 No test found ran on the skill's own deliverables. The tests the list of hypotheses plans would have to be run there: a report or an explanation page written with and without a clause and read by its real reader, counted in follow-up questions, time to a correct decision and wrong claims caught; a question list delivered with and without a filter, counted in questions the operator could not answer and in rounds; a page built with and without a check, counted in the defects a browser check finds afterwards.
 
@@ -388,7 +388,7 @@ The owner is asked two questions. The first is whether the ten prepared edits of
 
 ## Sources
 
-How each was read: full means the text itself; abstract means the abstract or a catalogue record alone; relay means a text that quotes or summarises the source.
+How each was read: full means the text itself; abstract means the abstract or a catalog record alone; relay means a text that quotes or summarizes the source.
 
 - Acartürk, Taboada & Habel. Cohesion in multi-modal documents: Effects of cross-referencing. Information Design 20(2) 98–110. 2013. full.
 - Advani. From Confident Closing to Silent Failure. arXiv:2606.09863v1. 2026. full.
@@ -422,7 +422,7 @@ How each was read: full means the text itself; abstract means the abstract or a 
 - Buçinca, Swaroop, Paluch, Doshi-Velez & Gajos. Contrastive Explanations That Anticipate Human Misconceptions Can Improve Human Decision-Making Skills. arXiv:2410.04253v2. 2025. full.
 - Bullock, Colón Amill, Shulman & Dixon. Jargon as a barrier to effective science communication. doi:10.1177/0963662519865687. 2019. full.
 - Callegaro, Murakami, Tepman & Henderson. Yes–no answers versus check-all in self-administered modes. doi:10.2501/IJMR-2015-014. 2015. full.
-- Cao & Huang. The provenance map records no title. arXiv:2608.22266v2. 2026. relay (the full text through a summarising fetch).
+- Cao & Huang. The provenance map records no title. arXiv:2608.22266v2. 2026. relay (the full text through a summarizing fetch).
 - Cardosi. An Analysis of En Route Controller-Pilot Voice Communications. https://rosap.ntl.bts.gov/view/dot/8659/dot_8659_DS1.pdf. 1993. full.
 - Carro, Mester, Nieto et al. Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not. arXiv:2610.28539v1. 2026. full.
 - Catrambone. The Subgoal Learning Model. doi:10.1037/0096-3445.127.4.355. 1998. full.
@@ -537,7 +537,7 @@ How each was read: full means the text itself; abstract means the abstract or a 
 - Say, Visentin, Saunders, Atherton, Carr & King. Where less is more. doi:10.1111/jcal.12868. 2023. abstract.
 - Schneider et al. How Dataflow Diagrams Impact Software Security Analysis. arXiv:2401.04446v1. 2024. full.
 - Schriver. What Can Document Designers Learn from Usability Testing? Technostyle 11(3/4), https://cjsdw.journals.publicknowledgeproject.org/index.php/dwr/article/download/364/344. 1994. full.
-- Schroeder & Kucera. Refutation Text Facilitates Learning: a Meta-Analysis of Between-Subjects Experiments. doi:10.1007/s10648-021-09656-z. 2022. relay (the full text through a summarising fetch of its first 100,000 characters).
+- Schroeder & Kucera. Refutation Text Facilitates Learning: a Meta-Analysis of Between-Subjects Experiments. doi:10.1007/s10648-021-09656-z. 2022. relay (the full text through a summarizing fetch of its first 100,000 characters).
 - Schwarz, Oyserman & Peytcheva. Cognition, Communication, and Culture: Implications for the Survey Response Process. https://dornsife.usc.edu/norbert-schwarz/wp-content/uploads/sites/231/2023/11/10_ch_schwarz_et_al_culture___survey_response_3mc.pdf. 2010. full.
 - Schwarz, Strack & Mai. Assimilation and Contrast Effects in Part-Whole Question Sequences. doi:10.1086/269239. 1991. abstract; figures by relay.
 - Shepperd, Mair & Jørgensen. An Experimental Evaluation of a De-biasing Intervention for Professional Software Developers. arXiv:1804.03919v1. 2018. full.

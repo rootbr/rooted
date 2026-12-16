@@ -2,7 +2,7 @@
 
 ## Answer
 
-A change needs a test for each observable behaviour it adds or changes and for each failure path it introduces, run through the API its callers use, and no test for a detail that no caller can observe (F1, F3–F7, F17). The same sources exclude code without decision logic, private methods and implementation-detail classes reachable through a public API, the order of calls between the system's own classes, the framework's own behaviour as distinct from the project's use of it, logging and similar "arid" code, and, at a higher test level, edge cases that a lower-level test already checks (F8–F15, F29–F31). The best-supported test of sufficiency is fault-based: mutants (small artificial faults) were coupled with 73% of 357 real faults, and detecting them predicted detecting real faults independently of code coverage (F24). At Google, 70% of 1,502 high-priority bugs had an undetected mutant on a bug-introducing change that the tests already covered (F25). Coverage indicates only absence: five of 13 observed developers reached 100% coverage yet missed a boundary a test could have checked (F23), and every practitioner source rejects a project-wide coverage target, although Google recommends 90–99% coverage of each commit's changed lines (F26, F27). For logic driven by inputs, the syllabus criterion is one test per equivalence partition, invalid partitions included, plus tests at its boundary values; of two empirical studies, both read only through later authors' summaries, one favours boundary values and the other random testing (F19–F22). How deeply to test depends on risk (likelihood times impact, criticality, rate of change, complexity), but for risk-based selection I found only definitions and qualitative case studies, no measurement (F16, F27, F28). Across test levels the sources limit each higher-level test to what lower levels cannot reach (F29–F31), yet suites reduced while keeping the same coverage missed the faults of up to 52.2% of 1,478 real failed builds (F33). Surveyed practitioners contradict the trivial-code exclusion by endorsing "test even the simplest things" (F18), and two practitioners weight integration and browser tests above the pyramid (F10, F36). For the motivating case, a 2026 mining study found that coding agents touch tests and add mocks more often than other commit authors (F37).
+A change needs a test for each observable behavior it adds or changes and for each failure path it introduces, run through the API its callers use, and no test for a detail that no caller can observe (F1, F3–F7, F17). The same sources exclude code without decision logic, private methods and implementation-detail classes reachable through a public API, the order of calls between the system's own classes, the framework's own behavior as distinct from the project's use of it, logging and similar "arid" code, and, at a higher test level, edge cases that a lower-level test already checks (F8–F15, F29–F31). The best-supported test of sufficiency is fault-based: mutants (small artificial faults) were coupled with 73% of 357 real faults, and detecting them predicted detecting real faults independently of code coverage (F24). At Google, 70% of 1,502 high-priority bugs had an undetected mutant on a bug-introducing change that the tests already covered (F25). Coverage indicates only absence: five of 13 observed developers reached 100% coverage yet missed a boundary a test could have checked (F23), and every practitioner source rejects a project-wide coverage target, although Google recommends 90–99% coverage of each commit's changed lines (F26, F27). For logic driven by inputs, the syllabus criterion is one test per equivalence partition, invalid partitions included, plus tests at its boundary values; of two empirical studies, both read only through later authors' summaries, one favors boundary values and the other random testing (F19–F22). How deeply to test depends on risk (likelihood times impact, criticality, rate of change, complexity), but for risk-based selection I found only definitions and qualitative case studies, no measurement (F16, F27, F28). Across test levels the sources limit each higher-level test to what lower levels cannot reach (F29–F31), yet suites reduced while keeping the same coverage missed the faults of up to 52.2% of 1,478 real failed builds (F33). Surveyed practitioners contradict the trivial-code exclusion by endorsing "test even the simplest things" (F18), and two practitioners weight integration and browser tests above the pyramid (F10, F36). For the motivating case, a 2026 mining study found that coding agents touch tests and add mocks more often than other commit authors (F37).
 
 ## Findings
 
@@ -26,12 +26,12 @@ Khorikov lists the cost of a test: refactoring the test when the code is refacto
 - **Strength:** weak. It is a formulation.
 - **Contradicted by:** F18. Respondents defending the hypothesis "Test even the simplest things" were quoted: "Even write the stupid test because sometimes it is the one that will find the very stupid bugs."
 
-### F3 — Observable behaviour is what serves a client's goal; calls between the system's own classes are implementation details
+### F3 — Observable behavior is what serves a client's goal; calls between the system's own classes are implementation details
 
 Khorikov's definitions:
-- Behaviour is observable when it connects to the goals of a client or end user.
+- Behavior is observable when it connects to the goals of a client or end user.
 - Calls between the system's own classes are implementation details.
-- Communication with an "unmanaged" out-of-process dependency is part of observable behaviour. Such a dependency, for example SMTP or a message bus, is one that other applications can also see.
+- Communication with an "unmanaged" out-of-process dependency is part of observable behavior. Such a dependency, for example SMTP or a message bus, is one that other applications can also see.
 - Only unmanaged dependencies should be mocked. The application's own database is a managed dependency and is used for real.
 - A bug in a private method that never shows through a public method is "not a bug".
 - **Source:** Vladimir Khorikov, "When to Mock", enterprisecraftsmanship.com, 2020-04-15, https://enterprisecraftsmanship.com/posts/when-to-mock/. The quoted passages are in the sections on intra-system versus inter-system communication and on managed versus unmanaged dependencies. Also khorikov.org posts of 2019-11-11 ("People behavior and unit testing") and 2020-10-12 ("Should you fix bugs in private methods if they cancel each other out?").
@@ -45,9 +45,9 @@ Khorikov's definitions:
 
 Software Engineering at Google (SEG) sorts changes into four kinds:
 - A pure refactoring changes no test.
-- A new feature adds tests for its new behaviours only.
+- A new feature adds tests for its new behaviors only.
 - A bug fix adds the missing test case.
-- Only a behaviour change edits existing tests.
+- Only a behavior change edits existing tests.
 - **Source:** Erik Kuefler, ch. 12 "Unit Testing", in Winters, Manshreck, Wright (eds.), *Software Engineering at Google*, O'Reilly 2020, online edition https://abseil.io/resources/swe-book/html/ch12.html. Locator: "Preventing Brittle Tests › Strive for Unchanging Tests".
 - **Quote:** "Therefore, the ideal test is unchanging: after it’s written, it never needs to change unless the requirements of the system under test change." … "Fixing a bug is much like adding a new feature: the presence of the bug suggests that a case was missing from the initial test suite, and the bug fix should include that missing test case."
 - **Kind:** practitioner book drawn from Google's experience. It reports no measurement.
@@ -72,20 +72,20 @@ SEG also prefers state checks over interaction checks, and real objects over moc
   - Kent Beck, "Additional Testing After Refactoring", 2025-01-20 (F32). After extracting parts he writes tests for them: "Some folks would say not to bother writing the sub-element tests. I disagree."
   - Vocke (F12) suggests "one test class per production class" as a starting rule of thumb.
 
-### F6 — Test behaviours, not methods
+### F6 — Test behaviors, not methods
 
-SEG says to write a test for each behaviour rather than for each method. A behaviour is a guarantee about how the system responds to inputs in a given state. Methods and behaviours map many-to-many.
+SEG says to write a test for each behavior rather than for each method. A behavior is a guarantee about how the system responds to inputs in a given state. Methods and behaviors map many-to-many.
 - **Source:** SEG ch. 12 (as F4). Locator: "Test Behaviors, Not Methods".
 - **Quote:** "There’s a better way: rather than writing a test for each method, write a test for each behavior. A behavior is any guarantee that a system makes about how it will respond to a series of inputs while in a particular state."
 - **Kind:** practitioner book.
 - **Numbers:** none.
 - **Strength:** weak. It is a formulation.
-- **Contradicted by:** none found on the principle. Vocke's rule of thumb of one test class per production class (F12) organises tests by structure instead.
+- **Contradicted by:** none found on the principle. Vocke's rule of thumb of one test class per production class (F12) organizes tests by structure instead.
 
 ### F7 — Beck's Test Desiderata: twelve properties to trade against each other, two of which are "Behavioral" and "Structure-insensitive"
 
 Beck lists twelve desirable properties of tests. Four bear directly on choosing tests:
-- **Behavioral:** the result changes when the behaviour changes.
+- **Behavioral:** the result changes when the behavior changes.
 - **Structure-insensitive:** the result does not change when only the structure changes.
 - **Writable:** cheap relative to the code under test.
 - **Predictive:** passing means the code is fit for production.
@@ -100,7 +100,7 @@ Beck presents the properties as sliders to trade against each other, not as all-
 
 ### F8 — A "change-detector" test restates the implementation and has negative value
 
-A test that mirrors the code, for example by verifying that internal parts are called in order, breaks on any change. Meanwhile it verifies no behaviour, so it should be rewritten or deleted.
+A test that mirrors the code, for example by verifying that internal parts are called in order, breaks on any change. Meanwhile it verifies no behavior, so it should be rewritten or deleted.
 - **Source:** Alex Eagle, "Testing on the Toilet: Change-Detector Tests Considered Harmful", Google Testing Blog, 2015-01-27, https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html.
 - **Quote:** "Change detectors provide negative value, since the tests do not catch any defects, and the added maintenance cost slows down development. These tests should be re-written or deleted."
 - **Kind:** practitioner (Google's internal guidance series).
@@ -159,7 +159,7 @@ Vocke recommends testing the public interface: the happy path and the edge cases
 - **Contradicted by:**
   - F18: the survey's "simplest things" hypothesis.
   - F36: splitting a class only to test it is design damage.
-  - F5 and F6: Vocke's "one test class per production class rule of thumb" organises tests by code structure, which those findings advise against.
+  - F5 and F6: Vocke's "one test class per production class rule of thumb" organizes tests by code structure, which those findings advise against.
 
 ### F13 — An implementation-detail class whose paths are all reachable through a public API probably needs no tests of its own
 
@@ -173,7 +173,7 @@ A public API can be called with any inputs, so it needs thorough testing. A clas
   - The same post adds that testing such classes "is still useful in many cases, such as if the class is complex or if the tests would be difficult to write for the public API class".
   - Beck (F32) prefers tests of the extracted parts.
 
-### F14 — Framework behaviour is not tested, but the project's own use of the framework gets one integration test
+### F14 — Framework behavior is not tested, but the project's own use of the framework gets one integration test
 
 Spring Data implements the repository. Vocke still writes one database integration test, to check the project's custom query method and its wiring.
 - **Source:** Vocke (as F12). Locator: "Integration Tests › Database Integration".
@@ -238,7 +238,7 @@ Kochhar, Xia and Lo interviewed 21 practitioners and surveyed 261 about 29 hypot
 | H4 boundary value analysis | 4.24 |
 | H16 requirement coverage over code coverage | 4.00 |
 | H23 test even the simplest things | 3.89 (9.76% disagree, 18.36% neutral) |
-| H15 tests that maximise coverage are long, hard to understand and brittle | 3.50 (54.25% agree) |
+| H15 tests that maximize coverage are long, hard to understand and brittle | 3.50 (54.25% agree) |
 
 - **Strength:** moderate as a measure of what practitioners believe. It measures belief, not effect on defects.
 - **Contradicted by:** H23 itself contradicts F2, F11, F12 and F16 on trivial code. Respondents' comments for H16 point the other way: "I don’t believe it is an effective use of time to test the most basic of code (getter/setter, etc...)".
@@ -257,7 +257,7 @@ The syllabus definition:
 - **Strength:** weak as evidence; it is a definition. It is authoritative as a shared criterion. The syllabus warns that partitioning "should be done with care".
 - **Contradicted by:** F22 (Hamlet and Taylor, relayed: random testing more effective than partition testing).
 
-### F20 — Boundary value analysis: test each boundary and its neighbour (2-value), or both neighbours (3-value)
+### F20 — Boundary value analysis: test each boundary and its neighbor (2-value), or both neighbors (3-value)
 
 Boundary value analysis targets the edges of ordered partitions, because developers often misplace or omit them. 3-value boundary analysis is stricter than 2-value. The syllabus example: a condition written `if (x = 10)` instead of `if (x ≤ 10)` is missed by the 2-value tests x = 10 and x = 11 but caught by the 3-value test x = 9.
 - **Source:** ISTQB CTFL v4.0.1 (as F19). Locator: §4.2.2 "Boundary Value Analysis", p. 40.
@@ -319,7 +319,7 @@ Just et al. took 357 real, developer-fixed faults from 5 programs (321,000 lines
 
 ### F25 — At Google, 70% of 1,502 high-priority bugs had a mutant on the bug-introducing change that the tests missed, though the tests already covered that code; developers shown mutants write more tests
 
-Petrović, Ivanković, Fraser and Just analysed close to 15 million mutants shown to Google developers during code review. Developers who were shown mutants over time wrote more tests, and fewer mutants survived on their later changes. For 1,043 of 1,502 high-priority bugs, mutation testing of the bug-introducing change would have reported a mutant coupled to the bug. Every such change was already covered by tests.
+Petrović, Ivanković, Fraser and Just analyzed close to 15 million mutants shown to Google developers during code review. Developers who were shown mutants over time wrote more tests, and fewer mutants survived on their later changes. For 1,043 of 1,502 high-priority bugs, mutation testing of the bug-introducing change would have reported a mutant coupled to the bug. Every such change was already covered by tests.
 - **Source:** Goran Petrović, Marko Ivanković, Gordon Fraser, René Just, "Does mutation testing improve testing practices?", arXiv:2103.07189v1, 2021, https://arxiv.org/abs/2103.07189. Locators: Abstract; RQ3 "Fault coupling" result box. I did not verify the venue record.
 - **Quote:** "Recall that each bug-introducing change was covered by the existing tests, suggesting that code coverage had exhausted its usefulness. RQ3: Mutants are coupled with 70% of high-priority bugs, for which mutation testing would have reported a live, fault-coupled mutant on the bug-introducing change."
 - **Kind:** industrial measurement.
@@ -358,7 +358,7 @@ Uncovered lines matter more than the percentage. Logging lines are less importan
 ### F28 — Risk-based selection: risk level is likelihood times impact, and product risk analysis sets the scope, levels, techniques and coverage
 
 The syllabus states two principles relevant here:
-- Exhaustive testing is impossible, so test techniques, prioritisation and risk-based testing should focus the effort.
+- Exhaustive testing is impossible, so test techniques, prioritization and risk-based testing should focus the effort.
 - "Defects cluster together" (citing Enders 1975).
 
 Regression testing starts with an impact analysis of which parts the change could affect.
@@ -402,7 +402,7 @@ Khorikov's guideline for one business scenario:
 
 ### F31 — Keep end-to-end tests to a minimum: the core user journeys only
 
-End-to-end tests through the user interface are brittle, slow and flaky, so Vocke keeps only the most important user journeys. Fowler adds that a rich JavaScript UI should have most of its UI behaviour unit-tested.
+End-to-end tests through the user interface are brittle, slow and flaky, so Vocke keeps only the most important user journeys. Fowler adds that a rich JavaScript UI should have most of its UI behavior unit-tested.
 - **Source:** Vocke (as F12), section "End-to-End Tests". Fowler, "TestPyramid" (as F29).
 - **Quote:** "Due to their high maintenance cost you should aim to reduce the number of end-to-end tests to a bare minimum." (Vocke) In Fowler's "TestPyramid", tests that run end-to-end through the UI are "brittle, expensive to write, and time consuming to run".
 - **Kind:** practitioner.
@@ -508,22 +508,22 @@ The authors call for guidance on mocking in agent configuration files.
 
 Each rule is a criterion a reviewer can check on a design brief, a diff or a test run. None is a cap on the number of tests.
 
-1. Every behaviour the change adds or alters, and every failure path it introduces (an error return, an exception, a timeout, a rejected input), has at least one test that fails when that behaviour breaks (rests on F4, F6, F17, F18).
-2. Each test the brief lists names the observable behaviour of the change it guards, or the failure path it guards. Observable behaviour means an output, a state change, or a message to an external system that a caller or user of the public API relies on. A test that names neither is not written (rests on F1, F3, F5, F6, F7, F10).
+1. Every behavior the change adds or alters, and every failure path it introduces (an error return, an exception, a timeout, a rejected input), has at least one test that fails when that behavior breaks (rests on F4, F6, F17, F18).
+2. Each test the brief lists names the observable behavior of the change it guards, or the failure path it guards. Observable behavior means an output, a state change, or a message to an external system that a caller or user of the public API relies on. A test that names neither is not written (rests on F1, F3, F5, F6, F7, F10).
 3. A test exercises the unit through the API its callers use. A private method, or an implementation-detail class whose paths are reachable through that API, gets no test of its own unless the brief states which path the public API cannot reach (rests on F3, F5, F12, F13).
 4. A test that asserts the order or arguments of calls between the system's own classes, or restates the implementation, is a change detector. It is replaced by a check of output or state. Interaction assertions are kept for out-of-process dependencies whose effects other systems observe (rests on F3, F5, F8, F9).
 5. Code without decision logic gets no dedicated test: accessors, constructors that only assign, one-line delegates, logging, capacity hints. A surviving mutant or an uncovered line in such code does not by itself call for one. Contested by F18 (rests on F11, F12, F15, F16, F27).
-6. Framework or library behaviour is not tested. The project's own use of it (a custom query, a mapping, the wiring) gets one test at the level where that use runs (rests on F14).
+6. Framework or library behavior is not tested. The project's own use of it (a custom query, a mapping, the wiring) gets one test at the level where that use runs (rests on F14).
 7. For each input or output the change adds or alters, the brief lists its equivalence partitions, invalid ones included, and their boundaries. One test per partition plus tests at the boundary values meets the sufficiency target. A further example from a partition that is already covered is not added (rests on F19, F20, F21, F22, F23).
 8. A diff is sufficiently tested when every changed line outside arid code (logging, capacity hints) is executed by a test, and one of the following holds (rests on F15, F17, F23, F24, F25, F26, F27):
    - no mutant that a test could catch survives on the changed lines, where a mutation tool runs;
    - otherwise, the reviewer names for each changed condition the test that fails if the condition is inverted or its boundary shifted.
 
    A coverage percentage alone does not establish sufficiency.
-9. A refactoring diff adds no test and changes no existing assertion. A feature diff adds tests only for the behaviours it adds or changes. A bug-fix diff adds the test that reproduces the bug and failed before the fix. An edited existing assertion in a refactoring or feature diff is flagged as either a behaviour change or a test coupled to the implementation (rests on F4, F18, F29, F34).
-10. The brief sets the number of cases per behaviour by the risk it names, and states which risk each added test reduces. Risk here covers the impact of failure, the likelihood of a defect (complicated conditionals, earlier defects in the same module), how often the code changes, and how long it is expected to live (rests on F16, F21, F27, F28).
+9. A refactoring diff adds no test and changes no existing assertion. A feature diff adds tests only for the behaviors it adds or changes. A bug-fix diff adds the test that reproduces the bug and failed before the fix. An edited existing assertion in a refactoring or feature diff is flagged as either a behavior change or a test coupled to the implementation (rests on F4, F18, F29, F34).
+10. The brief sets the number of cases per behavior by the risk it names, and states which risk each added test reduces. Risk here covers the impact of failure, the likelihood of a defect (complicated conditionals, earlier defects in the same module), how often the code changes, and how long it is expected to live (rests on F16, F21, F27, F28).
 11. A higher-level test (integration, API, or browser) covers, per scenario, the longest happy path through every out-of-process dependency, plus only the edge cases no lower-level test can reach. An edge case already asserted at a lower level is not repeated above it (rests on F29, F30, F31, F32).
-12. A browser-driven test is written only for a core user journey, or for behaviour that exists only in the browser. It locates elements by what the user perceives (role, label, visible text) rather than by DOM structure or generated attributes (rests on F10, F31, F35, F36).
+12. A browser-driven test is written only for a core user journey, or for behavior that exists only in the browser. It locates elements by what the user perceives (role, label, visible text) rather than by DOM structure or generated attributes (rests on F10, F31, F35, F36).
 13. A test is removed as redundant only when the reviewer names the remaining tests whose results imply its result. Unchanged coverage after removal does not show redundancy (rests on F32, F33, F29).
 14. An edge case whose wrong handling fails the application on first execution, without corrupting data, needs no integration test, while the precondition that makes it fail fast has a unit test (rests on F30).
 15. A mock or fake replaces only a dependency that cannot run in the test, or whose interactions are observable outside the system. The system's own classes and its own database run real when they are fast and deterministic (rests on F3, F5, F37).

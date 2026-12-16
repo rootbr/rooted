@@ -29,7 +29,7 @@ good: env = os.environ.copy()
 ```
 
 ## Limits
-The rule covers every `copy.copy` of `os.environ`, whether or not the hunk already assigns to the copy, since any later item assignment to the shallow copy also mutates the original. Replacing the call with `os.environ.copy()` may prevent modifications of the copy from affecting the original data, so code that relied on that write-through may change behaviour; such code assigns to items of `os.environ` itself, which is preferable to calling `putenv` directly.
+The rule covers every `copy.copy` of `os.environ`, whether or not the hunk already assigns to the copy, since any later item assignment to the shallow copy also mutates the original. Replacing the call with `os.environ.copy()` may prevent modifications of the copy from affecting the original data, so code that relied on that write-through may change behavior; such code assigns to items of `os.environ` itself, which is preferable to calling `putenv` directly.
 
 ## Validator
 Grep the hunk for `copy.copy(` or a bare `copy(` whose argument is `os.environ` or a name `environ`; open the file's imports to confirm that `copy` is the copy module's `copy` function and that `environ` is `os.environ`. Validator question: **Does the hunk pass `os.environ` to the copy module's `copy` function?** Yes → flag.

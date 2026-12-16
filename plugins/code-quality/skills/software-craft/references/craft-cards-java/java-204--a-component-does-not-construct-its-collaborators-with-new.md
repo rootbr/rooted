@@ -29,7 +29,7 @@ good: @Service class OrderService {
 ```
 
 ## Limits
-Value objects, DTOs, builders, collections, exceptions and other data are constructed freely; the rule concerns collaborators with behaviour and environment. A `@Configuration` `@Bean` method is exactly where `new` belongs. A cheap, stateless, unconfigured helper (`new ObjectMapper()` in a utility) is a lower-value finding. A class the project context marks as a plain library type outside the container is out of scope.
+Value objects, DTOs, builders, collections, exceptions and other data are constructed freely; the rule concerns collaborators with behavior and environment. A `@Configuration` `@Bean` method is exactly where `new` belongs. A cheap, stateless, unconfigured helper (`new ObjectMapper()` in a utility) is a lower-value finding. A class the project context marks as a plain library type outside the container is out of scope.
 
 ## Validator
 On the triggered hunk find each `new` of a type whose name or package marks it as a collaborator (service, repository, client, gateway, adapter, producer) inside a class that is a managed component or holds business logic; open the file to confirm the class's role and that the collaborator is not already a constructor parameter. Validator question: **does this component construct a collaborator that a test would need to replace?** Yes → flag.

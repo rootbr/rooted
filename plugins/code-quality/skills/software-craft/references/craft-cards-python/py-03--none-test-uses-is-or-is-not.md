@@ -27,7 +27,7 @@ good: if result is None:
 ```
 
 ## Limits
-Where the operand belongs to a library that overrides `__eq__` or `__ne__`, rewriting `== None` as `is None` may alter runtime behaviour, and the comparison stays as written.
+Where the operand belongs to a library that overrides `__eq__` or `__ne__`, rewriting `== None` as `is None` may alter runtime behavior, and the comparison stays as written.
 
 ## Validator
 Grep the hunk for `== None`, `!= None`, `None ==`, `None !=`, `isinstance(..., type(None))` and a comparison of `type(...)` with `type(None)`. Open the operand's type where the hunk or its imports show it; when its class overrides `__eq__` or `__ne__` and the comparison builds a library expression rather than a truth value, leave it. Validator question: **Does the hunk test a value for None with `==`, `!=`, `isinstance(x, type(None))` or a comparison of `type(x)` with `type(None)`, on an operand whose class does not override `__eq__` or `__ne__`?** Yes → flag.

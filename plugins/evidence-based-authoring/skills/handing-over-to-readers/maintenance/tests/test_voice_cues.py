@@ -29,7 +29,7 @@ def setUpModule():
     unittest.addModuleCleanup(environment.stop)
 
 
-# A synthesiser that speaks one word a second into a silent WAV of 10 frames a second and logs each
+# A synthesizer that speaks one word a second into a silent WAV of 10 frames a second and logs each
 # call as one line of speak.log beside itself. The word "hush" is spoken without a word timing.
 FAKE_VOICE = '''
 import io, re, wave
@@ -176,7 +176,7 @@ class ModuleBackend(Workspace):
         self.assertEqual(2, self.calls("speak.log"))
         self.assertEqual(first_cues, self.cues())
         self.assertEqual(first_audio, self.audio())
-        self.assertIn("; 0 paragraphs synthesised, 2 from the cache", out)
+        self.assertIn("; 0 paragraphs synthesized, 2 from the cache", out)
 
     def test_a_paragraph_entry_is_named_by_the_module_path_the_language_and_the_paragraph(self):
         code, err = run(["--voice-module", str(self.dir / "voice.py"), "--lang", "en", "--cache", str(self.cache)] + self.story("One two.\n"))
@@ -186,7 +186,7 @@ class ModuleBackend(Workspace):
     def test_a_module_without_word_timings_is_exit_2_naming_the_first_sentence(self):
         code, err = run(["--voice-module", str(self.dir / "voice.py")] + self.story("Hush hush. Hush.\n"))
         self.assertEqual(2, code)
-        self.assertIn("sentence 1.1: the synthesiser module returned no word timing", err)
+        self.assertIn("sentence 1.1: the synthesizer module returned no word timing", err)
         self.assertIn("--tts-command needs none", err)
         self.assertFalse((self.dir / "out.wav").exists())
         self.assertFalse((self.dir / "cues.json").exists())
@@ -304,10 +304,10 @@ class Cache(Workspace):
         cached = ["--tts-command", self.command, "--cache", str(self.cache)]
         code, out, err = run_printing(cached + self.story("One two. Three.\n\nFour five six.\n"))
         self.assertEqual(0, code, err)
-        self.assertIn("; 3 sentences synthesised, 0 from the cache", out)
+        self.assertIn("; 3 sentences synthesized, 0 from the cache", out)
         code, out, err = run_printing(cached + self.story("One two. Three four.\n\nFour five six.\n"))
         self.assertEqual(0, code, err)
-        self.assertIn("; 1 sentences synthesised, 2 from the cache", out)
+        self.assertIn("; 1 sentences synthesized, 2 from the cache", out)
 
     def assert_each_damage_is_a_miss(self, argv, log, damaged):
         """Each damaged form written over the one entry makes the backend run once more and brings the whole entry back."""

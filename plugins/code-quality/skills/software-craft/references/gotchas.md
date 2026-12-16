@@ -1,6 +1,6 @@
 # Gotchas — software-craft
 
-Symptom → cause → fix for the card-dispatched implementation and review, each tied to the file that owns the behaviour. Cold-tier reference: read when a run misfires — a shallow report, a finding that verification should have rejected, an agent type the session does not register, a card that never triggers, a developer agent that edits outside its zone. Stable IDs: a number belongs to one entry for good, so the sequence has gaps (house convention); G-10, G-16 and G-18 cover card authoring and sit in the maintainer guide's §Authoring gotchas. Pointer in `SKILL.md` §Gotchas.
+Symptom → cause → fix for the card-dispatched implementation and review, each tied to the file that owns the behavior. Cold-tier reference: read when a run misfires — a shallow report, a finding that verification should have rejected, an agent type the session does not register, a card that never triggers, a developer agent that edits outside its zone. Stable IDs: a number belongs to one entry for good, so the sequence has gaps (house convention); G-10, G-16 and G-18 cover card authoring and sit in the maintainer guide's §Authoring gotchas. Pointer in `SKILL.md` §Gotchas.
 
 Paths are relative to the skill directory; `craft/…` and `.claude/…` are in the repository under review.
 
@@ -26,9 +26,9 @@ G-11. `node --check` rejects a workflow script with "Illegal return statement"? 
 
 G-12. Finders search files the plan never matched, or a card's trigger list looks truncated in the run? The orchestrator retyped the plan into the tool call by hand. Bundle it instead: `scripts/bundle-run.py` writes `craft/run.js` with the plan embedded verbatim from `craft/plan.json`, and the Workflow call names that script with no `args`; `root` in the bundle is the absolute repository path.
 
-G-13. A control that a documented tolerance covers still reaches the report? The tolerance sits in a code comment the skeptic never opened, or in `project_context` phrased so that no card's Limits recognise it. The author states a tolerance that rejects a finding in `config.md` in the vocabulary of the card's Limits, and the fixture's controls are the regression tests for that path.
+G-13. A control that a documented tolerance covers still reaches the report? The tolerance sits in a code comment the skeptic never opened, or in `project_context` phrased so that no card's Limits recognize it. The author states a tolerance that rejects a finding in `config.md` in the vocabulary of the card's Limits, and the fixture's controls are the regression tests for that path.
 
-G-14. A signal card never triggers on a defect you can see? The pre-pass measured the signal below its threshold, or the routine detector did not recognise the enclosing routine's signature in that language. Read `craft/plan.json` — each hunk carries its measured `signals` — and compare with the design note's threshold; a signature shape the detector misses is a `scripts/static-craft.py` change with a test for that language.
+G-14. A signal card never triggers on a defect you can see? The pre-pass measured the signal below its threshold, or the routine detector did not recognize the enclosing routine's signature in that language. Read `craft/plan.json` — each hunk carries its measured `signals` — and compare with the design note's threshold; a signature shape the detector misses is a `scripts/static-craft.py` change with a test for that language.
 
 G-15. The pre-pass reviews nothing although the developer agent reports changes? The changes are in files the deny-list skips — a vendored tree, a generated file, an unknown extension — or a review-only run started the pre-pass with `--diff-ref` on an uncommitted diff. `craft/plan.log` names every skipped file with its reason; run without `--diff-ref` for an uncommitted diff, and new files count as wholly added (the pre-pass lists untracked files itself and stages nothing).
 

@@ -25,16 +25,16 @@ def setUpModule():
 
 
 GOOD = {
-    "question": "The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?",
+    "question": "The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. The answer changes the retry limit and its test; after rollout the decision is irreversible. Keep 250 ms?",
     "header": "Timeout",
     "options": [
         {"label": "250 ms", "description": "Fewer retries; at a p99 spike some jobs go to retry, cost of error: a duplicate job."},
-        {"label": "400 ms", "description": "Almost no retries; the acknowledgement arrives 150 ms later, cost of error: a missed update."},
+        {"label": "400 ms", "description": "Almost no retries; the acknowledgment arrives 150 ms later, cost of error: a missed update."},
     ],
 }
 # Options whose descriptions name no reason, so WHY-ASKED reads the question text alone.
 PLAIN_OPTIONS = [{"label": "250 ms", "description": "Fewer retries; a p99 spike sends some orders to retry."},
-                 {"label": "400 ms", "description": "Almost no retries; the acknowledgement arrives 150 ms later."}]
+                 {"label": "400 ms", "description": "Almost no retries; the acknowledgment arrives 150 ms later."}]
 
 
 def codes(questions):
@@ -61,14 +61,14 @@ class CardForm(unittest.TestCase):
                    "A wrong choice is expensive.", "The choice depends on your priorities.", "A roll back takes a day."]
         for reason in reasons:
             with self.subTest(reason=reason):
-                q = dict(GOOD, question=f"The acknowledgement timeout is 250 ms. {reason} Keep 250 ms?", options=PLAIN_OPTIONS)
+                q = dict(GOOD, question=f"The acknowledgment timeout is 250 ms. {reason} Keep 250 ms?", options=PLAIN_OPTIONS)
                 self.assertNotIn("WHY-ASKED", codes([q]))
 
     def test_each_word_the_why_asked_line_lists_passes_as_written(self):
         """A word copied from the problem line into the card satisfies the check, so the line shows no regex syntax."""
         for word in cq.WORDS["WHY_ASKED"]:
             with self.subTest(word=word):
-                q = dict(GOOD, question=f"The acknowledgement timeout is 250 ms; {word}. Keep 250 ms?", options=PLAIN_OPTIONS)
+                q = dict(GOOD, question=f"The acknowledgment timeout is 250 ms; {word}. Keep 250 ms?", options=PLAIN_OPTIONS)
                 self.assertNotIn("WHY-ASKED", codes([q]))
 
     def test_two_questions_or_question_not_last(self):
@@ -84,7 +84,7 @@ class CardForm(unittest.TestCase):
         self.assertIn("OPTIONS", codes([q]))
 
     def test_identifier_in_card(self):
-        q = dict(GOOD, question=GOOD["question"].replace("The acknowledgement timeout", "Agent a9facb10357345e1e: the acknowledgement timeout"))
+        q = dict(GOOD, question=GOOD["question"].replace("The acknowledgment timeout", "Agent a9facb10357345e1e: the acknowledgment timeout"))
         self.assertIn("IDENT", codes([q]))
 
     def test_title_field_is_read(self):
@@ -130,7 +130,7 @@ class HookMode(unittest.TestCase):
 class LedgerGate(unittest.TestCase):
     """--hook: a card that passed the form check is returned once per session when an earlier answer may cover it."""
 
-    REWORDED = dict(GOOD, question="The worker p99 is 180 ms and the acknowledgement timeout stands at 250 ms. Changing it moves the retry limit; after rollout this is irreversible. Should the acknowledgement timeout stay at 250 ms?")
+    REWORDED = dict(GOOD, question="The worker p99 is 180 ms and the acknowledgment timeout stands at 250 ms. Changing it moves the retry limit; after rollout this is irreversible. Should the acknowledgment timeout stay at 250 ms?")
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -160,7 +160,7 @@ class LedgerGate(unittest.TestCase):
         self.assertEqual(first.returncode, 2, first.stderr)
         self.assertEqual(first.stdout, "")
         self.assertIn(cq.GATE_GUIDANCE, first.stderr)
-        self.assertRegex(first.stderr, r"\na-0001 · 2026-11-01 · 1\.00 · The acknowledgement timeout .* -> Keep 250 ms · basis: the reader's answer on a card\n")
+        self.assertRegex(first.stderr, r"\na-0001 · 2026-11-01 · 1\.00 · The acknowledgment timeout .* -> Keep 250 ms · basis: the reader's answer on a card\n")
         self.assertNotIn("a-0002", first.stderr)
         again = self.hook(GOOD)
         self.assertEqual((again.returncode, again.stderr), (0, ""))
@@ -176,7 +176,7 @@ class LedgerGate(unittest.TestCase):
     def test_a_full_card_is_returned_once_by_a_record_with_a_short_question(self):
         """The card form's sentences around the question do not dilute the match of the question's own sentence."""
         self.ledger.unlink()
-        self.write_ledger(("a-0001", "Which acknowledgement timeout do we keep in production?", "Keep 250 ms"))
+        self.write_ledger(("a-0001", "Which acknowledgment timeout do we keep in production?", "Keep 250 ms"))
         first = self.hook(GOOD)
         self.assertEqual(first.returncode, 2, first.stderr)
         self.assertIn(cq.GATE_GUIDANCE, first.stderr)
@@ -234,7 +234,7 @@ class LedgerGate(unittest.TestCase):
 class Lexicon(unittest.TestCase):
     """A lexicon adds a language's WHY-ASKED words; the hook reads the default file under XDG_CONFIG_HOME."""
 
-    CARD = dict(GOOD, question="The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. After rollout there is no way back. Keep 250 ms?",
+    CARD = dict(GOOD, question="The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. After rollout there is no way back. Keep 250 ms?",
                 options=PLAIN_OPTIONS)
 
     def setUp(self):
@@ -259,7 +259,7 @@ class Lexicon(unittest.TestCase):
         self.assertEqual(hook.returncode, 0, hook.stderr)
 
     def test_the_why_asked_line_lists_every_word_the_check_reads(self):
-        card = dict(self.CARD, question="The acknowledgement timeout is 250 ms and the worker p99 is 180 ms. Keep 250 ms?")
+        card = dict(self.CARD, question="The acknowledgment timeout is 250 ms and the worker p99 is 180 ms. Keep 250 ms?")
         run = run_script("--lexicon", str(self.lexicon), stdin=json.dumps({"questions": [card]}))
         line = next(line for line in run.stdout.splitlines() if "WHY-ASKED" in line)
         for word in cq.WORDS["WHY_ASKED"] + ["no way back"]:

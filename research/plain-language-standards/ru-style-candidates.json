@@ -1,0 +1,749 @@
+[
+  {
+    "term": "глагол вместо отглагольного существительного с пустым глаголом",
+    "pos": "construction",
+    "is": "name the action with a finite verb, not with a verbal noun carried by a light verb (осуществить, произвести, провести, выполнить, оказать, принять, установить, происходит, идёт)",
+    "not": ["осуществить проверку", "произвести проверку", "выполнить удаление", "установить подключение", "оказывать помощь", "принимать участие", "происходит рост", "идёт снижение", "производится набор", "занимаемся продажей"],
+    "why": "in the HSE reader experiment a low share of verbs was the largest single contributor to difficulty (18% of the integral score; 41 legal readers, reading time, comprehension questions, ratings); Rozental, Gal, Andreeva, the Microsoft guide and Ilyakhov advise the same repair; Rozental keeps the split form where it is a term (произвести посадку самолёта)",
+    "source": ["hse-laws-2020", "rozental-1997", "gal-1972", "andreeva-2023", "ms-ru-2024", "ilyakhov-2016"],
+    "standing": "evidence"
+  },
+  {
+    "term": "короткое именное словосочетание без цепочки родительных падежей",
+    "pos": "construction",
+    "is": "keep a noun phrase short; break a chain of genitives by turning one noun into a verb or a clause",
+    "not": ["в целях улучшения дела постановки обучения", "процесс развития движения за укрепление сотрудничества", "для оформления выплаты и получения пособия необходимо осуществление"],
+    "why": "the HSE experiment found long substantive noun phrases the second-largest contributor to difficulty (16%); Rozental, Gal and Andreeva trace genitive chains to verbal nouns and denominal prepositions",
+    "source": ["hse-laws-2020", "rozental-1997", "gal-1972", "andreeva-2023"],
+    "standing": "evidence"
+  },
+  {
+    "term": "глагол в личной форме, который показывает, сделано ли действие",
+    "pos": "construction",
+    "is": "state whether the action is done, in progress or still required (выполнили, выполняем, нужно выполнить)",
+    "not": ["о выполнении плана", "вопросы кадрового обеспечения обсудили", "проведение проверки"],
+    "why": "a verbal noun has no tense, aspect or voice, so the reader cannot tell whether the plan was fulfilled (Rozental § 213: «говорил о выполнении плана»); Andreeva shows each such phrase admits three readings",
+    "source": ["rozental-1997", "andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "действительный залог с названным деятелем",
+    "pos": "construction",
+    "is": "name who acted as the subject and use an active verb",
+    "not": ["было принято решение", "нами обнаружено", "Вами было отвечено", "решение будет приниматься", "было проведено исследование", "жителям рекомендовалось"],
+    "why": "Andreeva: find the actor and put an active verb; Gal: «нами обнаружено» → «мы обнаружили»; the Microsoft guide prefers the active voice but allows the passive to avoid an awkward sentence; the HSE experiment gave the passive share only a small difficulty coefficient (7), so this rests on advice, not on measurement",
+    "source": ["andreeva-2023", "gal-1972", "ms-ru-2024", "hse-laws-2020"],
+    "standing": "advice"
+  },
+  {
+    "term": "деепричастный оборот вместо «за счёт» с отглагольным существительным",
+    "pos": "construction",
+    "is": "express the means by a gerund phrase",
+    "not": ["за счёт привлечения", "за счёт использования"],
+    "why": "Rozental § 213 gives «за счёт привлечения добавочного материала» → «привлекая добавочный материал»; the HSE experiment refuted the hypothesis that gerund phrases make a text harder",
+    "source": ["rozental-1997", "hse-laws-2020"],
+    "standing": "advice"
+  },
+  {
+    "term": "проверить",
+    "pos": "verb",
+    "is": "find out whether a statement or a thing is as expected",
+    "not": ["осуществить проверку", "произвести проверку", "производить проверку", "верифицир*", "валидир*"],
+    "why": "Rozental § 177 replaces «производить проверку» by «проверить»; проверять/проверить is in the B1 learner minimum; верифицировать has 0.5 ipm against 66 for проверить, and валидировать is absent from the frequency dictionary, so these two rest on frequency only; Andreeva warns that a split form can name a different thing, so «провести проверку» as a formal inspection by an authority keeps its sense",
+    "source": ["rozental-1997", "trki-b1-2015", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "помогать",
+    "pos": "verb",
+    "is": "make it easier for someone or something to do or reach something",
+    "not": ["оказывать помощь", "оказать помощь", "оказываем помощь", "способствовать пониманию"],
+    "why": "Rozental § 177 and Gal give «оказывать помощь» → «помогать»; Gal turns «не способствуют пониманию» into «помогают понять»; помогать is in the B1 minimum",
+    "source": ["rozental-1997", "gal-1972", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "участвовать",
+    "pos": "verb",
+    "is": "take part in something",
+    "not": ["принимать участие", "принять участие"],
+    "why": "Rozental § 177 and Andreeva list «принимать участие» → «участвовать»; Gal rewrites «принимают активное участие в борьбе за повышение» with the plain verb; участвовать is in the B1 minimum",
+    "source": ["rozental-1997", "andreeva-2023", "gal-1972", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "решить",
+    "pos": "verb",
+    "is": "choose a course of action",
+    "not": ["принять решение", "было принято решение", "приняли решение"],
+    "why": "Andreeva lists «принять решение» → «решить» and turns «Мной было принято решение о назначении» into «Назначил»; Gal: «приняли решение прекратить попытки» → «решили больше не пытаться»; the Ilyakhov summary lists «было принято решение» among канцеляризмы",
+    "source": ["andreeva-2023", "gal-1972", "ilyakhov-2016"],
+    "standing": "advice"
+  },
+  {
+    "term": "договориться",
+    "pos": "verb",
+    "is": "reach an agreement",
+    "not": ["достигнуть договорённости", "достичь договорённости"],
+    "why": "Andreeva lists it among split predicates that carry nothing but tradition",
+    "source": ["andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "перейти",
+    "pos": "verb",
+    "is": "move to another state, version or place",
+    "not": ["осуществить переход", "осуществлять переход"],
+    "why": "Andreeva lists «осуществить переход» → «перейти»",
+    "source": ["andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "поддерживать",
+    "pos": "verb",
+    "is": "keep something working, or back someone",
+    "not": ["оказывать поддержку", "оказать поддержку"],
+    "why": "Andreeva lists «оказывать поддержку» → «поддерживать»",
+    "source": ["andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "осмотреть",
+    "pos": "verb",
+    "is": "look over something to find its state",
+    "not": ["произвести осмотр", "производить осмотр"],
+    "why": "Rozental § 177 pairs «производить осмотр» with «осматривать»",
+    "source": ["rozental-1997"],
+    "standing": "advice"
+  },
+  {
+    "term": "расти",
+    "pos": "verb",
+    "is": "become larger in amount or value",
+    "not": ["происходит рост", "идёт рост"],
+    "why": "Rozental § 177: «происходит рост производительности труда» → «растёт производительность труда»",
+    "source": ["rozental-1997"],
+    "standing": "advice"
+  },
+  {
+    "term": "снижаться",
+    "pos": "verb",
+    "is": "become smaller in amount or value",
+    "not": ["идёт снижение", "происходит снижение"],
+    "why": "Rozental § 177: «идёт снижение себестоимости» → «снижается себестоимость»; § 213 lists «идёт занижение требований» as a split predicate",
+    "source": ["rozental-1997"],
+    "standing": "advice"
+  },
+  {
+    "term": "удалить",
+    "pos": "verb",
+    "is": "remove an item so it no longer exists in a place",
+    "not": ["выполнить удаление", "произвести удаление", "осуществить удаление", "операция удаления"],
+    "why": "the Microsoft guide gives «Чтобы выполнить удаление» → «Чтобы удалить» and «отменить операцию удаления» → «отменить удаление», and warns that выполнить can usually become the action verb",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "подключиться",
+    "pos": "verb",
+    "is": "establish a connection to a service or device",
+    "not": ["установить подключение", "осуществить подключение"],
+    "why": "the Microsoft guide gives «Чтобы установить подключение» → «Чтобы подключиться»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "сделать",
+    "pos": "verb",
+    "is": "carry out an action whose kind is clear from context",
+    "not": ["выполнить действия", "произвести действия"],
+    "why": "the Microsoft words-to-avoid table maps «выполнить действия» to «сделать»; its example replaces «используйте приведённую ниже процедуру» with «сделайте следующее»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "настроить",
+    "pos": "verb",
+    "is": "set the parameters of a system or program",
+    "not": ["задать конфигурацию", "произвести настройку"],
+    "why": "the Microsoft table maps «задать конфигурацию» to «настроить»; «произвести настройку» falls under its rule against a generic verb with a verbal noun",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "показать",
+    "pos": "verb",
+    "is": "make visible to the reader or user",
+    "not": ["вывести на экран", "продемонстрировать"],
+    "why": "the Microsoft table maps «вывести на экран» to «показать»; the Ilyakhov summary cites «продемонстрировал позитивную тенденцию» as заумь; показать has 278 ipm against 25 for продемонстрировать and is in the B1 minimum",
+    "source": ["ms-ru-2024", "ilyakhov-2016", "freq-2009", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "распечатать",
+    "pos": "verb",
+    "is": "print a document",
+    "not": ["вывести на печать"],
+    "why": "the Microsoft table maps «вывести на печать» to «распечатать»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "найти",
+    "pos": "verb",
+    "is": "establish what or where something is (a cause, an item, an error); определить and обнаружить are its accepted near-synonyms",
+    "not": ["идентифицир*"],
+    "why": "the Microsoft table maps идентифицировать to определить, обнаружить, найти, перечислить, указать; идентифицировать has 5.8 ipm against 424 for найти; the star does not reach идентификатор",
+    "source": ["ms-ru-2024", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "позволять",
+    "pos": "verb",
+    "is": "make an action possible for someone or something",
+    "not": ["обеспечивает возможность", "обеспечивать возможность", "предоставляет возможность", "предоставлять возможность"],
+    "why": "the Microsoft table maps these phrases to «позволяет, помогает»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "можно",
+    "pos": "adverb",
+    "is": "it is possible or allowed",
+    "not": ["имеется возможность", "есть возможность", "предоставляется возможность"],
+    "why": "own analogy from the Microsoft rules that replace иметься by быть or no verb and «предоставляет возможность» by «позволяет»; можно is in the B1 minimum (1126 ipm)",
+    "source": ["ms-ru-2024", "trki-b1-2015", "freq-2009"],
+    "standing": "proposal"
+  },
+  {
+    "term": "нужно",
+    "pos": "adverb",
+    "is": "it is required",
+    "not": ["существует необходимость", "возникла необходимость", "стоит необходимость", "необходимость в"],
+    "why": "Gal: «не стояла необходимость» → «незачем было» and «Необходимость в приобретении запонок» → «понадобились»; the B1 minimum pairs необходимо with надо, нужно, so the adverb необходимо itself stays known and is not barred here",
+    "source": ["gal-1972", "trki-b1-2015", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "есть",
+    "pos": "verb",
+    "is": "exist, be present; often the verb is dropped (У этой задачи три решения)",
+    "not": ["иметься", "имеется", "имеются", "присутствует", "присутствуют", "иметь место", "имеет место"],
+    "why": "the Microsoft table maps иметься, присутствовать and иметь место to быть, возникать or no verb; Rozental § 140 lists «имеет место отставание» among stock phrases",
+    "source": ["ms-ru-2024", "rozental-1997"],
+    "standing": "advice"
+  },
+  {
+    "term": "если есть",
+    "pos": "construction",
+    "is": "a condition on presence, stated with a clause",
+    "not": ["при наличии"],
+    "why": "Rozental § 140 lists «при наличии» among the denominal prepositions of канцелярит; наличие is outside the B1 minimum while есть is in it",
+    "source": ["rozental-1997", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "нет",
+    "pos": "particle",
+    "is": "is absent; does not exist",
+    "not": ["ввиду отсутствия", "при отсутствии", "отсутствует", "отсутствуют"],
+    "why": "own analogy from Chukovsky, who sets «ввиду отсутствия» against «за неимением», and from the Microsoft rule that replaces присутствовать by быть; нет has about 1460 ipm against 132 for отсутствие, and отсутствие is outside the B1 minimum",
+    "source": ["chukovsky-1962", "ms-ru-2024", "freq-2009", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "тире или «это» вместо глагола-связки",
+    "pos": "construction",
+    "is": "link a subject to its definition by a dash or «это»",
+    "not": ["является", "являются", "представляет собой", "существует"],
+    "why": "Gal objects to needless «является» and «будучи»; Andreeva cites «Администрация … является исполнительно-распорядительным органом» as a template unfit for a reply; the Microsoft table maps существовать to быть or no verb; bound: Грамота.ру holds that является is not a канцеляризм in business and scientific text, and являться is in the B1 minimum at 523 ipm, so this entry is a register choice for reports, not a comprehension fix",
+    "source": ["gal-1972", "andreeva-2023", "ms-ru-2024", "gramota-spravka", "trki-b1-2015", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "этот",
+    "pos": "pronoun",
+    "is": "this; points to a thing just named or present",
+    "not": ["данный", "данная", "данное", "данного", "данной", "данном", "данную", "данным"],
+    "why": "the Microsoft guide bars данный for 'this' because a reader can confuse it with данные 'data'; Andreeva lists данный among канцеляризмы; этот has 5414 ipm against 241 and is in the B1 minimum, данный is not; bound: Грамота.ру calls данный bookish but not wrong, and fixed in «в данном случае»; the plural noun данные 'data' is not barred",
+    "source": ["ms-ru-2024", "andreeva-2023", "freq-2009", "trki-b1-2015", "gramota-spravka"],
+    "standing": "advice"
+  },
+  {
+    "term": "указанный",
+    "pos": "adjective",
+    "is": "the one already named in this text; этот often suffices",
+    "not": ["вышеуказанный", "вышеизложенный"],
+    "why": "the Microsoft table maps вышеуказанный to «указанный, этот»; Andreeva lists вышеуказанный among канцеляризмы; Chukovsky cites «учитывая вышеизложенное» as an official-paper formula",
+    "source": ["ms-ru-2024", "andreeva-2023", "chukovsky-1962"],
+    "standing": "advice"
+  },
+  {
+    "term": "следующий",
+    "pos": "adjective",
+    "is": "the one that comes next in this text or list",
+    "not": ["нижеперечисленный", "нижеследующий"],
+    "why": "the Microsoft table maps нижеперечисленные to «указанные ниже, следующие»; Chukovsky cites «получив нижеследующее» as an official formula; следующий is in the B1 minimum",
+    "source": ["ms-ru-2024", "chukovsky-1962", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "сейчас",
+    "pos": "adverb",
+    "is": "at the time of writing",
+    "not": ["в данный момент", "в настоящий момент", "в текущий момент", "на сегодняшний день", "в настоящее время"],
+    "why": "the Microsoft table and Gal both replace «в данный момент» by «сейчас»; Andreeva lists «в настоящий момент» among канцеляризмы; Chukovsky mocks «Что мы имеем на сегодняшний день»; bound: the B1 minimum lists «в настоящее время» as a synonym of сейчас, so that phrase is known, only longer",
+    "source": ["ms-ru-2024", "gal-1972", "andreeva-2023", "chukovsky-1962", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "потом",
+    "pos": "adverb",
+    "is": "after that in time; затем is its written synonym",
+    "not": ["впоследствии"],
+    "why": "the Microsoft table maps впоследствии to «затем, потом, далее, позднее, позже»; потом has 1006 ipm and затем 241 against 48, and both are in the B1 minimum while впоследствии is not",
+    "source": ["ms-ru-2024", "freq-2009", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "сначала",
+    "pos": "adverb",
+    "is": "before the other steps",
+    "not": ["предварительно"],
+    "why": "the Microsoft table maps предварительно to «сначала, для начала, раньше»; сначала is in the B1 minimum, предварительно is not",
+    "source": ["ms-ru-2024", "trki-b1-2015", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "примерно",
+    "pos": "adverb",
+    "is": "not exactly; about (with a number); около before a noun phrase",
+    "not": ["приблизительно"],
+    "why": "Gal replaces «приблизительно» by «примерно»; примерно has 108 ipm against 18; около is in the B1 minimum, neither adverb is",
+    "source": ["gal-1972", "freq-2009", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "сразу",
+    "pos": "adverb",
+    "is": "without delay",
+    "not": ["незамедлительно", "моментально"],
+    "why": "Gal: «незамедлительно» → «сейчас же», «моментально» → «мигом, сразу»; the B1 minimum lists сразу with немедленно as a synonym; незамедлительно has 7.3 ipm against 486",
+    "source": ["gal-1972", "trki-b1-2015", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "заранее",
+    "pos": "adverb",
+    "is": "before the moment it is needed",
+    "not": ["заблаговременно"],
+    "why": "Gal replaces «заблаговременно» by «заранее, загодя»; 63 ipm against 3.7",
+    "source": ["gal-1972", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "на самом деле",
+    "pos": "adverb",
+    "is": "in reality, as opposed to what seemed",
+    "not": ["фактически"],
+    "why": "Gal: «Фактически дело обстояло так» → «На самом деле»",
+    "source": ["gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "из-за",
+    "pos": "preposition",
+    "is": "because of (a cause named by a noun)",
+    "not": ["по причине", "ввиду", "в силу", "в связи с", "вследствие"],
+    "why": "Andreeva maps «по причине / ввиду / в силу / в связи» to «из-за»; the Microsoft guide maps вследствие to «из-за, так как, потому что» (it still allows «в связи с»); Rozental § 140 lists «в силу»; из-за is in the B1 minimum at 290 ipm, ввиду and вследствие are not, at 15 and 24",
+    "source": ["andreeva-2023", "ms-ru-2024", "rozental-1997", "freq-2009", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "так как",
+    "pos": "conjunction",
+    "is": "because (a cause named by a clause); потому что is its equal",
+    "not": ["вследствие того, что", "ввиду того, что", "в связи с тем, что", "поскольку"],
+    "why": "the Microsoft guide maps «вследствие того, что» and «поскольку» to «так как, потому что»; Rozental § 213 rewrites «вследствие неполучения документов» as «так как не получили документы»; так как is in the B1 minimum, поскольку is not",
+    "source": ["ms-ru-2024", "rozental-1997", "andreeva-2023", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "чтобы",
+    "pos": "conjunction",
+    "is": "in order to, before a verb; before a plain noun use «для»",
+    "not": ["в целях", "с целью", "в целях недопущения", "во избежание", "для устранения"],
+    "why": "the Microsoft guide maps «в целях, с целью» to «чтобы, для»; Andreeva: «в целях недопущения / во избежание» → «чтобы не допустить»; Rozental § 213: «для устранения повторений» → «чтобы устранить повторения»; Gal flags «с целью преодоления»",
+    "source": ["ms-ru-2024", "andreeva-2023", "rozental-1997", "gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "о",
+    "pos": "preposition",
+    "is": "about, concerning (об before a vowel)",
+    "not": ["касательно", "относительно", "в отношении", "что касается", "по вопросу"],
+    "why": "the Microsoft guide maps «касательно, относительно» to «о»; Andreeva lists «в отношении» among compound prepositions of канцелярит; Chukovsky flags «что касается» and mocks «по какому вопросу плачешь»",
+    "source": ["ms-ru-2024", "andreeva-2023", "chukovsky-1962", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "с помощью",
+    "pos": "preposition",
+    "is": "by means of (a tool or method)",
+    "not": ["посредством"],
+    "why": "the Microsoft guide maps посредством to «с помощью, при помощи, путём»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "по",
+    "pos": "preposition",
+    "is": "according to (a plan, rule or document)",
+    "not": ["в соответствии с", "согласно"],
+    "why": "own analogy: Andreeva names «в соответствии с» and «согласно распоряжению» among compound prepositions to cut and suggests simpler means without naming «по»; согласно is outside the B1 minimum",
+    "source": ["andreeva-2023", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "если",
+    "pos": "conjunction",
+    "is": "introduces a condition with its own verb",
+    "not": ["при выявлении", "при обнаружении"],
+    "why": "Andreeva: «При выявлении Вами несоблюдения» → «Если Вы выявите несоблюдение»; bound: Rozental § 213 accepts «при появлении симптомов» as a brief form",
+    "source": ["andreeva-2023", "rozental-1997"],
+    "standing": "advice"
+  },
+  {
+    "term": "когда",
+    "pos": "conjunction",
+    "is": "at the time that; во время before a noun",
+    "not": ["в ходе", "в ходе проведения"],
+    "why": "Rozental § 140 lists «в ходе решения задач» among stock phrases; Andreeva rewrites «В ходе проведения предварительной проверки … проводятся мероприятия по контролю» without it",
+    "source": ["rozental-1997", "andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "простой предлог вместо отыменного",
+    "pos": "construction",
+    "is": "use в, о, по, для, из-за or a clause instead of a preposition built from a noun",
+    "not": ["в части", "по линии", "в лице", "за счёт улучшения"],
+    "why": "Rozental § 140 lists these new prepositions («в деле повышения урожая», «в части удовлетворения запросов», «выступил по линии критики») as канцеляризмы; Andreeva notes that such prepositions pull verbal nouns and strings of cases after them",
+    "source": ["rozental-1997", "andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "но",
+    "pos": "conjunction",
+    "is": "introduces a contrast",
+    "not": ["однако"],
+    "why": "the Microsoft guide maps однако to но as a less formal conjunction; но has 5381 ipm against 487; bound: однако is in the B1 minimum, so this is register, not comprehension",
+    "source": ["ms-ru-2024", "freq-2009", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "без пустого существительного перед отглагольным",
+    "pos": "construction",
+    "is": "drop операция, процедура, процесс when a verbal noun or a verb follows",
+    "not": ["операция удаления", "приведённую ниже процедуру", "процесс развития движения"],
+    "why": "the Microsoft guide says to delete операция, процедура, действие before a verbal noun in most cases; Gal cites «процесс развития движения за укрепление сотрудничества» and Chukovsky «отходы курительного процесса» (окурки) as канцелярит",
+    "source": ["ms-ru-2024", "gal-1972", "chukovsky-1962"],
+    "standing": "advice"
+  },
+  {
+    "term": "конкретный глагол вместо «провести работу»",
+    "pos": "construction",
+    "is": "say what was done instead of reporting that work was carried out",
+    "not": ["провести работу", "провели большую работу", "проведены работы по", "выполнены работы по"],
+    "why": "Gal: «провели большую работу» → «хорошо поработали»; Andreeva cites «Работы по закрытию люка колодца … выполнены в полном объёме» as a reply that hides the action",
+    "source": ["gal-1972", "andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "конкретный глагол вместо «мероприятия по»",
+    "pos": "construction",
+    "is": "name the actions instead of calling them мероприятия",
+    "not": ["мероприятия по", "проводятся мероприятия", "развернуть мероприятия", "практические мероприятия"],
+    "why": "Rozental § 140 lists «развернуть культмассовые мероприятия» and «практические мероприятия» as stock phrases; Chukovsky mocks «мероприятия … для активизации клёва»; Andreeva rewrites «проводятся мероприятия по контролю»",
+    "source": ["rozental-1997", "chukovsky-1962", "andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "конкретный глагол вместо «осуществлять»",
+    "pos": "construction",
+    "is": "use the verb of the action itself",
+    "not": ["осуществл*"],
+    "why": "Andreeva lists «осуществить переход» → «перейти» and cites «МФЦ осуществляет свою деятельность на основании …» as an empty template; Rozental § 140 cites «начать борьбу за осуществление намеченных мероприятий»; осуществлять is outside the B1 minimum",
+    "source": ["andreeva-2023", "rozental-1997", "trki-b1-2015"],
+    "standing": "advice"
+  },
+  {
+    "term": "назвать предмет вместо слова «вопрос»",
+    "pos": "construction",
+    "is": "name the subject itself instead of wrapping it in вопрос",
+    "not": ["поставить вопрос", "увязать вопрос", "утрясти вопрос", "заострить вопрос"],
+    "why": "Rozental § 140 lists these as stock phrases; Chukovsky mocks «заострим вопрос на мясе»; «по вопросу» is barred under «о»",
+    "source": ["rozental-1997", "chukovsky-1962"],
+    "standing": "advice"
+  },
+  {
+    "term": "без пустых «факт» и «дело»",
+    "pos": "construction",
+    "is": "drop факт and дело when the sentence keeps its sense without them",
+    "not": ["сам факт", "в деле", "дело повышения", "факты безответственного отношения"],
+    "why": "Rozental § 140: without дело and факт the sense of such sentences does not change; Gal: «Но не сам факт неудачи» → «Но не сама неудача»",
+    "source": ["rozental-1997", "gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "без слов-спутников",
+    "pos": "construction",
+    "is": "drop a stock adjective that habitually accompanies its noun and adds no fact",
+    "not": ["широкий размах", "активная поддержка", "горячий отклик", "резкая критика", "конкретные задачи", "живейший интерес"],
+    "why": "Rozental § 140 lists these as standard companion words; Chukovsky quotes the same list",
+    "source": ["rozental-1997", "chukovsky-1962"],
+    "standing": "advice"
+  },
+  {
+    "term": "факт вместо оценки",
+    "pos": "construction",
+    "is": "state the measurable property instead of an evaluative adjective",
+    "not": ["уникальный", "современный", "необыкновенный"],
+    "why": "the Ilyakhov summary lists evaluations among stop words to delete or rephrase",
+    "source": ["ilyakhov-2016"],
+    "standing": "advice"
+  },
+  {
+    "term": "без вводного слова-пустышки",
+    "pos": "construction",
+    "is": "start with the claim itself",
+    "not": ["итак", "допустим", "как известно"],
+    "why": "the Ilyakhov summary lists introductory constructions among stop words; the test is to read the sentence without the word",
+    "source": ["ilyakhov-2016"],
+    "standing": "advice"
+  },
+  {
+    "term": "без усилителя",
+    "pos": "construction",
+    "is": "give the number or drop the intensifier",
+    "not": ["максимально", "ужасно"],
+    "why": "the Ilyakhov summary lists intensifiers among stop words",
+    "source": ["ilyakhov-2016"],
+    "standing": "advice"
+  },
+  {
+    "term": "может",
+    "pos": "verb",
+    "is": "states a possibility",
+    "not": ["сохраняется вероятность"],
+    "why": "the Ilyakhov summary bars «сохраняется вероятность» as a канцеляризм without naming a replacement; «может» is own analogy from the book's rule to delete or rephrase",
+    "source": ["ilyakhov-2016"],
+    "standing": "proposal"
+  },
+  {
+    "term": "прямое утверждение вместо двойного отрицания",
+    "pos": "construction",
+    "is": "state the consequence positively",
+    "not": ["не может не", "не может не явиться"],
+    "why": "Gal: «Это не может не явиться плодотворным поводом для размышлений» → «Тут есть о чём задуматься»",
+    "source": ["gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "глагол действия вместо «убедитесь, что»",
+    "pos": "construction",
+    "is": "in an instruction, tell the reader to do the action",
+    "not": ["убедитесь, что"],
+    "why": "the Microsoft guide: «make sure + verb» usually means do the action, so «убедитесь, что автосохранение включено» becomes «включите автосохранение»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "сказать, что сделано",
+    "pos": "construction",
+    "is": "report the outcome or the next action instead of a formula of receipt",
+    "not": ["принято к сведению", "ваше обращение рассмотрено"],
+    "why": "Andreeva cites «Ваше обращение рассмотрено и принято к сведению» as an отписка that answers nothing",
+    "source": ["andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "спасибо",
+    "pos": "particle",
+    "is": "thanks; благодарю, благодарим in a letter",
+    "not": ["выражаю благодарность", "выражаем благодарность"],
+    "why": "Gal: «Я выражаю вам благодарность» → «я вам очень благодарен»; Andreeva models «Благодарим Вас за обращение»",
+    "source": ["gal-1972", "andreeva-2023"],
+    "standing": "advice"
+  },
+  {
+    "term": "см.",
+    "pos": "abbreviation",
+    "is": "refers the reader to a document or section",
+    "not": ["обратитесь к"],
+    "why": "the Microsoft table maps «обратитесь к» about documents to «см., вы можете найти в…»",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "письмо",
+    "pos": "noun",
+    "is": "an email message, when context makes clear it is email",
+    "not": ["сообщение электронной почты"],
+    "why": "the Microsoft guide prefers «сообщение, письмо» to «сообщение электронной почты» and «почта» to «электронная почта» when the sense is clear",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "идентификатор",
+    "pos": "noun",
+    "is": "a value that identifies an object (ID); код in casual text",
+    "not": ["ИД"],
+    "why": "the Microsoft guide keeps ИД as the term and gives «идентификатор, код» as the everyday forms",
+    "source": ["ms-ru-2024"],
+    "standing": "advice"
+  },
+  {
+    "term": "словарное заимствование вместо описательного оборота",
+    "pos": "construction",
+    "is": "use a borrowing that dictionaries already record when it is shorter and more familiar than the native description (спам, хакер)",
+    "not": ["нежелательная почта"],
+    "why": "the Microsoft guide allows спам for нежелательная почта and хакер for злоумышленник, telling translators to use modern words that sound natural and are in dictionaries; Gal accepts a word that is in its place; this bounds the entries that bar borrowings",
+    "source": ["ms-ru-2024", "gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "изменить",
+    "pos": "verb",
+    "is": "make or become different",
+    "not": ["трансформир*"],
+    "why": "Gal: «трансформировалось» → «изменилось, преобразилось»; изменить has 80 ipm against 3.1",
+    "source": ["gal-1972", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "извлечь",
+    "pos": "verb",
+    "is": "take something out of a source",
+    "not": ["экстрагир*"],
+    "why": "Gal: «экстрагируется» → «извлекается»; 22 ipm against 0.5",
+    "source": ["gal-1972", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "оставлять за собой",
+    "pos": "verb",
+    "is": "keep a right or option",
+    "not": ["резервирует за собой право"],
+    "why": "Gal: «резервирует за собой право» → «оставляет, сохраняет»",
+    "source": ["gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "обходиться дорого",
+    "pos": "verb",
+    "is": "cost a lot",
+    "not": ["сопряжено с расходами", "сопряжён*"],
+    "why": "Gal: «сопряжённым с очень большими расходами» → «обходились слишком дорого»",
+    "source": ["gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "задача",
+    "pos": "noun",
+    "is": "a piece of work to be done or a question to be solved",
+    "not": ["проблема"],
+    "why": "Gal counts «проблема» used for a task or a worry among calques, replacing it by «задача» or «заботы»; in this vocabulary проблема is therefore not used for a task",
+    "source": ["gal-1972"],
+    "standing": "advice"
+  },
+  {
+    "term": "функции",
+    "pos": "noun",
+    "is": "what a program or device can do",
+    "not": ["функционал", "функциональность"],
+    "why": "Грамота.ру calls «ключевая функциональность» a канцеляризм; функциональность has 2.1 ipm and функционал 0.5 against 120 for функция and 408 for возможность",
+    "source": ["gramota-spravka", "freq-2009"],
+    "standing": "advice"
+  },
+  {
+    "term": "ограничивать",
+    "pos": "verb",
+    "is": "set a limit on something",
+    "not": ["лимитир*"],
+    "why": "Chukovsky mocks «Тебя не лимитирует плащ?» without naming a replacement; ограничить is own choice on frequency (27 ipm against 1.4)",
+    "source": ["chukovsky-1962", "freq-2009"],
+    "standing": "proposal"
+  },
+  {
+    "term": "правильный",
+    "pos": "adjective",
+    "is": "matching the rule or the expected result; верный is its synonym",
+    "not": ["корректный", "корректно", "некорректный", "некорректно"],
+    "why": "own analogy from Gal's rule against a borrowing that displaces a plain Russian word, with the readability presumption that low-frequency words slow the reader (Lyashevskaya); правильный 92 ipm and верный 90 against корректный 5.8; верный is in the B1 minimum",
+    "source": ["gal-1972", "lyashevskaya-2016", "freq-2009", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "работать",
+    "pos": "verb",
+    "is": "be in operation; do its job",
+    "not": ["функционировать", "функционирует"],
+    "why": "own analogy from the frequency principle (Lyashevskaya) and Gal's preference for the everyday word; работать 611 ipm and in the B1 minimum, функционировать 14 and not",
+    "source": ["lyashevskaya-2016", "gal-1972", "freq-2009", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "начать",
+    "pos": "verb",
+    "is": "cause something to begin",
+    "not": ["инициир*"],
+    "why": "own analogy from the frequency principle (Lyashevskaya); начать 473 ipm and in the B1 minimum, инициировать 8.1 and not",
+    "source": ["lyashevskaya-2016", "freq-2009", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "использовать",
+    "pos": "verb",
+    "is": "make use of a thing",
+    "not": ["задействовать"],
+    "why": "own analogy from the frequency principle (Lyashevskaya); использовать 250 ipm and in the B1 minimum, задействовать 10.6 and not",
+    "source": ["lyashevskaya-2016", "freq-2009", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "случай",
+    "pos": "noun",
+    "is": "an instance or situation of a given kind",
+    "not": ["кейс"],
+    "why": "own analogy from Gal's rule against needless borrowing and the frequency principle; случай 710 ipm and in the B1 minimum, кейс 4.1",
+    "source": ["gal-1972", "lyashevskaya-2016", "freq-2009", "trki-b1-2015"],
+    "standing": "proposal"
+  },
+  {
+    "term": "следить",
+    "pos": "verb",
+    "is": "watch a value or a process over time",
+    "not": ["мониторить"],
+    "why": "own analogy from Gal's rule against needless borrowing; следить has 76 ipm, мониторить is absent from the frequency dictionary; the noun мониторинг is not barred",
+    "source": ["gal-1972", "freq-2009"],
+    "standing": "proposal"
+  },
+  {
+    "term": "обновление",
+    "pos": "noun",
+    "is": "a new version or the act of updating",
+    "not": ["апдейт"],
+    "why": "own analogy from Gal's rule against needless borrowing; обновление has 15.6 ipm, апдейт is absent from the frequency dictionary",
+    "source": ["gal-1972", "freq-2009"],
+    "standing": "proposal"
+  },
+  {
+    "term": "внедрить",
+    "pos": "verb",
+    "is": "put a solution into use in a system",
+    "not": ["имплементир*"],
+    "why": "own analogy from Gal's rule against needless borrowing; внедрение has 29 ipm, имплементировать and имплементация are absent from the frequency dictionary",
+    "source": ["gal-1972", "freq-2009"],
+    "standing": "proposal"
+  }
+]

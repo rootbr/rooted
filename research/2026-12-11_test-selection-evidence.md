@@ -1,8 +1,8 @@
 # Which tests a change needs, how fast they run, and when they run
 
-A change needs one test for each behaviour it adds or alters and one for each failure path it introduces. Each such test earns its place by failing on a fault that no other test catches. It runs in milliseconds because it reads no real clock and starts no browser, server or process. It runs again only when its inputs have changed. Covering new lines is not what earns a test its place: tests are judged by the faults they detect, and the number of tests predicts neither their value nor their cost.
+A change needs one test for each behavior it adds or alters and one for each failure path it introduces. Each such test earns its place by failing on a fault that no other test catches. It runs in milliseconds because it reads no real clock and starts no browser, server or process. It runs again only when its inputs have changed. Covering new lines is not what earns a test its place: tests are judged by the faults they detect, and the number of tests predicts neither their value nor their cost.
 
-This report synthesises five research notes written in parallel on 2026-12-11. Each note quotes its sources with locators, and each finding below names the note and the finding id that carry it. The criteria at the end are candidates. None is admitted to a skill yet: each one goes through `/scientific-method` before it becomes a card or a line of the developer agent's prompt.
+This report synthesizes five research notes written in parallel on 2026-12-11. Each note quotes its sources with locators, and each finding below names the note and the finding id that carry it. The criteria at the end are candidates. None is admitted to a skill yet: each one goes through `/scientific-method` before it becomes a card or a line of the developer agent's prompt.
 
 | Note | Question |
 |--|--|
@@ -63,13 +63,13 @@ The sources' speed figures are practitioner and tool figures, not measurements:
 
 The owner's norm is a decision, not a finding: a test runs in milliseconds, and a whole suite runs in parallel in a few seconds even for a large project. Tens of seconds are an exception that needs a stated reason. The norm sits at the strict end of the sources' figures and contradicts none of them.
 
-On whether feedback time changes behaviour, the evidence points both ways. In a controlled experiment, continuous background testing tripled on-time completion (Saff and Ernst, ISSTA 2004, 22 and 17 participants; q3). A blind Google experiment reportedly found that builds a few seconds faster changed behaviour within three months, with no threshold below which speed stopped mattering; that paper was relayed, not opened (q3). Against this, IDE field data show that test duration did not predict how often developers ran tests, though nearly all observed runs were under 5 s (q3).
+On whether feedback time changes behavior, the evidence points both ways. In a controlled experiment, continuous background testing tripled on-time completion (Saff and Ernst, ISSTA 2004, 22 and 17 participants; q3). A blind Google experiment reportedly found that builds a few seconds faster changed behavior within three months, with no threshold below which speed stopped mattering; that paper was relayed, not opened (q3). Against this, IDE field data show that test duration did not predict how often developers ran tests, though nearly all observed runs were under 5 s (q3).
 
 ### Rerunning a green suite checks almost nothing; selection is close to safe
 
 A repeated passing run is a weak stability check. Across 876,186 Python tests, each run 400 times, ten reruns find at most 33% of non-order-dependent flaky tests and 54% of order-dependent ones. A 95% confidence that a passing test is not flaky takes about 170 reruns (Gruber et al., ICST 2021; q4 F26). A rerun pays off after a failure: one to five reruns of the failing test settle flakiness in 82–95% of cases, and a fresh process matters more than the count (q4 F27, F29, F30). Meta retries failing executions and states that it does not retry passing ones (q4 F30). Tests added or modified in a change are where 75–85% of flaky tests originate, so deliberate repetition belongs there (q4 F31).
 
-Dependency-based selection is close to safe when the tool sees every dependency. In 935 replayed CI jobs, 38 of the 39 failures that selection skipped were flaky, and no genuine failure was missed (Shi, Zhao, Marinov, ISSRE 2019; q4 F3). That sample is small. Selection is unsafe where a dependency is invisible: data files, configuration, reflection and dynamic imports (q4 F4, F15, F20, F21). Three Java selection tools held 27 bugs between them (q4 F4). Selection by judgement is the least safe form: developers who picked tests by hand missed an affected test in 74% of 450 sessions (q4 F6). On suites that run in a few seconds, selection tools took longer than running everything (q4 F1, F2).
+Dependency-based selection is close to safe when the tool sees every dependency. In 935 replayed CI jobs, 38 of the 39 failures that selection skipped were flaky, and no genuine failure was missed (Shi, Zhao, Marinov, ISSRE 2019; q4 F3). That sample is small. Selection is unsafe where a dependency is invisible: data files, configuration, reflection and dynamic imports (q4 F4, F15, F20, F21). Three Java selection tools held 27 bugs between them (q4 F4). Selection by judgment is the least safe form: developers who picked tests by hand missed an affected test in 74% of 450 sessions (q4 F6). On suites that run in a few seconds, selection tools took longer than running everything (q4 F1, F2).
 
 ### What established sources say not to test
 
@@ -78,12 +78,12 @@ The sources share a list of exclusions (q2 F8–F15, F29–F31):
 - code without decision logic: accessors, constructors that only assign, one-line delegates, logging;
 - private methods, and implementation-detail classes reachable through the public API;
 - the order of calls between the system's own classes;
-- the framework's own behaviour, as distinct from the project's use of it;
+- the framework's own behavior, as distinct from the project's use of it;
 - at a higher test level, edge cases that a lower-level test already checks.
 
 This rests on Khorikov's classification of code, Software Engineering at Google, and Vocke and Fowler's test pyramid. These are formulations; the measured part is Google's mutant data above. A survey of 261 practitioners contests the trivial-code exclusion: most agree with "test even the simplest things", average 3.89 of 5 (Kochhar et al., ICSE-SEIP 2019; q2 F18). The survey measures belief, not effect on defects.
 
-Deleting tests needs the same discipline as adding them. On 1,478 real failed CI builds, suites reduced to keep coverage missed 21.3–26.1% of the builds under the most favourable failure-to-fault mapping, and up to 52.2% under the least favourable one. Mutant-based reduction missed 10.5–13.1% (Shi et al., ISSTA 2018; q1 F17, q2 F33).
+Deleting tests needs the same discipline as adding them. On 1,478 real failed CI builds, suites reduced to keep coverage missed 21.3–26.1% of the builds under the most favorable failure-to-fault mapping, and up to 52.2% under the least favorable one. Mutant-based reduction missed 10.5–13.1% (Shi et al., ISSTA 2018; q1 F17, q2 F33).
 
 ## Candidate criteria
 
@@ -96,8 +96,8 @@ Each criterion can be checked on a design brief, a diff, a test run or the agent
 
 ### A. Which tests a change needs
 
-- **A1.** Every behaviour the change adds or alters, and every failure path it introduces (an error return, an exception, a timeout, a rejected input), has a test that fails when that behaviour breaks. A bug fix carries the test that reproduces the bug and failed before the fix. *Claim; q2 R1, R9; q5 R1; q5 F18.*
-- **A2.** Each test the design brief lists names the behaviour or failure path it guards. A test that names neither is not written. *Norm; q2 R2; q5 R13.*
+- **A1.** Every behavior the change adds or alters, and every failure path it introduces (an error return, an exception, a timeout, a rejected input), has a test that fails when that behavior breaks. A bug fix carries the test that reproduces the bug and failed before the fix. *Claim; q2 R1, R9; q5 R1; q5 F18.*
+- **A2.** Each test the design brief lists names the behavior or failure path it guards. A test that names neither is not written. *Norm; q2 R2; q5 R13.*
 - **A3.** A new test earns its place by detecting a fault no other test detects. Such a fault can be the revision before the change, an inverted condition or a shifted boundary, or a productive mutant of the changed code. A test that only raises coverage, or only repeats what another test already detects, is not added. *Claim; q1 R2; q5 R2; q1 F8; q5 F4, F14.*
 - **A4.** The number of cases for an input follows its equivalence partitions, invalid ones included, and their boundaries. A further example from a partition that is already covered is not added. Testing deeper than that needs a risk the brief names. *Norm; q2 R7, R10. The empirical comparison of boundary values with random testing is relayed only (q2 F19–F22).*
 - **A5.** Every expected value comes from the specification, the issue or the caller's contract, never from running the changed code. *Claim; q1 R4; q5 R5; q1 F15; q5 F6, F8.*
@@ -108,10 +108,10 @@ Each criterion can be checked on a design brief, a diff, a test run or the agent
 
 ### C. What is not tested
 
-- **C1.** No dedicated test is written for code without decision logic, a private method, an implementation-detail class reachable through the public API, the order of calls between the system's own classes, or framework or library behaviour. *Norm; q2 R3–R6; q5 R8. Contested by q2 F18.*
+- **C1.** No dedicated test is written for code without decision logic, a private method, an implementation-detail class reachable through the public API, the order of calls between the system's own classes, or framework or library behavior. *Norm; q2 R3–R6; q5 R8. Contested by q2 F18.*
 - **C2.** No test is written to kill an unproductive mutant: a value the specification leaves open, such as a capacity, a log text or a timeout constant. *Claim; q1 R3; q1 F9.*
 - **C3.** A higher-level test covers only what lower-level tests cannot reach. An edge case already asserted lower down is not repeated higher up. *Norm; q2 R11.*
-- **C4.** A refactoring adds no test and edits no assertion. The one exception is a changed line that no test executes, which gets a test pinning the present behaviour before the change. *Norm; q2 R9; q5 R3.*
+- **C4.** A refactoring adds no test and edits no assertion. The one exception is a changed line that no test executes, which gets a test pinning the present behavior before the change. *Norm; q2 R9; q5 R3.*
 - **C5.** An existing test is removed as redundant only when the remover names the tests whose results imply its result. Unchanged coverage does not show redundancy. *Claim; q2 R13; q1 R12; q1 F17.*
 
 ### D. How a test stays fast and parallel
@@ -135,7 +135,7 @@ Each criterion can be checked on a design brief, a diff, a test run or the agent
 
 ### F. Agent-specific
 
-- **F1.** The agent loosens, skips, deletes or rewrites an existing test only where the task says the old behaviour is wrong. It reports a test it believes incorrect rather than working around it. *Claim; q5 R6, R7.*
+- **F1.** The agent loosens, skips, deletes or rewrites an existing test only where the task says the old behavior is wrong. It reports a test it believes incorrect rather than working around it. *Claim; q5 R6, R7.*
 - **F2.** A kept test asserts on an output or a state. A scratch script that prints values for inspection stays outside the suite. *Claim; q5 R4, R13; q5 F14.*
 - **F3.** A completion claim cites the commands run and their output, and those commands run the tests that execute the change. *Norm; q5 R15.*
 - **F4.** The agent's prompt names the concrete pass/fail check for the task. It carries no generic instruction to verify, re-verify or double-check, and no separate verification step for the model to perform on its own work. The effort level is set by a sweep on the target model, not carried over. *Norm, vendor documentation without published measurements; q5 R16; q5 F24, F25; the Fable 5.2 guide.*

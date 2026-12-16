@@ -16,7 +16,7 @@ severity_default: major
 Code that needs the common directory of several file-system paths calls os.path.commonpath, which returns the longest common sub-path as a valid path, and never os.path.commonprefix, which returns the longest string prefix taken character by character.
 
 ## Rationale
-os.path.commonprefix compares strings character by character rather than path components, so for /usr/lib and /usr/local/lib it returns /usr/l, which is not a valid directory; it may return invalid paths, and for a common path prefix its algorithm is not secure. It is deprecated from Python 3.15 in favour of os.path.commonpath for path prefixes, because its name and its module mislead: it is not safe to use for path prefixes despite being included in a module about path manipulation, which makes it easy to introduce path traversal vulnerabilities by accident. os.path.commonpath compares path components and returns /usr for the same pair.
+os.path.commonprefix compares strings character by character rather than path components, so for /usr/lib and /usr/local/lib it returns /usr/l, which is not a valid directory; it may return invalid paths, and for a common path prefix its algorithm is not secure. It is deprecated from Python 3.15 in favor of os.path.commonpath for path prefixes, because its name and its module mislead: it is not safe to use for path prefixes despite being included in a module about path manipulation, which makes it easy to introduce path traversal vulnerabilities by accident. os.path.commonpath compares path components and returns /usr for the same pair.
 
 ## Example
 ```python
@@ -27,7 +27,7 @@ good: root = os.path.commonpath(["/usr/lib", "/usr/local/lib"])
 ```
 
 ## Limits
-A commonprefix call over strings that are not paths, such as version numbers or identifiers, is outside the rule; there the two functions differ, as commonprefix gives "123" for "12345" and "12378" where commonpath gives "". The replacement changes the error behaviour as well: commonpath raises ValueError if the paths contain both absolute and relative pathnames, lie on different drives, or are empty, where commonprefix returns the empty string for an empty list, so a call site that can receive such input meets an exception where it used to receive a string.
+A commonprefix call over strings that are not paths, such as version numbers or identifiers, is outside the rule; there the two functions differ, as commonprefix gives "123" for "12345" and "12378" where commonpath gives "". The replacement changes the error behavior as well: commonpath raises ValueError if the paths contain both absolute and relative pathnames, lie on different drives, or are empty, where commonprefix returns the empty string for an empty list, so a call site that can receive such input meets an exception where it used to receive a string.
 
 ## Validator
 Grep the hunk for os.path.commonprefix( and for a bare commonprefix( imported from os.path. Open the call and trace its argument to where the list is built: values from directory listings, Path objects, path joins, configuration of directories or names such as path, dir, file or root mark file-system paths; version strings, identifiers and other plain strings do not. Validator question: **Does this commonprefix call compute a common prefix of file-system paths?** Yes → flag.

@@ -16,7 +16,7 @@ severity_default: major
 A password, API key, bearer or OAuth client secret, signing key, private key, or a JDBC or broker URL with an embedded `user:password@`, is obtained at runtime from configuration (`@Value("${…}")`, `Environment`, a `@ConfigurationProperties` bean), the process environment or a secrets manager; the Java source, tests included, other than a fixture-only value, carries no such value as a string literal or as the default of a placeholder.
 
 ## Rationale
-A literal in source is in every clone, build artefact and fork and in the whole history of the repository, readable by anyone with read access to any of them and by every tool that scans them; removing it later requires rotating the credential, because the old value stays in the object store. The same literal in a test class ships in the test jar and is reused against real systems whenever the test's target is production-like. A value injected at runtime exists only in the process that needs it, rotates without a code change, and leaves the source free of secrets to scan for.
+A literal in source is in every clone, build artifact and fork and in the whole history of the repository, readable by anyone with read access to any of them and by every tool that scans them; removing it later requires rotating the credential, because the old value stays in the object store. The same literal in a test class ships in the test jar and is reused against real systems whenever the test's target is production-like. A value injected at runtime exists only in the process that needs it, rotates without a code change, and leaves the source free of secrets to scan for.
 
 ## Example
 ```java
@@ -27,7 +27,7 @@ good: @Value("${db.url}") private String dbUrl;               // credentials arr
 ```
 
 ## Limits
-Applies to a value that authenticates to something. An obvious placeholder (`"changeme"`, `"<your-key>"`, a repeated character), a test-only credential for an in-memory or containerised fixture that exists only within the test run, a public key or certificate, and a digest used as a test vector are out of scope. A default password in a local-development profile that the project context documents is a tolerance. A literal that names a property key (`"db.password"`) rather than a value is not a secret.
+Applies to a value that authenticates to something. An obvious placeholder (`"changeme"`, `"<your-key>"`, a repeated character), a test-only credential for an in-memory or containerized fixture that exists only within the test run, a public key or certificate, and a digest used as a test vector are out of scope. A default password in a local-development profile that the project context documents is a tolerance. A literal that names a property key (`"db.password"`) rather than a value is not a secret.
 
 ## Validator
 On the triggered hunk find each string literal assigned to or passed for a field or parameter whose name says password, secret, key, token or credential, each URL with `user:password@`, and each value whose shape marks it (an `AKIA…` access key, a PEM private-key block, a `Basic` or `Bearer` header value). Decide whether the value is real: a placeholder or fixture-only value is not; a value with the entropy and shape of a live credential, or one a comment or hostname ties to a real system, is. Validator question: **does this literal authenticate to a real system?** Yes → flag.

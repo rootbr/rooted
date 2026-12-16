@@ -28,4 +28,4 @@ Covers presence of self-situating scope — an applicability facet and a stated 
 Check that the card carries an applicability facet and a limits/counter-example block that name the conditions of use. Flag a card that states its thesis with no scope — no facet, no boundary. Validator question: does the card tell the consumer when it applies and when it does not, or leave that to be guessed?
 
 ## Patch output
-When auditing a card with no self-situating scope, emit one patch (`rule_id: C-C3`, severity medium) proposing an applicability value and a limits boundary. Determining the correct scope requires judgement, so set `needs_human: true`.
+When auditing a card with no self-situating scope, emit one patch (`rule_id: C-C3`, severity medium) proposing an applicability value and a limits boundary. Determining the correct scope requires judgment, so set `needs_human: true`.

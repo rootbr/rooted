@@ -1,5 +1,5 @@
 ---
-title: A changelog or release-note entry for a change that removes or incompatibly alters existing behaviour marks it as breaking
+title: A changelog or release-note entry for a change that removes or incompatibly alters existing behavior marks it as breaking
 rule_id: DOC-22
 domain: docs
 step: [document]
@@ -10,7 +10,7 @@ check_kind: semantic
 severity_default: minor
 ---
 
-# A changelog or release-note entry for a change that removes or incompatibly alters existing behaviour marks it as breaking
+# A changelog or release-note entry for a change that removes or incompatibly alters existing behavior marks it as breaking
 
 ## Thesis
 A changelog or release-note entry that records a breaking change — renaming, moving or removing a public item, a non-trivial change to an item's signature, or another backwards incompatible change to the public interface or documented functionality — clearly identifies that change as breaking, with a heading, a label or the project's own marker.
@@ -34,7 +34,7 @@ good: const notes = `
 An entry for a backwards compatible change needs no marker: such a change increments the minor version. A deprecation entry is not a break, since marking public API functionality as deprecated increments the minor version; the later entry that removes the item is a break. A version number does not stand in for the marker: the guidance asks that the breaking changes themselves be clearly identified in the release notes, and v0 versions are unstable and have no compatibility guarantee. The guidance names no form, so the project's documented convention — a section heading, a bold label, a breaking-change token in a log generated from commits — meets the rule. The rule covers the notes; a deprecation notice inside the code is outside it.
 
 ## Validator
-Grep the hunk for added changelog and release-note lines: a version heading; a Removed, Changed, Deprecated or Breaking heading; or list entries that begin with remove, rename, move, drop or no longer. For each added entry that records the removal, rename or move of an item, a non-trivial signature change or an incompatible change of documented behaviour, read the surrounding hunk to decide whether the item is public — exported, published or documented — and skip entries for private items, deprecations and compatible additions or fixes. Then open the file, find the section heading and the release heading the entry sits under, which can lie outside the hunk, and look for a breaking marker on the entry itself, on that section heading or on that release heading: a heading or label that says breaking, a breaking-change token, a `!` after the commit type, a section heading that names removals, such as Removed, or the marker the file's other releases use. Validator question: **Does an added changelog or release-note entry record a removal, rename, signature change or incompatible behaviour change of a public item with no marker on the entry, its section or its release that identifies it as breaking?** Yes → flag.
+Grep the hunk for added changelog and release-note lines: a version heading; a Removed, Changed, Deprecated or Breaking heading; or list entries that begin with remove, rename, move, drop or no longer. For each added entry that records the removal, rename or move of an item, a non-trivial signature change or an incompatible change of documented behavior, read the surrounding hunk to decide whether the item is public — exported, published or documented — and skip entries for private items, deprecations and compatible additions or fixes. Then open the file, find the section heading and the release heading the entry sits under, which can lie outside the hunk, and look for a breaking marker on the entry itself, on that section heading or on that release heading: a heading or label that says breaking, a breaking-change token, a `!` after the commit type, a section heading that names removals, such as Removed, or the marker the file's other releases use. Validator question: **Does an added changelog or release-note entry record a removal, rename, signature change or incompatible behavior change of a public item with no marker on the entry, its section or its release that identifies it as breaking?** Yes → flag.
 
 ## Finding output
 When the validator answers yes, the finder emits one finding (`rule_id: DOC-22`, severity minor, `file`, `symbol` = the release heading the entry sits under, `code` = the unmarked entry line verbatim, `fix` = the same entry under the project's breaking marker — a breaking-changes heading or a breaking label — in the file's format, `rationale` = names the public item removed, renamed or changed and that readers of the notes find breaking changes by their marker).

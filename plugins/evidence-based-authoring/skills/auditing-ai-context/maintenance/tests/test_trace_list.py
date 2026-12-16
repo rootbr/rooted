@@ -48,14 +48,14 @@ class Units(unittest.TestCase):
         ])
 
     def test_each_list_item_starts_a_paragraph_without_its_marker(self):
-        markdown = "Intro line\n- dash item\n  continued\n* star item\n+ plus item\n  1. numbered item\n2) parenthesised item\n"
+        markdown = "Intro line\n- dash item\n  continued\n* star item\n+ plus item\n  1. numbered item\n2) parenthesized item\n"
         self.assertEqual(tl.units(markdown), [
             {"line": 1, "end_line": 1, "text": "Intro line"},
             {"line": 2, "end_line": 3, "text": "dash item continued"},
             {"line": 4, "end_line": 4, "text": "star item"},
             {"line": 5, "end_line": 5, "text": "plus item"},
             {"line": 6, "end_line": 6, "text": "numbered item"},
-            {"line": 7, "end_line": 7, "text": "parenthesised item"},
+            {"line": 7, "end_line": 7, "text": "parenthesized item"},
         ])
 
     def test_a_table_row_gives_one_paragraph_per_non_empty_cell_and_the_separator_none(self):

@@ -11,7 +11,7 @@ A coding agent whose tools run fast spends its time generating tokens, so the de
 
 Hard caps, token budgets and instructions to hurry cost quality in every controlled test found.
 
-This report synthesises five research notes written in parallel on 2026-12-11. Each note quotes its sources with locators, and each finding below names the note and the finding id that carry it. The criteria at the end are candidates. None is admitted to a skill yet: each one goes through `/scientific-method` before it becomes a card or a line of the developer agent's prompt or of the `software-craft` skill.
+This report synthesizes five research notes written in parallel on 2026-12-11. Each note quotes its sources with locators, and each finding below names the note and the finding id that carry it. The criteria at the end are candidates. None is admitted to a skill yet: each one goes through `/scientific-method` before it becomes a card or a line of the developer agent's prompt or of the `software-craft` skill.
 
 | Note | Question |
 |--|--|
@@ -64,7 +64,7 @@ Selection decides whether supplied context helps. On 99 tasks, a correctly selec
 
 Fewer, focused rules beat many:
 
-- Curated skills raised pass rates by 18–19 points when one to three were given and by 10.1 points with four or more. Comprehensive documentation raised them by 0.7 points, on five tasks (SkillsBench; q3 F4). The size buckets compare different tasks, not a randomised split.
+- Curated skills raised pass rates by 18–19 points when one to three were given and by 10.1 points with four or more. Comprehensive documentation raised them by 0.7 points, on five tasks (SkillsBench; q3 F4). The size buckets compare different tasks, not a randomized split.
 - Claude Opus 4 and Sonnet 4 satisfied about 94% of 100 simultaneous simple instructions and 68–77% of 250 (IFScale; q3 F18).
 - Six coding-style instructions cut Claude 3.5 Sonnet's all-instructions success from 0.96 to 0.80 (q3 F19).
 
@@ -92,7 +92,7 @@ Other sources bound the gain above `high`:
 
 - In a preregistered paired experiment on 25 hard SWE-bench Verified tasks in Claude Code, Claude Opus 5 resolved 17, 18 and 16 tasks at `low`, `high` and `xhigh`. Every timeout and empty patch occurred at `high` or `xhigh` (q4 F6).
 - Above `high` the sign of the gain depends on the benchmark. Claude Fable 5.2 peaks at `xhigh` on FrontierCode 2.0, with 3.8 points over `high` for 2.1 times the cost (q4 F4, F5).
-- Opus 5.5 scores best at `medium` on FrontierCode 1.1, because at higher effort it makes out-of-scope changes the grader penalises (q4 F4, F5).
+- Opus 5.5 scores best at `medium` on FrontierCode 1.1, because at higher effort it makes out-of-scope changes the grader penalizes (q4 F4, F5).
 - Across models, raising effort cost 2.5–5.3 times more on tasks every level solved and lost some tasks a lower level had solved (q1 F7).
 
 One practitioner relay puts Opus 5.5's median wait before an answer starts at 31.8 s at `high` and 132 s at `xhigh` (q4 F13). That is weak evidence.
@@ -177,10 +177,10 @@ The groups continue the letters of the test-selection report, A–F, so an id na
 ### I. What context a dispatch carries
 
 - **I1.** The skill selects the cards for a dispatch with a script over the task, the brief and the write zone's paths and languages. Each selected card enters the dispatch prompt as its id, title, Thesis and Limits, and the agent runs no card listing of its own. *Claim; q3 R1, R3, R5; q3 F4, F5, F12, F40.*
-- **I2.** The selecting script is adopted only after a labelled set of past tasks records its recall of the applicable cards. *Claim; q3 R6; q3 F5, F27.*
+- **I2.** The selecting script is adopted only after a labeled set of past tasks records its recall of the applicable cards. *Claim; q3 R6; q3 F5, F27.*
 - **I3.** A dispatch prompt carries at most a fixed number of cards per step and states how many matched cards it cut. *Hypothesis: no source fixes the number for programming rules, and 20 is the starting value; q3 R2; q3 F18, F19.*
 - **I4.** The implementation dispatch receives the cards the confirmed brief names and does not re-list or re-select cards. *Claim; q3 R7; q3 F5, F11.*
-- **I5.** The dispatch prompt names the write-zone files and their neighbours by path and carries no repository overview. The agent stops gathering context once each edit location and the cards it applies are named. *Claim; q3 R8, R11; q3 F1, F31.*
+- **I5.** The dispatch prompt names the write-zone files and their neighbors by path and carries no repository overview. The agent stops gathering context once each edit location and the cards it applies are named. *Claim; q3 R8, R11; q3 F1, F31.*
 
 ### J. Effort and prompt wording
 

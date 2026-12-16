@@ -43,7 +43,7 @@ Report: `research/2026-11-21_scientific-method-review.md`. Every finding or part
 No debated finding was refuted whole. The one debate, ASM4, upheld the finding's premise and refuted its consequence. That refuted part is recorded here. The upheld premise stays in the appraisal at minor, med.
 
 ### ~~ASM4, its consequence only: row C32 "shrinks … to one field", and Duhem applies only to auxiliaries the record does not state~~
-- **Verdict**: refuted (confidence med; the split between premise and consequence is the judge's own judgement on a mixed finding, while the textual facts behind it are certain)
+- **Verdict**: refuted (confidence med; the split between premise and consequence is the judge's own judgment on a mixed finding, while the textual facts behind it are certain)
 - **Decisive evidence**:
   - The residue ASM4 itself names, "the check each passed", has no field in `record-format.md` § Fields by kind for any of the five auxiliaries (prompt, measure, harness, model version, grader), not only the grader.
   - § Acceptance sends "yes, it failed repeatably ──► refuted: the record stays" with no exit for a test whose auxiliary failed its check. Row C32's "or else records that the bundle failed" therefore changes the acceptance path, not one field. The challenger's move of that branch to F3.6 relocates the change without making it smaller.

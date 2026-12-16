@@ -41,7 +41,7 @@ Grounded in futures-studies practice: Bell, W. (1997). *Foundations of Futures S
 - `[Scale:Org]` — single institution or firm
 - `[Scale:Industry]` — field, sector, or professional community
 - `[Scale:Society]` — national / cultural scale
-- `[Scale:Civilization]` — species / civilisational scale
+- `[Scale:Civilization]` — species / civilizational scale
 
 **Other scale axes** — produce 1–3 questions each:
 - `[Scale:Short]` vs `[Scale:Long]` — short-term vs long-term
@@ -80,7 +80,7 @@ Nested-scale framing: Koestler, A. (1967). *The Ghost in the Machine*. Hutchinso
 ## Verification
 
 1. All three time horizons (Past / Present / Future) populated.
-2. All six rungs of the social-organisational scale ladder populated.
+2. All six rungs of the social-organizational scale ladder populated.
 3. Short/Long, Local/Global, Micro/Macro axes each populated.
 4. At least one `[PhaseTransition]` entry attempted — if none observed, record `[PhaseTransition] No qualitative-kind change observed across examined scales — is that itself evidence of topic rigidity?` (still a question).
 5. Every line `N. [Tag] …?`. Single heading. No sub-sections.

@@ -21,10 +21,10 @@ good: the name stays written as it is; one lexicon entry fixes how it is said
 ```
 
 ## Limits
-Covers a term whose spoken form is wrong, not the choice of term. A respelling is the correct move while no entry exists — the defect is a respelling that has become the permanent arrangement. Spotting a respelled term is a plain text match; which term is registered, and with which pronunciation, is the judgement this card asks for.
+Covers a term whose spoken form is wrong, not the choice of term. A respelling is the correct move while no entry exists — the defect is a respelling that has become the permanent arrangement. Spotting a respelled term is a plain text match; which term is registered, and with which pronunciation, is the judgment this card asks for.
 
 ## Validator
 Find terms respelled to steer the voice rather than written in their normal form. For each, check whether a lexicon entry backs it. Flag a respelling that recurs across turns with no entry behind it, and name the term that should be registered. Validator question: is this respelling a stopgap on the way to a lexicon entry, or the arrangement that has been left in place?
 
 ## Patch output
-When auditing an answer that respells a term for the voice with no lexicon entry behind it, emit one patch (`rule_id: S-10`, `location` set to the line hint, `current` = the respelled term, severity low) proposing the written form plus a lexicon entry for it. Choosing the pronunciation to register is a judgement the answer alone does not decide, so set `proposed: null` and `needs_human: true`.
+When auditing an answer that respells a term for the voice with no lexicon entry behind it, emit one patch (`rule_id: S-10`, `location` set to the line hint, `current` = the respelled term, severity low) proposing the written form plus a lexicon entry for it. Choosing the pronunciation to register is a judgment the answer alone does not decide, so set `proposed: null` and `needs_human: true`.

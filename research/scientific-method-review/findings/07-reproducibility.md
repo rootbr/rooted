@@ -6,7 +6,7 @@
 
 - Answers: 2, 4; frontier 8
 - Evidence:
-  - Carlisle, 2021, False individual patient data and zombie randomised controlled trials submitted to Anaesthesia — https://doi.org/10.1111/anae.15263 — abstract (Europe PMC) — abstract — "67/153 (44%) false vs. 6/373 (2%) false"
+  - Carlisle, 2021, False individual patient data and zombie randomized controlled trials submitted to Anaesthesia — https://doi.org/10.1111/anae.15263 — abstract (Europe PMC) — abstract — "67/153 (44%) false vs. 6/373 (2%) false"
   - Wilkinson et al., 2024, Stage 2 of the INSPECT-SR project — https://doi.org/10.1101/2024.11.25.24316905 — abstract (Europe PMC) — Results and Conclusions — "No relationship was identified between trustworthiness assessment and Risk of Bias or GRADE"; "problematic studies do not appear to be flagged by Risk of Bias assessment"
   - Cochrane news, 2026-09-24, New tool helps researchers spot problematic trials — https://www.cochrane.org/about-us/news/new-tool-helps-researchers-spot-problematic-trials-they-distort-evidence — full text — "21 structured checks across four domains"
   - Richardson et al., 2025, The entities enabling scientific fraud at scale — https://doi.org/10.1073/pnas.2420092122 — full text (Europe PMC XML) — paragraph opening "To provide perspective" — "suspected paper mill products have been doubling every 1.5 y"
@@ -19,7 +19,7 @@
 - Evidence:
   - Open Science Collaboration, 2015, Estimating the reproducibility of psychological science — https://doi.org/10.1126/science.aac4716 — abstract (Europe PMC) — abstract — "Ninety-seven percent of original studies had statistically significant results. Thirty-six percent of replications had statistically significant results"
   - Camerer et al., 2018, Evaluating the replicability of social science experiments — https://doi.org/10.1038/s41562-018-0399-z — full text (EUR repository PDF) — Fig. 4 caption — "This is similar to the actual replication rate of 61.9%"
-  - Tyner et al., 2026, Investigating the replicability of the social and behavioural sciences, Nature 652:143–150 — https://www.nature.com/articles/s41586-025-10078-y — abstract — abstract — "151 of 274 claims (55.1% (95% confidence interval (CI) 49.2–60.9%))"; "an 82.4% (95% CI 67.8–88.2%) reduction in shared variance"
+  - Tyner et al., 2026, Investigating the replicability of the social and behavioral sciences, Nature 652:143–150 — https://www.nature.com/articles/s41586-025-10078-y — abstract — abstract — "151 of 274 claims (55.1% (95% confidence interval (CI) 49.2–60.9%))"; "an 82.4% (95% CI 67.8–88.2%) reduction in shared variance"
 - Standing: two or more independent sources
 - For the method (my inference): wrong at these base rates — rule 4 lets one opened, unreplicated external test give the standing `supported`; method.md could mark such a claim as resting on one unreplicated external test, as `law` already requires independent tests.
 
@@ -60,7 +60,7 @@
   - Balshem et al., 2011, GRADE guidelines: 3. Rating the quality of evidence — https://doi.org/10.1016/j.jclinepi.2010.07.015 — abstract (Europe PMC) — abstract — "applied to a body of evidence, not to individual studies"; "more than risk of bias and so may also be compromised by imprecision, inconsistency, indirectness of study results, and publication bias"
   - Wilkinson et al., 2024 — as in F7.1 — "No relationship was identified between trustworthiness assessment and Risk of Bias or GRADE"
 - Standing: the domains, one source; the miss of fabrication, two
-- For the method (my inference): needs another procedure for appraisal of research — inconsistency and publication bias exist only across tests, so appraisal needs a body-level step and a trustworthiness step (F7.1); for agent tests, "Randomized trials begin as high-quality evidence" would mislead, since a randomised prompt comparison on one model version is indirect for every other version.
+- For the method (my inference): needs another procedure for appraisal of research — inconsistency and publication bias exist only across tests, so appraisal needs a body-level step and a trustworthiness step (F7.1); for agent tests, "Randomized trials begin as high-quality evidence" would mislead, since a randomized prompt comparison on one model version is indirect for every other version.
 
 ### F7.7 Reading the right number is not reading it as the source meant
 
@@ -86,7 +86,7 @@
   - Perlitz et al., 2024, Do These LLM Benchmarks Agree? (arXiv 2407.13696v2) — https://arxiv.org/abs/2407.13696 — full text — Introduction — "despite the wide application of BAT in recent years, there is a glaring absence of common methodology"; abstract — "there are no standardized procedures for such agreement testing"
   - Biderman et al., 2024, Lessons from the Trenches on Reproducible Evaluation of Language Models — https://arxiv.org/abs/2405.14782 — full text — §3.1 — "the precise string used for a given prompt, even down to whitespace usage, can significantly impact performance"; on closed APIs, evaluators must "simply trust the developer's self-reported numbers"
 - Standing: two or more independent sources
-- For the method (my inference): missing — an accepted benchmark test should name what its measure was validated against, by which procedure, and the exact prompt, harness and model version; contrary to question 8's premise, Perlitz et al. find agreement checks common but unstandardised.
+- For the method (my inference): missing — an accepted benchmark test should name what its measure was validated against, by which procedure, and the exact prompt, harness and model version; contrary to question 8's premise, Perlitz et al. find agreement checks common but unstandardized.
 
 ### F7.10 A rerun that reproduces a result does not show the claim is true
 
@@ -95,7 +95,7 @@
   - Devezer et al., 2019, Scientific discovery in a model-centric framework — https://doi.org/10.1371/journal.pone.0216125 — full text — abstract — "the scientific process may not converge to truth even if scientific results are reproducible and that irreproducible results do not necessarily imply untrue results"; Discussion — "Reproducible false results may also arise due to bias in methods and instruments used"
   - Center for Open Science, 2026 — as in F7.3 — secondary: Abatayo et al. — "measures of repeatability and credibility are only weakly related with one another"
 - Standing: two or more independent sources
-- For the method (my inference): wrong — "a rerun confirms a test of our own" confirms the run, not the claim; "runs by a command" buys computational reproducibility (rare, per F7.4) and excludes untracked manual judgement, but a biased instrument reruns just as well.
+- For the method (my inference): wrong — "a rerun confirms a test of our own" confirms the run, not the claim; "runs by a command" buys computational reproducibility (rare, per F7.4) and excludes untracked manual judgment, but a biased instrument reruns just as well.
 
 ### F7.11 The method names no kind of replication, and direct replications are rare
 
@@ -113,7 +113,7 @@
   - Kvarven, Strømland & Johannesson, 2020, Comparing meta-analyses and preregistered multiple-laboratory replication projects — https://doi.org/10.1038/s41562-019-0787-z — abstract (Europe PMC) — abstract — "meta-analytic effect sizes are almost three times as large as replication effect sizes"; "these methods do not substantively improve the meta-analytic results"
   - Good Science Project, 2026-09-24, Mandatory Reporting of Null Results — https://newsletter.goodscienceproject.org/p/mandatory-reporting-of-null-results — full text — opening — "The NIH and the White House have both signaled interest in a policy requiring biomedical researchers to report null results"
 - Standing: one source
-- For the method (my inference): keeps: rule 6 — the working defence sits before the result (registration, every run recorded), not in a later correction; nothing need wait on a mandate only signalled as of September 2026.
+- For the method (my inference): keeps: rule 6 — the working defense sits before the result (registration, every run recorded), not in a later correction; nothing need wait on a mandate only signaled as of September 2026.
 
 ### F7.13 In 2026 a plausible paper costs a model little, so a visible design no longer filters
 
@@ -131,7 +131,7 @@
 - How historical source criticism maps onto rule 4 — no text of historical method opened; F7.1 and F7.5 give the empirical side.
 - A shared registry for prompt-technique tests — searches found proposals only (lm-eval task sharing, Biderman et al.; a Reproducibility Maturity Model, arXiv 2512.00651; "blueprints", arXiv 2605.10425).
 - What standing a paywalled source takes — no source treats paywalls apart from data access (F7.4).
-- Whether NIH or OSTP finalised a null-results mandate after September 2026 — only the "signaled interest" report found.
+- Whether NIH or OSTP finalized a null-results mandate after September 2026 — only the "signaled interest" report found.
 
 ## Sources opened
 

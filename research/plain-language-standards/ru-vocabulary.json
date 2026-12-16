@@ -1,0 +1,3553 @@
+[
+ {
+  "term": "один термин для одного понятия",
+  "pos": "construction",
+  "is": "within one text a concept is named by one term, and that term names only that concept: not сервер, узел and машина for one host",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 and GOST 1.5 4.1.5 bar near-synonymous terms for one concept; R 50.1.075 5.4 requires one term per concept and one concept per term; Minjust p. 84, ГОСТ 19.106 2.2.1 and СТБ 2595 5.5.1 agree.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "minjust-mu-2023",
+   "r-50.1.075",
+   "gost-19.106",
+   "stb-2595"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "одно наименование изделия во всём тексте",
+  "pos": "construction",
+  "is": "give the full name of a product or system at first mention, then one fixed short name, and use only that short name afterwards",
+  "not": [],
+  "why": "GOST R 2.105 5.2.1 requires the full name at first mention and lets one short name replace it afterwards; the Accounts Chamber guide 5.10 allows only the short form introduced after «далее».",
+  "source": [
+   "gost-r-2.105",
+   "ach-2022",
+   "ksp-sev-2022",
+   "minjust-mu-2023"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "термин, установленный стандартом",
+  "pos": "construction",
+  "is": "use the term a standard fixes for the concept; where no standard fixes one, use the term common in the technical literature",
+  "not": [],
+  "why": "GOST R 2.105 5.2.2, GOST 1.5 4.1.3 and ГОСТ 19.106 2.2.1 require terms established by standards, otherwise those common in the scientific and technical literature.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "gost-19.106",
+   "gost-r-1.5-2012"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "русское слово при наличии равнозначного",
+  "pos": "construction",
+  "is": "where Russian has a word of equal meaning, use it instead of a foreign word; a borrowing that dictionaries record and the trade uses as the name of a thing stays",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 and GOST 1.5 4.1.5 bar foreign words with equal Russian ones; 53-FZ exempts words without common analogues; R 50.1.075 5.9 admits established international terms; the Microsoft guide accepts спам and хакер.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "fz-53",
+   "r-50.1.075",
+   "ms-ru-2024",
+   "gal-1972"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "литературное слово вместо разговорного или жаргонного",
+  "pos": "construction",
+  "is": "use the neutral word of the literary language instead of colloquial phrasing, technicisms, professional jargon or slang",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 and GOST 1.5 4.1.5 bar colloquial phrases, technicisms and professionalisms; the Minjust instructions p. 82 bar jargon and vernacular; СТБ 2595 5.5.2 says to avoid jargon.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "minjust-mu-2023",
+   "stb-2595",
+   "promt-cl"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "общепринятое слово вместо произвольного словообразования",
+  "pos": "construction",
+  "is": "use a word found in dictionaries or a plain phrase instead of a self-made derivative («повторно классифицируемый», not «переклассифицируемый»)",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 and GOST 1.5 4.1.5 bar arbitrary word formation; the PROMT article shows a rare derivative failing in machine translation.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "promt-cl"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "аббревиатура, расшифрованная при первом упоминании",
+  "pos": "construction",
+  "is": "write the full phrase first, then the abbreviation in brackets; use only abbreviations set by spelling rules, standards or this text",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 bars abbreviations other than those of spelling rules, standards or the document; the Minjust instructions p. 86 and the Accounts Chamber guide 5.10 require expansion in the text.",
+  "source": [
+   "gost-r-2.105",
+   "minjust-mu-2023",
+   "ach-2022",
+   "ksp-sev-2022",
+   "gost-19.106",
+   "stb-2595"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "многозначное слово только с уточнением",
+  "pos": "construction",
+  "is": "use a word with several meanings only where the context or an added word fixes one meaning («автомобиль» or «компьютер», not a bare «машина»)",
+  "not": [],
+  "why": "СТБ 2595 5.5.2 says to avoid polysemous words or use them in a fixed context; the PROMT article fixes «карт» as «географических карт»; the Mintrud 2024 recommendations replace «машину» with «автомобиль».",
+  "source": [
+   "stb-2595",
+   "promt-cl",
+   "mintrud-frc-2024"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "назвать предмет вместо местоимения",
+  "pos": "construction",
+  "is": "repeat the noun where a pronoun («он», «она», «это», «его») could point to more than one thing",
+  "not": [],
+  "why": "СТБ 2595 5.5.2 says to avoid pronouns used instead of naming the object; the PROMT article replaces «Она» with «Запись» to make a sentence translatable.",
+  "source": [
+   "stb-2595",
+   "mintrud-frc-2024",
+   "promt-cl"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "утвердительная форма вместо двойного отрицания",
+  "pos": "construction",
+  "is": "state a requirement, a fact or a consequence in the affirmative",
+  "not": [
+   "не должен не",
+   "не может не",
+   "нельзя не"
+  ],
+  "why": "The Minjust instructions p. 85 require affirmative forms and bar «не должен не содержать»; Gal rewrites «Это не может не явиться плодотворным поводом для размышлений» as «Тут есть о чём задуматься».",
+  "source": [
+   "minjust-mu-2023",
+   "gal-1972"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "прямое значение вместо образного",
+  "pos": "construction",
+  "is": "use words in their literal meaning, without metaphors, idioms or figurative comparisons",
+  "not": [],
+  "why": "The Minjust instructions p. 82 bar figurative comparisons; СТБ 2595 5.5.2 says to avoid figurative words, idioms and metaphors.",
+  "source": [
+   "minjust-mu-2023",
+   "stb-2595",
+   "mintrud-frc-2024"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "частотное слово вместо редкого синонима",
+  "pos": "construction",
+  "is": "of several words for one thing, use the one readers meet most often",
+  "not": [],
+  "why": "СТБ 2595 4.2 names the frequency principle («конь», the most frequent of the horse words) and 5.5.1 requires frequent words.",
+  "source": [
+   "stb-2595",
+   "mintrud-frc-2024"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "пояснение термина в тексте",
+  "pos": "construction",
+  "is": "where a hard term cannot be replaced, explain it in the sentence at its first use, or in a glossary at the end when there are many; never in a footnote",
+  "not": [],
+  "why": "СТБ 2595 5.5.3 requires an in-text explanation or an end glossary and bars footnotes for word meanings; the Bank of Russia asked for consumer documents without an abundance of special terms.",
+  "source": [
+   "stb-2595",
+   "cbr-kid-2020",
+   "mintrud-frc-2025"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "прямое обращение к читателю",
+  "pos": "construction",
+  "is": "in an instruction, address the reader with the plural imperative («запустите», «проверьте») or «вы», never with the singular imperative, and not with «пользователю необходимо выполнить»",
+  "not": [
+   "запусти",
+   "проверь",
+   "удали"
+  ],
+  "why": "СТБ 2595 5.5.1 requires the direct form of address; ГОСТ Р 58049-2017 8.2.3.9 requires the plural imperative in procedures and bars the singular. Agent texts switch between the two forms from step to step.",
+  "source": [
+   "stb-2595",
+   "mintrud-frc-2024",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "краткий термин вместо описания понятия",
+  "pos": "construction",
+  "is": "name a concept by a short term rather than a descriptive phrase, and drop elements that carry no distinguishing feature",
+  "not": [],
+  "why": "R 50.1.075 5.7 bars standardizing a description in place of a term («консольный ротор») and recommends removing low-information elements.",
+  "source": [
+   "r-50.1.075"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "разные слова для процесса и результата",
+  "pos": "construction",
+  "is": "where a process and its result both need names, give each its own word",
+  "not": [],
+  "why": "R 50.1.075 5.4 gives «классифицирование» for the process and «классификация» for the object; 5.7 keeps «запись» for the result of «процесс записи».",
+  "source": [
+   "r-50.1.075"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "должен",
+  "pos": "predicate",
+  "is": "states a mandatory requirement on a named thing or person",
+  "not": [
+   "обязан",
+   "обязана",
+   "обязано",
+   "обязаны",
+   "надлежит",
+   "в обязательном порядке"
+  ],
+  "why": "GOST R 2.105 5.2.2 and GOST 1.5 4.1.4 name «должен» first among the words for mandatory requirements; one word for one modality applies the one-term rule of R 50.1.075 5.4.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "r-50.1.075"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "не допускается",
+  "pos": "predicate",
+  "is": "states a prohibition in a requirement of a specification or a rule set; elsewhere a prohibition takes «нельзя» with an imperfective infinitive",
+  "not": [
+   "недопустимо",
+   "не разрешается",
+   "воспрещается",
+   "запрещается"
+  ],
+  "why": "GOST R 2.105 5.2.2 and GOST 1.5 4.1.4 list «не допускается» among the words for mandatory requirements; one word for prohibition applies the one-term rule of R 50.1.075 5.4, though the same list holds «запрещается».",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "r-50.1.075",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "допускается",
+  "pos": "predicate",
+  "is": "states that a requirement permits a deviation or an option",
+  "not": [
+   "разрешается"
+  ],
+  "why": "GOST R 2.105 5.2.2 and GOST 1.5 4.1.4 list «допускается» and «разрешается» for permissive provisions; choosing one applies the one-term rule of R 50.1.075 5.4.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "r-50.1.075"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "рекомендуется",
+  "pos": "predicate",
+  "is": "states a recommendation that the reader may decline",
+  "not": [
+   "желательно",
+   "было бы целесообразно",
+   "было бы неплохо"
+  ],
+  "why": "GOST 1.5 4.1.4 assigns «рекомендуется» and «целесообразно» to recommendations; choosing one applies the one-term rule of R 50.1.075 5.4.",
+  "source": [
+   "gost-1.5-2001",
+   "r-50.1.075"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "не рекомендуется",
+  "pos": "predicate",
+  "is": "states a recommendation against an action",
+  "not": [
+   "нежелательно",
+   "нецелесообразно"
+  ],
+  "why": "GOST 1.5 4.1.4 assigns «не рекомендуется» and «нецелесообразно» to negative recommendations; choosing one applies the one-term rule of R 50.1.075 5.4.",
+  "source": [
+   "gost-1.5-2001",
+   "r-50.1.075"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "при необходимости",
+  "pos": "adverbial phrase",
+  "is": "marks a step or requirement that applies only when the situation calls for it",
+  "not": [
+   "в случае необходимости",
+   "по мере необходимости",
+   "в случае возникновения необходимости"
+  ],
+  "why": "GOST R 2.105 5.2.2 and GOST 1.5 4.1.4 prescribe «при необходимости» for conditional provisions; the longer variants add words without meaning (Accounts Chamber guide, section 4).",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "не более",
+  "pos": "adverbial phrase",
+  "is": "inclusive upper limit of a value; «до» leaves open whether the limit is included",
+  "not": [
+   "не свыше"
+  ],
+  "why": "GOST 1.5 4.1.4 prescribes «должно быть не более (не менее)» or «не должно превышать» for limits.",
+  "source": [
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "не менее",
+  "pos": "adverbial phrase",
+  "is": "inclusive lower limit of a value; «от» leaves open whether the limit is included",
+  "not": [],
+  "why": "GOST 1.5 4.1.4 prescribes «должно быть не более (не менее)» for limits.",
+  "source": [
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "слово вместо знака в тексте",
+  "pos": "construction",
+  "is": "in running text outside formulas, tables, figures and code, write минус, плюс, диаметр before a value, and больше, меньше, равно, не равно, больше или равно, меньше или равно, номер, процент where no number stands with the sign",
+  "not": [
+   "−*",
+   "⌀*",
+   "Ø*"
+  ],
+  "why": "GOST R 2.105 5.2.4 and GOST 1.5 4.1.6 require «минус», «плюс» and «диаметр» instead of signs before values, and bar >, <, =, ≥, ≤, ≠, № and % without a number in text.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "полное название единицы величины без числа",
+  "pos": "construction",
+  "is": "write a unit name in full when no number stands with it («измеряют в миллиметрах», «несколько мегабайт»)",
+  "not": [
+   "в мм",
+   "в МБ"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars shortened unit designations used without numbers, except in table heads and symbol keys.",
+  "source": [
+   "gost-r-2.105"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "полные слова «глава», «статья», «пункт», «подпункт», «абзац»",
+  "pos": "construction",
+  "is": "name a structural unit of a document by its full word («пункт 5.2.3»)",
+  "not": [
+   "гл.",
+   "ст.",
+   "пп.",
+   "абз."
+  ],
+  "why": "The Minjust instructions p. 86 bar abbreviating these words in normative acts; outside acts this is a carried-over norm.",
+  "source": [
+   "minjust-mu-2023"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "придаточное с «который» вместо цепочки причастных оборотов",
+  "pos": "construction",
+  "is": "keep at most one participial phrase in a sentence; turn the rest into «который» clauses or separate sentences",
+  "not": [],
+  "why": "The Minjust instructions p. 84 bar sentences complicated by detached phrases; СТБ 2595 5.5.2 says to avoid participial phrases; the Accounts Chamber guide 5.3 replaces a second participle with «которая оказывает».",
+  "source": [
+   "minjust-mu-2023",
+   "stb-2595",
+   "ach-2022",
+   "ksp-sev-2022"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "глагол вместо отглагольного существительного с пустым глаголом",
+  "pos": "construction",
+  "is": "name the action with a finite verb, not with a verbal noun carried by a light verb (осуществить, произвести, провести, выполнить, оказать, принять, установить, происходит, идёт); keep the split form where it is a term or a formal procedure",
+  "not": [
+   "производится набор",
+   "занимаемся продажей"
+  ],
+  "why": "In the HSE test of 41 legal readers a low share of verbs was the largest contributor to difficulty (18% of the score); the Accounts Chamber guide, Rozental, Gal, Andreeva and the Microsoft guide advise the same repair.",
+  "source": [
+   "hse-laws-2020",
+   "ach-2022",
+   "ksp-sev-2022",
+   "rozental-1997",
+   "gal-1972",
+   "andreeva-2023",
+   "ms-ru-2024",
+   "ilyakhov-2016"
+  ],
+  "standing": "evidence"
+ },
+ {
+  "term": "проверить",
+  "pos": "verb",
+  "is": "проверить / проверять: find out, by a run, a measurement or a comparison with a source, whether a statement or a thing is as expected, and say which was done; reading without such a test is «прочитать», a run of tests «протестировать»",
+  "not": [
+   "произвести проверку",
+   "производить проверку",
+   "осуществить проверку",
+   "осуществлять проверку",
+   "чекнуть",
+   "чекать",
+   "зачекать",
+   "прочекать"
+  ],
+  "why": "The Accounts Chamber guide 5.3 and Rozental § 177 give «произвести проверку» → «проверить». Agent reports say «проверил» for a test that could fail and for a glance at code; naming the test keeps the claim checkable.",
+  "source": [
+   "ach-2022",
+   "rozental-1997",
+   "trki-b1-2015",
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "вырасти",
+  "pos": "verb",
+  "is": "вырасти / расти: become larger in amount or value",
+  "not": [
+   "происходит рост",
+   "наблюдается рост",
+   "имеет место рост",
+   "идёт рост"
+  ],
+  "why": "The Accounts Chamber guide 5.3 and Rozental § 177 both replace «Происходит рост производительности труда» with «Растёт производительность труда».",
+  "source": [
+   "ach-2022",
+   "rozental-1997"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "использовать",
+  "pos": "verb",
+  "is": "использовать: put a tool, a system or a method to work for a purpose; one form serves both aspects; making a patch or settings take effect is «применить»",
+  "not": [
+   "с использованием",
+   "осуществлять использование",
+   "производить использование",
+   "задействовать",
+   "заюза*",
+   "юзать",
+   "юзаю",
+   "юзает",
+   "юзал*",
+   "утилизир*"
+  ],
+  "why": "The Accounts Chamber guide 5.3 rewrites «с использованием системы» with the verb; использовать has 250 ipm and is in B1, задействовать has 10.6; «юзать» is slang, and «утилизировать» means to dispose of waste.",
+  "source": [
+   "ach-2022",
+   "lyashevskaya-2016",
+   "freq-2009",
+   "trki-b1-2015",
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "проанализировать",
+  "pos": "verb",
+  "is": "проанализировать / анализировать: examine data or measures to draw a conclusion",
+  "not": [
+   "провести анализ",
+   "осуществить анализ"
+  ],
+  "why": "The Accounts Chamber guide 3.3 states goals with verbs, rewriting «Анализ мер…» as «Проанализировать меры…», and 5.3 prefers a verb to a phrase.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "отследить",
+  "pos": "verb",
+  "is": "отследить / отслеживать: watch a value or a process over time to notice its changes",
+  "not": [
+   "осуществлять мониторинг",
+   "осуществление мониторинга",
+   "мониторить"
+  ],
+  "why": "The Accounts Chamber guide 5.3 rewrites «невозможности осуществления реального мониторинга» as «мы не можем отслеживать»; мониторить is absent from the frequency dictionary; the noun мониторинг is not barred.",
+  "source": [
+   "ach-2022",
+   "gal-1972",
+   "freq-2009"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "не может",
+  "pos": "predicate",
+  "is": "states that an actor or a thing is unable to do something; a prohibition takes «нельзя», in a requirement «не допускается», and in an instruction the negative imperative («не удаляйте»)",
+  "not": [
+   "приводит к невозможности",
+   "отсутствует возможность",
+   "не представляется возможным"
+  ],
+  "why": "The Accounts Chamber guide 5.3 rewrites «Это приводит к невозможности осуществления…» with «мы не можем», naming the actor. A rule phrased as inability hides whether the system blocks the action or the reader must refrain.",
+  "source": [
+   "ach-2022",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "провести",
+  "pos": "verb",
+  "is": "провести / проводить: carry out an action whose noun has no common single verb («провести инвентаризацию»)",
+  "not": [
+   "организовать проведение",
+   "обеспечить проведение",
+   "осуществить проведение"
+  ],
+  "why": "The Accounts Chamber guide 5.1 rewrites «организовать проведение инвентаризации» as «провести инвентаризацию».",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "нужно",
+  "pos": "predicate",
+  "is": "an action is required, said without naming who must act; a requirement on a named thing or person takes «должен»; «следует» with an infinitive reads as advice to many readers, so a requirement takes «нужно» and advice «рекомендуется»",
+  "not": [
+   "необходимо",
+   "полагаем необходимым",
+   "считаем необходимым",
+   "представляется необходимым",
+   "существует необходимость",
+   "возникла необходимость",
+   "стоит необходимость",
+   "необходимость в",
+   "требуется",
+   "нуждается в",
+   "нуждаются в"
+  ],
+  "why": "The Accounts Chamber guide 5.1 rewrites «мы полагаем необходимым» as «необходимо»; Gal removes «стояла необходимость»; GOST R 2.105 lists необходимо, требуется and следует among its modal words, so one word here is my choice.",
+  "source": [
+   "ach-2022",
+   "gal-1972",
+   "trki-b1-2015",
+   "freq-2009",
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "чтобы",
+  "pos": "conjunction",
+  "is": "introduces the purpose of an action, before a verb; before a noun use «для»",
+  "not": [
+   "в целях",
+   "с целью",
+   "во избежание"
+  ],
+  "why": "The Accounts Chamber guide 5.6 rewrites «В целях лучшей постановки дела…» as «Чтобы повысить…»; the Microsoft guide maps «в целях, с целью» to «чтобы»; Andreeva: «во избежание» → «чтобы не допустить».",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022",
+   "ms-ru-2024",
+   "andreeva-2023",
+   "rozental-1997",
+   "gal-1972"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "для",
+  "pos": "preposition",
+  "is": "introduces the purpose of a thing before a noun («шаблон для отчёта»); the purpose of an action takes «чтобы» and a verb («Чтобы запустить тесты, выполните…»)",
+  "not": [],
+  "why": "The Accounts Chamber guide 3.3 rewrites «мер…, направленных на решение задачи» with «для»; ГОСТ Р 58049-2017 8.2.3.10 prefers verbs to nominal constructions, so the purpose of an action takes «чтобы».",
+  "source": [
+   "ach-2022",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "согласно",
+  "pos": "preposition",
+  "is": "as stated in a document, plan or rule; takes the dative («согласно плану»)",
+  "not": [
+   "в соответствии с"
+  ],
+  "why": "The Accounts Chamber guide 5.7 sets «согласно» with the dative; Andreeva names «в соответствии с» among compound prepositions to cut. «Согласно» has this one meaning while «по» has many, so «согласно» is chosen.",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022",
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "также",
+  "pos": "adverb",
+  "is": "adds a fact of the same kind",
+  "not": [
+   "кроме того",
+   "помимо этого",
+   "наряду с этим"
+  ],
+  "why": "The Accounts Chamber guide 5.6 lists «кроме того» among cumbersome introductory phrases to drop or shorten, and its rewritten example adds a fact with «также».",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "но",
+  "pos": "conjunction",
+  "is": "introduces a contrast with what precedes",
+  "not": [
+   "однако",
+   "вместе с тем"
+  ],
+  "why": "The Microsoft guide maps однако to the less formal но; но has 5381 ipm against 487; the Accounts Chamber guide 5.6 lists «вместе с тем» among cumbersome phrases. однако is in the B1 minimum, so this is a register choice.",
+  "source": [
+   "ms-ru-2024",
+   "freq-2009",
+   "ach-2022"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "поэтому",
+  "pos": "adverb",
+  "is": "introduces a consequence of the preceding statement",
+  "not": [
+   "в этой связи",
+   "в связи с этим",
+   "с учетом изложенного",
+   "исходя из изложенного",
+   "следовательно",
+   "исходя из этого"
+  ],
+  "why": "The Accounts Chamber guide 5.6 lists «с учетом изложенного» among cumbersome introductory phrases and its 5.1 rewrite drops «В этой связи»; «следовательно» is a bookish twin; the choice of «поэтому» is mine.",
+  "source": [
+   "ach-2022",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "прямое утверждение без пустого вводного оборота",
+  "pos": "construction",
+  "is": "state the fact itself, without an introductory phrase that carries no information",
+  "not": [
+   "необходимо отметить",
+   "следует отметить",
+   "необходимо подчеркнуть",
+   "стоит отметить",
+   "как представляется",
+   "как известно",
+   "итак",
+   "обратите внимание, что",
+   "обратите внимание на то, что",
+   "важно отметить",
+   "стоит учитывать, что",
+   "важно понимать, что",
+   "очевидно, что",
+   "по сути",
+   "в той или иной степени"
+  ],
+  "why": "The Accounts Chamber guide, section 4 and 5.6, says to drop introductory phrases without meaning; the Ilyakhov summary lists «итак» and «как известно»; an example in ГОСТ Р 58049-2017 8.2.6.1 removes an «обратите внимание» opening.",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022",
+   "ilyakhov-2016",
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "нумерованный список",
+  "pos": "construction",
+  "is": "enumerate parallel points as list items",
+  "not": [
+   "во-первых",
+   "во-вторых",
+   "в-третьих"
+  ],
+  "why": "The Accounts Chamber guide, section 4, recommends numbered or bulleted lists instead of «во-первых», «во-вторых».",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "действительный залог с названным деятелем",
+  "pos": "construction",
+  "is": "make the actor the subject and the action an active verb where the actor is known and matters to the reader; this covers the reflexive passive («конфигурация проверяется при запуске»): name the program as subject or give the reader an imperative; the indefinite-personal form («проверяют») stays for a practice of people",
+  "not": [
+   "нами обнаружено",
+   "было проведено исследование"
+  ],
+  "why": "ГОСТ Р 58049-2017 8.2.3.3 prescribes the active voice and 8.2.3.13 advises against the passive in instructions; the Accounts Chamber guide 5.3 agrees; Gal: «нами обнаружено» → «мы обнаружили». The reflexive passive hides whether the system or the reader acts.",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022",
+   "mintrud-frc-2024",
+   "andreeva-2023",
+   "gal-1972",
+   "ms-ru-2024",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "деепричастный оборот только при том же подлежащем",
+  "pos": "construction",
+  "is": "use an adverbial participle only when its action and the main verb share one subject («Проведя анализ, мы решили», not «Проведя анализ данных, было принято решение»)",
+  "not": [],
+  "why": "The Accounts Chamber guide 5.8 bars an adverbial participle with an impersonal or passive predicate and rewrites its example as «мы приняли решение».",
+  "source": [
+   "ach-2022",
+   "ksp-sev-2022"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "короткое именное словосочетание без цепочки родительных падежей",
+  "pos": "construction",
+  "is": "keep at most two nouns in a row; break a chain of three or more by turning one noun into a verb or a clause («Чтобы повысить уровень жизни», not «В целях лучшей постановки дела повышения уровня жизни»); give a fixed multiword term an abbreviation at its first use",
+  "not": [],
+  "why": "ГОСТ Р 58049-2017 8.2.3.10 advises against three or more nouns in a row; the HSE test found long noun phrases the second-largest contributor to difficulty (15% of the score); Rozental, Gal and Andreeva trace genitive chains to verbal nouns.",
+  "source": [
+   "hse-laws-2020",
+   "ach-2022",
+   "ksp-sev-2022",
+   "rozental-1997",
+   "gal-1972",
+   "andreeva-2023",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "простой предлог вместо отыменного",
+  "pos": "construction",
+  "is": "use в, о, для, из-за, a direct object or a clause instead of a preposition built from a noun («изменения финансового обеспечения», not «изменения в части финансового обеспечения»)",
+  "not": [
+   "в части",
+   "по линии",
+   "в лице",
+   "в рамках",
+   "на предмет"
+  ],
+  "why": "Rozental § 140 lists «в части», «по линии», «в лице» among канцеляризмы; the Accounts Chamber guide 5.4 rewrites «изменениями в части финансового обеспечения»; «в рамках» and «на предмет» are denominal prepositions of the same kind.",
+  "source": [
+   "rozental-1997",
+   "andreeva-2023",
+   "ach-2022",
+   "duma-mr-2021",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "несколько",
+  "pos": "numeral-word",
+  "is": "an unspecified small number; often the noun alone is enough",
+  "not": [
+   "целый ряд"
+  ],
+  "why": "The Accounts Chamber guide 5.6 rewrites «был отмечен ряд недостатков» as «отмечены недостатки»; approving «несколько» where a quantifier is needed is mine.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "если",
+  "pos": "conjunction",
+  "is": "introduces a condition with its own verb («если есть доступ», not «при наличии доступа»)",
+  "not": [
+   "в случае если",
+   "в случае, если",
+   "при выявлении",
+   "при обнаружении",
+   "при наличии",
+   "в случае ошибки",
+   "в случае отказа"
+  ],
+  "why": "Andreeva: «При выявлении Вами несоблюдения» → «Если Вы выявите несоблюдение»; Rozental § 140 lists «при наличии» among канцеляризмы; «в случае» adds nothing to «если». Rozental § 213 accepts short forms such as «при появлении симптомов».",
+  "source": [
+   "ach-2022",
+   "andreeva-2023",
+   "rozental-1997",
+   "trki-b1-2015",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "из-за",
+  "pos": "preposition",
+  "is": "introduces a cause named by a noun; a cause named by a clause takes «так как»",
+  "not": [
+   "по причине",
+   "ввиду",
+   "вследствие",
+   "в связи с",
+   "обусловлен*"
+  ],
+  "why": "Andreeva maps «по причине», «ввиду», «в связи» to «из-за»; the Microsoft guide maps вследствие to it; из-за is in B1 at 290 ipm, ввиду and вследствие are not; «обусловлено» is a bookish twin.",
+  "source": [
+   "andreeva-2023",
+   "ms-ru-2024",
+   "freq-2009",
+   "trki-b1-2015",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "о",
+  "pos": "preposition",
+  "is": "introduces the topic of a statement, question or document («об» before a vowel)",
+  "not": [
+   "по вопросу",
+   "касательно",
+   "в отношении",
+   "что касается"
+  ],
+  "why": "The Microsoft guide maps «касательно» to «о»; Andreeva lists «в отношении» among compound prepositions of канцелярит; Chukovsky flags «что касается» and «по какому вопросу»; касательно has 1.7 ipm against 3407.",
+  "source": [
+   "ach-2022",
+   "ms-ru-2024",
+   "andreeva-2023",
+   "chukovsky-1962",
+   "freq-2009"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "этот",
+  "pos": "pronoun",
+  "is": "points to a thing just named or present",
+  "not": [
+   "данный",
+   "данная",
+   "данное",
+   "данного",
+   "данной",
+   "данном",
+   "данную",
+   "вышеуказанный",
+   "вышеизложенный"
+  ],
+  "why": "The Microsoft guide bars данный for 'this' because readers confuse it with данные 'data', and maps вышеуказанный to «этот»; этот has 5414 ipm against 241. Грамота.ру calls данный bookish, not wrong; the noun данные is not barred.",
+  "source": [
+   "r-50.1.075",
+   "ms-ru-2024",
+   "andreeva-2023",
+   "chukovsky-1962",
+   "freq-2009",
+   "trki-b1-2015"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "проконтролировать",
+  "pos": "verb",
+  "is": "проконтролировать / контролировать: check, once or repeatedly, that a process stays within its requirements; steering a process by commands or settings is «управлять»",
+  "not": [
+   "осуществлять контроль",
+   "осуществить контроль",
+   "производить контроль"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase; the calque of English 'control' as 'steer' would give «контролировать» a second sense.",
+  "source": [
+   "ach-2022",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "помочь",
+  "pos": "verb",
+  "is": "помочь / помогать: make it easier for someone or something to do or reach something",
+  "not": [
+   "оказать помощь",
+   "оказывать помощь",
+   "оказываем помощь",
+   "оказать содействие",
+   "оказывать содействие",
+   "способствовать пониманию",
+   "способствовать",
+   "способствует",
+   "способствуют",
+   "способствовало",
+   "содействовать"
+  ],
+  "why": "Rozental § 177 and Gal give «оказывать помощь» → «помогать»; Gal turns «не способствуют пониманию» into «помогают понять»; «способствовать» and «содействовать» are bookish twins; помогать is in the B1 minimum.",
+  "source": [
+   "ach-2022",
+   "rozental-1997",
+   "gal-1972",
+   "trki-b1-2015",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "оплатить",
+  "pos": "verb",
+  "is": "оплатить / оплачивать: pay for something",
+  "not": [
+   "произвести оплату",
+   "осуществить оплату"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "изучить",
+  "pos": "verb",
+  "is": "изучить / изучать: read or examine something to understand it",
+  "not": [
+   "провести изучение",
+   "осуществить изучение"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "сравнить",
+  "pos": "verb",
+  "is": "сравнить / сравнивать: find the differences and likenesses of two or more things",
+  "not": [
+   "провести сравнение",
+   "произвести сравнение",
+   "осуществить сравнение"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "рассчитать",
+  "pos": "verb",
+  "is": "рассчитать / рассчитывать: obtain a value by computation",
+  "not": [
+   "произвести расчет",
+   "выполнить расчет",
+   "осуществить расчет"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "настроить",
+  "pos": "verb",
+  "is": "настроить / настраивать: set the parameters of a system, program or tool",
+  "not": [
+   "произвести настройку",
+   "выполнить настройку",
+   "осуществить настройку",
+   "задать конфигурацию"
+  ],
+  "why": "The Microsoft table maps «задать конфигурацию» to «настроить», and its rule against a generic verb with a verbal noun covers «произвести настройку»; the Accounts Chamber guide 5.3 prefers a verb to a phrase.",
+  "source": [
+   "ach-2022",
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "установить",
+  "pos": "verb",
+  "is": "установить / устанавливать: install software or equipment; to find out a cause, use «найти»; to give a parameter a value, «задать»",
+  "not": [
+   "произвести установку",
+   "выполнить установку",
+   "осуществить установку"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase.",
+  "source": [
+   "ach-2022",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "удалить",
+  "pos": "verb",
+  "is": "удалить / удалять: remove a file, record or component so it no longer exists in its place; making it stop acting while it stays is «отключить»",
+  "not": [
+   "произвести удаление",
+   "осуществить удаление",
+   "выполнить удаление",
+   "операция удаления",
+   "убрать",
+   "убрал",
+   "убрала",
+   "убрали",
+   "уберите",
+   "уберу",
+   "убран",
+   "убрана",
+   "убрано"
+  ],
+  "why": "The Microsoft guide gives «Чтобы выполнить удаление» → «Чтобы удалить». «Убрал проверку» does not say whether the check was deleted or disabled, so the reader cannot tell whether it can come back.",
+  "source": [
+   "ach-2022",
+   "ms-ru-2024",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "изменить",
+  "pos": "verb",
+  "is": "изменить / изменять: make a file, setting, value or text different; putting one item in place of another is «заменить»",
+  "not": [
+   "внести изменения",
+   "внести изменение",
+   "произвести изменение",
+   "поменять",
+   "поменял*",
+   "поменяй*",
+   "модифицир*",
+   "скорректир*",
+   "откорректир*",
+   "внести правки",
+   "внёс правки",
+   "внес правки"
+  ],
+  "why": "The Accounts Chamber guide 5.3 prefers a verb to a phrase; «внести изменения» stays only in legal acts that amend acts. «Модифицировать», «скорректировать» and «поменять» are twins of «изменить» in reports on edits.",
+  "source": [
+   "ach-2022",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "участвовать",
+  "pos": "verb",
+  "is": "участвовать: take part in an activity; the verb has no perfective pair",
+  "not": [
+   "принимать участие",
+   "принять участие"
+  ],
+  "why": "Rozental § 177 and Andreeva list «принимать участие» → «участвовать»; Gal rewrites «принимают активное участие» with the plain verb; the Accounts Chamber guide 5.3 prefers a verb; участвовать is in the B1 minimum.",
+  "source": [
+   "ach-2022",
+   "rozental-1997",
+   "andreeva-2023",
+   "gal-1972",
+   "trki-b1-2015"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "обсудить",
+  "pos": "verb",
+  "is": "обсудить / обсуждать: talk a question over with others",
+  "not": [
+   "провести обсуждение",
+   "осуществить обсуждение"
+  ],
+  "why": "The Accounts Chamber guide 5.3 says to express an action by a verb rather than a phrase.",
+  "source": [
+   "ach-2022"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "реализовать",
+  "pos": "verb",
+  "is": "реализовать: write the code or build the mechanism that does what a design specifies; one form serves both aspects",
+  "not": [
+   "имплемент*",
+   "заимплемент*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words with an equal Russian word; Gal objects to a borrowing that displaces a plain Russian word; имплементировать and имплементация are absent from the frequency dictionary.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "gal-1972",
+   "freq-2009"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "исправить",
+  "pos": "verb",
+  "is": "исправить / исправлять: remove a defect so the code behaves as required",
+  "not": [
+   "пофикс*",
+   "фиксить",
+   "зафиксить",
+   "починить",
+   "починил*",
+   "чинить",
+   "починка",
+   "поправить",
+   "поправил",
+   "устранить ошибку",
+   "устранил ошибку",
+   "устранена ошибка"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars professional jargon with an equal Russian word; reports on fixes swing among «исправил», «починил», «поправил» and «устранил ошибку» for one act.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "ошибка",
+  "pos": "noun",
+  "is": "the error a program reports when it runs, or a wrong result a person or a program produces; the fault in code or data behind it is «дефект»; the deviation of a measured or computed value from the true one is «погрешность»",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 bars professional jargon and foreign words that have an equal Russian word; whether «баг» is such a word is left to the owner. A measurement's deviation has its own term, «погрешность».",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "ste100-dictionary",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "обновить",
+  "pos": "verb",
+  "is": "обновить / обновлять: bring software, data or a document to a newer state; the noun is «обновление»",
+  "not": [
+   "апдейт*",
+   "проапдейт*",
+   "заапдейт*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon with an equal Russian word; Gal objects to needless borrowing; апдейт is absent from the frequency dictionary, обновление has 15.6 ipm.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "gal-1972",
+   "freq-2009"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "развернуть",
+  "pos": "verb",
+  "is": "развернуть / развёртывать: install and start a build of a system in its target environment; the noun is «развёртывание»",
+  "not": [
+   "задеплоить",
+   "задеплоил*",
+   "деплоить",
+   "деплоит*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon with an equal Russian word; whether «деплой» is such a word is left to the owner.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "отладить",
+  "pos": "verb",
+  "is": "отладить / отлаживать: find and remove the cause of wrong behavior in a program",
+  "not": [
+   "дебаж*",
+   "задебаж*",
+   "продебаж*",
+   "дебаг*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon when an equal Russian word exists.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "одобрить",
+  "pos": "verb",
+  "is": "одобрить / одобрять: give a reviewer's or owner's approval to a change, a pull request or a document",
+  "not": [
+   "апрув*",
+   "заапрув*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon with an equal Russian word; «апрувнуть» names the reviewer's act, which «одобрить» names, while «согласовать» names the requester's act of obtaining it.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "отправить",
+  "pos": "verb",
+  "is": "отправить / отправлять: send a message, a file or local commits to a recipient or a remote repository",
+  "not": [
+   "запуш*",
+   "пушнуть",
+   "пушить"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon when an equal Russian word exists.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "задача",
+  "pos": "noun",
+  "is": "a piece of work to be done, such as one assigned in a tracker",
+  "not": [
+   "таска",
+   "таску",
+   "таски",
+   "таск",
+   "тасок"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon when an equal Russian word exists.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "журнал",
+  "pos": "noun",
+  "is": "a time-ordered record kept for audit or recovery («журнал аудита», «журнал транзакций»); the text output a program writes while it runs is «лог»",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 bars foreign words with an equal Russian word; the PROMT article uses «журнал регистрации»; whether «лог» is such a word is left to the owner.",
+  "source": [
+   "gost-r-2.105",
+   "promt-cl",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "возможность",
+  "pos": "noun",
+  "is": "a capability a product or program offers its users (a feature); «функция» names a function in code",
+  "not": [
+   "фича",
+   "фичу",
+   "фичи",
+   "фич",
+   "фичей",
+   "функционал",
+   "функциональность"
+  ],
+  "why": "Грамота.ру calls «ключевая функциональность» a канцеляризм; функциональность has 2.1 ipm and функционал 0.5 against 408 for возможность; «функция» for a feature would give one word two meanings, against R 50.1.075 5.4.",
+  "source": [
+   "gost-r-2.105",
+   "r-50.1.075",
+   "gramota-spravka",
+   "freq-2009"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "пользователь",
+  "pos": "noun",
+  "is": "a person who uses a system",
+  "not": [
+   "юзер*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon when an equal Russian word exists.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "срок",
+  "pos": "noun",
+  "is": "the date or time by which work must be finished",
+  "not": [
+   "дедлайн*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words when an equal Russian word exists; 53-FZ art. 1 part 6 bars foreign words with common Russian analogues in state uses of Russian.",
+  "source": [
+   "gost-r-2.105",
+   "fz-53"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "отзыв",
+  "pos": "noun",
+  "is": "a reader's or user's comments on work or a product; it also keeps its established sense of revocation («отзыв сертификата», «отзыв токена»)",
+  "not": [
+   "фидбек*",
+   "фидбэк*"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words when an equal Russian word exists.",
+  "source": [
+   "gost-r-2.105",
+   "fz-53",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "совещание",
+  "pos": "noun",
+  "is": "a scheduled meeting of colleagues, in person or by call",
+  "not": [
+   "митинг",
+   "колл",
+   "колла",
+   "коллы",
+   "созвон"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words with equal Russian words and colloquial phrasing.",
+  "source": [
+   "gost-r-2.105",
+   "fz-53"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "по умолчанию",
+  "pos": "adverbial phrase",
+  "is": "the value or behavior a system uses when none is set",
+  "not": [
+   "дефолтн*",
+   "по дефолту"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon when an equal Russian word exists.",
+  "source": [
+   "gost-r-2.105",
+   "gost-1.5-2001"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "выпуск",
+  "pos": "noun",
+  "is": "the act of publishing a version of software («выпуск версии 2.1»); the published version itself is «релиз»",
+  "not": [],
+  "why": "GOST R 2.105 5.2.3 bars foreign words when an equal Russian word exists; «релиз» is widespread, so whether to bar it is left to the owner.",
+  "source": [
+   "gost-r-2.105",
+   "fz-53",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "случай",
+  "pos": "noun",
+  "is": "a particular situation or input of a given kind, such as one a test or rule covers",
+  "not": [
+   "кейс",
+   "кейса",
+   "кейсы",
+   "кейсов",
+   "кейсе"
+  ],
+  "why": "GOST R 2.105 5.2.3 bars foreign words and jargon with an equal Russian word; Gal objects to needless borrowing; случай has 710 ipm and is in the B1 minimum, кейс has 4.1.",
+  "source": [
+   "gost-r-2.105",
+   "fz-53",
+   "gal-1972",
+   "lyashevskaya-2016",
+   "freq-2009",
+   "trki-b1-2015"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "переслать",
+  "pos": "verb",
+  "is": "переслать / пересылать: send a received message on to another person",
+  "not": [
+   "форвард*"
+  ],
+  "why": "The PROMT article rewrites the colloquial «Я щас форвардну его мыло» as «Я сейчас перешлю его письмо», which machine translation then renders correctly.",
+  "source": [
+   "promt-cl",
+   "gost-r-2.105"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "сейчас",
+  "pos": "adverb",
+  "is": "at the present moment, the time of writing",
+  "not": [
+   "щас",
+   "в данный момент",
+   "в настоящий момент",
+   "в текущий момент",
+   "на сегодняшний день",
+   "в настоящее время"
+  ],
+  "why": "The PROMT article replaces «щас» with «сейчас»; the Microsoft table and Gal replace «в данный момент» by «сейчас»; Andreeva lists «в настоящий момент» among канцеляризмы; the B1 minimum knows «в настоящее время», only longer.",
+  "source": [
+   "promt-cl",
+   "gost-r-2.105",
+   "ms-ru-2024",
+   "gal-1972",
+   "andreeva-2023",
+   "chukovsky-1962",
+   "trki-b1-2015"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "глагол в личной форме, который показывает, сделано ли действие",
+  "pos": "construction",
+  "is": "state whether the action is done, in progress or still required (выполнили, выполняем, нужно выполнить), not «говорил о выполнении плана»",
+  "not": [
+   "проведение проверки"
+  ],
+  "why": "A verbal noun has no tense, aspect or voice, so the reader cannot tell whether the plan was fulfilled (Rozental § 213: «говорил о выполнении плана»); Andreeva shows each such phrase admits three readings.",
+  "source": [
+   "rozental-1997",
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "деепричастный оборот вместо «за счёт» с отглагольным существительным",
+  "pos": "construction",
+  "is": "express the means by a gerund phrase («привлекая», not «за счёт привлечения»)",
+  "not": [
+   "за счёт привлечения",
+   "за счёт использования"
+  ],
+  "why": "Rozental § 213 gives «за счёт привлечения добавочного материала» → «привлекая добавочный материал»; the HSE experiment refuted the hypothesis that gerund phrases make a text harder.",
+  "source": [
+   "rozental-1997",
+   "hse-laws-2020"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "решить",
+  "pos": "verb",
+  "is": "решить / решать: choose a course of action",
+  "not": [
+   "принять решение",
+   "было принято решение",
+   "приняли решение",
+   "решение будет приниматься"
+  ],
+  "why": "Andreeva lists «принять решение» → «решить»; Gal: «приняли решение прекратить попытки» → «решили больше не пытаться»; the Ilyakhov summary lists «было принято решение» among канцеляризмы.",
+  "source": [
+   "andreeva-2023",
+   "gal-1972",
+   "ilyakhov-2016"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "договориться",
+  "pos": "verb",
+  "is": "договориться / договариваться: reach an agreement",
+  "not": [
+   "достигнуть договорённости",
+   "достичь договорённости"
+  ],
+  "why": "Andreeva lists it among split predicates that carry nothing but tradition.",
+  "source": [
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "перейти",
+  "pos": "verb",
+  "is": "перейти / переходить: move to another state, version or place",
+  "not": [
+   "осуществить переход",
+   "осуществлять переход"
+  ],
+  "why": "Andreeva lists «осуществить переход» → «перейти».",
+  "source": [
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "поддержать",
+  "pos": "verb",
+  "is": "поддержать / поддерживать: back a person, a decision or an effort",
+  "not": [
+   "оказывать поддержку",
+   "оказать поддержку"
+  ],
+  "why": "Andreeva lists «оказывать поддержку» → «поддерживать».",
+  "source": [
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "осмотреть",
+  "pos": "verb",
+  "is": "осмотреть / осматривать: look over something to find its state",
+  "not": [
+   "произвести осмотр",
+   "производить осмотр"
+  ],
+  "why": "Rozental § 177 pairs «производить осмотр» with «осматривать».",
+  "source": [
+   "rozental-1997"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "снизиться",
+  "pos": "verb",
+  "is": "снизиться / снижаться: become smaller in amount or value",
+  "not": [
+   "идёт снижение",
+   "происходит снижение"
+  ],
+  "why": "Rozental § 177: «идёт снижение себестоимости» → «снижается себестоимость»; § 213 lists «идёт занижение требований» as a split predicate.",
+  "source": [
+   "rozental-1997"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "подключиться",
+  "pos": "verb",
+  "is": "подключиться / подключаться: establish a connection to a service or device",
+  "not": [
+   "установить подключение",
+   "осуществить подключение"
+  ],
+  "why": "The Microsoft guide gives «Чтобы установить подключение» → «Чтобы подключиться».",
+  "source": [
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "сделать",
+  "pos": "verb",
+  "is": "сделать / делать: carry out an action whose kind is clear from context",
+  "not": [
+   "выполнить действия",
+   "произвести действия"
+  ],
+  "why": "The Microsoft words-to-avoid table maps «выполнить действия» to «сделать»; its example replaces «используйте приведённую ниже процедуру» with «сделайте следующее».",
+  "source": [
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "показать",
+  "pos": "verb",
+  "is": "показать / показывать: make something visible to the reader or user",
+  "not": [
+   "вывести на экран",
+   "продемонстрировать",
+   "свидетельствует",
+   "свидетельствуют",
+   "свидетельствовать"
+  ],
+  "why": "The Microsoft table maps «вывести на экран» to «показать»; показать has 278 ipm against 25 for продемонстрировать and is in B1; «свидетельствует о том, что» is a bookish «показывает, что».",
+  "source": [
+   "ms-ru-2024",
+   "ilyakhov-2016",
+   "freq-2009",
+   "trki-b1-2015",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "найти",
+  "pos": "verb",
+  "is": "найти / находить: establish what or where something is (a cause, an item, an error)",
+  "not": [
+   "определить причину",
+   "установить причину",
+   "выявить",
+   "выявил",
+   "выявили",
+   "выявлено",
+   "выявлены",
+   "выявлять",
+   "выявляет"
+  ],
+  "why": "The Microsoft table maps идентифицировать to «найти» among others; найти has 424 ipm against 5.8. «Определить» and «установить» name a definition in code and an installation, and «выявить» inflates «найти»; идентифицировать is left to the owner.",
+  "source": [
+   "ms-ru-2024",
+   "freq-2009",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "позволить",
+  "pos": "verb",
+  "is": "позволить / позволять: make an action possible for someone or something",
+  "not": [
+   "обеспечивает возможность",
+   "обеспечивать возможность",
+   "предоставляет возможность",
+   "предоставлять возможность"
+  ],
+  "why": "The Microsoft table maps «обеспечивает возможность» and «предоставляет возможность» to «позволяет, помогает».",
+  "source": [
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "можно",
+  "pos": "adverb",
+  "is": "an action is possible for the reader or an actor, said without naming who acts",
+  "not": [
+   "имеется возможность",
+   "есть возможность",
+   "предоставляется возможность"
+  ],
+  "why": "Own analogy from the Microsoft rules that replace иметься by быть or no verb and «предоставляет возможность» by «позволяет»; можно is in the B1 minimum at 1126 ipm.",
+  "source": [
+   "ms-ru-2024",
+   "trki-b1-2015",
+   "freq-2009"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "есть",
+  "pos": "verb",
+  "is": "exist, be present; often the verb is dropped («У этой задачи три решения»)",
+  "not": [
+   "иметься",
+   "имеется",
+   "имеются",
+   "присутствует",
+   "присутствуют",
+   "иметь место",
+   "имеет место",
+   "существует",
+   "существуют",
+   "наблюдается",
+   "наблюдаются",
+   "наблюдалась",
+   "наблюдалось",
+   "наблюдались",
+   "наличие",
+   "наличия"
+  ],
+  "why": "The Microsoft table maps иметься, присутствовать, существовать and иметь место to быть or no verb; Rozental § 140 lists «имеет место отставание» among stock phrases; «наблюдается» and «наличие» dress up existence the same way.",
+  "source": [
+   "ms-ru-2024",
+   "rozental-1997",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "нет",
+  "pos": "particle",
+  "is": "is absent; does not exist",
+  "not": [
+   "ввиду отсутствия",
+   "при отсутствии",
+   "отсутствует",
+   "отсутствуют"
+  ],
+  "why": "Own analogy from Chukovsky, who sets «ввиду отсутствия» against «за неимением», and from the Microsoft rule that replaces присутствовать by быть; нет has about 1460 ipm against 132 for отсутствие.",
+  "source": [
+   "chukovsky-1962",
+   "ms-ru-2024",
+   "freq-2009",
+   "trki-b1-2015"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "тире или «это» вместо глагола-связки",
+  "pos": "construction",
+  "is": "link a subject to its definition by a dash or «это» where it reads naturally; «является» stays allowed, since it marks register, not a misreading",
+  "not": [
+   "представляет собой"
+  ],
+  "why": "Gal objects to needless «является»; Andreeva cites «…является исполнительно-распорядительным органом» as a template. Bound: Грамота.ру holds является normal in business text and it is frequent, so this is a register choice.",
+  "source": [
+   "gal-1972",
+   "andreeva-2023",
+   "owner-2026-12-16"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "следующий",
+  "pos": "adjective",
+  "is": "the one that comes next in this text or list",
+  "not": [
+   "нижеперечисленный",
+   "нижеследующий"
+  ],
+  "why": "The Microsoft table maps нижеперечисленные to «указанные ниже, следующие»; Chukovsky cites «получив нижеследующее» as an official formula; следующий is in the B1 minimum.",
+  "source": [
+   "ms-ru-2024",
+   "chukovsky-1962",
+   "trki-b1-2015"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "потом",
+  "pos": "adverb",
+  "is": "at some later time, without a fixed moment; the next step of a sequence takes «затем»",
+  "not": [
+   "впоследствии",
+   "в дальнейшем",
+   "в последующем"
+  ],
+  "why": "The Microsoft table maps впоследствии to «затем, потом, далее, позднее»; потом has 1006 ipm against 48 and is in the B1 minimum. Giving the next step to «затем» leaves «потом» one sense.",
+  "source": [
+   "ms-ru-2024",
+   "freq-2009",
+   "trki-b1-2015",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "примерно",
+  "pos": "adverb",
+  "is": "not exactly; about, with a number; 'near' in place is «рядом с»",
+  "not": [
+   "приблизительно",
+   "около",
+   "в районе",
+   "ориентировочно"
+  ],
+  "why": "Gal replaces «приблизительно» by «примерно»; примерно has 108 ipm against 18. «Около» also means 'near', «в районе» is colloquial and «ориентировочно» bookish, so one word takes 'about'.",
+  "source": [
+   "gal-1972",
+   "freq-2009",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "сразу",
+  "pos": "adverb",
+  "is": "without delay",
+  "not": [
+   "незамедлительно",
+   "моментально"
+  ],
+  "why": "Gal: «незамедлительно» → «сейчас же», «моментально» → «мигом, сразу»; the B1 minimum lists сразу; незамедлительно has 7.3 ipm against 486.",
+  "source": [
+   "gal-1972",
+   "trki-b1-2015",
+   "freq-2009"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "заранее",
+  "pos": "adverb",
+  "is": "before the moment it is needed",
+  "not": [
+   "заблаговременно"
+  ],
+  "why": "Gal replaces «заблаговременно» by «заранее, загодя»; 63 ipm against 3.7.",
+  "source": [
+   "gal-1972",
+   "freq-2009"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "на самом деле",
+  "pos": "adverb",
+  "is": "in reality, as opposed to what seemed",
+  "not": [
+   "фактически"
+  ],
+  "why": "Gal: «Фактически дело обстояло так» → «На самом деле».",
+  "source": [
+   "gal-1972"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "так как",
+  "pos": "conjunction",
+  "is": "introduces a cause stated by a clause",
+  "not": [
+   "вследствие того, что",
+   "ввиду того, что",
+   "в связи с тем, что",
+   "поскольку",
+   "учитывая, что",
+   "с учётом того, что",
+   "принимая во внимание, что",
+   "исходя из того, что"
+  ],
+  "why": "The Microsoft guide maps «вследствие того, что» and «поскольку» to «так как»; Rozental § 213 rewrites a verbal-noun cause with «так как»; openers such as «учитывая, что» say the same at three times the length.",
+  "source": [
+   "ms-ru-2024",
+   "rozental-1997",
+   "andreeva-2023",
+   "trki-b1-2015",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "с помощью",
+  "pos": "preposition",
+  "is": "by means of a tool or method",
+  "not": [
+   "посредством"
+  ],
+  "why": "The Microsoft guide maps посредством to «с помощью, при помощи, путём».",
+  "source": [
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "когда",
+  "pos": "conjunction",
+  "is": "at the time that, before a clause, for an event that will happen; before a noun use «во время»; an event that may not happen takes «если»",
+  "not": [
+   "в ходе"
+  ],
+  "why": "Rozental § 140 lists «в ходе решения задач» among stock phrases; Andreeva rewrites «В ходе проведения предварительной проверки … проводятся мероприятия по контролю» without it.",
+  "source": [
+   "rozental-1997",
+   "andreeva-2023",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "без пустого существительного перед отглагольным",
+  "pos": "construction",
+  "is": "drop операция, процедура, процесс, начало and окончание before a verbal noun («перед установкой», not «перед началом установки»), or name the action with a verb",
+  "not": [
+   "приведённую ниже процедуру",
+   "перед началом",
+   "после окончания",
+   "по окончании",
+   "по завершении",
+   "по истечении"
+  ],
+  "why": "The Microsoft guide says to delete операция, процедура, действие before a verbal noun in most cases; an example in ГОСТ Р 58049-2017 8.2.3.14 drops «начало» the same way, and «по окончании» says only «после».",
+  "source": [
+   "ms-ru-2024",
+   "gal-1972",
+   "chukovsky-1962",
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "конкретный глагол вместо «провести работу»",
+  "pos": "construction",
+  "is": "say what was done instead of reporting that work was carried out",
+  "not": [
+   "провести работу",
+   "провели большую работу",
+   "проведены работы по",
+   "выполнены работы по"
+  ],
+  "why": "Gal: «провели большую работу» → «хорошо поработали»; Andreeva cites «Работы по закрытию люка колодца … выполнены в полном объёме» as a reply that hides the action.",
+  "source": [
+   "gal-1972",
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "конкретный глагол вместо «мероприятия по»",
+  "pos": "construction",
+  "is": "name the actions instead of calling them мероприятия",
+  "not": [
+   "мероприятия по",
+   "проводятся мероприятия"
+  ],
+  "why": "Rozental § 140 lists «мероприятия» phrases among stock phrases; Chukovsky mocks «мероприятия … для активизации клёва»; Andreeva rewrites «проводятся мероприятия по контролю».",
+  "source": [
+   "rozental-1997",
+   "chukovsky-1962",
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "конкретный глагол вместо «осуществлять»",
+  "pos": "construction",
+  "is": "use the verb of the action itself instead of осуществлять and a verbal noun",
+  "not": [
+   "осуществл*"
+  ],
+  "why": "Andreeva lists «осуществить переход» → «перейти» and cites «МФЦ осуществляет свою деятельность на основании …» as an empty template; осуществлять is outside the B1 minimum.",
+  "source": [
+   "andreeva-2023",
+   "rozental-1997",
+   "trki-b1-2015"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "без пустых «факт» и «дело»",
+  "pos": "construction",
+  "is": "drop факт and дело when the sentence keeps its sense without them",
+  "not": [
+   "сам факт"
+  ],
+  "why": "Rozental § 140: without дело and факт the sense of such sentences does not change; Gal: «Но не сам факт неудачи» → «Но не сама неудача».",
+  "source": [
+   "rozental-1997",
+   "gal-1972"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "факт вместо оценки",
+  "pos": "construction",
+  "is": "state the measurable property instead of an evaluative adjective",
+  "not": [
+   "современный",
+   "эффективный",
+   "эффективно",
+   "эффективнее",
+   "тщательно",
+   "тщательный"
+  ],
+  "why": "The Ilyakhov summary lists evaluations such as «уникальный», «современный» among stop words. «Эффективно» and «тщательно» praise the work instead of naming what it does or what was checked.",
+  "source": [
+   "ilyakhov-2016",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "без усилителя",
+  "pos": "construction",
+  "is": "give the number or drop the intensifier; a vague word of size or degree also gives way to the number",
+  "not": [
+   "крайне",
+   "чрезвычайно",
+   "весьма",
+   "абсолютно",
+   "значительно",
+   "существенно",
+   "значительный",
+   "значительное",
+   "значительные",
+   "существенный",
+   "существенное",
+   "существенные"
+  ],
+  "why": "The Ilyakhov summary lists intensifiers such as «максимально» among stop words; «значительно ускорил» asserts a degree without a measure, and the number replaces it.",
+  "source": [
+   "ilyakhov-2016",
+   "ste100-dictionary"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "может",
+  "pos": "verb",
+  "is": "states that an event is possible («ошибка может повториться»)",
+  "not": [
+   "сохраняется вероятность"
+  ],
+  "why": "The Ilyakhov summary bars «сохраняется вероятность» as a канцеляризм without naming a replacement; «может» is my analogy from the book's rule to delete or rephrase.",
+  "source": [
+   "ilyakhov-2016"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "глагол действия вместо «убедитесь, что»",
+  "pos": "construction",
+  "is": "in an instruction, tell the reader to do the action, or to check it with «проверьте»",
+  "not": [
+   "убедитесь, что"
+  ],
+  "why": "The Microsoft guide: «make sure + verb» usually means do the action, so «убедитесь, что автосохранение включено» becomes «включите автосохранение».",
+  "source": [
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "сказать, что сделано",
+  "pos": "construction",
+  "is": "report the outcome or the next action instead of a formula of receipt",
+  "not": [
+   "принято к сведению"
+  ],
+  "why": "Andreeva cites «Ваше обращение рассмотрено и принято к сведению» as an отписка that answers nothing.",
+  "source": [
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "спасибо",
+  "pos": "particle",
+  "is": "thanks",
+  "not": [
+   "выражаю благодарность",
+   "выражаем благодарность"
+  ],
+  "why": "Gal: «Я выражаю вам благодарность» → «я вам очень благодарен»; Andreeva models «Благодарим Вас за обращение».",
+  "source": [
+   "gal-1972",
+   "andreeva-2023"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "письмо",
+  "pos": "noun",
+  "is": "an email message, when context makes clear it is email",
+  "not": [
+   "сообщение электронной почты"
+  ],
+  "why": "The Microsoft guide prefers «сообщение, письмо» to «сообщение электронной почты» when the sense is clear.",
+  "source": [
+   "ms-ru-2024"
+  ],
+  "standing": "advice"
+ },
+ {
+  "term": "ограничить",
+  "pos": "verb",
+  "is": "ограничить / ограничивать: set a limit on something",
+  "not": [
+   "лимитир*"
+  ],
+  "why": "Chukovsky mocks «Тебя не лимитирует плащ?» without naming a replacement; ограничить is my choice on frequency, 27 ipm against 1.4.",
+  "source": [
+   "chukovsky-1962",
+   "freq-2009"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "правильный",
+  "pos": "adjective",
+  "is": "matching the rule or the expected result; the adverb is «правильно»",
+  "not": [
+   "нормально",
+   "штатно",
+   "надлежащ*",
+   "должным образом"
+  ],
+  "why": "Own analogy from Gal's rule against a borrowing that displaces a plain word; правильный has 92 ipm against 5.8 for корректный. «Нормально», «штатно» and «надлежащим образом» say only that nothing looked wrong.",
+  "source": [
+   "gal-1972",
+   "lyashevskaya-2016",
+   "freq-2009",
+   "ste100-dictionary",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "работать",
+  "pos": "verb",
+  "is": "работать: be in operation, do its job; the verb has no perfective pair in this sense",
+  "not": [
+   "функционировать",
+   "функционирует"
+  ],
+  "why": "Own analogy from the frequency principle and Gal's preference for the everyday word; работать has 611 ipm and is in the B1 minimum, функционировать has 14 and is not.",
+  "source": [
+   "lyashevskaya-2016",
+   "gal-1972",
+   "freq-2009",
+   "trki-b1-2015"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "начать",
+  "pos": "verb",
+  "is": "начать / начинать: cause something to begin",
+  "not": [
+   "инициир*"
+  ],
+  "why": "Own analogy from the frequency principle; начать has 473 ipm and is in the B1 minimum, инициировать has 8.1 and is not.",
+  "source": [
+   "lyashevskaya-2016",
+   "freq-2009",
+   "trki-b1-2015"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "прямой порядок слов при совпадении падежей",
+  "pos": "construction",
+  "is": "put the subject before the verb and the object after it; where both are inanimate nouns whose nominative and accusative coincide, only this order shows who acts («Сборщик мусора освобождает буфер», not «Буфер освобождает сборщик мусора»)",
+  "not": [],
+  "why": "ГОСТ Р 58049-2017 8.2.3.4 requires direct word order and bars a subject at the end of a sentence and a direct object before the predicate; where the cases coincide, an inverted sentence is misread.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "предлог вместо пустого причастия",
+  "pos": "construction",
+  "is": "attach a place, a part or a state by a preposition or an adjective («файлы в каталоге», «сервер с 64 ГБ памяти»), not by a participle that names no action",
+  "not": [
+   "находящ*",
+   "расположенн*",
+   "имеющий",
+   "имеющие"
+  ],
+  "why": "ГОСТ Р 58049-2017 8.2.3.11 requires limiting participles and gerunds, and its example drops a participle of place; agent texts write «файл, находящийся в каталоге» by habit.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "глагол в начале шага инструкции",
+  "pos": "construction",
+  "is": "a step opens with its imperative verb; only a condition or a moment the reader must know first stands before it («Перед миграцией сделайте копию базы»)",
+  "not": [],
+  "why": "ГОСТ Р 58049-2017 8.2.3.9 puts the verb first in a procedure step; a verb in first place shows at a glance that the sentence is an action to take.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "вид глагола в повелительном наклонении",
+  "pos": "construction",
+  "is": "a single step takes the perfective imperative («откройте файл»); a standing rule or a repeated action takes the imperfective («запускайте тесты перед каждой отправкой»); a prohibition in an instruction is «не» with the imperfective imperative («не удаляйте ветку»)",
+  "not": [
+   "ни в коем случае не"
+  ],
+  "why": "«Не удалите» warns against an accident instead of forbidding, and a perfective form turns a standing rule into a one-off step; «не удаляйте» is the one unambiguous form of a prohibition in a step.",
+  "source": [
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "предупреждение: условие, команда, риск",
+  "pos": "construction",
+  "is": "a warning opens with its condition, if it has one, then the command, then one short clause on the risk («Перед миграцией сделайте копию базы: миграция удаляет старые таблицы»)",
+  "not": [],
+  "why": "ГОСТ Р 58049-2017 8.2.7 has a warning open with its condition and a command and allows a short note on the risk; a reader who skims acts before reaching a risk placed at the end.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "полный перечень или «например»",
+  "pos": "construction",
+  "is": "list every member the reader needs; a list that is partial on purpose opens with «например» and has no tail",
+  "not": [
+   "и т. д.",
+   "и т.д.",
+   "и т. п.",
+   "и т.п.",
+   "и др.",
+   "и так далее"
+  ],
+  "why": "«Поддерживаются JSON, YAML и т. д.» leaves the engineer guessing which formats work. ГОСТ Р 58049-2017 8.2.3.15 bars omissions that may distort the sense, though the standard itself writes «и т. п.».",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "полное слово вместо графического сокращения",
+  "pos": "construction",
+  "is": "write common words in full («так как», «то есть», «например», «количество»)",
+  "not": [
+   "т. к.",
+   "т.к.",
+   "т. е.",
+   "т.е.",
+   "напр.",
+   "кол-во"
+  ],
+  "why": "Abbreviations of common words save a few letters, make the reader expand them and pile up in note-style agent texts; ГОСТ Р 58049-2017 8.2.3.15 restricts abbreviations, though GOST R 2.105 allows these.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "названный предмет вместо «соответствующий»",
+  "pos": "construction",
+  "is": "name the change, setting, file or measure the reader must handle («добавьте порт 8080 в config.yaml»), or use «его» or «свой» for an item that belongs to one just named; «соответствующий» stays with its complement in the sense 'matching' («файл, соответствующий шаблону»)",
+  "not": [
+   "соответствующие изменения",
+   "соответствующие настройки",
+   "соответствующие меры",
+   "соответствующим образом",
+   "необходимые изменения",
+   "необходимые действия"
+  ],
+  "why": "ГОСТ Р 58049-2017 8.2.5.4 requires instructions to be as concrete as possible; «внесите соответствующие изменения» tells the engineer that something must change but not what.",
+  "source": [
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "шаги в порядке выполнения",
+  "pos": "construction",
+  "is": "write actions in the order the reader performs them, one per sentence; a purpose follows its action or takes its own sentence («Проверьте параметры. Затем опубликуйте отчёт»)",
+  "not": [],
+  "why": "ГОСТ Р 58049-2017 8.2.5.2 advises one command per sentence, and an example in 8.2.3.10 splits a purpose-first sentence into actions in order; a purpose phrase that opens a step names the later action first.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "название элемента вместо слов «кнопка» и «ссылка»",
+  "pos": "construction",
+  "is": "name a control by its label («нажмите «Сохранить»») and a link by its target, with the target's name as the link text",
+  "not": [
+   "нажмите на кнопку",
+   "перейдите по ссылке",
+   "по этой ссылке"
+  ],
+  "why": "ГОСТ Р 58049-2017 8.2.3.18 advises against words such as «кнопка» and «ссылка»; «перейдите по ссылке» makes the reader open the link to learn where it leads.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "norm"
+ },
+ {
+  "term": "«который» с предлогом вместо «где»",
+  "pos": "construction",
+  "is": "after a noun that is not a place, join a relative clause with «который» and its preposition («версия, в которой», «условия, при которых»)",
+  "not": [
+   "случай, где",
+   "ситуация, где",
+   "версия, где"
+  ],
+  "why": "The Russian norm keeps «где» for places; text modeled on English 'where' uses it after any noun («версия, где исправлена ошибка»), and the clause reads as colloquial. An example in ГОСТ Р 58049-2017 8.2.7 removes such a clause.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "русские обозначения единиц величин",
+  "pos": "construction",
+  "is": "in Russian running text write units with Russian designations («5 мс», «2 ГБ»); Latin designations stay inside code, commands and quoted output",
+  "not": [
+   "MB",
+   "GB"
+  ],
+  "why": "Agent texts copy Latin unit symbols from logs into Russian sentences, so one text mixes «мс» and «ms»; ГОСТ Р 58049-2017 8.2.4.6 has units rendered in the system of the text's language.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "исход запуска словом с одним значением",
+  "pos": "construction",
+  "is": "say how a run ended in words of one sense: a test or a build «прошёл» or «не прошёл»; a process «завершился с ошибкой» with its exit code, or stopped by a named signal or timeout; a failure by its symptom («сервис не отвечает»); a falling value «снизился»; not a bare «упал», «сбой», «отработал» or «успешно»",
+  "not": [
+   "упал",
+   "упала",
+   "упало",
+   "упали",
+   "упасть",
+   "падает",
+   "падают",
+   "отработал",
+   "отработала",
+   "отработало",
+   "отработали",
+   "произошёл сбой",
+   "произошел сбой",
+   "сбой в работе",
+   "неработоспособность",
+   "успешно"
+  ],
+  "why": "«Тест упал» covers a failed check, a crashed runner and a timeout, and «отработал» or «успешно» do not say what the result was; the engineer's next step depends on which happened.",
+  "source": [
+   "ste100-dictionary",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "изъявительное наклонение вместо «бы»",
+  "pos": "construction",
+  "is": "state a proposal or an opinion in the indicative («предлагаю добавить тест»), not as a conditional with «бы»",
+  "not": [
+   "я бы предложил",
+   "можно было бы",
+   "следовало бы"
+  ],
+  "why": "Agents soften proposals with «бы», so the reader cannot tell whether the writer proposes, doubts or only muses; the indicative states the proposal and invites a yes or no.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "значение рядом с предметом вместо «соответственно»",
+  "pos": "construction",
+  "is": "put each value next to its item («A — 5 мс, B — 10 мс»); a consequence takes «поэтому»",
+  "not": [
+   "соответственно"
+  ],
+  "why": "«Соответственно» makes the reader match two lists by position, and it also serves as 'so', so a sentence reads two ways; pairing each value with its item removes both troubles.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "конкретный глагол вместо «обеспечить»",
+  "pos": "construction",
+  "is": "name the action or the result («чтобы сервис отвечал», «поддерживает UTF-8») instead of «обеспечить» with a noun; «программное обеспечение» stays",
+  "not": [
+   "обеспечить",
+   "обеспечивает",
+   "обеспечивают",
+   "обеспечивать",
+   "обеспечит",
+   "обеспечено",
+   "обеспечена"
+  ],
+  "why": "«Обеспечить» covers both 'ensure' and 'provide' and carries a verbal noun («обеспечить корректную работу»), hiding what was done; the pairs «обеспечить проведение» and «обеспечивает возможность» keep their own entries.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "предложить действие вместо «рассмотреть возможность»",
+  "pos": "construction",
+  "is": "name the proposed action («предлагаю добавить кэш»), not the consideration of its possibility",
+  "not": [
+   "рассмотреть возможность",
+   "рассматривать возможность",
+   "рассмотрим возможность",
+   "стоит рассмотреть"
+  ],
+  "why": "«Рассмотреть возможность использования кэша» stacks two verbal nouns and leaves unclear whether the agent proposes the cache; naming the action makes the proposal answerable.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "изменённая величина вместо «улучшил производительность»",
+  "pos": "construction",
+  "is": "say which measure changed and by how much («запрос выполняется за 40 мс вместо 300»), not only that something was improved or optimized",
+  "not": [
+   "улучшил производительность",
+   "повысил производительность",
+   "улучшена производительность"
+  ],
+  "why": "«Улучшил производительность» does not say whether time, memory or size changed, or by how much, so the claim cannot be checked; «оптимизировать» stays as a term of the trade.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "частота числом",
+  "pos": "construction",
+  "is": "state how often an event happens by an interval («каждые 5 минут») or a count of runs («в 3 из 10 запусков»)",
+  "not": [
+   "периодически",
+   "время от времени",
+   "временами"
+  ],
+  "why": "«Периодически» reads as 'at fixed intervals' to some and 'now and then' to others; a flaky test and a broken one need different work, and only a number tells them apart.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "связка с одним отношением",
+  "pos": "construction",
+  "is": "join two statements with a word of one relation: «также» to add, «но» or «а» to contrast, «пока» or «одновременно» for time",
+  "not": [
+   "при этом",
+   "в то же время",
+   "в то время как"
+  ],
+  "why": "«При этом» and «в то же время» mark addition, contrast or simultaneity, and «в то время как» both time and contrast, so the reader cannot tell whether two facts conflict.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "диапазон с явными границами",
+  "pos": "construction",
+  "is": "state whether each end of a range is included: «шаги с 3 по 5» for steps, lines, pages and versions, «от 1 до 5 включительно», «версии ниже 3.12»",
+  "not": [
+   "вплоть до"
+  ],
+  "why": "«Строки от 10 до 20» and «поддерживается до 3.11» leave open whether the end is included, which matters for versions, indices and limits; «вплоть до» suggests inclusion without saying it.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "Предупреждение",
+  "pos": "noun",
+  "is": "the label of a note about a risk of losing data or breaking a system; extra information without a risk takes «Примечание»",
+  "not": [
+   "Внимание:",
+   "Внимание!",
+   "Важно:",
+   "Важно!",
+   "Осторожно:"
+  ],
+  "why": "Agent texts mark risks with «Важно», «Внимание» and «Осторожно» in turn, so the reader cannot tell a risk from an aside; one label for a risk and one for extra information fix their weight.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "Примечание",
+  "pos": "noun",
+  "is": "the label of additional information that carries no risk",
+  "not": [
+   "Замечание:",
+   "NB:",
+   "Note:"
+  ],
+  "why": "«Замечание» also names a reviewer's remark, so as a label it blurs an aside with a review finding; ГОСТ Р 58049-2017 8.2.3.19 keeps notes for additional information.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "затем",
+  "pos": "adverb",
+  "is": "the next action in a sequence of steps; «потом» keeps the sense 'at a later time'",
+  "not": [
+   "после чего"
+  ],
+  "why": "Instructions join steps with затем, потом, после чего and далее in turn, and «потом» also means 'some time later'; ГОСТ Р 58049-2017 8.2.3.12 asks for a conjunction between steps, and one connective removes the choice.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "на основе",
+  "pos": "preposition",
+  "is": "built from or derived from something («отчёт на основе журнала»); grounds in a document take «на основании»",
+  "not": [
+   "на базе",
+   "базируясь на",
+   "основываясь на"
+  ],
+  "why": "Russian texts swing between «на базе» and «на основе» for one relation, and «база» also names a database; the gerund forms add an actor who is not there. An example in ГОСТ Р 58049-2017 8.2.3.13 drops «на базе».",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "некоторые",
+  "pos": "pronoun",
+  "is": "an unspecified part of a set, where naming the members does not matter to the reader",
+  "not": [
+   "в определённых случаях",
+   "при определённых условиях",
+   "при определенных условиях",
+   "определённые условия"
+  ],
+  "why": "«Определённый» means both 'some' and 'defined', and 'defined' is a code term, so «при определённых условиях» promises a definition that never comes; «некоторые» takes the first sense.",
+  "source": [
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "завершиться с ошибкой",
+  "pos": "verb",
+  "is": "завершиться / завершаться с ошибкой: of a run, a build or a process, end without the required result, with its exit code where known; a value that decreased takes «снизиться»",
+  "not": [
+   "крашн*",
+   "крашит*",
+   "крашится"
+  ],
+  "why": "«Крашнулся» is jargon, and «упал» names a failed test, a crashed process and a dropped metric; a run that ends with an error, with its code, says which of them happened.",
+  "source": [
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "обходное решение",
+  "pos": "noun",
+  "is": "a change that avoids a defect or a limit without removing its cause",
+  "not": [
+   "костыл*"
+  ],
+  "why": "«Костыль» is a jargon metaphor, which ГОСТ Р 58049-2017 8.2.3.5 bars, and it carries a verdict instead of a description: the reader cannot tell a planned temporary measure from a defect left in place.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "пройти",
+  "pos": "verb",
+  "is": "пройти / проходить: of a test, a check or a build, end with the required result; the opposite is «не пройти» («тест не прошёл»)",
+  "not": [
+   "позеленел*",
+   "покраснел*",
+   "зафейл*",
+   "фейлится",
+   "тест упал",
+   "тесты упали",
+   "тест падает",
+   "тесты падают",
+   "упавший тест",
+   "упавшие тесты",
+   "провалился",
+   "провалились"
+  ],
+  "why": "Reports swing among «упал», «провалился», «зафейлился» and color words from a dashboard for one event; ГОСТ Р 58049-2017 8.2.3.5 bars jargon and metaphors, and «не прошёл» states the result and nothing else.",
+  "source": [
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "передать",
+  "pos": "verb",
+  "is": "передать / передавать: hand a value, a parameter or an object to a function, a service or a layer",
+  "not": [
+   "прокин*",
+   "прокидыва*"
+  ],
+  "why": "«Прокинуть параметр» is engineering jargon, which ГОСТ Р 58049-2017 8.2.3.5 bars; «передать» is the verb programming documentation uses for the same act.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "внутри",
+  "pos": "adverb",
+  "is": "in the implementation, hidden from the caller («что происходит внутри при вызове»)",
+  "not": [
+   "под капотом"
+  ],
+  "why": "«Под капотом» is a calqued metaphor that agent explanations favor, and ГОСТ Р 58049-2017 8.2.3.5 bars metaphors; «внутри» states the place without the image.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "без дополнительной настройки",
+  "pos": "adverbial phrase",
+  "is": "works as installed, with no setting changed",
+  "not": [
+   "из коробки"
+  ],
+  "why": "«Из коробки» is a metaphor, which ГОСТ Р 58049-2017 8.2.3.5 bars; it blurs 'with default settings' and 'with nothing else installed', which matter differently to an engineer.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "вызвать",
+  "pos": "verb",
+  "is": "вызвать / вызывать: call a function, a method or an API endpoint; causing a result is «привести к»",
+  "not": [
+   "дёрн*",
+   "дерн*"
+  ],
+  "why": "«Дёрнуть метод» is engineering jargon, which ГОСТ Р 58049-2017 8.2.3.5 bars; «вызвать» is the programming term for the act, so a cause takes another verb.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "сборка",
+  "pos": "noun",
+  "is": "the run or the result of building a program from its source; the verb is «собрать / собирать»; «сборка мусора» stays the term for garbage collection",
+  "not": [
+   "билд",
+   "билда",
+   "билду",
+   "билды",
+   "билдов",
+   "билдом",
+   "билде",
+   "билдить",
+   "сбилд*"
+  ],
+  "why": "«Билд» is a borrowing with an established Russian equivalent in build-tool documentation, and ГОСТ Р 58049-2017 8.2.3.6 bars such foreign words; «билдер», the design pattern, is not barred.",
+  "source": [
+   "gost-r-58049-8.2",
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "перезапустить",
+  "pos": "verb",
+  "is": "перезапустить / перезапускать: stop a process or a service and start it again; a computer takes «перезагрузить»",
+  "not": [
+   "рестарт*"
+  ],
+  "why": "«Рестартнуть» is jargon with a plain Russian equivalent, which ГОСТ Р 58049-2017 8.2.3.6 bars; texts also swing between «перезапустить» and «перезагрузить» for a service.",
+  "source": [
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "слить",
+  "pos": "verb",
+  "is": "слить / сливать: merge one branch into another; the noun is «слияние»",
+  "not": [
+   "смержить",
+   "смержил*",
+   "мержить",
+   "мержит*"
+  ],
+  "why": "The Russian Git book names the operation «слияние». Whether to bar «смержить» and «мерж», which engineers use daily, is left to the owner, so nothing is barred yet.",
+  "source": [
+   "gost-r-58049-8.2",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "нельзя",
+  "pos": "predicate",
+  "is": "an action is forbidden, said without naming who forbids, with an imperfective infinitive («ветку main нельзя удалять»); that an action cannot succeed is «не может»; a prohibition in a requirement is «не допускается»",
+  "not": [],
+  "why": "With a perfective infinitive «нельзя» states impossibility and with an imperfective one a ban, so «ветку нельзя удалить» leaves the engineer unsure whether to try; fixing the aspect gives the word one sense.",
+  "source": [
+   "ste100-dictionary",
+   "gost-r-58049-8.2"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "возможно",
+  "pos": "adverb",
+  "is": "возможно / возможный: may be so or may happen, and the author has not checked it («возможно, причина в кэше», «возможная причина»); that an event can happen is «может»; more likely than not is «вероятно»",
+  "not": [
+   "потенциальн*",
+   "не исключено"
+  ],
+  "why": "Hedges swing among many words whose strength the reader cannot rank; «возможно» and «вероятно» give two fixed degrees. «Потенциальный» is a calque that adds a learned tone and no meaning.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "вероятно",
+  "pos": "adverb",
+  "is": "the author, without a check, holds a statement more likely true than false; a mere possibility is «возможно»; a checked fact takes no hedge",
+  "not": [
+   "скорее всего",
+   "по-видимому",
+   "видимо",
+   "по всей видимости",
+   "судя по всему",
+   "предположительно",
+   "надо полагать",
+   "наверное"
+  ],
+  "why": "Agent reports scatter hedges whose strength the reader cannot rank; two grades, «возможно» and «вероятно», tell the engineer how far to trust an unchecked claim.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "определить",
+  "pos": "verb",
+  "is": "определить / определять: state what a term means, or declare a name in code («определить функцию»); finding a cause or a value is «найти», computing «рассчитать», giving a value «задать»",
+  "not": [],
+  "why": "«Определить» means define, find, compute, set and choose, so «скрипт определяет порог» reads several ways; the code sense is the term the engineer uses daily, so the word keeps it and stays unbarred.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "думать",
+  "pos": "verb",
+  "is": "думать: hold a view one has not checked («думаю, причина в кэше»); a checked fact is stated without it; the verb has no perfective pair in this sense",
+  "not": [
+   "полагаю",
+   "полагаем",
+   "считаю",
+   "предполагаю",
+   "предполагаем"
+  ],
+  "why": "Reports mark unchecked views with «считаю», «полагаю» and «предполагаю», and «считать» also means count and read data; one verb for an opinion separates it from what was checked.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "проблема",
+  "pos": "noun",
+  "is": "a difficulty whose answer is not yet found, named with what it blocks; a defect is «ошибка», a question for the owner «вопрос»",
+  "not": [
+   "проблематика",
+   "проблемный момент",
+   "проблемные моменты"
+  ],
+  "why": "Russian reports call a defect, a risk, a question and a task «проблема», and use «проблематика» for weight, so the engineer cannot tell what to do; the noun keeps one sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "заключение",
+  "pos": "noun",
+  "is": "a judgment drawn from facts or test results; what a program prints is «вывод»",
+  "not": [
+   "пришли к выводу",
+   "можно сделать вывод"
+  ],
+  "why": "«Вывод» is the term for program output and also the word for a conclusion, so «в выводе ошибка» reads two ways in a report that quotes commands; the conclusion takes its own word.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "вывод",
+  "pos": "noun",
+  "is": "the text a program prints (output), as in «вывод команды»; a conclusion drawn from facts is «заключение»",
+  "not": [],
+  "why": "«Вывод тестов» and «вывод из тестов» differ by one preposition, output and conclusion; for an engineer «вывод» first names a program's output stream, so the word keeps that code sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "обычный",
+  "pos": "adjective",
+  "is": "обычный / обычно: the one met or used most often; matching a requirement is «правильный»",
+  "not": [
+   "как правило"
+  ],
+  "why": "«Как правило» is a longer twin of «обычно». «Нормальный» means both 'usual' and 'correct' but stays unbarred, since «нормальная форма» and «нормальное распределение» are terms.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "такой же",
+  "pos": "pronoun",
+  "is": "of the same kind and values, but another item; the very same item is «тот же»; merely similar is «похожий»; the adverb is «так же»",
+  "not": [
+   "аналогичный",
+   "аналогичная",
+   "аналогичное",
+   "аналогичные",
+   "аналогично",
+   "аналогичным образом",
+   "идентичный",
+   "идентичная",
+   "идентичное",
+   "идентичные"
+  ],
+  "why": "«Аналогичный» wavers between 'the same' and 'similar', so «аналогичная ошибка» may or may not be the same error, and «идентичный» is bookish; the writer chooses «такой же» or «похожий».",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "отключить",
+  "pos": "verb",
+  "is": "отключить / отключать: make a function, a check, a test or a setting stop acting while it stays in place; taking it out is «удалить»",
+  "not": [
+   "деактивир*"
+  ],
+  "why": "Reports say «убрал проверку» for a disabled check and for a deleted one, yet the engineer must know whether the code is still there; «деактивировать» is a bookish twin.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "включить",
+  "pos": "verb",
+  "is": "включить / включать: make a function, a check, an option or a setting ready to act; putting an item into a set is «добавить», starting a program «запустить»",
+  "not": [
+   "энейбл*",
+   "заэнейбл*",
+   "активировать опцию",
+   "активировать функцию",
+   "активировать режим"
+  ],
+  "why": "Engineers mix «активировать» and «энейблить» with «включить» for turning on, and «включить» also means 'include'; «активировать» alone stays for a virtual environment or a license.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "оставить",
+  "pos": "verb",
+  "is": "оставить / оставлять: keep a thing as it is, without change; writing data to storage is «сохранить»",
+  "not": [
+   "сохранить без изменений",
+   "сохранить как есть",
+   "сохранить прежн*"
+  ],
+  "why": "«Сохранить» means both 'write to disk' and 'keep unchanged', so «сохранил настройки» can mean the new ones were saved or the old ones left; «оставить» takes the second sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "задать",
+  "pos": "verb",
+  "is": "задать / задавать: give one parameter, variable or setting a value; setting up a system as a whole is «настроить», installing «установить»",
+  "not": [
+   "выставить",
+   "выставлять",
+   "выставил",
+   "выставьте",
+   "проставить",
+   "прописать",
+   "прописывать",
+   "прописал",
+   "прописали",
+   "пропишите",
+   "установить значение"
+  ],
+  "why": "Engineers write «прописал путь», «выставил таймаут» and «установил значение» for one act; «прописать» is jargon, and in this vocabulary «установить» means install.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "применить",
+  "pos": "verb",
+  "is": "применить / применять: make a patch, a migration or saved settings take effect; putting a tool or a method to work is «использовать»",
+  "not": [
+   "накатить",
+   "накатывать",
+   "накатил*"
+  ],
+  "why": "Texts swing between «применить метод» and «использовать метод», while «применить изменения» means 'make them take effect', the code sense of applying a patch; «накатить» is slang.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "запустить",
+  "pos": "verb",
+  "is": "запустить / запускать: start a program, a command, a test run, a job or a service; the noun is «запуск»; beginning an activity is «начать»",
+  "not": [
+   "прогнать",
+   "прогнал*",
+   "прогони*",
+   "прогон тестов",
+   "стартовать",
+   "стартанут*",
+   "затриггерить",
+   "триггерить",
+   "триггернуть",
+   "поднять сервис",
+   "поднял сервис",
+   "поднять контейнер"
+  ],
+  "why": "Reports say «прогнал», «запустил», «поднял» and «затриггерил» for one act; «поднять» also means raise a version, and «триггер» names a database trigger. One verb names starting a run.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "мы",
+  "pos": "pronoun",
+  "is": "the agent and the reader together, or a team named in the text; the agent alone says «я»",
+  "not": [],
+  "why": "An agent's «мы исправили» leaves the engineer unsure whether he took part or what the agent did alone; one referent for the pronoun makes the actor clear.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "прочитать",
+  "pos": "verb",
+  "is": "прочитать / читать: take in the content of a text, a file or data, by a person or a program; a partial reading names the part read",
+  "not": [
+   "просмотреть",
+   "просмотрел",
+   "просмотрела",
+   "просмотрели"
+  ],
+  "why": "«Просмотреть» means both 'look through' and 'overlook', so «просмотрел логи» can read as 'missed something'; «считывать» stays unbarred as the term for a device or a program reading data.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "почти",
+  "pos": "adverb",
+  "is": "close to a limit or a value without reaching it; 'in practice' is «на практике»",
+  "not": [
+   "практически"
+  ],
+  "why": "«Практически не работает» reads as 'almost never works' and as 'does not work in practice', which call for different action; «почти» has one sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "важный",
+  "pos": "adjective",
+  "is": "that matters for the result or the reader's decision, with the reason given; «значимый» stays for statistical significance, «критический» for a severity level",
+  "not": [
+   "критичный",
+   "критичная",
+   "критичное",
+   "критичные",
+   "критично",
+   "некритично",
+   "критически важный",
+   "имеет большое значение"
+  ],
+  "why": "«Критичный» reads as a severity level, as important and as fault-finding; «имеет значение» stays unbarred, since «поле имеет значение null» names a value.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "достаточно",
+  "pos": "adverb",
+  "is": "достаточно / достаточный: as much as a stated need requires, with the need named («памяти достаточно для сборки»), never in the sense 'rather'",
+  "not": [
+   "адекватн*",
+   "неадекватн*"
+  ],
+  "why": "«Достаточно быстро» reads as 'fast enough' and 'rather fast'; the calque «адекватный» reads as 'sufficient' and 'sensible'. With the need named only one reading remains.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "только",
+  "pos": "particle",
+  "is": "and nothing else; in the sense 'extremely' the intensifier is dropped instead",
+  "not": [
+   "исключительно"
+  ],
+  "why": "«Исключительно» means both 'only' and 'extremely', so «исключительно для тестов» is also read as emphasis; «только» has the one sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "другой",
+  "pos": "adjective",
+  "is": "not the same item or kind",
+  "not": [
+   "иной",
+   "иная",
+   "иное",
+   "иные"
+  ],
+  "why": "«Иной» is a bookish twin of «другой»; «отличный от» stays unbarred, since with «от» it has the one sense 'different from'.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "способ",
+  "pos": "noun",
+  "is": "a way of doing a task to reach a stated result; «метод» names a method of a class in code",
+  "not": [],
+  "why": "In code texts «метод» is a function of a class, so «этот метод не работает» reads two ways; «способ» takes the everyday sense, and «методология» and «техника» stay unbarred for their own senses.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "этап",
+  "pos": "noun",
+  "is": "a part of a plan, a pipeline or a project made of several steps; one action of an instruction is «шаг»",
+  "not": [
+   "стадия",
+   "стадии",
+   "стадию",
+   "стадией"
+  ],
+  "why": "Texts swing between «этап» and «стадия» for one thing and also call a single step «этап»; «фаза» stays unbarred as the name of a build-tool lifecycle phase.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "пропустить",
+  "pos": "verb",
+  "is": "пропустить / пропускать: deliberately not do a step or not run a test; something not noticed is «не заметить»",
+  "not": [
+   "скипнуть",
+   "скипнул*",
+   "заскип*",
+   "скипать"
+  ],
+  "why": "«Пропустил ошибку» reads as 'skipped on purpose' and as 'failed to notice'; slang «скипнуть» duplicates the first sense, which test runners call a skipped test.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "подождать",
+  "pos": "verb",
+  "is": "подождать / ждать: let time pass until an event happens; «ожидать» keeps the sense 'expect' («ожидаемое значение»)",
+  "not": [
+   "ожидать завершения",
+   "ожидать ответа"
+  ],
+  "why": "«Ожидаю ответа сервера» and «ожидаю, что тест пройдёт» use one verb for waiting and predicting; a prediction in a report must not read as waiting.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "предотвратить",
+  "pos": "verb",
+  "is": "предотвратить / предотвращать: make sure an unwanted event does not happen",
+  "not": [
+   "исключить возможность",
+   "исключить повторение"
+  ],
+  "why": "«Исключить» means exclude, rule out a cause and prevent, so «исключили кэш» may mean ruled out, removed from the build or protected against; «предотвратить» takes 'prevent'.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "необязательный",
+  "pos": "adjective",
+  "is": "not required; may be left out («необязательный параметр»)",
+  "not": [
+   "опциональн*",
+   "факультативн*"
+  ],
+  "why": "«Опциональный» is a calque and «факультативный» bookish; texts swing among three words for one sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "сообщить",
+  "pos": "verb",
+  "is": "сообщить / сообщать: tell a person a fact; «уведомить» and «уведомление» stay for a program's notifications",
+  "not": [
+   "проинформир*",
+   "информировать",
+   "информирую",
+   "довести до сведения",
+   "доводим до сведения",
+   "известить",
+   "поставить в известность",
+   "предоставить информацию"
+  ],
+  "why": "These phrases inflate «сообщить» and differ only in register, so texts swing among them; «уведомить» stays unbarred, since code notifies subscribers and observers.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "дать",
+  "pos": "verb",
+  "is": "дать / давать: give someone access, data, a value or a thing",
+  "not": [
+   "предоставить",
+   "предоставлять",
+   "предоставил",
+   "предоставила",
+   "предоставили",
+   "предоставлю",
+   "предоставьте",
+   "предоставлен*"
+  ],
+  "why": "«Предоставить доступ» inflates «дать доступ» and is often mixed up with its paronym «представить»; the phrases with «возможность» keep their entries under «позволить» and «можно».",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "измерить",
+  "pos": "verb",
+  "is": "измерить / измерять: find a size, a time or a quantity with a tool or a counter",
+  "not": [
+   "померить",
+   "произвести измерение",
+   "провести замер",
+   "замерить",
+   "замерил*"
+  ],
+  "why": "«Померить» is colloquial and «провести замер» adds a light verb; whether to bar «замерить» and «замер», which engineers use daily, is left to the owner.",
+  "source": [
+   "ste100-dictionary",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "соблюсти",
+  "pos": "verb",
+  "is": "соблюсти / соблюдать: act as a rule, an instruction or a requirement says",
+  "not": [
+   "следовать правилу",
+   "следовать инструкции",
+   "придерживаться"
+  ],
+  "why": "«Следовать» means come after, obey and follow logically, and «следует» also 'must'; «придерживаться» is a looser twin. «Соблюдать» names obeying only.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "напрямую",
+  "pos": "adverb",
+  "is": "without an intermediate step or party",
+  "not": [
+   "непосредственно"
+  ],
+  "why": "«Непосредственно» means 'directly', 'immediately' and 'spontaneous', and is bookish; «напрямую» carries only the first sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "хотя",
+  "pos": "conjunction",
+  "is": "introduces a fact that does not stop the main statement",
+  "not": [
+   "несмотря на то, что",
+   "несмотря на то что",
+   "невзирая на то, что"
+  ],
+  "why": "The long forms add words to «хотя» without meaning, the repair the draft already makes for «в связи с тем, что».",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "протестировать",
+  "pos": "verb",
+  "is": "протестировать / тестировать: run tests or the program to see whether it behaves as required; reading code without running it is not testing",
+  "not": [
+   "потестить",
+   "потестил",
+   "протестить",
+   "протестил",
+   "оттестировать",
+   "провести тестирование"
+  ],
+  "why": "«Проверил» in a report does not say whether the agent ran anything or only read the code; a test run gets its own verb, and «протестить» is slang.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "не уверен",
+  "pos": "predicate",
+  "is": "the writer lacks grounds to assert something",
+  "not": [
+   "сомнительно, что",
+   "под вопросом",
+   "не факт, что",
+   "вызывает сомнения",
+   "есть сомнения"
+  ],
+  "why": "When an agent reports doubt, «под вопросом» and «вызывает сомнения» hide who doubts and how much; «не уверен, что» names the writer's own confidence.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "подтвердить",
+  "pos": "verb",
+  "is": "подтвердить / подтверждать: show by evidence that a statement is true; to give consent is «разрешить»",
+  "not": [],
+  "why": "An agent's question «Подтвердите, что ветку можно удалить» may ask for a fact or for consent, and the reader may answer the wrong one; consent takes «разрешить».",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "полный",
+  "pos": "adjective",
+  "is": "covering all parts; the adverb is «полностью»",
+  "not": [
+   "всеобъемлющ*",
+   "исчерпывающ*",
+   "всесторонн*",
+   "в полном объёме",
+   "в полном объеме",
+   "комплексный подход",
+   "комплексная проверка",
+   "комплексный анализ"
+  ],
+  "why": "LLM-written reports inflate «полный» into «всеобъемлющий», «исчерпывающий» and «комплексный»; «в полном объёме» pads «полностью». «Комплексные числа» are not meant.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "параметр",
+  "pos": "noun",
+  "is": "a named value that controls a program's behavior: a setting, a command-line option or an argument a function declares; a choice among solutions is «вариант»",
+  "not": [
+   "опция",
+   "опции",
+   "опцию",
+   "опций",
+   "опцией"
+  ],
+  "why": "«Опция» means both a choice among solutions and a program setting, and swings with «параметр» in the second sense, so one word carries two meanings and shares one with another word.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "добавить",
+  "pos": "verb",
+  "is": "добавить / добавлять: put a new part into code, a list, a configuration or a text; «внедрить» stays for dependency injection",
+  "not": [],
+  "why": "«Внедрили механизм повторных попыток» inflates «добавили повторные попытки», yet «внедрение зависимостей» is a code term, so «внедрить» stays unbarred and «добавить» takes the plain sense.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "трудный",
+  "pos": "adjective",
+  "is": "трудный / трудно: that takes much effort to do or understand; «сложный» stays for made of many parts, «сложность» for computational complexity",
+  "not": [
+   "затруднительно",
+   "вызывает затруднения",
+   "представляет сложность",
+   "сопряжено с трудностями"
+  ],
+  "why": "«Сложный» means both 'hard' and 'complex', and «сложность» is the term for an algorithm's complexity; «затруднительно» pads «трудно».",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "согласованный",
+  "pos": "adjective",
+  "is": "whose parts or copies do not contradict each other (consistent); the noun is «согласованность»; «последовательный» stays for 'one after another'",
+  "not": [
+   "консистентн*",
+   "неконсистентн*"
+  ],
+  "why": "«Консистентный» is a calque, and its usual replacement «последовательный» also means 'sequential', which matters where code runs in order or in parallel.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "повлиять",
+  "pos": "verb",
+  "is": "повлиять / влиять: change the result or the behavior of something",
+  "not": [
+   "оказывать влияние",
+   "оказать влияние",
+   "оказывает влияние",
+   "воздействовать",
+   "воздействует",
+   "импакт*",
+   "аффект*"
+  ],
+  "why": "Explanations mix «влиять», «оказывать влияние», «воздействовать» and the jargon «импакт» for one relation; the split form adds a light verb.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "быстро",
+  "pos": "adverb",
+  "is": "in a short time; without any delay is «сразу»",
+  "not": [
+   "оперативно",
+   "в оперативном порядке",
+   "в кратчайшие сроки"
+  ],
+  "why": "«Оперативно исправить» is канцелярит for «быстро», and «оперативный» also names RAM in an engineer's text; «в кратчайшие сроки» gives no time.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "небольшой",
+  "pos": "adjective",
+  "is": "небольшой / немного: small in size or amount",
+  "not": [
+   "незначительный",
+   "незначительная",
+   "незначительное",
+   "незначительные",
+   "незначительно",
+   "минорные правки",
+   "минорные изменения"
+  ],
+  "why": "«Незначительные изменения» means both small and unimportant, two claims a reviewer weighs differently; «минорный» is jargon outside semantic versioning.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "первоначальный",
+  "pos": "adjective",
+  "is": "as it was before the changes; «исходный» stays for source code and source files",
+  "not": [
+   "оригинальн*"
+  ],
+  "why": "«Оригинальный файл» calques 'original'; in Russian «оригинальный» means unusual or authentic, and «исходный» is taken by «исходный код» and «исходный файл».",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "привести к",
+  "pos": "verb",
+  "is": "привести / приводить к: be the cause of a result («опечатка в конфигурации привела к ошибке сборки»); «вызвать» keeps 'call a function', and «привести к типу» stays the term of type conversion",
+  "not": [
+   "повлеч*",
+   "повлек*",
+   "влечёт за собой",
+   "обусловить",
+   "обусловил*",
+   "спровоцир*"
+  ],
+  "why": "Explanations swing among «вызвать», «повлечь», «обусловить» and «спровоцировать» for one causal link, while «вызвать» in code means a call; «привести к» names the cause without that clash.",
+  "source": [
+   "ste100-dictionary"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "коммит",
+  "pos": "noun",
+  "is": "a recorded change in a version-control repository, and the act of recording it («сделать коммит»); the verb is «зафиксировать»",
+  "not": [],
+  "why": "the established name of the thing in the engineer's tools; a Russian replacement would make the reader translate back",
+  "source": [
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "лог",
+  "pos": "noun",
+  "is": "the text output a program writes while it runs, as a file or a stream; a time-ordered record of events kept for audit is «журнал»",
+  "not": [],
+  "why": "the established name of the thing in the engineer's tools",
+  "source": [
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "релиз",
+  "pos": "noun",
+  "is": "a version of software published to its users, with its number",
+  "not": [],
+  "why": "the established name of the thing in the engineer's tools",
+  "source": [
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "тест-кейс",
+  "pos": "noun",
+  "is": "one test of a test suite: its input, its steps and its expected result",
+  "not": [],
+  "why": "the established name of the thing in the engineer's tools; the barred «кейс» is passed inside this term",
+  "source": [
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "мерж-реквест",
+  "pos": "noun",
+  "is": "a request to merge one branch into another, reviewed before the merge",
+  "not": [],
+  "why": "the established name of the thing in the engineer's tools",
+  "source": [
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ },
+ {
+  "term": "дефект",
+  "pos": "noun",
+  "is": "a fault in code or data that makes a system behave other than required; the error a program reports when it runs is «ошибка»",
+  "not": [
+   "баг",
+   "бага",
+   "баги",
+   "багов",
+   "багу",
+   "багом",
+   "багах"
+  ],
+  "why": "one word for the fault, apart from the error message a program prints; «баг» is jargon with an equal Russian word",
+  "source": [
+   "gost-r-2.105",
+   "gost-r-58049-8.2",
+   "owner-2026-12-16"
+  ],
+  "standing": "proposal"
+ }
+]

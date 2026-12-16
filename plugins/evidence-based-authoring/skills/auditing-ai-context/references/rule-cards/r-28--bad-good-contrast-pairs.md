@@ -21,7 +21,7 @@ good: "Name by function. bad: java-skill / good: reviewing-java"
 ```
 
 ## Limits
-Targets normative rules (MUST / SHOULD). A rule that already has an adjacent bad/good pair needs no patch, and a self-evident rule may not need one. Deciding whether a rule is normative and whether it genuinely needs an example is a reading judgement.
+Targets normative rules (MUST / SHOULD). A rule that already has an adjacent bad/good pair needs no patch, and a self-evident rule may not need one. Deciding whether a rule is normative and whether it genuinely needs an example is a reading judgment.
 
 ## Validator
 For each MUST or SHOULD rule, check whether at least one bad/good pair is adjacent. Long rules without examples are candidates for example-addition; rules that already carry examples do not need patches.

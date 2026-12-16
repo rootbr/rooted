@@ -10,12 +10,12 @@ licensed and question for plain; a reviewer names a target on every verdict, and
 for it where it reads it. A reading keeps a candidate only by a valid licensed or plain verdict,
 and a candidate is kept when every reading keeps it.
 
-A licensed verdict is valid when its normalised quote is at least 12 characters long, occurs in
+A licensed verdict is valid when its normalized quote is at least 12 characters long, occurs in
 the candidate's document, has an occurrence that ends at or before the candidate sentence starts
 and overlaps no candidate that is itself to be rewritten, and shares a word of four letters or
 more with the target. The candidates of a document are settled in its order, so a quote taken from
 an earlier candidate holds exactly when that candidate is kept. The document is the listed file
-read under --root (default: the current directory) and taken as the normalised texts of its prose
+read under --root (default: the current directory) and taken as the normalized texts of its prose
 units joined by single spaces.
 
 Codes, each as a finding line `<CODE>: reading <n>: <id>: <message>`:
@@ -98,7 +98,7 @@ def listed(listing, name):
 
 
 class Document:
-    """A listed file as the quote check sees it: the normalised unit texts joined by single spaces."""
+    """A listed file as the quote check sees it: the normalized unit texts joined by single spaces."""
 
     def __init__(self, text):
         self.units, pieces, at = [], [], 0

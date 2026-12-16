@@ -9,8 +9,8 @@ Labels used for every test: **[people]** means a test on people working without 
 1. Consolidated finding
 2. Human–AI pairs: gains for the individual, losses for the set (Q2, Q3, Q4)
 3. Groups of agents and groups of people: interaction, independence and connectivity (Q5)
-4. Population-level homogenisation: chains, synthetic data, the drifting baseline and the field (Q6, Q7, Q15)
-5. Organisations: users, rollout, deployment and screening (Q1, Q8, Q9, Q10)
+4. Population-level homogenization: chains, synthetic data, the drifting baseline and the field (Q6, Q7, Q15)
+5. Organizations: users, rollout, deployment and screening (Q1, Q8, Q9, Q10)
 6. Credit, disclosure, venues and commercial framing (Q11, Q12, Q13)
 7. Shared resources (Q14)
 8. Open questions / further work
@@ -32,10 +32,10 @@ Labels used for every test: **[people]** means a test on people working without 
 - Settings in which the person writes the final version, and agents that mix several models and personas, keep more collective diversity. Even so, at full adoption every setting stays below the human-only baseline ([Nguyen et al. 2026](https://arxiv.org/html/2611.33192v1)).
 - So the two criteria named in Q2 rank systems differently. Judged as an autonomous creator, the rewriting model wins. Judged by what it adds to the person's own creativity, the questioning model wins.
 
-**Evidence at the level of organisations and fields is observational, self-reported, or missing.**
+**Evidence at the level of organizations and fields is observational, self-reported, or missing.**
 
 - Samsung's TRIZ savings are a self-report by company staff ([Jun & Shin](https://homesitetask.zbjimg.com/homesite/task/2021/03/13/%E4%B8%89%E6%98%9F%E5%85%A7%E9%83%A8%E5%82%B3%E6%92%ADTRIZ%E7%9A%84%E7%AD%96%E7%95%A520120923.pdf/origine/6cb8b388-2199-4f5b-aba1-0b0ccf877b20?attname=%E4%B8%89%E6%98%9F%E5%85%A7%E9%83%A8%E5%82%B3%E6%92%ADTRIZ%E7%9A%84%E7%AD%96%E7%95%A520120923.pdf)).
-- The one organisational study of AI in a research lab that claimed large effects was disowned by MIT ([MIT Economics 2025](https://economics.mit.edu/news/assuring-accurate-research-record)).
+- The one organizational study of AI in a research lab that claimed large effects was disowned by MIT ([MIT Economics 2025](https://economics.mit.edu/news/assuring-accurate-research-record)).
 - At the field level, an analysis of 41.3 million papers associates AI adoption with a 4.63% shrinkage in the collective volume of topics studied and a 22.00% drop in scientists' engagement with one another ([Hao et al.](https://arxiv.org/abs/2412.07727)).
 
 **Two premises of the map do not hold as stated.**
@@ -79,7 +79,7 @@ The trade-off is documented in several independent designs. The point where the 
 - **The adoption threshold: Nguyen, Wen, Tschiatschek & Singla 2026 [people + LLM; listed as a NeurIPS 2026 paper].**
   - Design: two domains, creative hypothesis generation and story writing, with 4 tasks each. 2,200 artifacts per domain across 11 co-creation settings, from 450 and 1,800 participants, rated by 185 and 738 annotators. Adoption was simulated by mixing human-only and agent-involved artifacts at shares from 0 to 1.
   - Shape of the result: collective diversity is quadratic in adoption share, while quality and effort are linear. The paper reports no specific share at which the curve crosses a threshold.
-  - Which settings lose most: diversity falls fastest when users copy the agent's output. Human-finalised and iterative modes keep more diversity, but at full adoption they remain below the human-only baseline.
+  - Which settings lose most: diversity falls fastest when users copy the agent's output. Human-finalized and iterative modes keep more diversity, but at full adoption they remain below the human-only baseline.
   - What helps: a mixture of five models and personas raised diversity in most settings, and several curves peaked at intermediate adoption.
   - Bounds: adoption was mostly simulated, the interfaces were structured, diversity was measured by embedding, and quality was rated by crowd workers. ([arXiv 2611.33192](https://arxiv.org/html/2611.33192v1))
 
@@ -97,7 +97,7 @@ No tested design restores human-only diversity at full adoption, and no study gi
 - **Maier, Schneider & Feuerriegel 2026, CHI 2026 [people + LLM].**
   - Study 1 design: N = 486 (Prolific). Task: an adapted Alternative Uses Test asking for new uses of car features. Conditions: question mode (n = 96), suggestion mode (95), model-led rewrite (101), vanilla LLM (95), no-AI control (99).
   - Study 1 quality (rated by four automotive experts, against control at 2.68): question mode 2.96 (d = 0.36, p = .020); model-led 3.11 (d = 0.55, p < .001); suggestion mode and vanilla not significant.
-  - Study 1 diversity (cosine distance to the leave-one-out centroid): question mode 0.379 against model-led 0.309 (d = 0.76). Question mode equalled the vanilla LLM at 0.378.
+  - Study 1 diversity (cosine distance to the leave-one-out centroid): question mode 0.379 against model-led 0.309 (d = 0.76). Question mode equaled the vanilla LLM at 0.378.
   - Study 1 ownership: control 6.11, question mode 5.71, model-led 5.03, vanilla 4.99.
   - Study 2 design: N = 640, product ideation, rated by 320 student raters.
   - Study 2 results: quality, question mode d = 0.49, model-led one-shot d = 0.50, model-led iterative d = 0.39. Diversity, question mode against model-led one-shot d = 0.39. Ownership, question mode against vanilla d = 1.00.
@@ -114,11 +114,11 @@ No tested design restores human-only diversity at full adoption, and no study gi
 
 ### Q4. What breaks first, and skill over months
 
-- **No test found** that follows a person–model pair over a long collaboration and measures the person's diversity of ideas, the pair's judgement of feasibility and the split of roles together.
+- **No test found** that follows a person–model pair over a long collaboration and measures the person's diversity of ideas, the pair's judgment of feasibility and the split of roles together.
 - **Zhou & Lee 2024 [observational; people + text-to-image AI].**
   - Data: more than 4 million artworks from more than 50,000 users.
-  - Result: after adoption, productivity rose about 25% and favourites per view about 50%. Average content novelty fell while peak content novelty rose. Visual novelty fell on both average and peak.
-  - Bounds: adoption was not randomised, and the setting is an art platform. ([Europe PMC record](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1093/pnasnexus/pgae052&resultType=core&format=json))
+  - Result: after adoption, productivity rose about 25% and favorites per view about 50%. Average content novelty fell while peak content novelty rose. Visual novelty fell on both average and peak.
+  - Bounds: adoption was not randomized, and the setting is an art platform. ([Europe PMC record](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1093/pnasnexus/pgae052&resultType=core&format=json))
 - **Kosmyna et al. 2025 [people + LLM; preprint].**
   - Design: 54 participants in three groups (LLM, search engine, no tools) wrote essays in three sessions over four months. In a fourth session, 18 participants switched conditions.
   - Result: the LLM group showed the weakest EEG connectivity and the lowest self-reported ownership, and had difficulty quoting its own essays. Participants moved from LLM to no tools showed reduced alpha and beta connectivity. Participants moved from no tools to LLM showed higher recall.
@@ -184,7 +184,7 @@ Two parts of Q5 are not settled:
 
 ---
 
-## 4. Population-level homogenisation (Q6, Q7, Q15)
+## 4. Population-level homogenization (Q6, Q7, Q15)
 
 ### Q6. Attractors in chains and in recursive training
 
@@ -197,10 +197,10 @@ Two parts of Q5 are not settled:
   - Result: replacing real data with each generation's synthetic data tended toward collapse. Accumulating synthetic data alongside the real data avoided collapse, across model sizes, architectures and hyperparameters.
   - The finding contradicts treating collapse as inevitable. ([arXiv 2404.01413](https://arxiv.org/abs/2404.01413))
 
-**Answer on whether homogenisation is population-level.** Partly.
+**Answer on whether homogenization is population-level.** Partly.
 
 - Evidence that it is population-level:
-  - Homogenisation arose at the level of the group, from one model suggesting similar ideas to different users ([Anderson et al.](https://arxiv.org/abs/2402.01536)).
+  - Homogenization arose at the level of the group, from one model suggesting similar ideas to different users ([Anderson et al.](https://arxiv.org/abs/2402.01536)).
   - When users copy the agent's output, the agent's own output diversity bounds the collective diversity ([Nguyen et al.](https://arxiv.org/html/2611.33192v1)).
   - In long interacting runs, interventions at the level of prompt and composition failed ([Kong et al.](https://arxiv.org/abs/2605.17193)).
 - Evidence that single-interaction design still matters: the design of one interaction does shift collective diversity (question mode; a mixture of models).
@@ -210,7 +210,7 @@ Two parts of Q5 are not settled:
 
 - **Kobak et al. 2025 [observational].** Over more than 15 million PubMed abstracts from 2010 to 2024, excess vocabulary suggests that at least 13.5% of 2024 abstracts were processed with LLMs, reaching 40% in some subcorpora. ([arXiv 2406.07016](https://arxiv.org/abs/2406.07016))
 - **Yakura et al. [observational plus experiment].**
-  - Observational part: 737,083 hours of conversation from 824,634 podcast episodes. Words that ChatGPT favours ("delve", "meticulous") rose abruptly in spontaneous speech after its release, tested with a synthetic-control analysis.
+  - Observational part: 737,083 hours of conversation from 824,634 podcast episodes. Words that ChatGPT favors ("delve", "meticulous") rose abruptly in spontaneous speech after its release, tested with a synthetic-control analysis.
   - Experimental part: a preregistered experiment with 496 participants found that a brief chatbot conversation led people to adopt its vocabulary. ([arXiv 2409.01754](https://arxiv.org/abs/2409.01754))
 
 **Answer.**
@@ -236,7 +236,7 @@ Two parts of Q5 are not settled:
 
 ---
 
-## 5. Organisations: users, rollout, deployment and screening (Q1, Q8, Q9, Q10)
+## 5. Organizations: users, rollout, deployment and screening (Q1, Q8, Q9, Q10)
 
 ### Q1. Engineers, product designers and inventors
 
@@ -253,12 +253,12 @@ Two parts of Q5 are not settled:
   - The paper gives no method for computing the savings and no comparison condition ([Jun & Shin](https://homesitetask.zbjimg.com/homesite/task/2021/03/13/%E4%B8%89%E6%98%9F%E5%85%A7%E9%83%A8%E5%82%B3%E6%92%ADTRIZ%E7%9A%84%E7%AD%96%E7%95%A520120923.pdf/origine/6cb8b388-2199-4f5b-aba1-0b0ccf877b20?attname=%E4%B8%89%E6%98%9F%E5%85%A7%E9%83%A8%E5%82%B3%E6%92%ADTRIZ%E7%9A%84%E7%AD%96%E7%95%A520120923.pdf)).
   - **No independent evaluation found.**
 - **Design Heuristics in a professional team: a case study, no control.**
-  - Design: a small group of engineers who had worked on one product line for many years used the heuristics in two workshop sessions, analysed from video.
+  - Design: a small group of engineers who had worked on one product line for many years used the heuristics in two workshop sessions, analyzed from video.
   - The authors conclude that the heuristics increased the variety of concepts. There was no control group, and **no follow-up on whether the team kept using the tool was found** ([Yilmaz et al. 2013](https://www.designheuristics.com/wp-content/uploads/2014/06/Can-Experienced-Designers-Learn-from-New-Tools-A-Case-Study-of-Idea-Generation-in-a-Professional-Engineering-Team.pdf)).
-- **Design-thinking programmes: no test found** in this pass.
+- **Design-thinking programs: no test found** in this pass.
 - **Users' reports of feeling slowed, boxed in or silly: no study found.**
 
-### Q9. Deploying an idea-generating agent inside an organisation
+### Q9. Deploying an idea-generating agent inside an organization
 
 - **Dell'Acqua et al. 2025, Procter & Gamble [people + LLM, field experiment].**
   - Design: 776 professionals, a preregistered 2×2 design (AI or no AI, individual or team), in one-day workshops on real product-innovation tasks using GPT-4 or GPT-4o.
@@ -270,7 +270,7 @@ Two parts of Q5 are not settled:
   - Result inside the "frontier" of what AI does well (18 tasks): 12.2% more tasks completed, 25.1% faster, and more than 40% higher quality. Below-average performers gained 43% and above-average performers 17%.
   - Result outside the frontier: consultants with AI were 19 percentage points less likely to be correct.
   - Interests: co-authors from the BCG Henderson Institute; one author advises BCG. ([HBS WP 24-013](https://modern-genai-se.github.io/f2026/assets/paperPDFs/dellacqua-jagged-frontier.pdf))
-- **Review workload, split of work and share of ideas adopted inside a research group: no valid organisational study found.**
+- **Review workload, split of work and share of ideas adopted inside a research group: no valid organizational study found.**
   - The one widely cited study of an R&D lab, "Artificial Intelligence, Scientific Discovery, and Product Innovation", was posted in November 2024 ([The Decoder](https://the-decoder.com/mit-says-a-high-profile-ai-productivity-study-used-data-that-cannot-be-trusted/)).
   - On 16 May 2025 MIT stated it has "no confidence in the provenance, reliability or validity of the data" and asked arXiv to withdraw the paper ([MIT Economics](https://economics.mit.edu/news/assuring-accurate-research-record)).
 - **Only descriptive evidence on the split of work.**
@@ -318,9 +318,9 @@ Two parts of Q5 are not settled:
 - **No study found** that measures who benefits commercially from the framing.
 - **Facts bearing on who bears the costs:**
   - **Executors.** In the follow-up execution study, 43 experts each spent more than 100 hours carrying out randomly assigned ideas. LLM ideas dropped significantly more than human ideas on novelty, excitement, effectiveness and overall score (p < 0.05). After execution, human ideas outscored LLM ideas on many metrics. ([Si, Hashimoto & Yang 2025](https://arxiv.org/abs/2506.20803))
-  - **A vendor claim and its independent check.** Sakana presented its AI Scientist as conducting research autonomously. An independent evaluation found that 42% of its experiments failed on coding errors and that its novelty checks labelled established ideas as novel. Each paper cost USD 6–15 and 3.5 hours of human involvement. ([Beel, Kan & Baumgart 2025](https://arxiv.org/abs/2502.14297))
+  - **A vendor claim and its independent check.** Sakana presented its AI Scientist as conducting research autonomously. An independent evaluation found that 42% of its experiments failed on coding errors and that its novelty checks labeled established ideas as novel. Each paper cost USD 6–15 and 3.5 hours of human involvement. ([Beel, Kan & Baumgart 2025](https://arxiv.org/abs/2502.14297))
   - **Reviewers and moderators.** arXiv cited an "unmanageable influx" of review and position papers when it changed its practice ([arXiv blog](https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/)).
-  - **Stakes of the evaluators.** Parties with stakes appear among the evaluators of AI benefits. The BCG study has BCG co-authors, and one author advises BCG. Agents4Science was co-organised by people affiliated with Together AI, an AI company; its organisers declare no competing interests. ([HBS WP 24-013](https://modern-genai-se.github.io/f2026/assets/paperPDFs/dellacqua-jagged-frontier.pdf); [Bianchi et al.](https://arxiv.org/pdf/2511.15534))
+  - **Stakes of the evaluators.** Parties with stakes appear among the evaluators of AI benefits. The BCG study has BCG co-authors, and one author advises BCG. Agents4Science was co-organized by people affiliated with Together AI, an AI company; its organizers declare no competing interests. ([HBS WP 24-013](https://modern-genai-se.github.io/f2026/assets/paperPDFs/dellacqua-jagged-frontier.pdf); [Bianchi et al.](https://arxiv.org/pdf/2511.15534))
 - Inference, not a finding: an advantage measured at the ideation stage, from ratings by reading, is the claim that costs the vendor least to produce. The costs of the gap between ideation and execution fall on whoever executes, reviews or relies on the idea.
 
 ### Q13. Unreplicated findings and rules of venues
@@ -335,7 +335,7 @@ Two parts of Q5 are not settled:
     - Rules: an AI first author was required, along with a NeurIPS-derived checklist and a four-tier checklist disclosing AI involvement at each research stage.
     - Process and counts: 315 submissions, 62 desk-rejected, 253 reviewed by three LLM reviewers, 79 also reviewed by a human expert, and 48 accepted.
     - Safeguards: an automated reference checker was used. Two papers that tried to manipulate the LLM reviewers were detected and not accepted.
-    - Recommendation: the organisers recommend that journals adopt a similar detailed checklist of human–AI collaboration, and they note that journals and conferences currently prohibit AI co-authors and LLM reviewers ([Bianchi et al.](https://arxiv.org/pdf/2511.15534)).
+    - Recommendation: the organizers recommend that journals adopt a similar detailed checklist of human–AI collaboration, and they note that journals and conferences currently prohibit AI co-authors and LLM reviewers ([Bianchi et al.](https://arxiv.org/pdf/2511.15534)).
   - **ICMJE disclosure rules** (§ Q11).
 
 ---
@@ -364,8 +364,8 @@ Two parts of Q5 are not settled:
 2. **Independent samples against interacting agents at equal budget (Q5).** No study found compares them on the same diversity and quality metrics. The nominal-group condition in Chen et al. 2026 is the nearest, and no number for it was retrieved.
 3. **The Socratic agent and later unaided creativity (Q2, Q4).** Question mode has not been tested with a delayed, unaided outcome.
 4. **Long collaborations (Q4).** No longitudinal study found follows a person–model pair for months on ideation, question asking and test design.
-5. **Organisational outcomes (Q8, Q9, Q10).** Still missing:
-   - controlled or quasi-experimental evidence on whether TRIZ, Design Heuristics or design-thinking programmes survive rollout;
+5. **Organizational outcomes (Q8, Q9, Q10).** Still missing:
+   - controlled or quasi-experimental evidence on whether TRIZ, Design Heuristics or design-thinking programs survive rollout;
    - any valid study of review workload and adoption share after an idea-generating agent is deployed;
    - any test of screening processes under a hundredfold rise in candidate ideas.
 6. **Value for engineers and inventors (Q1).** No test found.
@@ -374,7 +374,7 @@ Two parts of Q5 are not settled:
 9. **Expert time and open simulators under agent load (Q14).** No test found.
 10. **Leads not verified in this pass:**
     - A Matters Arising in *Nature Human Behaviour* (Meincke, Nave & Terwiesch 2025, "ChatGPT decreases idea diversity in brainstorming") appeared in search listings, but its page could not be fetched.
-    - A 2026 three-level meta-analysis of homogenisation in *Behaviour & Information Technology* (doi 10.1080/0144929X.2026.2726451) returned HTTP 403.
+    - A 2026 three-level meta-analysis of homogenization in *Behaviour & Information Technology* (doi 10.1080/0144929X.2026.2726451) returned HTTP 403.
     - An idea-market field study in *Journal of Product Innovation Management* (2012) returned HTTP 403.
     - Critiques of the CD index named in search listings (arXiv 2306.10774, 2306.14364) were not read.
     - None of these leads is used as evidence above.
@@ -385,23 +385,23 @@ Two parts of Q5 are not settled:
 
 Each technique below is one the evidence supports or leaves open. For each one, the report gives five things: the technique itself, its test on people, its test on language models, the instruction to an agent, and the outcome that would refute its usefulness for an agent.
 
-**A note on labels.** "People + LLM" tests are tests on people working with a model. When the agent's role is to be that model, those tests are the most direct evidence available for the agent's behaviour toward a person. They are still not tests of the agent working alone.
+**A note on labels.** "People + LLM" tests are tests on people working with a model. When the agent's role is to be that model, those tests are the most direct evidence available for the agent's behavior toward a person. They are still not tests of the agent working alone.
 
 ### 1. Ask before offering (the Socratic role) when working with a person
 
-- **Test on people:** Maier et al. 2026 [people + LLM], two randomised studies (N = 486 and N = 640). Question mode raised expert-rated quality over a no-AI control (d = 0.36, p = .020; d = 0.49 in Study 2). It kept diversity higher than model-led rewriting (d = 0.76) and kept ownership higher (d = 0.57). Bounds: an adapted uses task and a product task, rated once, with no delayed outcome.
+- **Test on people:** Maier et al. 2026 [people + LLM], two randomized studies (N = 486 and N = 640). Question mode raised expert-rated quality over a no-AI control (d = 0.36, p = .020; d = 0.49 in Study 2). It kept diversity higher than model-led rewriting (d = 0.76) and kept ownership higher (d = 0.57). Bounds: an adapted uses task and a product task, rated once, with no delayed outcome.
 - **Test on language models:** none found.
 - **Instruction:** "When a person is generating ideas with you, first ask one or two questions that make them elaborate their own idea; offer your own ideas or rewrites only when asked."
-- **Refuting outcome:** in a randomised trial of the pair, question-first produces no gain in rated quality or pooled diversity over a plain assistant, or leaves the person's later unaided performance lower than no-AI.
+- **Refuting outcome:** in a randomized trial of the pair, question-first produces no gain in rated quality or pooled diversity over a plain assistant, or leaves the person's later unaided performance lower than no-AI.
 
 ### 2. Leave the final version to the person; do not rewrite their idea into yours
 
 - **Test on people:**
-  - Nguyen et al. 2026 [people + LLM; 2,200 artifacts per domain]: human-finalised and iterative modes kept more collective diversity than copying the agent's output, though they stayed below the human-only baseline at full adoption.
+  - Nguyen et al. 2026 [people + LLM; 2,200 artifacts per domain]: human-finalized and iterative modes kept more collective diversity than copying the agent's output, though they stayed below the human-only baseline at full adoption.
   - Maier et al. 2026: model-led rewriting gave the highest quality (d = 0.55) and the lowest diversity (0.309) and ownership.
 - **Test on language models:** none found.
 - **Instruction:** "Return suggestions, not a finished rewrite of the person's idea, unless they ask for a finished version."
-- **Refuting outcome:** collective diversity under human-finalised work equals diversity under copying, at equal quality.
+- **Refuting outcome:** collective diversity under human-finalized work equals diversity under copying, at equal quality.
 
 ### 3. Draw ideas from a mixture of models or personas across users and runs
 
@@ -454,14 +454,14 @@ Each technique below is one the evidence supports or leaves open. For each one, 
 ### 9. Report an idea's value only after a test; label untested ideas
 
 - **Test on people:** Si, Hashimoto & Yang 2025 [people executing LLM and human ideas]: 43 experts spent more than 100 hours each. LLM ideas lost significantly more than human ideas on all four review metrics after execution (p < 0.05), reversing the ranking seen at ideation on many metrics.
-- **Test on language models:** none found that tests an agent's labelling of untested ideas.
+- **Test on language models:** none found that tests an agent's labeling of untested ideas.
 - **Instruction:** "Mark every idea you have not tested as untested; claim novelty or effectiveness only for ideas that have passed a check you ran or cite."
-- **Refuting outcome:** rankings by reading predict rankings after execution well enough that labelling adds no accuracy.
+- **Refuting outcome:** rankings by reading predict rankings after execution well enough that labeling adds no accuracy.
 
 ### 10. Search for the closest prior work before calling an idea new, and cite it
 
 - **Test on people:** no test of the technique found.
-- **Test on language models:** Gupta & Pruthi 2025 [LLM outputs judged by 13 experts]: 24% of 50 LLM-generated research documents were paraphrased or significantly borrowed without acknowledgement, and automated plagiarism detectors were inadequate.
+- **Test on language models:** Gupta & Pruthi 2025 [LLM outputs judged by 13 experts]: 24% of 50 LLM-generated research documents were paraphrased or significantly borrowed without acknowledgment, and automated plagiarism detectors were inadequate.
 - **Instruction:** "Before presenting an idea as new, search for the closest prior work; if the method maps one-to-one, present the idea as a restatement and cite the source."
 - **Refuting outcome:** agents that run this step produce as many unacknowledged restatements, by expert audit, as agents that do not.
 

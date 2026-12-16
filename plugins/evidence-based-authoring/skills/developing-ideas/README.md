@@ -1,6 +1,6 @@
 # developing-ideas
 
-Judges, tests, repairs and selects ideas that already exist, from `/generating-ideas`, from the user or from another agent. It fixes the criteria before reading the ideas, has a fresh background judge write an analysis of each idea before rating it, tests the leading ideas before ranking them, places the fault of a failed idea before rejecting it, repairs an idea only on a signal from outside its own judgement, and writes a verdicts file that keeps every rejected idea with its reason. Invoke it as `/developing-ideas <ideas or a file of ideas>`.
+Judges, tests, repairs and selects ideas that already exist, from `/generating-ideas`, from the user or from another agent. It fixes the criteria before reading the ideas, has a fresh background judge write an analysis of each idea before rating it, tests the leading ideas before ranking them, places the fault of a failed idea before rejecting it, repairs an idea only on a signal from outside its own judgment, and writes a verdicts file that keeps every rejected idea with its reason. Invoke it as `/developing-ideas <ideas or a file of ideas>`.
 
 ## Layout
 

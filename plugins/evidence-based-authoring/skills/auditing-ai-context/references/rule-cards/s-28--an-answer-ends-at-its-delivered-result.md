@@ -12,7 +12,7 @@ severity_default: low
 The text ends at the delivered result: no suggested next step, no offer of further work, no question the reader did not ask for. It raises only what blocks the work, once — a question left unanswered is dropped, never repeated.
 
 ## Rationale
-A closing offer, a suggested next step and a question nobody asked carry no part of the result; they lengthen the text after its last claim and leave the reader to decide whether they need an answer. Reward models trained on human preferences favour length: a purely length-based reward reproduces most of the improvement that reinforcement learning from human feedback brings over supervised fine-tuning, so a model's habit of closing on such a sentence is a residue of its training rather than a service to the reader. A question that blocks the work is the one close a reader must act on; asked once, it leaves the decision with him, and asking it again after he passed over it spends his attention on a matter he chose not to take up.
+A closing offer, a suggested next step and a question nobody asked carry no part of the result; they lengthen the text after its last claim and leave the reader to decide whether they need an answer. Reward models trained on human preferences favor length: a purely length-based reward reproduces most of the improvement that reinforcement learning from human feedback brings over supervised fine-tuning, so a model's habit of closing on such a sentence is a residue of its training rather than a service to the reader. A question that blocks the work is the one close a reader must act on; asked once, it leaves the decision with him, and asking it again after he passed over it spends his attention on a matter he chose not to take up.
 
 ## Example
 ```

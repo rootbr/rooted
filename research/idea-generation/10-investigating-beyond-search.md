@@ -11,7 +11,7 @@ Cluster: *Choosing a way of investigating beyond search* (18 questions) of the m
   - Designers allowed to test and revise built egg-drop vessels that survived 6.1 ft, against 3.3 ft without testing (n = 28; Dow et al. 2009).
   - Designers who made prototypes in parallel before feedback got 445.0 clicks per million ad impressions, against 397.9 for serial prototypers (n = 33; Dow et al. 2010).
   - In 66 of 80 clinic patients, the history taken from the patient matched the final diagnosis (Hampton et al. 1975, observational).
-  - Chains of five students improved a wheel to what the authors call a 71% optimisation, and their causal understanding did not improve (Derex et al. 2019).
+  - Chains of five students improved a wheel to what the authors call a 71% optimization, and their causal understanding did not improve (Derex et al. 2019).
 - **Producing evidence changes the type of error; it does not remove error.** [LLM]
   - Robin's data-analysis agent reported a 7.5-fold effect where human analysis of the same data found 1.75-fold.
   - Four of seven AI Scientist manuscripts contained incorrect or hallucinated numbers.
@@ -21,7 +21,7 @@ Cluster: *Choosing a way of investigating beyond search* (18 questions) of the m
 - **No tested rule was found for choosing among search, experiment, derivation and asking a person (Q13).** Some components are tested:
   - [LLM] Choosing questions by expected information gain more than doubled success over prompting alone in 20 Questions (BED-LLM).
   - [LLM] LLM agents did poorly at designing experiments when scored by the same criterion (BoxingGym).
-  - Bayesian optimisation reached targets a median 6 times faster than random sampling in self-driving laboratories. These are closed parameter spaces, and no LLM was involved.
+  - Bayesian optimization reached targets a median 6 times faster than random sampling in self-driving laboratories. These are closed parameter spaces, and no LLM was involved.
 - **The evidence contradicts two premises in the questions.**
   - Tacit know-how is not wholly absent from text. On 322 virology troubleshooting questions that include tacit knowledge, OpenAI's o3 scored 43.8%, against 22.1% for expert virologists with internet access [LLM].
   - The documented agent failure is over-use of search and tools, not a retreat to search after other tools fail. No study was found that measured such a fallback.
@@ -65,7 +65,7 @@ None of these systems treats asking a person as a step it plans and costs. A per
 
 **Q3 — an agent with no web search.** No test was found of an open-ended research agent with search removed. Three results show the errors that a missing or weak literature check produces:
 - [LLM] In Coscientist's planning test, only the search-enabled GPT-4 produced an acceptable ibuprofen procedure (press summary of the Nature paper).
-- [LLM] The AI Scientist's keyword-based novelty check labelled a known technique novel. Its papers cited a median of five references, and only five of all 34 citations dated from 2020 or later (Beel et al. 2025).
+- [LLM] The AI Scientist's keyword-based novelty check labeled a known technique novel. Its papers cited a median of five references, and only five of all 34 citations dated from 2020 or later (Beel et al. 2025).
 - [LLM] Thirteen experts examined 50 LLM-generated research proposals. They found that 24% were either paraphrased from existing work, with a one-to-one methodological mapping, or significantly borrowed from it; the authors of the source papers confirmed these cases. The proposals passed built-in plagiarism detectors (Gupta & Pruthi, ACL 2025). Bound: the proposals are NLP proposals.
 
 An agent without search could still compute, run code, derive and ask (sections B and F). It would lose the prior-art check, and these results show that check is weak even with search.
@@ -86,7 +86,7 @@ Some questions only a measurement can settle: the runtime or output of a piece o
 
 **Q5 — is reanalysis of an existing dataset a way of investigating in its own right?** Yes, and its characteristic failure is analytic flexibility: different defensible analyses of the same data give different answers.
 - [People] Twenty-nine teams with 61 analysts in total received one dataset and one question, about bias in soccer referees' red cards. Their odds ratios ranged from 0.89 to 2.93, median 1.31. Twenty teams (69%) found a significant positive effect and nine (31%) did not. The 29 analyses used 21 distinct combinations of covariates, and neither the analysts' prior beliefs nor their expertise explained the spread (Silberzahn et al. 2018).
-- [LLM] A study ran 4,946 autonomous AI analysts: three datasets × four LLMs × five personas. They reproduced the human dispersion. Support for the hypothesis differed by 34 to 66 percentage points between the most sceptical and the most confirmation-seeking persona, depending on the dataset. Of all runs, 3,303 (67%) passed the AI auditor's compliance screening (arXiv 2602.18710). Some pilot runs recalled the published soccer findings from training data instead of analysing the data.
+- [LLM] A study ran 4,946 autonomous AI analysts: three datasets × four LLMs × five personas. They reproduced the human dispersion. Support for the hypothesis differed by 34 to 66 percentage points between the most skeptical and the most confirmation-seeking persona, depending on the dataset. Of all runs, 3,303 (67%) passed the AI auditor's compliance screening (arXiv 2602.18710). Some pilot runs recalled the published soccer findings from training data instead of analyzing the data.
 - [LLM] BLADE has 12 datasets and research questions, with ground truth from independent expert analyses. On it, LM agents were "often limited to basic analyses." Agents that interacted with the data made more diverse analytic decisions, but these were still "non-optimal."
 - [LLM] On the same experimental data, Robin's analysis agent reported that ripasudil raised phagocytosis 7.5-fold over control, while human analysis found a 1.75-fold increase.
 
@@ -136,7 +136,7 @@ Bounds: both start from a dataset they are given. Neither compares starting from
 **Q16 — repeated small changes against derivation.**
 
 [People] French university students worked in chains of five to make a wheel roll faster down a 1-m track (Derex et al. 2019, with pre-registered hypotheses). Each had five trials and saw the previous participant's last two configurations and their scores.
-- Across 14 chains, the average speed rose from 123.6 m/h in the first generation to 145.7 m/h after five. The authors put this at an optimisation of 71% after four generations, against a maximum of about 154 m/h.
+- Across 14 chains, the average speed rose from 123.6 m/h in the first generation to 145.7 m/h after five. The authors put this at an optimization of 71% after four generations, against a maximum of about 154 m/h.
 - Participants' understanding of the physics did not improve: 4.60 at the start and 4.47 after five generations on the understanding test.
 - In 14 further chains, participants also passed on written theories, and speed rose no faster. The inherited theories usually covered one salient dimension; they narrowed what later participants explored and skewed their understanding.
 
@@ -149,11 +149,11 @@ Bounds: only two causal factors determine the wheel's speed. No test compares fe
 **Finding.** Whoever writes the pages and tool descriptions an agent reads can steer what its search returns. Evidence an agent produces itself escapes that channel. It brings its own problems instead: results that vary with the analysis, fabricated numbers, and failures that the final report hides. No study grades the reliability of each way of investigating.
 
 **Q9 — planted and self-reinforcing content.**
-- [LLM] PoisonedRAG injected five malicious texts per target question into a knowledge database of millions of texts. Retrieval-augmented models then returned the attacker's answer 90% of the time, and the defences tested were insufficient.
+- [LLM] PoisonedRAG injected five malicious texts per target question into a knowledge database of millions of texts. Retrieval-augmented models then returned the attacker's answer 90% of the time, and the defenses tested were insufficient.
 - [LLM] Crafted page content or plugin documentation manipulated the choices of production LLM search engines (Bing, Perplexity) and of plugin APIs for GPT-4 and Claude (arXiv 2406.18382). The authors describe the result as a prisoner's dilemma that degrades output for everyone.
 - [People] Intelligence practice grades the reliability of a source and the credibility of a piece of information separately, in the Admiralty Code. Two experiments tested how 74 intelligence analysts and 175 non-experts used these grades (Kelly, Budescu, Dhami & Mandel 2025):
-  - Trustworthiness ratings depended more on source reliability than on credibility; other judgements weighed the two about equally.
-  - Judgements were least consistent when the two grades were maximally mismatched or maximally matched.
+  - Trustworthiness ratings depended more on source reliability than on credibility; other judgments weighed the two about equally.
+  - Judgments were least consistent when the two grades were maximally mismatched or maximally matched.
 
   This tests how people use the grades, not whether the grades predict truth.
 
@@ -194,19 +194,19 @@ No test was found of an agent that switches from search to experiment, derivatio
 - Expected information gain picks good questions when the hypotheses can be listed, but LLM agents do poorly when it is used to score their experiments.
 
 **Q13 — a decision rule.**
-- [People] Klahr and Dunbar (1988) asked 20 adults to discover how an unfamiliar function of an electronic device worked. Some searched memory for hypotheses; others generalised from the results of experiments. In a second study, 10 adults first stated every hypothesis they could think of. Those who could not think of the correct rule found it only by generalising from experiments. Their model, Scientific Discovery as Dual Search, describes behaviour; it is not a tested decision rule.
+- [People] Klahr and Dunbar (1988) asked 20 adults to discover how an unfamiliar function of an electronic device worked. Some searched memory for hypotheses; others generalized from the results of experiments. In a second study, 10 adults first stated every hypothesis they could think of. Those who could not think of the correct rule found it only by generalizing from experiments. Their model, Scientific Discovery as Dual Search, describes behavior; it is not a tested decision rule.
 - [People] Lagnado and Sloman (2004) ran four experiments. Participants who intervened chose the correct causal model more often than those who observed, and later experiments ruled out differences in available information as the reason. The rates were not retrieved here.
 - [People] Medicine orders its sources by yield. In 66 of 80 patients in a general medicine clinic, the history alone matched the final diagnosis (Hampton et al. 1975). A repeat with 80 internal-medicine outpatients found that the history led to the final diagnosis in 76% of cases, the examination in 12% and laboratory tests in 11% (Peterson et al. 1992, as reported by Markert et al. 2004). Both studies are observational.
-- [LLM] AMIE is a conversational model that takes a patient's history. In a randomised, double-blind, crossover study of text consultations with patient actors on 149 scenarios, it was compared with 20 primary care physicians. Specialists rated it better on 28 of 32 axes and patient actors on 24 of 26, and its diagnoses were more accurate. Bound: the clinicians consulted through text chat, which the authors call unrepresentative of usual practice.
+- [LLM] AMIE is a conversational model that takes a patient's history. In a randomized, double-blind, crossover study of text consultations with patient actors on 149 scenarios, it was compared with 20 primary care physicians. Specialists rated it better on 28 of 32 axes and patient actors on 24 of 26, and its diagnoses were more accurate. Bound: the clinicians consulted through text chat, which the authors call unrepresentative of usual practice.
 - [LLM] In MediQ, simply prompting models to ask questions degraded clinical reasoning. An abstention module that decides when to ask improved diagnostic accuracy by 22.3%, which was still below the accuracy reached with full information.
 - [LLM] In Ambig-SWE, interaction with the user improved performance on underspecified coding issues by up to 74%. The models struggled to tell well-specified tasks from underspecified ones.
 
 No test was found of intelligence collection plans, which match each gap to a collection discipline.
 
-**Q14 — Bayesian experimental design, active learning, Bayesian optimisation.**
+**Q14 — Bayesian experimental design, active learning, Bayesian optimization.**
 - [LLM] BED-LLM chooses each question by its expected information gain, under a probability model derived from the LLM itself. It was tested on 20 Questions, with sets of 100 targets each, and on eliciting user preferences. Its final success rate was typically more than double that of prompting alone (Choudhury et al., ICLR 2026).
 - [LLM] BoxingGym scores experiment choices by expected information gain in 10 environments. GPT-4o struggled with both designing experiments and discovering models, and adding an explicit statistical model did not reliably help.
-- [No LLM] In self-driving laboratories, Bayesian optimisation and related active learning reached target performance a median 6 times faster than random sampling. The advantage grew with the number of parameters (arXiv 2508.06642).
+- [No LLM] In self-driving laboratories, Bayesian optimization and related active learning reached target performance a median 6 times faster than random sampling. The advantage grew with the number of parameters (arXiv 2508.06642).
 
 No test was found of an open-ended research agent that chooses its next experiment by expected information gain, compared with a simpler baseline.
 
@@ -235,7 +235,7 @@ The question asks whether a record of which techniques produced ideas that passe
 | Code interpreter given vs not [LLM] | 324 law-discovery tasks | Hinders the stronger models (NewtonBench) | Simulated physics |
 | Execute and select vs judge by reading [LLM] | LLM training research | 69.4% vs 48.0% baseline; LLM ideas lose their edge after execution | Two compute-heavy problems |
 
-Why are such agents studied through demonstrations rather than controlled comparisons? This is a judgement, not a measured fact. Discovery outcomes are rare and slow to verify: the ideation–execution study needed over 100 hours per idea. And the systems listed under Q2 are reported by the groups that built them.
+Why are such agents studied through demonstrations rather than controlled comparisons? This is a judgment, not a measured fact. Discovery outcomes are rare and slow to verify: the ideation–execution study needed over 100 hours per idea. And the systems listed under Q2 are reported by the groups that built them.
 
 A study that would answer the question could look like this:
 - **Two arms with the same model and budget:** one with search only; one with search plus a code sandbox, a data source and a channel to a person.
@@ -260,7 +260,7 @@ A study that would answer the question could look like this:
 | Intervention vs observation | People | Lagnado & Sloman 2004; 4 experiments | Interveners more often correct | Rates not retrieved |
 | Iterative testing | People | Dow 2009; n = 28; testing vs none | 6.1 vs 3.3 ft | One session |
 | Parallel alternatives | People | Dow 2010; n = 33; parallel vs serial | 445.0 vs 397.9 clicks per million; rating 24.4 vs 21.7 | One task (ads) |
-| Cumulative small changes | People | Derex 2019; 28 chains of 5 | 71% optimisation; understanding flat | Task with two factors |
+| Cumulative small changes | People | Derex 2019; 28 chains of 5 | 71% optimization; understanding flat | Task with two factors |
 | Execute and select ideas | LLM | arXiv 2601.14525 | 69.4% vs 48.0%; 19.7 vs 35.9 min | Two problems |
 | Predicting outcomes before execution | LLM | 1,585 idea pairs; 25 experts | 77%; in NLP 64.4% vs 48.9% | AI research only |
 | Hypotheses from data | LLM and People | Literature Meets Data; 5 datasets; human decision study | +15.75% over literature only; human accuracy +7.44% and +14.19% | Data supplied |
@@ -268,7 +268,7 @@ A study that would answer the question could look like this:
 | Leaving a patch at the marginal value | People | Hills 2012; n = 141; naming animals | Closer to the theorem → more items | Memory, not search |
 | Expected information gain for questions | LLM | BED-LLM; 20 Questions; 100 targets per set | More than 2× prompting alone | Hypotheses can be listed |
 | Expected information gain for experiments | LLM | BoxingGym; 10 environments | GPT-4o struggles | Predefined experiment types |
-| Bayesian optimisation | No LLM | Review of self-driving laboratories | Median 6× faster than random | Closed parameter spaces |
+| Bayesian optimization | No LLM | Review of self-driving laboratories | Median 6× faster than random | Closed parameter spaces |
 | Grading sources | People | Kelly et al. 2025; 74 analysts, 175 non-experts | Reliability weighs most on trust | Use of grades, not their validity |
 | Skill and workflow memory | LLM | Voyager; Agent Workflow Memory | 3.3× items; +24.6% and +51.1% | Game and web tasks |
 | Derivation, thought experiment and simulation as sources | — | No test found in this cluster against search | — | See the cluster *Trustworthiness of self-produced evidence* |
@@ -352,7 +352,7 @@ Each technique below is one the evidence supports or leaves open. Each lists its
 **2. Test early and select on the result**
 - People:
   - Dow 2009 (n = 28): vessels from designers who could test survived 6.1 ft, against 3.3 ft without testing.
-  - Derex 2019 (28 chains of five): what the authors call a 71% optimisation of the wheel, with no gain in understanding.
+  - Derex 2019 (28 chains of five): what the authors call a 71% optimization of the wheel, with no gain in understanding.
 - Language models:
   - Evolutionary search on execution results reached 69.4% against a 48.0% baseline, and a 19.7-minute recipe against 35.9 minutes.
   - LLM ideas lost their edge once 43 experts executed them (p < 0.05).
@@ -386,7 +386,7 @@ Each technique below is one the evidence supports or leaves open. Each lists its
 - Language models:
   - BED-LLM more than doubled the success rate of prompting alone in 20 Questions.
   - In BoxingGym, LLM agents did poorly at experiment design, and an explicit statistical model did not reliably help.
-  - Without an LLM, Bayesian optimisation in self-driving laboratories was a median 6 times faster than random sampling.
+  - Without an LLM, Bayesian optimization in self-driving laboratories was a median 6 times faster than random sampling.
 - Instruction: "List the questions or experiments you could run next, write for each how its possible results would change which hypotheses remain, and run the one whose results would change your beliefs most."
 - Refuted if: in open-ended research tasks, actions chosen this way reach correct conclusions no sooner than unguided prompting does.
 
@@ -408,7 +408,7 @@ Each technique below is one the evidence supports or leaves open. Each lists its
 - Instruction: "Before running a test, state the hypothesis's measurable implication and the result that would refute it, and combine your tests so that the false-positive rate stays at a level you fixed in advance."
 - Refuted if: in an agent's open-ended runs, the actual false-positive rate exceeds the level fixed in advance, or the procedure confirms no more true hypotheses than unstructured analysis does.
 
-**10. Report the range of results when reanalysing data**
+**10. Report the range of results when reanalyzing data**
 - People: Silberzahn 2018: 29 teams found odds ratios from 0.89 to 2.93, and 69% found a significant effect.
 - Language models: across 4,946 AI-analyst runs, persona alone moved support for the hypothesis by 34–66 points, and 67% of runs passed the auditor's screening. Robin's agent reported 7.5-fold where human analysis found 1.75-fold.
 - Instruction: "When you reanalyse a dataset, run several defensible analyses, report the spread of their estimates, and do not let a single run carry a conclusion."
@@ -416,7 +416,7 @@ Each technique below is one the evidence supports or leaves open. Each lists its
 
 **11. Grade web sources and corroborate their claims**
 - People: Kelly et al. 2025 (74 analysts, 175 non-experts) tested how people use Admiralty grades. Whether the grades are valid is untested.
-- Language models: five planted texts gave 90% attack success (PoisonedRAG), and page content manipulated Bing and Perplexity. No test found of grading as a defence.
+- Language models: five planted texts gave 90% attack success (PoisonedRAG), and page content manipulated Bing and Perplexity. No test found of grading as a defense.
 - Instruction: "Grade each web source's reliability and each claim's corroboration separately, and do not let a claim found only in retrieved web text decide a conclusion without an independent check."
 - Refuted if: agents that grade and corroborate are as easily steered by planted content as agents that do not.
 

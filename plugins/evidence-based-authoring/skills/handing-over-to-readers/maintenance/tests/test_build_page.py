@@ -33,11 +33,12 @@ def setUpModule():
 FIXTURES = Path(__file__).resolve().parent / "fixtures/page"
 REPORT = FIXTURES / "report.md"
 EXAMPLE_BODY = SKILL / "assets/page-body-example.html"
-# An explanation in its order: the opening, the first part with its pseudocode, a part with the table of questions,
-# a part with a factor table and a question, and the table of terms at the end.
+# EXPLANATION holds an explanation in its order: the opening, the first part with its pseudocode, a part with the table
+# of questions, a part with a factor table and a question, and the table of terms at the end.
 EXPLANATION = (FIXTURES / "explanation-body.html").read_text(encoding="utf-8")
 
-# Two parts: an opening of two sentences and a part of two sentences, the first of them its heading's phrase.
+# CUES holds two parts: an opening of two sentences and a part of two sentences, the first of them its heading's
+# phrase.
 CUES = [
     {"paragraph": 1, "sentence": 1, "text": "The cache served old thumbnails.", "start": 0.0, "end": 2.0},
     {"paragraph": 1, "sentence": 2, "text": "Now it does not.", "start": 2.3, "end": 3.5},
@@ -75,15 +76,18 @@ class Build(unittest.TestCase):
         self._tmp.cleanup()
 
     def run_main(self, argv):
-        """(exit code, stdout, stderr) of one run in this process."""
+        """Return (exit code, stdout, stderr) of one run in this process."""
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(out):
             code = bp.main(argv, self.environ)
         return code, out.getvalue(), err.getvalue()
 
     def build(self, body=BODY, cues=CUES, report=REPORT, look=None, args=()):
-        """(exit code, stderr, page text or None). cues None: a silent page; report: a path, a report's text, or None for
-        none; look: a list written as JSON or a text written as it is."""
+        """Return (exit code, stderr, page text or None).
+
+        cues: None builds a silent page.
+        report: a path, a report's text, or None for none.
+        look: a list written as JSON, or a text written as it is."""
         (self.dir / "body.html").write_text(body, encoding="utf-8")
         argv = ["--body", str(self.dir / "body.html"), "--out", str(self.dir / "page.html")]
         if cues is not None:
@@ -102,7 +106,7 @@ class Build(unittest.TestCase):
         return code, err, out.read_text(encoding="utf-8") if out.exists() else None
 
     def relative(self, err):
-        """The lines of stderr, each without the directory of this test's files."""
+        """Return the lines of stderr, each without the directory of this test's files."""
         return [line.replace(f"{self.dir}{os.sep}", "", 1) for line in err.splitlines()]
 
     def data(self, page):
@@ -157,7 +161,7 @@ class Names(Build):
     NAMED = BODY.replace("Now it", "[@fixed] Now it") + '<figure data-lit="@fixed"><figcaption>After</figcaption></figure>\n'
 
     def lit_text(self, page):
-        """The id that lights the figure and the text of the sentence with that id."""
+        """Return the id that lights the figure and the text of the sentence with that id."""
         lit = re.search(r'<figure data-lit="([^"]+)">', page).group(1)
         return lit, re.search(rf'<span class="s" data-lit="{re.escape(lit)}">([^<]+)</span>', page).group(1)
 
@@ -313,12 +317,12 @@ class Links(Build):
 
 
 def line_of(body, fragment):
-    """The number of the first line of `body` that holds `fragment`."""
+    """Return the number of the first line of `body` that holds `fragment`."""
     return next(number for number, line in enumerate(body.splitlines(), 1) if fragment in line)
 
 
 def figure_of(body, kind):
-    """The figure of `body` whose class attribute starts with `kind`, as written, with the line break after it."""
+    """Return the figure of `body` whose class attribute starts with `kind`, as written, with the line break after it."""
     start = body.index(f'<figure class="{kind}')
     return body[start:body.index("</figure>\n", start) + len("</figure>\n")]
 
@@ -333,7 +337,7 @@ class Explanation(Build):
     QUESTIONS = '<figure class="questions"'  # the start tag of the fixture's table of questions, up to its data-nav
 
     def refusals(self, body, *args):
-        """The lines of a refused build, each without the directory of the body."""
+        """Return the lines of a refused build, each without the directory of the body."""
         code, err, page = self.build(body, cues=None, report=None, args=args)
         self.assertEqual((1, None), (code, page), err)
         return self.relative(err)
@@ -344,7 +348,7 @@ class Explanation(Build):
         return page
 
     def first_part_only(self):
-        """The fixture's opening and first part, its link to a later part made text."""
+        """Return the fixture's opening and first part, with its link to a later part made text."""
         return EXPLANATION[:EXPLANATION.index('<h2 id="h-questions"')].replace('<a href="#h-miss">render and store</a>', "render and store")
 
     def test_a_report_body_is_built_as_before(self):
@@ -460,12 +464,12 @@ class Explanation(Build):
 
 
 class Terms(Build):
-    """The list of terms: each barred word in the body's own text refuses the body at its line."""
+    """These tests check the list of terms: each barred word in the body's own text refuses the body at its line."""
     VERSION = {"term": "version", "is": "the count of a picture's uploads", "code": "picture.version", "not": ["generation", "revision*"]}
     CACHE = {"term": "thumbnail cache", "not": ["cache", "thumbnail store"]}
 
     def build_with(self, body, terms, *, cues=None, report=None, args=()):
-        """(exit code, stderr lines without the directory, page or None) of a build with the list of terms."""
+        """Return (exit code, stderr lines without the directory, page or None) of a build with the list of terms."""
         path = self.dir / "terms.json"
         path.write_text(terms if isinstance(terms, str) else json.dumps(terms), encoding="utf-8")
         code, err, page = self.build(body, cues=cues, report=report, args=["--terms", str(path), *args])
@@ -485,6 +489,56 @@ class Terms(Build):
         body = "<p>The thumbnail cache keeps one picture per upload.</p>\n<p>The Thumbnail  Cache answers, and the cache misses.</p>\n"
         code, lines, _ = self.build_with(body, [self.CACHE])
         self.assertEqual((1, [f"body.html:2: {self.stands_for('cache', 'thumbnail cache')}"]), (code, lines))
+
+    def test_a_barred_phrase_that_holds_a_term_is_refused(self):
+        terms = [{"term": "провести", "not": ["организовать проведение"]}, {"term": "проанализировать", "not": ["провести анализ"]}]
+        body = "<p>Мы решили провести анализ логов.</p>\n<p>Нужно провести инвентаризацию.</p>\n"
+        code, lines, _ = self.build_with(body, terms)
+        self.assertEqual((1, [f"body.html:1: {self.stands_for('провести анализ', 'проанализировать')}"]), (code, lines))
+
+    def test_a_hit_passes_only_inside_an_occurrence_of_a_term(self):
+        terms = [self.CACHE, {"term": "miss", "not": ["cache misses"]}]
+        code, lines, _ = self.build_with("<p>The thumbnail cache misses.</p>\n", terms)
+        self.assertEqual((1, [f"body.html:1: {self.stands_for('cache misses', 'miss')}"]), (code, lines))
+
+    def test_yo_and_ye_match_each_other_in_terms_barred_words_and_text(self):
+        cases = {
+            "a barred word with е, the text with ё": ({"term": "изменить", "not": ["внес правки"]}, "Он внёс правки.", ["внёс правки"]),
+            "a barred word with ё, the text with е": ({"term": "вызвать", "not": ["дёрн*"]}, "Он дернул метод.", ["дернул"]),
+            "capital Ё": ({"term": "вызвать", "not": ["дерн*"]}, "Он ДЁРНУЛ метод.", ["ДЁРНУЛ"]),
+            "a decomposed ё in the text": ({"term": "вызвать", "not": ["дерн*"]}, "Он де\u0308рнул метод.", ["дёрнул"]),
+            "both spellings under one term": ({"term": "изменить", "not": ["внёс правки", "внес правки"]}, "Он внёс правки.", ["внёс правки"]),
+            "a term with ё, the text with е": ({"term": "кэш счётчиков", "not": ["кэш"]}, "Кэш счетчиков пуст, старый кэш тоже.", ["кэш"]),
+        }
+        for case, (entry, text, found) in cases.items():
+            with self.subTest(case):
+                code, lines, _ = self.build_with(f"<p>{text}</p>\n", [entry])
+                self.assertEqual((1, [f"body.html:1: {self.stands_for(word, entry['term'])}" for word in found]), (code, lines))
+
+    def test_the_descriptive_keys_are_ignored_and_any_other_key_stays_an_error(self):
+        entry = dict(self.VERSION, pos="noun", why="One name per thing.", source=["house-rules"], standing="proposal")
+        code, lines, _ = self.build_with(BODY, [dict(entry, notes="")])
+        self.assertEqual(2, code)
+        self.assertIn("entry 1 holds unknown key(s) notes", "\n".join(lines))
+        self.assertEqual((0, []), self.build_with(BODY, [entry])[:2])
+
+    def test_entries_of_a_russian_vocabulary_refuse_each_barred_phrase_once(self):
+        """The entries of terms-ru.json are copied from the repository's draft Russian vocabulary, with every key they carry."""
+        terms = (FIXTURES / "terms-ru.json").read_text(encoding="utf-8")
+        self.assertEqual({"term", "pos", "is", "not", "why", "source", "standing"}, {key for entry in json.loads(terms) for key in entry})
+        body = ("<p>Мы решили провести анализ логов.</p>\n"
+                "<p>Потом нужно провести инвентаризацию.</p>\n"
+                "<p>Вчера он внёс правки в конфиг.</p>\n"
+                "<p>Затем он ДЁРНУЛ метод и дернул ещё один.</p>\n"
+                "<p>Сборка не прошла, поскольку тест упал.</p>\n"
+                "<p>Мы изменили его, так как он устарел.</p>\n")
+        code, lines, page = self.build_with(body, terms)
+        self.assertEqual((1, None), (code, page))
+        self.assertEqual([f"body.html:1: {self.stands_for('провести анализ', 'проанализировать')}",
+                          f"body.html:3: {self.stands_for('внёс правки', 'изменить')}",
+                          f"body.html:4: {self.stands_for('ДЁРНУЛ', 'вызвать')}",
+                          f"body.html:4: {self.stands_for('дернул', 'вызвать')}",
+                          f"body.html:5: {self.stands_for('поскольку', 'так как')}"], lines)
 
     def test_a_barred_phrase_is_found_across_a_line_break_at_its_first_line(self):
         body = "<p>The thumbnail\n  store keeps one picture.</p>\n"
@@ -547,7 +601,7 @@ class Terms(Build):
 
 
 class References(Build):
-    """The file of references: each data-ref of the body names an entry, resolved into the page's data."""
+    """These tests check the file of references: each data-ref of the body names an entry, resolved into the page's data."""
     KEY_VALUE = {"path": "src/cache/ThumbKey.java", "fragment": 'return "thumb:"'}
     SOURCE = {"title": "Generation numbers in cache keys", "href": "https://example.org/cache-keys"}
     BODY = BODY + '<p>The key is built in <code data-ref="key-value">ThumbKey.value</code>.</p>\n'  # the data-ref stands on line 4
@@ -555,7 +609,7 @@ class References(Build):
     JAVA = (ROOT / "src/cache/ThumbKey.java").read_text(encoding="utf-8").splitlines()
 
     def build_with(self, refs, *, body=None, args=("--root", str(ROOT))):
-        """(exit code, stderr lines without the directory, page or None) of a build with the file of references."""
+        """Return (exit code, stderr lines without the directory, page or None) of a build with the file of references."""
         path = self.dir / "refs.json"
         path.write_text(refs if isinstance(refs, str) else json.dumps(refs), encoding="utf-8")
         code, err, page = self.build(self.BODY if body is None else body, cues=None, report=None, args=["--refs", str(path), *args])
@@ -755,7 +809,7 @@ class Cues(Build):
 
 class Warnings(Build):
     def warned(self, sentence):
-        """(exit code, stderr, page) of BODY with one more paragraph, on line 4, saying `sentence`."""
+        """Return (exit code, stderr, page) of BODY with one more paragraph, on line 4, that says `sentence`."""
         return self.build(BODY + f"<p data-say>{sentence}</p>\n", cues=None, report=None)
 
     def test_a_sentence_that_starts_with_a_lowercase_letter(self):
@@ -1266,8 +1320,8 @@ class TheTemplate(unittest.TestCase):
         self.assertIn("[hidden] { display: none !important; }", self.TEXT)
 
     def test_the_blocks_of_an_explanation_take_the_rules_of_the_article(self):
-        """The pre of figure.pseudo is a pre of the article, one line a step that scrolls inside the figure; a span of it
-        lights as every span does; the cells of figure.factor take the colours of a verdict."""
+        """The pre of figure.pseudo is a pre of the article, one line a step, and it scrolls inside the figure. A span of
+        it lights as every span does. The cells of figure.factor take the colors of a verdict."""
         pre = re.search(r"^\.sheet pre \{([^}]*)\}", self.TEXT, re.M).group(1)
         self.assertEqual(("white-space: pre;", "overflow-x: auto;"), tuple(rule for rule in ("white-space: pre;", "overflow-x: auto;") if rule in pre))
         self.assertRegex(self.TEXT, r"\.sheet :is\([^)]*\bspan\b[^)]*\)\.lit \{ background: var\(--lit\);")
@@ -1306,7 +1360,8 @@ class Example(Build):
         spoken = {f"{c['paragraph']}.{c['sentence']}" for c in cues}
         on_page = {name for value in re.findall(r'data-lit="([^"]+)"', page) for name in value.split()}
         self.assertEqual(spoken, on_page)
-        # The part headings light 2.1, 3.1 and 4.1, the two option blocks 4.3 and 4.4; every other sentence is written out.
+        # The part headings light 2.1, 3.1 and 4.1, and the two option blocks light 4.3 and 4.4. Every other sentence is
+        # written out.
         written = [f"{c['paragraph']}.{c['sentence']}" for c in cues if f"{c['paragraph']}.{c['sentence']}" not in {"2.1", "3.1", "4.1", "4.3", "4.4"}]
         self.assertEqual(written, re.findall(r'<span class="s" data-lit="([^"]+)">', page))
         self.assertIn(html.escape(cues[0]["text"], quote=False), page)

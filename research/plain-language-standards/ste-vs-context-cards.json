@@ -1,0 +1,614 @@
+[
+  {
+    "ste_id": "1.1",
+    "ste_gist": "Write only with words the STE dictionary approves, plus the technical nouns and technical verbs of the subject field.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "STE limits vocabulary to a dictionary for readers with limited English and for translation. Our cards limit no vocabulary; a language model reads the full English lexicon, so a controlled dictionary gives it nothing.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.2",
+    "ste_gist": "Use each approved word only as the part of speech the dictionary gives for it.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Bound to the STE dictionary. A model takes the part of speech of a word from its context; our cards set no part-of-speech limits and need none for that reader.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.3",
+    "ste_gist": "Use each approved word only in its one approved meaning, never in a second sense.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-63--priority-markers-used-per-rfc-2119.md:12", "fragment": "RFC 2119 keywords must carry RFC 2119 semantics"}
+    ],
+    "difference": "STE gives every word one meaning. Our cards fix one meaning only for the RFC 2119 priority keywords; a term a file defines, such as 'tier' or 'gate', can still drift into a second sense.",
+    "proposal": "Extend R-63 beyond priority keywords: a term an instruction file defines keeps that one meaning in the file and its references; a second sense takes a different word."
+  },
+  {
+    "ste_id": "1.4",
+    "ste_gist": "Use verbs and adjectives only in the forms the dictionary lists for them.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Bound to the STE dictionary's list of forms. A model parses every inflected English form; our cards limit no word forms.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.5",
+    "ste_gist": "You may use any word that belongs to one of STE's technical noun categories, such as names of tools, materials, parts or documents.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-03--body-routing-vocabulary.md:12", "fragment": "The body should name the tools the agent uses, trigger verbs, file types"}
+    ],
+    "difference": "STE permits technical nouns outside its dictionary. R-03 goes further and asks for concrete technical names (tools, file types, specs), but only in skill and agent-prompt bodies and only as routing signal, not in context files.",
+    "proposal": "Extend R-03's preference for concrete technical names over abstract paraphrase to context files, stated as a clarity rule rather than a routing rule."
+  },
+  {
+    "ste_id": "1.6",
+    "ste_gist": "Use a word that is not in the dictionary only when it is a technical noun or part of one.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A limit that exists only with the STE dictionary. Our cards limit no vocabulary, and a model reads non-technical words outside any dictionary as well as technical ones.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.7",
+    "ste_gist": "Do not turn a technical noun into a verb; keep it a noun and add an approved verb.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Nouns used as verbs ('diff the version', 'grep the file') are idiomatic in software English and a model reads them without loss; R-84's own example says 'Diff the new version'. Our cards say nothing on it.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.8",
+    "ste_gist": "Use the technical nouns that your company, industry or subject field already approves, rather than new ones.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-03--body-routing-vocabulary.md:27", "fragment": "and the trigger verbs a user would type"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-63--priority-markers-used-per-rfc-2119.md:12", "fragment": "RFC 2119 keywords must carry RFC 2119 semantics"}
+    ],
+    "difference": "STE asks for the field's established terms. R-03 asks for the words users and tools use, and R-63 for the RFC 2119 meanings, but no card stops a file from coining a house term where an established one exists.",
+    "proposal": "Add to R-03: where the field or the tool already names a thing, use that name; coin a house term only for a concept that has no established name."
+  },
+  {
+    "ste_id": "1.9",
+    "ste_gist": "When you must choose a technical noun, choose one that is short and easy to understand.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md:25", "fragment": "long word → short synonym"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-01--name-the-function.md:12", "fragment": "must name the function performed — a verb + object"}
+    ],
+    "difference": "R-11 lists a shorter synonym as a safe compression, and R-01 asks a skill name to say its function; neither asks that every term a file coins be short and plain.",
+    "proposal": "Apply R-01's naming test to every term a file coins: the shortest name that still says what the thing does wins, and a long coinage gets a short form at first use."
+  },
+  {
+    "ste_id": "1.10",
+    "ste_gist": "Do not use regional words, slang or jargon as technical nouns.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards say nothing on slang or house jargon in rule prose; R-66 wants a casual voice only in example user prompts. An undefined house coinage, such as 'the bundling tax' in R-50, is opaque to a fresh model.",
+    "proposal": "Add a card: an instruction file uses no undefined house jargon; a coined term is defined where it first appears, and a reference file read alone defines it again or uses its plain description."
+  },
+  {
+    "ste_id": "1.11",
+    "ste_gist": "Use one technical noun for one item; do not switch between different names for the same thing.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-64--numeric-thresholds-locked.md:12", "fragment": "every subsequent reference to the same threshold uses the same number"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-65--examples-consistent-best-last.md:12", "fragment": "keep the label and format consistent across every example in a list"}
+    ],
+    "difference": "STE fixes one name per item across the text. Our cards fix one number per threshold (R-64) and one label per example list (R-65), but nothing stops a file from calling one entity by two names.",
+    "proposal": "Add a terminology clause to R-64: one name per entity across a file and its references, the first defined name being canonical. A model can read a second name as a second entity."
+  },
+  {
+    "ste_id": "1.12",
+    "ste_gist": "You may use verbs that belong to one of STE's technical verb categories, such as manufacturing processes or computer processes.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-03--body-routing-vocabulary.md:27", "fragment": "command names, function verbs, error names"}
+    ],
+    "difference": "STE permits technical verbs outside its dictionary. R-03 counts command names and function verbs as routing tokens in skill bodies only; since we limit no verbs, nothing more is needed for permission.",
+    "proposal": "Fold technical verbs into the R-03 extension proposed for 1.5, so command names such as 'rebase' or 'grep' count as concrete vocabulary in context files too."
+  },
+  {
+    "ste_id": "1.13",
+    "ste_gist": "Do not use a technical verb as a noun; express the action as a verb.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Verbs used as nouns ('run a build', 'do a rebase') are idiomatic in software English and a model reads them without loss. The general preference of verbs over nominalizations is judged under 3.7.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.14",
+    "ste_gist": "Use American English spelling unless an official directive requires another spelling.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Our cards fix no spelling variant and mix them: 'behaviour' in R-80 and 'recognised' in R-23 against 'behavior' and '-ize' elsewhere. A grep-based validator or lookup misses the other variant.",
+    "proposal": "Add a house convention: instruction files use American spelling throughout, so grep-based validators and lookups find every occurrence of a word."
+  },
+  {
+    "ste_id": "2.1",
+    "ste_gist": "Keep a multi-word noun, a stack of nouns and modifiers, to three words at most.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "russian-by-analogy",
+    "ours": [],
+    "difference": "Our cards cap no noun stacks and use them ('verification-gated optimizer loop'). STE's reason is readers with limited English; a model resolves such stacks from context. Russian genitive chains are the analogous problem, in replies outside this set.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "2.2",
+    "ste_gist": "Write a technical noun of more than three words in full once, then use a shorter form, or hyphens to show it is one unit.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-55--cite-once-then-short-form.md:12", "fragment": "First mention of a source carries the full ID"}
+    ],
+    "difference": "R-55 applies full-then-short to citations only: full ID at first mention, short form after it. STE applies it to every long technical noun; our cards give no rule for long terms.",
+    "proposal": "Extend R-55's pattern from citations to long terms: give the full term once with its short form in parentheses, then use only the short form in that file."
+  },
+  {
+    "ste_id": "3.1",
+    "ste_gist": "Use only the verb forms that the dictionary lists.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Bound to the STE dictionary. A model reads every verb form; our cards set no list of verb forms.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.2",
+    "ste_gist": "Use only the infinitive, the imperative, the simple present, past and future tenses, and the past participle as an adjective.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Tense limits help readers with limited English parse verbs. A model reads perfect and progressive tenses without loss; our cards set no tense limits.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.3",
+    "ste_gist": "Use the past participle as an adjective, such as 'a damaged part', not to build perfect tenses.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "An English grammar limit for readers with limited English. A model parses participles in every role; our cards say nothing on them. The passive voice is judged under 3.6.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.4",
+    "ste_gist": "Do not stack auxiliary verbs into complex verb constructions such as 'should have been done'.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "A model parses complex verb groups without loss. The part that matters to a model, the strength of a modal, is governed by R-63's RFC 2119 meanings, which this STE rule does not address.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.5",
+    "ste_gist": "Use the '-ing' form only as a technical noun or as a modifier inside one, not as a verb.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "An English-bound limit for readers with limited English. R-01 even asks skill names to carry a gerund ('reviewing-java'), which STE would allow as a technical noun. A model reads -ing forms without loss.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.6",
+    "ste_gist": "Use the active voice; in descriptive text use the passive only when the actor is unknown.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards say nothing on voice. In an instruction file the passive hides who acts ('the file is audited'): the agent, a sub-agent, a script or the user. The model then has to guess the actor.",
+    "proposal": "Add a card: an instruction names its actor, the agent, a named sub-agent, a script or the user, in the active voice; the passive stays only where the actor does not matter."
+  },
+  {
+    "ste_id": "3.7",
+    "ste_gist": "Describe an action with a verb, not with a noun made from the verb or another part of speech.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md:19", "fragment": "Make sure to always use the appropriate tier in order to ensure"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md:21", "fragment": "Tier content by access frequency."}
+    ],
+    "difference": "R-11's example turns 'ensure efficient token utilization' into 'Tier content by access frequency', a verb for the action, but no card states the rule; R-11 frames it as compression, not as verbs over nominalizations.",
+    "proposal": "Add to R-11's list of safe format transforms: a nominalization becomes its verb ('perform validation of X' becomes 'validate X'), with the same propositional content."
+  },
+  {
+    "ste_id": "4.1",
+    "ste_gist": "Write short, clear sentences that are concrete and accurate, and that cannot be read in two ways.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-03--body-routing-vocabulary.md:12", "fragment": "a body of abstract phrasing forfeits routing signal"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-67--spell-out-conditionals.md:20", "fragment": "Return JSON to a request whose Accept header is application/json"}
+    ],
+    "difference": "Our cards ask for concrete wording (R-03) and named branches (R-67), the 'not abstract, accurate' half of 4.1; they set no sentence length and no check that a rule sentence has only one reading.",
+    "proposal": "Add to R-67's validator: a rule sentence admits one reading; a sentence with two parses, such as what 'with' or 'only' attaches to or the scope of 'not', is rewritten."
+  },
+  {
+    "ste_id": "4.2",
+    "ste_gist": "Do not drop the subject, verb, noun or article, and do not use contractions, to make a sentence shorter.",
+    "verdict": "conflict",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md:12", "fragment": "Tables, fragments, abbreviations, and merged bullets are safe compressions."},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md:28", "fragment": "Safe: bullet → table cell, verbose phrase → fragment"}
+    ],
+    "difference": "R-11 rates fragments safe and its audit proposes them; STE forbids dropping subject, verb, noun or article. A fragment can lose the actor, the modal or the object, which the model then guesses.",
+    "proposal": "Narrow R-11: a fragment is a safe compression only when it keeps the verb, the modal strength and the object; it drops the subject only where the agent is the actor throughout."
+  },
+  {
+    "ste_id": "4.3",
+    "ste_gist": "Put the many items or actions of a long, complex sentence into a vertical list.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards treat bullets and tables as equal formats (R-11) and shorten long conditional lists (R-72), but never ask that a sentence carrying many items or steps become a list.",
+    "proposal": "Add to R-11: a sentence that carries three or more parallel conditions, steps or options becomes a vertical list, one item per line, so each item can be checked and cited alone."
+  },
+  {
+    "ste_id": "4.4",
+    "ste_gist": "Join sentences on related topics with connecting words or phrases, such as 'then', 'but' or 'as a result'.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-22--mix-five-instruction-styles.md:12", "fragment": "explanatory (\"Avoid X because Y rots on edit\")"}
+    ],
+    "difference": "R-22 asks for explanatory sentences that join a rule to its reason with 'because'. STE asks for connectives between all related sentences: sequence, contrast, result. Our cards say nothing on 'but', 'then' or 'unless'.",
+    "proposal": "Add to R-22: tie a rule to its reason, exception or next step with an explicit connective (because, unless, then, as a result), not by adjacency alone."
+  },
+  {
+    "ste_id": "4.5",
+    "ste_gist": "Where it applies, put an article or a demonstrative such as 'this' or 'these' before a noun.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "English-bound. A model takes definiteness from context; our cards say nothing on articles. Where a dropped article changes the meaning, the case falls under 4.2 and R-11's fragments.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "5.1",
+    "ste_gist": "In procedures, keep each sentence to 20 words or fewer.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards cap files (R-10: 200 and 500 lines) and outputs (R-15: 232 tokens), not sentences. The 20-word cap serves readers with limited English; for a model the risk is several instructions per sentence, judged under 5.2.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "5.2",
+    "ste_gist": "Write one instruction per sentence, unless two or more actions happen at the same time.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards check each MUST as a unit (R-14, R-63) but never ask for one instruction per sentence. A sentence that packs two instructions hides the second from a rule-by-rule check and from a count of constraints.",
+    "proposal": "Add a card: an instruction file states one instruction per sentence; two actions share a sentence only when they form one act, such as 'read and quote'."
+  },
+  {
+    "ste_id": "5.3",
+    "ste_gist": "Write instructions in the imperative, the command form.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-22--mix-five-instruction-styles.md:12", "fragment": "prescriptive (\"Follow the validator-per-rule convention\"), prohibitive (\"Never commit without tests\")"}
+    ],
+    "difference": "R-22's prescriptive and prohibitive examples are imperatives, but no card asks for the imperative; our cards often write 'X must ...' statements, and R-22 also wants descriptive and explanatory sentences beside the instructions.",
+    "proposal": "Add to R-22: a sentence that tells the agent to act takes the imperative ('Run X'); 'must' statements stay for properties of files and outputs ('the name must ...')."
+  },
+  {
+    "ste_id": "5.4",
+    "ste_gist": "When the reader must know a condition before acting, open the instruction with that condition, then a comma, then the command.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-67--spell-out-conditionals.md:27", "fragment": "a qualifier or relative clause as well as an if-clause"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-22--mix-five-instruction-styles.md:15", "fragment": "against 64.2% and 35.6% when the same situation opened the sentence as an if-clause"}
+    ],
+    "difference": "STE puts the condition first. Ours names the situation in any form (R-67), and R-22 reports that an opening if-clause was followed less: 64.2% and 35.6%, against 78.0% and 71.6% for a qualifier.",
+    "proposal": "Do not adopt the fronted condition for model readers: state in R-22 that a qualifier naming the situation inside the instruction is preferred to an opening if-clause, on its measured gap."
+  },
+  {
+    "ste_id": "5.5",
+    "ste_gist": "Use notes only to give information, never to give instructions.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards do not separate notes from instructions, and their own Limits paragraphs carry orders (R-11: 'refuse and propose tier demotion instead'). An order inside an aside is easy for any reader to miss.",
+    "proposal": "Add to R-22: a note, a parenthesis or a Limits paragraph gives information only; an instruction found there moves into the rule it qualifies, as a named exception."
+  },
+  {
+    "ste_id": "6.1",
+    "ste_gist": "In descriptive text, give information step by step: one topic per sentence, each sentence adding to the one before.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards say nothing on pacing. STE paces a description for a human building a picture; a model takes a dense paragraph whole, and R-14 and S-02 order instruction files by load, hardest first.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.2",
+    "ste_gist": "Repeat the same key words and key phrases, unchanged, to link sentences and give the text a logical structure.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-65--examples-consistent-best-last.md:12", "fragment": "keep the label and format consistent across every example in a list"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-64--numeric-thresholds-locked.md:12", "fragment": "every subsequent reference to the same threshold uses the same number"}
+    ],
+    "difference": "STE repeats the same key words to tie each sentence to the last. Our cards keep labels (R-65) and numbers (R-64) unchanged, but say nothing on repeating the key term itself rather than a synonym or a pronoun.",
+    "proposal": "Add to the terminology clause proposed for 1.11: a sentence that extends a rule repeats the rule's key term, not a synonym or a bare pronoun, so a partial read still ties it to the rule."
+  },
+  {
+    "ste_id": "6.3",
+    "ste_gist": "In descriptive text, keep each sentence to 25 words or fewer.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "No card caps sentence length; R-10 caps files at 200 and 500 lines. The 25-word cap serves readers with limited English; a model reads long descriptive sentences without loss of meaning.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.4",
+    "ste_gist": "Use paragraphs to group information that belongs together.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-20--header-hierarchy-stays-flat.md:12", "fragment": "Use H1 for major domains, H2 for components, and H3 for details."}
+    ],
+    "difference": "R-20 groups related content by headings: H1 domain, H2 component, H3 detail. No card speaks of paragraphs inside a section.",
+    "proposal": "Add to R-20: under a heading, a rule, its reason and its example form one paragraph; the next rule starts a new paragraph."
+  },
+  {
+    "ste_id": "6.5",
+    "ste_gist": "Make sure that each paragraph has one topic only.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-20--header-hierarchy-stays-flat.md:12", "fragment": "it usually means a component should be split into its own H2"}
+    ],
+    "difference": "R-20 splits a component that outgrows its section into its own H2: one topic per section. No card holds a paragraph to one topic, though R-47 notes that a file may be read only in part.",
+    "proposal": "Add to R-20: one paragraph carries one rule or one topic; a paragraph that mixes two is split, so a pointer or a partial read lands on exactly one rule."
+  },
+  {
+    "ste_id": "6.6",
+    "ste_gist": "Keep each paragraph to six sentences or fewer.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "No card caps paragraph length. The cap serves human readers who lose track in long paragraphs; for a model one topic per paragraph (6.5) matters, not the count of sentences.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "7.1",
+    "ste_gist": "Mark a safety instruction with a signal word, such as 'warning' or 'caution', that shows the level of risk.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-63--priority-markers-used-per-rfc-2119.md:12", "fragment": "RFC 2119 keywords must carry RFC 2119 semantics"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-85--prompt-injection-is-best-effort.md:25", "fragment": "Read-only or trivially reversible operations do not require a human gate."},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-60--match-constraint-density-to-target-model-tier.md:24", "fragment": "newer generations over-trigger on aggressive \"CRITICAL: You MUST\" language"}
+    ],
+    "difference": "STE grades risk with signal words (warning: injury; caution: damage). Ours grades strictness by RFC 2119 keywords (R-63) and risk by reversibility (R-85), and warns that alarm words over-trigger newer models (R-60). No card names a risk word.",
+    "proposal": "Add to R-85: a high-trust rule names its risk grade in plain words, 'irreversible' or 'recoverable', beside its RFC 2119 keyword, instead of an ALL-CAPS alarm word."
+  },
+  {
+    "ste_id": "7.2",
+    "ste_gist": "Open a safety instruction with a clear and accurate command or condition.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/s-02--resident-constraint-block-small-and-hard-to-easy.md:12", "fragment": "states each in its operative form, orders the hardest and most load-bearing first"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-14--warm-tier-must-keep-load-bearing-rules-near-the-top.md:12", "fragment": "Place safety rules, routing triggers, MUSTs"}
+    ],
+    "difference": "Our cards put safety rules near the top of the file (R-14) and in the hot tier (R-81), each in operative form (S-02, resident blocks only); none asks the safety sentence itself to open with the command or condition.",
+    "proposal": "Add to R-81: a safety constraint opens with the forbidden or required action ('Never run ...'), followed by its condition and its harm, with no preamble before the command."
+  },
+  {
+    "ste_id": "7.3",
+    "ste_gist": "In a safety instruction, explain the risk or what can happen.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-22--mix-five-instruction-styles.md:12", "fragment": "explanatory (\"Avoid X because Y rots on edit\")"}
+    ],
+    "difference": "R-22 asks the body to carry explanatory sentences ('because Y'), but no card requires a safety constraint (R-81, R-85) to name the harm it prevents, such as data loss, exfiltration or an unwanted external post.",
+    "proposal": "Add to R-81: each safety constraint names the harm it prevents, so the model can apply it to a case the rule does not list."
+  },
+  {
+    "ste_id": "8.1",
+    "ste_gist": "Use the standard English punctuation marks, except the semicolon.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "The semicolon ban keeps sentences short for readers with limited English. A model parses semicolons without loss; our cards say nothing on punctuation and use semicolons themselves (R-72).",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.2",
+    "ste_gist": "Use hyphens to join words that work together as one unit.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Hyphenated compound modifiers help readers with limited English; a model reads 'load-bearing rule' with or without them. Our cards mention hyphens only as allowed characters in a skill name (R-01).",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.3",
+    "ste_gist": "Use parentheses only for references, identifiers, step numbers, abbreviations, singular-plural pairs, short explanations and alternatives.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-41--citations-use-stable-structural-anchors.md:27", "fragment": "A page or line as a parenthetical supplement is acceptable"}
+    ],
+    "difference": "R-41 allows a page or line in parentheses beside a stable anchor, one of STE's uses. No card bounds what goes in parentheses, and R-81's bad example hides a safety instruction in one.",
+    "proposal": "Add to R-22: a parenthesis carries a reference, an identifier, an abbreviation or a short gloss, never an instruction or a condition the rule depends on."
+  },
+  {
+    "ste_id": "8.4",
+    "ste_gist": "For the word count, a colon that opens a vertical list ends a sentence, as a period does.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's 20- and 25-word sentence caps. Our cards hold no sentence cap, so the convention has nothing to count for.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.5",
+    "ste_gist": "For the word count, text in parentheses counts as one word of its sentence.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's sentence caps. Our cards hold no sentence cap, so the convention has nothing to count for.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.6",
+    "ste_gist": "For the word count, count each number with its unit, abbreviation, identifier, quoted text, title, label and proper name as one word.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's sentence caps. Our cards hold no sentence cap, so the convention has nothing to count for.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.7",
+    "ste_gist": "For the word count, a hyphenated word counts as one word.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "A counting convention for STE's sentence caps. Our cards hold no sentence cap, so the convention has nothing to count for.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.1",
+    "ste_gist": "When no approved word replaces a word one for one, rewrite the sentence with a different construction.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Tied to the STE dictionary, which offers its substitutes word by word. We limit no vocabulary, so no word lacks a substitute; R-11 already allows a restatement that keeps every proposition.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.2",
+    "ste_gist": "Use each approved word correctly: in its approved meaning, part of speech and form.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "none",
+    "ours": [],
+    "difference": "Bound to the entries of the STE dictionary. The part that matters to a model, one meaning per term, is judged under 1.3.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.3",
+    "ste_gist": "Do not build phrasal verbs, a verb with a particle such as 'set up', from approved words.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "russian-by-analogy",
+    "ours": [],
+    "difference": "A model reads English phrasal verbs without loss, and our cards say nothing on them. The analogous Russian problem, a calque of a phrasal verb in a reply, belongs to the operator-facing texts, not to instruction files.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.4",
+    "ste_gist": "Choose terminology and wording consistently: the same item and the same context always get the same words.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-64--numeric-thresholds-locked.md:12", "fragment": "every subsequent reference to the same threshold uses the same number"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-65--examples-consistent-best-last.md:12", "fragment": "keep the label and format consistent across every example in a list"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-55--cite-once-then-short-form.md:12", "fragment": "Every subsequent mention of the same source in the same file uses the short form"}
+    ],
+    "difference": "Our cards keep thresholds (R-64), example labels (R-65) and citation forms (R-55) consistent; none asks for one term per entity or one wording per repeated instruction across a skill and its references.",
+    "proposal": "Add a card: same entity, same term; same instruction, same sentence pattern, across a skill and its references. A model can read a reworded repeat as a second, different rule."
+  },
+  {
+    "ste_id": "GR-1",
+    "ste_gist": "Keep the conjunction 'that' after verbs such as 'make sure' or 'show', to mark where the subordinate clause starts.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Helps readers with limited English and translators find the clause boundary. A model parses 'make sure the valve is open' without loss; our cards say nothing on it.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "GR-2",
+    "ste_gist": "Reread each sentence with 'with', which can mean 'has', 'together with' or 'by means of', and rewrite it if two readings are possible.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "A check of one preposition for readers who cannot lean on context; a model resolves 'with' from context as a native reader does. The general case, a sentence with two readings, is judged under 4.1.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "GR-3",
+    "ste_gist": "Use only approved pronouns, and replace a pronoun with its noun when it could refer to more than one noun.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-04--description-self-contained.md:12", "fragment": "pronouns referring to absent context"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-47--reference-files-read-in-isolation.md:12", "fragment": "referents that resolve only inside the authoring context"}
+    ],
+    "difference": "R-04 and R-47 flag pronouns and deixis whose referent is absent from the file. STE targets a pronoun with two candidate referents inside the text; no card checks that.",
+    "proposal": "Add to R-47's validator: a pronoun with two candidate nouns in its sentence or the sentence before is replaced by the noun it means."
+  },
+  {
+    "ste_id": "GR-4",
+    "ste_gist": "When you write 'this', make sure the reader knows what it refers to; if it can mean more than one thing, repeat the context.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-04--description-self-contained.md:12", "fragment": "\"this skill\", pronouns referring to absent context"},
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-47--reference-files-read-in-isolation.md:30", "fragment": "\"as noted earlier\", \"as we saw\", \"see above\""}
+    ],
+    "difference": "R-04 flags 'this skill' in a description and R-47 flags 'see above' in a reference file: a 'this' whose referent lies outside the file. A bare 'this' standing for an earlier clause with two candidate meanings goes unchecked.",
+    "proposal": "Extend R-47's deixis check: a bare 'this' or 'that' standing for a whole previous clause takes a noun ('this threshold', 'this check') whenever the clause holds two candidates."
+  },
+  {
+    "ste_id": "GR-5",
+    "ste_gist": "If English is not your first language, check that a word means in English what its look-alike means in your own language.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Our cards hold no false-friend check. The operator, a Russian speaker, edits English instruction files: 'actual' for 'current', 'control' for 'check', 'eventual' for 'possible'. A model reads the English sense and acts on it.",
+    "proposal": "Add a check for operator-edited lines: a short list of Russian-English false friends ('actual', 'eventual', 'control', 'accurate'), each flagged with the English word meant."
+  },
+  {
+    "ste_id": "GR-6",
+    "ste_gist": "Do not use Latin abbreviations such as 'e.g.', 'i.e.' or 'etc.'; write the English words, or leave them out.",
+    "verdict": "conflict",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md:12", "fragment": "Tables, fragments, abbreviations, and merged bullets are safe compressions."}
+    ],
+    "difference": "R-11 rates abbreviations a safe compression, so 'for example' to 'e.g.' is allowed; GR-6 asks the reverse. A model knows Latin abbreviations; the real risk for it is a house abbreviation nobody defined.",
+    "proposal": "Keep Latin abbreviations for model readers; bound R-11's allowance to abbreviations a model surely knows (e.g., i.e., RFC, TOC) and to house abbreviations defined at first use."
+  },
+  {
+    "ste_id": "GR-7",
+    "ste_gist": "Use neutral, non-discriminatory language: no 'he' or 'she', and no 'man' or 'woman' unless the context requires them.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cards say nothing on gendered language. Instruction files sit in a public repository and are read by people as well as models, so STE's reason, respect for every reader, holds for them.",
+    "proposal": "Add a house convention: an instruction file names people by role, such as the user, the operator or the reviewer, with 'they' as the pronoun, never 'he' or 'she'."
+  },
+  {
+    "ste_id": "GR-8",
+    "ste_gist": "Use the possessive form, such as 'the manufacturer's instructions', only when you are sure it is correct; otherwise avoid it.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Possessives trouble readers whose language lacks them; a model reads them without loss. Our cards say nothing on them.",
+    "proposal": ""
+  }
+]

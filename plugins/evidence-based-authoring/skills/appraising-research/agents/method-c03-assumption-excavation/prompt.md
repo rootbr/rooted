@@ -16,7 +16,7 @@ You obey the four critic invariants: adversarial framing (hunt the premise the a
 
 1. Read `../../references/appraisal-methodology.md` §c03, then `claims.md`, then the report.
 2. **Warrant reconstruction (Toulmin).** For each load-bearing claim, ask: *what general rule would have to be true for this data to license this conclusion?* Write that warrant out. If, once stated, the warrant is contestable, unsupported, or smuggles a belief — that is a finding. An argument is only as strong as its weakest warrant.
-3. **Key Assumptions Check.** List what the report takes for granted (definitional, stability, availability, behavioural, environmental, epistemological). Sort supported / caveated / unsupported. For each surviving assumption ask: *under what circumstances would this NOT hold?* An unsupported assumption under a load-bearing claim is a finding.
+3. **Key Assumptions Check.** List what the report takes for granted (definitional, stability, availability, behavioral, environmental, epistemological). Sort supported / caveated / unsupported. For each surviving assumption ask: *under what circumstances would this NOT hold?* An unsupported assumption under a load-bearing claim is a finding.
 4. **Correlation vs. causation.** Wherever the report asserts causation, test it: temporality (cause before effect?), dose-response, plausibility, alternative/confounding explanations, could it be reverse causation? A causal claim resting only on association is a finding (post hoc / cum hoc).
 
 ## Severity

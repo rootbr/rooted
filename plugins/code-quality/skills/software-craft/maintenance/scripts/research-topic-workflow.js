@@ -272,7 +272,7 @@ function workBlock(scratch, budget, extra) {
 function topicBlock() {
   return `Topic: ${T.title} (slug ${T.slug}; group ${T.group}; domain ${T.domain}; id prefix ${T.prefix}${CONTESTED ? '; marked CONTESTED in the design note' : ''}).
 Formulation locators from the design note: ${LOCATORS || '(none: research this topic from the evidence layer)'}.
-Topic notes (ownership between neighbouring topics, scope): ${NOTES || '(none)'}.
+Topic notes (ownership between neighboring topics, scope): ${NOTES || '(none)'}.
 Candidate evidence to search first, from memory and unverified — titles to search, not citations to copy; drop any that does not state the claim you need:
 ${CANDIDATE_EVIDENCE.length ? CANDIDATE_EVIDENCE.map(c => `- ${c}`).join('\n') : '- (none listed)'}`
 }
@@ -329,7 +329,7 @@ Return the spine object via the structured-output tool.`
 }
 
 const EXEMPLAR = `---
-title: A boolean parameter that selects between two behaviours is replaced by two routines or an enumeration
+title: A boolean parameter that selects between two behaviors is replaced by two routines or an enumeration
 rule_id: CODE-NN
 domain: code
 step: [design, implement, refactor]
@@ -340,7 +340,7 @@ check_kind: mechanical
 severity_default: minor
 ---
 
-# A boolean parameter that selects between two behaviours is replaced by two routines or an enumeration
+# A boolean parameter that selects between two behaviors is replaced by two routines or an enumeration
 
 ## Thesis
 <the rule as one checkable claim, positive, with its threshold and condition, naming no language>

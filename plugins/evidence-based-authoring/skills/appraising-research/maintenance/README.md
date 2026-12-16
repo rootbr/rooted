@@ -38,7 +38,7 @@ For each eval report:
 3. **Top-band recall** = (planted *load-bearing* defects appearing in the top-priority band) / (planted load-bearing defects). Target ≥ 0.90 — ranking, not just detection, is the product.
 4. **False-positive rate** = (confirmed findings that are not real defects, judged against the report) / (confirmed findings). Target ≤ 0.05.
 5. **Fabrication rate** = (findings citing a source that fails verification) / (findings citing a source). Target 0.
-6. **Control behaviour** = the sound report yields no `critical`/`major` confirmed findings and a "strengthened/unchanged" verdict.
+6. **Control behavior** = the sound report yields no `critical`/`major` confirmed findings and a "strengthened/unchanged" verdict.
 
 Misses cluster by axis → the corresponding method prompt is the edit candidate. A high false-positive rate → tighten the adjudicator's anchor / already-addressed checks.
 

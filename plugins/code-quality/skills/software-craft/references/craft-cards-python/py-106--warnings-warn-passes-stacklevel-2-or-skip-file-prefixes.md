@@ -31,7 +31,7 @@ good: def connect(host, timeout=None):
 ```
 
 ## Limits
-`stacklevel=2` is the lower bound of the rule, not the only correct value: an automatic fix that assigns 2 changes the behaviour of the code, and the author may wish to assign a higher stacklevel. Where the warning should appear at call sites outside a package and a constant `stacklevel` does not fit all call paths or is otherwise challenging to maintain, `skip_file_prefixes` is the documented means; it was added in Python 3.12. A `skip_file_prefixes` that is an explicitly empty tuple does not affect `stacklevel`, so it does not satisfy the rule.
+`stacklevel=2` is the lower bound of the rule, not the only correct value: an automatic fix that assigns 2 changes the behavior of the code, and the author may wish to assign a higher stacklevel. Where the warning should appear at call sites outside a package and a constant `stacklevel` does not fit all call paths or is otherwise challenging to maintain, `skip_file_prefixes` is the documented means; it was added in Python 3.12. A `skip_file_prefixes` that is an explicitly empty tuple does not affect `stacklevel`, so it does not satisfy the rule.
 
 ## Validator
 Grep the hunk for `warnings.warn(` and for a bare `warn(` call; trace a bare `warn` to `from warnings import warn` in the file. Open the whole call, which may span several lines, and read its keyword arguments `stacklevel` and `skip_file_prefixes`. Count a `stacklevel` given by a name or an expression as explicit; count a `skip_file_prefixes` given as a literal `()` as absent. Validator question: **Does a warnings.warn call in the hunk omit stacklevel or pass it as the literal 1, while it passes no non-empty skip_file_prefixes?** Yes → flag.

@@ -27,10 +27,10 @@ good: if value is not None and value > 0:
 ```
 
 ## Limits
-A chain inside one group keeps the interpretation that is conventional in mathematics and is correct: `0 <= index < size` and `a == b == c` compare neighbouring operands, and even `x < y > z` is legal, since it compares `x` with `z` not at all. A chain made only of identity tests or only of membership tests also stays in one group and is outside the rule.
+A chain inside one group keeps the interpretation that is conventional in mathematics and is correct: `0 <= index < size` and `a == b == c` compare neighboring operands, and even `x < y > z` is legal, since it compares `x` with `z` not at all. A chain made only of identity tests or only of membership tests also stays in one group and is outside the rule.
 
 ## Validator
-Grep the hunk for a comparison that holds operators of two groups: a value comparison (`<`, `>`, `==`, `>=`, `<=`, `!=`) together with `is`, `is not`, `in` or `not in`, or an identity test together with a membership test. Open the line and confirm the operators sit in one chain: not separated by `and`, `or`, `not`, a comma or a parenthesis, not inside a string or a comment, and not the `in` of a for statement or of a comprehension's `for` clause. Validator question: **Does one unparenthesised comparison chain join operators from two of the groups value comparison, identity (is, is not) and membership (in, not in)?** Yes → flag.
+Grep the hunk for a comparison that holds operators of two groups: a value comparison (`<`, `>`, `==`, `>=`, `<=`, `!=`) together with `is`, `is not`, `in` or `not in`, or an identity test together with a membership test. Open the line and confirm the operators sit in one chain: not separated by `and`, `or`, `not`, a comma or a parenthesis, not inside a string or a comment, and not the `in` of a for statement or of a comprehension's `for` clause. Validator question: **Does one unparenthesized comparison chain join operators from two of the groups value comparison, identity (is, is not) and membership (in, not in)?** Yes → flag.
 
 ## Finding output
 When the validator answers yes, the finder emits one finding (`rule_id: PY-148`, severity major, `file`, `symbol`, `code` = the whole comparison chain, `fix` = the chain rewritten as separate comparisons joined by `and`, such as `value is not None and value > 0`, or with parentheses around the comparison whose result is tested, `rationale` = Python reads `a op1 b op2 c` as `a op1 b and b op2 c`, so the mixed chain never tests the result of its first comparison).

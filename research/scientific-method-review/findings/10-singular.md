@@ -39,7 +39,7 @@
 - Standing: `two or more independent sources`
 - For the method (my inference): `keeps: rules 3, 4 once a reproducer exists` — method.md could say that a diagnosis with a deterministic reproducer leaves the singular path for the ordinary one.
 
-### F10.5 One unit with no parallel copy still admits a controlled comparison: an n-of-1 randomised crossover or a before-after-control-impact design, whose verdict moves with the number of post-impact periods
+### F10.5 One unit with no parallel copy still admits a controlled comparison: an n-of-1 randomized crossover or a before-after-control-impact design, whose verdict moves with the number of post-impact periods
 
 - Answers: 7, 8
 - Evidence:
@@ -113,13 +113,13 @@
 - Standing: `one source` (the format's originator)
 - For the method (my inference): `keeps: rule 1 and the last paragraph of Acceptance` — which rules teams would reject as too costly stays open.
 
-### F10.13 Optimising behaviour end to end against a metric moves the rule-level claims into one: that the metric and its items measure the goal
+### F10.13 Optimising behavior end to end against a metric moves the rule-level claims into one: that the metric and its items measure the goal
 
 - Answers: 18
 - Evidence:
   - Khattab et al., 2023, "DSPy" — https://arxiv.org/pdf/2310.03714 — full text — abstract — "We design a compiler that will optimize any DSPy pipeline to maximize a given metric."
 - Standing: `one source`; the step to irrelevance is `my inference`
-- For the method (my inference): `keeps: rules 5, 6` — acceptance would move to the metric's validity and to holdout reuse (F10.8) rather than become irrelevant; the source predates 2026 optimisers.
+- For the method (my inference): `keeps: rules 5, 6` — acceptance would move to the metric's validity and to holdout reuse (F10.8) rather than become irrelevant; the source predates 2026 optimizers.
 
 ## Open questions
 

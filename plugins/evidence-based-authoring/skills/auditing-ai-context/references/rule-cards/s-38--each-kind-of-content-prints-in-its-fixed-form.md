@@ -22,7 +22,7 @@ Each kind of content is printed in the form fixed for it:
 - a section and then a subsection take `##` and then `###`, two levels at most.
 
 ## Rationale
-A fixed form for each kind lets the reader recognise the kind before he reads the content: the prefix of a diff line carries its verdict, the glyphs of a tree carry its nesting, the arrows of a chain carry its order, and a table row read alone gives a value under its header. A GFM table wider or longer than the screen wraps or scrolls out of its headers, which an aligned fence avoids. Inline backticks set a path or an identifier apart from the words around it, so the reader copies and searches it exactly.
+A fixed form for each kind lets the reader recognize the kind before he reads the content: the prefix of a diff line carries its verdict, the glyphs of a tree carry its nesting, the arrows of a chain carry its order, and a table row read alone gives a value under its header. A GFM table wider or longer than the screen wraps or scrolls out of its headers, which an aligned fence avoids. Inline backticks set a path or an identifier apart from the words around it, so the reader copies and searches it exactly.
 
 ## Example
 ```

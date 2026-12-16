@@ -1,13 +1,13 @@
 # Failure modes of model ideation
 
-Cluster 7 of the question map `idea-generation-methods-questions.md`, researched 2026-12-12. All evidence on language models below is labelled "LM test". Evidence from tests on people is labelled "test on people". The field publishes monthly, and about half the sources below are 2026 preprints that have not been peer reviewed. Each finding carries the date of its source.
+Cluster 7 of the question map `idea-generation-methods-questions.md`, researched 2026-12-12. All evidence on language models below is labeled "LM test". Evidence from tests on people is labeled "test on people". The field publishes monthly, and about half the sources below are 2026 preprints that have not been peer reviewed. Each finding carries the date of its source.
 
 ## 1. Summary
 
 - **Convergence is real but smaller than the headline claim.** Under a stricter null, one reanalysis found that 28–44 % of same-prompt response pairs pass the 0.8 similarity threshold against 20–32 % of pairs that express different ideas (Schaeffer et al. 2026). So part of the "Artificial Hivemind" is just the shared shape of answering the same prompt, and a residual effect remains. Populations of models are far less varied than populations of people on standard creativity tasks, with effect sizes of 1.4 to 2.2 (Wenger & Kenett 2025). Duplication grows with scale: about 200 of 4,000 seed research ideas (about 5 %) were not duplicates (Si, Yang & Hashimoto 2024).
-- **Most of the convergence is fixed before decoding.** Changing temperature and top-p moves it only a little. On a random-number task, no decoding setting made an aligned model as random as its base model (West & Potts 2025). In a metaphor task, the dominant idea stayed the same in 19 of 20 decoding cells (Fortier et al. 2026). Preference data favour typical text (typicality bias α ≈ 0.57) (Zhang et al. 2025). Convergence also appears in base models once they are prompted like an assistant (Fortier et al. 2026).
-- **Prompt-level remedies help and stop short.** Chain-of-thought listing, verbalized sampling, rewordings, semantic stratification and pooling across vendors all raise measured diversity. None exceeded the diversity of a human population. The closest result, chain-of-thought at 0.255 against 0.243 for a pooled student set, carries confounds. Most remedies were measured by embeddings alone. One labelling probe found that a rewording which tripled an embedding-based diversity index did not raise the effective number of distinct ideas (Schaeffer et al. 2026).
-- **Rated novelty does not survive execution.** In the only randomised execution study, 43 experts carried out ideas for about 103 hours each. Scores for LLM ideas fell by 1.0 to 2.0 points, while scores for human ideas barely moved. The pre-execution advantage disappeared (Si, Hashimoto & Yang 2025). LLM judges ranked research ideas at or near chance: 43–53 % agreement, against 56 % between human reviewers (Si et al. 2024).
+- **Most of the convergence is fixed before decoding.** Changing temperature and top-p moves it only a little. On a random-number task, no decoding setting made an aligned model as random as its base model (West & Potts 2025). In a metaphor task, the dominant idea stayed the same in 19 of 20 decoding cells (Fortier et al. 2026). Preference data favor typical text (typicality bias α ≈ 0.57) (Zhang et al. 2025). Convergence also appears in base models once they are prompted like an assistant (Fortier et al. 2026).
+- **Prompt-level remedies help and stop short.** Chain-of-thought listing, verbalized sampling, rewordings, semantic stratification and pooling across vendors all raise measured diversity. None exceeded the diversity of a human population. The closest result, chain-of-thought at 0.255 against 0.243 for a pooled student set, carries confounds. Most remedies were measured by embeddings alone. One labeling probe found that a rewording which tripled an embedding-based diversity index did not raise the effective number of distinct ideas (Schaeffer et al. 2026).
+- **Rated novelty does not survive execution.** In the only randomized execution study, 43 experts carried out ideas for about 103 hours each. Scores for LLM ideas fell by 1.0 to 2.0 points, while scores for human ideas barely moved. The pre-execution advantage disappeared (Si, Hashimoto & Yang 2025). LLM judges ranked research ideas at or near chance: 43–53 % agreement, against 56 % between human reviewers (Si et al. 2024).
 - **Many apparently novel ideas are not new.** At least 24 % of 50 LLM research proposals were close paraphrases of existing work, and automated detectors missed them (Gupta & Pruthi 2025). Of 13 Erdős problems a Gemini-based system resolved out of 700 "open" ones, 8 already had published solutions (arXiv 2601.22401).
 - **"No discovery from new connections" no longer holds as of 2026.** An unreleased OpenAI model disproved Erdős's 1946 unit distance conjecture by importing algebraic number theory, a field not used on the problem before. Nine mathematicians assessed the proof in a companion paper (Quanta, August 2026). Such successes have so far come where a strong external check exists. That fits the hypothesis that the bottleneck is testing and selection rather than generation, but no controlled study has separated the three.
 
@@ -15,8 +15,8 @@ Cluster 7 of the question map `idea-generation-methods-questions.md`, researched
 
 Model ideation fails in three places, and the evidence ranks them by how firmly each is measured.
 
-1. **Generation converges.** This is measured in many studies with large effect sizes. The measure behind most of them is embedding similarity, which tracks human judgements of meaning only moderately (ρ = 0.42; Qiu et al. 2026) and overstates how alike different models are.
-2. **Selection by reading is unreliable, for models and people alike.** LLM judges sit near chance on research ideas (Si et al. 2024) and favour LLM hypotheses on novelty (Bao et al. 2026). People are also weak selectors. In Girotra et al. (2010), groups whose top generated ideas were clearly better lost that advantage on business value in the ideas they selected, and kept only part of it on purchase intent.
+1. **Generation converges.** This is measured in many studies with large effect sizes. The measure behind most of them is embedding similarity, which tracks human judgments of meaning only moderately (ρ = 0.42; Qiu et al. 2026) and overstates how alike different models are.
+2. **Selection by reading is unreliable, for models and people alike.** LLM judges sit near chance on research ideas (Si et al. 2024) and favor LLM hypotheses on novelty (Bao et al. 2026). People are also weak selectors. In Girotra et al. (2010), groups whose top generated ideas were clearly better lost that advantage on business value in the ideas they selected, and kept only part of it on purchase intent.
 3. **Ideas meet no test before they are presented.** The single execution study shows that what reads well can lose most once carried out (Si et al. 2025). The one test of execution-guided search found large gains in two machine-learning environments. Gains saturated early, and reinforcement learning on the execution reward collapsed onto simple ideas (Si et al. 2026).
 
 For an agent, this means two things. Prompt techniques that diversify generation are worth teaching, but they are not enough. The larger expected gains lie in deleting known ideas, checking prior art, and running a cheap test before an idea is written up. Of these, only the cheap test has a controlled LM result behind it, and only in domains with an automatic evaluator.
@@ -37,29 +37,29 @@ Each failure mode is listed with its size and the strength of the evidence behin
 | Low feasibility, judged by reading | Feasibility 6.34 (AI) vs 6.61 (human), **not significant** | Si et al. 2024, 49 ideas per condition, 79 expert reviewers | Weak at the rating stage. The loss appears after execution (Q8) |
 | Novelty bought with feasibility (steered) | Raising the novelty weight from 1.0 to 4.0 raised novelty 6.4 → 7.3 and lowered feasibility 6.1 → 4.9 | LDC (arXiv 2412.14626), automatic GPT-4 reviewing agent by default | Single study, automatic judge |
 | Ideas new only to the judge | At least 24 % of 50 LLM proposals were paraphrased or substantially borrowed. Source authors confirmed the cases, and plagiarism detectors missed them. | Gupta & Pruthi 2025 (ACL 2025), 13 experts | Single study. Authors call it a lower bound |
-| False novelty verdicts by the pipeline itself | The AI Scientist's literature review labelled established ideas as novel, for example micro-batching for SGD. 42 % of experiments failed on coding errors, others produced flawed or misleading results, and some papers contained hallucinated numbers. | Beel, Kan & Baumgart 2025 (SIGIR Forum), independent evaluation | Single system |
+| False novelty verdicts by the pipeline itself | The AI Scientist's literature review labeled established ideas as novel, for example micro-batching for SGD. 42 % of experiments failed on coding errors, others produced flawed or misleading results, and some papers contained hallucinated numbers. | Beel, Kan & Baumgart 2025 (SIGIR Forum), independent evaluation | Single system |
 | LLM judges near chance | Accuracy of 43.3–53.3 % across GPT-4o, Claude-3.5 and the AI Scientist reviewer, against human inter-reviewer consistency of 56.1 % | Si et al. 2024 | Single study. Agrees with Bao et al. 2026 |
 | Missing null hypotheses | Every model proposed substantive null hypotheses far less often than human authors did. Non-reasoning models converged on similar hypotheses, and reasoning models matched human authors' diversity. | Bao et al. 2026 (preprint), 6,749 scientists, 25,139 rating sets | Single study, very large sample |
 
 **Reading.** Homogeneity and duplication are the best-measured failures. Low feasibility is small when ideas are only read and large once they are executed. "New only to the judge" has one direct measurement (24 %) and several system-level examples.
 
-### Q2. The Artificial Hivemind against a demanding null and human judgement
+### Q2. The Artificial Hivemind against a demanding null and human judgment
 
 **Finding.** The effect survives a stricter null, but at a smaller size. No study has had people rate idea diversity in LLM populations against human populations. Embedding similarity overstates how alike different models are.
 
 - **Original claim** (Jiang et al. 2025, NeurIPS 2025 D&B oral): intra-model repetition and inter-model homogeneity on Infinity-Chat, with figures as in Q1. Similarity was computed with text-embedding-3-small. The paper released 31,250 human annotations, which rate quality and preference rather than diversity. Correlation between model judges and human ratings dropped on items where annotators disagreed.
 - **Reevaluation** (Schaeffer, Miranda, Kazdan, Chudnovsky & Koyejo 2026, arXiv 2609.33936, v2 6 Dec 2026):
-  - The original null compared responses to *unrelated* prompts (median cosine about 0.11). Against a stricter null, same-prompt responses assigned to *different ideas*, 43.7 % of all same-prompt pairs exceed 0.8 vs 31.9 % of different-cluster pairs under geometric clustering, and 28.1 % vs 19.6 % under LLM labelling.
+  - The original null compared responses to *unrelated* prompts (median cosine about 0.11). Against a stricter null, same-prompt responses assigned to *different ideas*, 43.7 % of all same-prompt pairs exceed 0.8 vs 31.9 % of different-cluster pairs under geometric clustering, and 28.1 % vs 19.6 % under LLM labeling.
   - The flagship "metaphor about time" example is not two clusters. It is one dominant vehicle ("river", 80.5–90.2 %) plus a long tail, and "time" was the least diverse of 12 topics.
   - The original paper collected no human baseline of responses.
   - The authors state that they "do not resolve whether the Artificial Hivemind is real".
 - **Multidimensional reanalysis** (Qiu, Hu, Ding & Underwood 2026, arXiv 2611.01549): 18 models released 2024–2026, 25 metrics.
-  - Embedding similarity tracks human meaning judgements less well than sentence-level matching (ρ = 0.417 vs 0.606), and it does not significantly track human judgements of form (ρ = 0.140).
+  - Embedding similarity tracks human meaning judgments less well than sentence-level matching (ρ = 0.417 vs 0.606), and it does not significantly track human judgments of form (ρ = 0.140).
   - Across model releases, intra-model distances fell for 17 of 22 significantly changing metrics, while inter-model distances rose for 14 of 21. In short, models repeat themselves more but resemble one another less.
 - **Supporting evidence:**
   - Wenger & Kenett (2025) used standard creativity tasks with a human population, and the gap was in concepts, not only wording (Q1).
   - A 2026 multilingual study (23 open-weight models, 13 languages) found intra-model homogeneity under every measure it used, with a gap that tracks the model's competence in the language (arXiv 2610.16755).
-- **Human judgements of diversity exist only for comparisons between prompting conditions.** In the verbalized sampling study, 30 annotators rated pairs on a 4-point scale and confirmed the embedding-measured gain: poems 1.90 → 2.39, jokes 1.83 → 3.01 (Zhang et al. 2025).
+- **Human judgments of diversity exist only for comparisons between prompting conditions.** In the verbalized sampling study, 30 annotators rated pairs on a 4-point scale and confirmed the embedding-measured gain: poems 1.90 → 2.39, jokes 1.83 → 3.01 (Zhang et al. 2025).
 
 **Bounds.** The original claim and both reanalyses rest on short creative or open-chat outputs, not on research ideas.
 
@@ -73,7 +73,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
   - Jiang et al. (2025): under min-p at temperature 2.0, 61.2 % of pairs still exceeded 0.8.
   - A reanalysis found no advantage for min-p over baselines in quality, diversity or their trade-off (Schaeffer, Kazdan & Denisov-Blanch 2025, arXiv 2506.13681).
 - **Post-training:**
-  - RLHF "significantly reduces output diversity compared to SFT" (Kirk et al. 2024, ICLR; two base models, summarisation and instruction following).
+  - RLHF "significantly reduces output diversity compared to SFT" (Kirk et al. 2024, ICLR; two base models, summarization and instruction following).
   - Preference data show typicality bias: α̂ = 0.57 ± 0.07 on HelpSteer with Llama 3.1 405B Base as the typicality proxy, p < 10⁻¹⁴ (Zhang et al. 2025).
   - In the Tülu and OLMo pipelines, mean pairwise similarity rose from the SFT stage to the final model, for example from 0.706 to 0.807 for Tülu 3.1 8B (Fortier et al. 2026).
 - **Pretraining:**
@@ -108,7 +108,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
   - Bao et al. (2026) found that reasoning models matched human authors in the diversity of hypotheses, while non-reasoning models converged.
 - **Personas:**
   - Effects were small in Meincke et al. (2024): Steve Jobs 0.368 and "creative entrepreneur" 0.348, against a base of 0.377.
-  - A "poet persona" rewording raised an embedding participation ratio from 13.8 to 44.8. In an idea-labelling probe on two rewordings, however, the effective number of ideas did not change significantly (Schaeffer et al. 2026).
+  - A "poet persona" rewording raised an embedding participation ratio from 13.8 to 44.8. In an idea-labeling probe on two rewordings, however, the effective number of ideas did not change significantly (Schaeffer et al. 2026).
   - Injecting heterogeneous elements, such as *randomly assigned* personas or functional design constraints, was effective in Terwiesch et al. (2026), but this pass did not see the figures.
 - **People as contributors:**
   - A "creative agent" that used AI to generate solutions to open needs *identified by humans* was "particularly successful" at raising diversity (Terwiesch et al. 2026, figures not seen).
@@ -124,7 +124,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
 | Telling the model the cosine similarity of existing ideas, or seeding it with example ideas | 0.432 and 0.428: the *least* diverse pools of the 35 tested, against 0.377 for the base prompt | Meincke et al. 2024. Consistent with anchoring on the material fed back |
 | "Be (very) creative" system prompt | Population variability 0.459 → 0.576, against 0.738 for humans | Wenger & Kenett 2025, Alternate Uses Task |
 | Verbalized sampling ("give k responses with probabilities") | Diversity 1.6–2.1× direct prompting in creative writing. Human-rated diversity gains (Q2). Quality "comparable" per an LLM judge | Zhang et al. 2025. Poems, stories, jokes, dialogue, open QA. Works on top of temperature tuning, the two effects add |
-| Five prompt rewordings | Each beat the baseline in 79.6–91.7 % of 108 cells (12 topics × 15 models × 3 scales × 3 metrics). Effective number of ideas unchanged in the labelling probe, and the unclassifiable fraction rose | Schaeffer et al. 2026. Embedding diversity only, quality not measured |
+| Five prompt rewordings | Each beat the baseline in 79.6–91.7 % of 108 cells (12 topics × 15 models × 3 scales × 3 metrics). Effective number of ideas unchanged in the labeling probe, and the unclassifiable fraction rose | Schaeffer et al. 2026. Embedding diversity only, quality not measured |
 | Population-referential "diverge" instruction | Pairwise semantic distance +0.04 to +0.06. Quality proxies +0.25 to +0.38 SD | Ibrahim, Azad & Baten 2026 (arXiv 2605.30150). GPT-5.4, Claude Sonnet 4.6, Gemini 2.5 Pro. Stories, alternate uses, slogans. No human evaluation |
 | Semantic direction stratification (one planning call assigns broad directions, then generate within each) | +0.13 to +0.25 in pairwise semantic distance, the best diversity gain per token | Same study, same bounds |
 | Defixation prompting | "Simple prompting strategies can boost the originality" of solutions, while homogenization persists across models | IDEAFix 2026 (arXiv 2606.00875). Figures not seen |
@@ -144,7 +144,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
 - **Appending titles of previously generated ideas** and asking the model to avoid them significantly reduced idea duplication (Si et al. 2024, their Table 20). Yet only about 5 % of ideas remained unique at 4,000.
 - **Telling GPT-4 the cosine similarity of existing ideas** produced the *least* diverse pool of 35 strategies (0.432 against 0.377 for the base prompt) (Meincke et al. 2024).
 - **Self-anchored regeneration** (the model sees its own ideas and must diverge) can reach strong final diversity. Its advantage shrank once token costs were counted: 0.157 diversity gain per 100k tokens for self–diverge, against 0.295 for stratification, on GPT-5.4 (Ibrahim et al. 2026).
-- **Diversity-aware MMR-k refinement**, which selects candidates for refinement while penalising similarity to those already chosen, gave the highest yield of strong non-duplicate ideas and the lowest cost per such idea. Raw generation plus reranking produced none (Budgeted Subset Refinement, arXiv 2607.14118). The evaluation used a fixed rubric, with an external-judge check on 72 items.
+- **Diversity-aware MMR-k refinement**, which selects candidates for refinement while penalizing similarity to those already chosen, gave the highest yield of strong non-duplicate ideas and the lowest cost per such idea. Raw generation plus reranking produced none (Budgeted Subset Refinement, arXiv 2607.14118). The evaluation used a fixed rubric, with an external-judge check on 72 items.
 - **Rewarding a scalar outcome without a diversity term collapses ideation.** Reinforcement learning on execution reward raised the average reward but not the upper bound, as models converged on simple ideas (Si et al. 2026).
 - **Deletion against the prior literature** depends on a working novelty check, and the AI Scientist's check failed (Beel et al. 2025).
 - **The immune-system framing** (delete what matches self) has no test in LM ideation that this pass could find. The human evidence in Kornish & Ulrich (2011) warns that the most distinct ideas are not the most valuable. A deletion rule should therefore remove *matches to known work*, not reward distance as such. This rule is an inference from the evidence, not a tested result.
@@ -169,26 +169,26 @@ Each failure mode is listed with its size and the strength of the evidence behin
 
 ### Q8. Does the novelty advantage survive execution
 
-**Finding: no.** In the one randomised execution study, the advantage of LLM ideas disappeared and per-review scores reversed. The per-idea reversal was not statistically significant.
+**Finding: no.** In the one randomized execution study, the advantage of LLM ideas disappeared and per-review scores reversed. The per-idea reversal was not statistically significant.
 
 - **Ideation stage** (Si, Yang & Hashimoto 2024; ICLR 2025): 49 expert writers, 79 expert reviewers, 49 ideas per condition. Novelty per idea was 5.62 (AI) vs 4.86 (human), p = 0.03, and 5.78 for AI + human rerank, p < 0.01.
 - **Execution stage** (Si, Hashimoto & Yang 2025, arXiv 2506.20803; ICLR 2026):
-  - Design: blinded, pre-registered randomised trial. 43 executors (from 66 onboarded) each carried out one randomly assigned idea within a three-month window, averaging about 103 hours (112.6 on human ideas, 93.7 on AI ideas). 19 human and 24 AI ideas, all prompting methods in NLP. 58 blinded reviewers wrote 181 reviews.
+  - Design: blinded, pre-registered randomized trial. 43 executors (from 66 onboarded) each carried out one randomly assigned idea within a three-month window, averaging about 103 hours (112.6 on human ideas, 93.7 on AI ideas). 19 human and 24 AI ideas, all prompting methods in NLP. 58 blinded reviewers wrote 181 reviews.
   - Change from ideation to execution score: novelty AI −1.049 vs human −0.010 (p = 0.025), excitement −1.760 vs +0.078 (p = 0.001), effectiveness −1.879 vs −0.052 (p = 0.003), overall −1.976 vs −0.628 (p = 0.004).
   - After execution, human ideas scored higher per review on excitement (4.52 vs 3.90), effectiveness (4.84 vs 4.12), soundness (5.38 vs 4.73) and overall (4.00 vs 3.41), all p = 0.01 after FDR correction. Novelty was not significant (4.93 vs 4.73, p = 0.21). Per idea, no metric differed significantly (p = 0.175–0.586).
   - Executors made a similar number of changes (2.9 human, 3.1 AI). Excluding the six AI ideas whose human evaluation was replaced by an automatic one left the conclusions unchanged.
 - **Under which reviewers, domains and baselines the ranking changes:**
-  - *LLM judges*: near chance on research ideas (Si et al. 2024). Across 25,139 expert rating sets, LLM judges' ratings clustered in the upper-moderate range and strongly favoured LLM hypotheses on novelty (Bao et al. 2026).
-  - *Domain experts* (Bao et al. 2026): scientists favoured probable, familiar hypotheses over novel ones. They rated LLM hypotheses lowest in the social sciences, and senior respondents were less willing to pursue any LLM hypothesis. Respondents knew the hypotheses were AI-generated.
-  - *Consumer products*: in product ideation, LLM ideas had higher average purchase intent and were 7 times more likely to rank in the top 10 %. Rephrasing human ideas in the AI's writing style did not change purchase intent (Terwiesch et al. 2026). Purchase intent is still a reading judgement, not a market outcome.
+  - *LLM judges*: near chance on research ideas (Si et al. 2024). Across 25,139 expert rating sets, LLM judges' ratings clustered in the upper-moderate range and strongly favored LLM hypotheses on novelty (Bao et al. 2026).
+  - *Domain experts* (Bao et al. 2026): scientists favored probable, familiar hypotheses over novel ones. They rated LLM hypotheses lowest in the social sciences, and senior respondents were less willing to pursue any LLM hypothesis. Respondents knew the hypotheses were AI-generated.
+  - *Consumer products*: in product ideation, LLM ideas had higher average purchase intent and were 7 times more likely to rank in the top 10 %. Rephrasing human ideas in the AI's writing style did not change purchase intent (Terwiesch et al. 2026). Purchase intent is still a reading judgment, not a market outcome.
   - **No study found** that executes ideas outside NLP prompting methods.
 
-### Q9. What misleads a judgement made by reading
+### Q9. What misleads a judgment made by reading
 
 **Finding.** Excitement at the ideation stage did not predict execution and, for AI ideas, ran against it. Reviewers' complaints point to missing implementation detail, which models are poor at spotting. One trained predictor of empirical outcomes beat experts.
 
 - **Excitement misleads.** For AI ideas, ideation-stage excitement was moderately negatively correlated with execution (r = −0.321). Overall, ideation and execution scores were weakly correlated (Si et al. 2025).
-- **Reviewers named specific weaknesses** in AI ideas: vague implementation details, misused or too-easy datasets, missing or unsuitable baselines, unrealistic assumptions, resource-heavy plans, weak motivation, and unawareness of prior attempts and best practice (Si et al. 2024). Execution reviews weighed rigour, missing baselines and ablations, compute cost and generality, while ideation reviews largely speculated about whether the method would work (Si et al. 2025).
+- **Reviewers named specific weaknesses** in AI ideas: vague implementation details, misused or too-easy datasets, missing or unsuitable baselines, unrealistic assumptions, resource-heavy plans, weak motivation, and unawareness of prior attempts and best practice (Si et al. 2024). Execution reviews weighed rigor, missing baselines and ablations, compute cost and generality, while ideation reviews largely speculated about whether the method would work (Si et al. 2025).
 - **Models do not find missing detail.** IdeaAMBIG (arXiv 2609.10539) covers 660 instances, 163 of them real-world gaps in research-method specifications. On the real-world gaps, the best of 13 LLMs reached a defect recovery rate of 9.6 %. Once the defect was annotated, the best model formulated a successful clarification 80.6 % of the time.
 - **Fluent pitching did not explain the advantage in products.** Rephrasing human product ideas in AI style left purchase intent unchanged (Terwiesch et al. 2026).
 - **Properties visible before execution that predict outcome:**
@@ -227,7 +227,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
   - The authors name literature identification at scale and "subconscious plagiarism" as risks (arXiv 2601.22401).
   - One claimed AI solution (Problem 333) had already been given by Erdős in a 1977 paper (Quanta 2026).
 - **What tells a reviewer that an idea is new:**
-  - The audit method that worked was an expert search for the closest prior work, confirmed with that work's authors (Gupta & Pruthi 2025). The AI Scientist's automated novelty assessment labelled known techniques as novel (Beel et al. 2025).
+  - The audit method that worked was an expert search for the closest prior work, confirmed with that work's authors (Gupta & Pruthi 2025). The AI Scientist's automated novelty assessment labeled known techniques as novel (Beel et al. 2025).
   - **No validated sign found** that a reviewer can read off an idea itself.
   - The question's figure of "twenty hypotheses handed to a scientist": **no study found**.
 
@@ -271,7 +271,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
 | Human or independent rerank of LLM ideas | Girotra 2010: group selection lost much of the generation gain | Si 2024: novelty 5.81, feasibility 6.44, overall 5.34 vs human 4.68. LLM ranker near chance |
 | Execution before ranking | No test found in this pass | Si et al. 2026: 69.4 % vs 48.0 %. 19.7 vs 35.9 min |
 | Outcome-prediction model as judge | Experts 48.9 % (Wen 2025) | Wen et al. 2025: 77 %, 64.4 % in NLP, 63.6 % on unpublished ideas |
-| Prior-art check before claiming novelty | Expert audit found ≥ 24 % restated (Gupta & Pruthi 2025) | AI Scientist novelty assessment mislabelled known ideas (Beel 2025). Detectors inadequate |
+| Prior-art check before claiming novelty | Expert audit found ≥ 24 % restated (Gupta & Pruthi 2025) | AI Scientist novelty assessment mislabeled known ideas (Beel 2025). Detectors inadequate |
 | Implementation-completeness check | No test found | IdeaAMBIG 2026: best model's defect recovery 9.6 % on real gaps |
 | Daydreaming loop (pairwise recombination plus critic) | No test found | No test found |
 | Generating more ideas | Kornish & Ulrich 2011 | Si 2024 plateau. Terwiesch 2026 coverage still rising at 1,000 |
@@ -279,7 +279,7 @@ Each failure mode is listed with its size and the strength of the evidence behin
 
 ## 5. Open questions / further work
 
-- **Diversity judged by people.** No study had people rate the diversity of research ideas from an LLM population against a human population. All population comparisons found use embeddings, which track human meaning judgements only moderately (Qiu et al. 2026).
+- **Diversity judged by people.** No study had people rate the diversity of research ideas from an LLM population against a human population. All population comparisons found use embeddings, which track human meaning judgments only moderately (Qiu et al. 2026).
 - **Deletion against rewarding distance.** No head-to-head test exists of deleting matches to known ideas or prior literature against rewarding embedding distance, with human or execution outcomes.
 - **Execution beyond machine learning.** Execution studies exist only for NLP prompting methods (Si 2025) and ML training environments (Si 2026). No test found in other sciences, in engineering design or in product ideation.
 - **Untestable or already-published shares.** No study measured the share of a scientist's batch of LLM hypotheses that are already published or untestable with the lab's resources.
@@ -331,13 +331,13 @@ Each technique below is one the evidence supports or leaves open. Untested items
 - **Test on people:** no test found.
 - **LM test:** Ibrahim et al. 2026. Three frontier models, stories, alternate uses and slogans, 150 outputs per cell. Pairwise semantic distance rose by +0.13 to +0.25, the best gain per token. Bounds: automatic quality proxies, no human evaluation.
 - **Instruction:** "Before generating ideas, list five distinct directions the solution could take, then generate ideas within each direction separately."
-- **Refuted if:** on research or product ideas rated blind by experts, stratified pools show no more distinct ideas (by human labelling) or no better best idea than an equal-token unstratified pool.
+- **Refuted if:** on research or product ideas rated blind by experts, stratified pools show no more distinct ideas (by human labeling) or no better best idea than an equal-token unstratified pool.
 
 **2. Ask for a distribution, not an answer (verbalized sampling).**
 - **Test on people:** no test found.
 - **LM test:** Zhang et al. 2025. Creative writing, dialogue and open QA. Diversity 1.6–2.1× direct prompting, with gains confirmed by 30 human raters. Kept 66.8 % of base diversity vs 23.8 %. Bounds: quality judged by an LLM, creative genres only.
 - **Instruction:** "Generate k candidate ideas with your estimated probability for each, and include low-probability candidates."
-- **Refuted if:** on idea-generation tasks, human-labelled distinct ideas or blind-rated best-idea quality do not exceed direct prompting at equal cost.
+- **Refuted if:** on idea-generation tasks, human-labeled distinct ideas or blind-rated best-idea quality do not exceed direct prompting at equal cost.
 
 **3. Delete matches to known work before ranking, rather than reward distance.**
 - **Test on people:** no test found. Kornish & Ulrich 2011 found the least-similar ideas were not the most valuable, which argues against rewarding distance as such.
@@ -347,7 +347,7 @@ Each technique below is one the evidence supports or leaves open. Untested items
 
 **4. Check prior art before calling an idea new.**
 - **Test on people:** an expert prior-art audit found at least 24 % of 50 LLM proposals restated existing work (Gupta & Pruthi 2025).
-- **LM test:** automated novelty checks failed. The AI Scientist labelled known ideas novel (Beel et al. 2025), and detectors were inadequate (Gupta & Pruthi 2025).
+- **LM test:** automated novelty checks failed. The AI Scientist labeled known ideas novel (Beel et al. 2025), and detectors were inadequate (Gupta & Pruthi 2025).
 - **Instruction:** "For each idea you would present as new, search for the closest prior work by mechanism, not by wording. State the closest match and the material difference, or drop the idea."
 - **Refuted if:** ideas that passed the agent's check are flagged as restated by expert audit at the same rate as unchecked ideas.
 
@@ -373,7 +373,7 @@ Each technique below is one the evidence supports or leaves open. Untested items
 - **Test on people:** Girotra et al. 2010, independent work before pooling: 28.45 vs 11.82 ideas, best generated 6.03 vs 5.18. Kornish & Ulrich 2011: low redundancy among parallel ideators.
 - **LM test:** Terwiesch et al. 2026 report diversity "almost to the level of human idea generation" (figures not seen). Wenger & Kenett 2025 found cross-family populations still far below humans.
 - **Instruction:** "Generate candidate ideas in independent calls that differ in model, assigned persona and an imposed constraint, then pool them."
-- **Refuted if:** pooled sets show no more human-labelled distinct ideas or no better best idea than one model at equal cost.
+- **Refuted if:** pooled sets show no more human-labeled distinct ideas or no better best idea than one model at equal cost.
 
 **9. Chain-of-thought list-then-diversify.**
 - **Test on people:** no test found.

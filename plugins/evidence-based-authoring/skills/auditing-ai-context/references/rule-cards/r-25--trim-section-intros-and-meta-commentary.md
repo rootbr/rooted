@@ -21,7 +21,7 @@ good: "## Token Economy / - Tables for lookup data."
 ```
 
 ## Limits
-Targets the opening sentence of a section. A sentence that both frames and carries load-bearing content should be trimmed to its content, not deleted outright. Deciding whether an opening sentence states a rule or merely announces one is a reading judgement.
+Targets the opening sentence of a section. A sentence that both frames and carries load-bearing content should be trimmed to its content, not deleted outright. Deciding whether an opening sentence states a rule or merely announces one is a reading judgment.
 
 ## Validator
 Read the first sentence of each section: does it state a rule, fact, or instruction? If it announces what is to come or comments on the structure → flag.

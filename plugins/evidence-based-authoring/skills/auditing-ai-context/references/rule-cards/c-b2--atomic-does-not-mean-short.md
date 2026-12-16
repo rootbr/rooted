@@ -28,4 +28,4 @@ Covers under-specification from compression — a thesis missing the conditions 
 Read the thesis and ask what conditions govern it: are the preconditions, trade-offs, and exceptions present, or has the card been compressed to a bare slogan that a consumer could misapply? Flag a thesis stripped of its load-bearing qualifiers. Validator question: can the consumer tell when this rule does and does not apply from what remains?
 
 ## Patch output
-When auditing a card compressed below the qualifiers its thesis needs, emit one patch (`rule_id: C-B2`, severity medium) proposing restoration of the missing precondition, trade-off, or counter-example. Whether a qualifier is load-bearing is a judgement, so set `needs_human: true`.
+When auditing a card compressed below the qualifiers its thesis needs, emit one patch (`rule_id: C-B2`, severity medium) proposing restoration of the missing precondition, trade-off, or counter-example. Whether a qualifier is load-bearing is a judgment, so set `needs_human: true`.

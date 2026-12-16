@@ -42,7 +42,7 @@ The rules are in four reference files, each rule under an id such as `C-03`, and
 Take the steps of a run through these questions in this order. Each names its section of `references/design.md`.
 
 1. What does the run spend, and where is the spend read? Section "What a run spends and how the spend is read".
-2. Which steps does a script take, and which need an agent's judgement? Section "Code or agent".
+2. Which steps does a script take, and which need an agent's judgment? Section "Code or agent".
 3. What does each agent get in its brief? Section "The brief".
 4. Which executor, model and effort does each step run on? Section "Executor, model and effort".
 5. How many agents does the work need? Section "Fewer agents for the same work".
@@ -56,7 +56,7 @@ Then decide what lies on disk when the run is interrupted, by `references/restar
 A step whose every input is in its brief runs on one of the plugin's two agent types. Both start without the user's, the project's and the local CLAUDE.md files and take every rule from the brief.
 
 - `agent-runs:brief-worker` executes a finished brief: a batch parsed by a given schema, a record written by a given format.
-- `agent-runs:brief-judge` makes one bounded judgement: items recognised in a batch, a synthesis of given items, a skeptic's or an arbiter's verdict.
+- `agent-runs:brief-judge` makes one bounded judgment: items recognized in a batch, a synthesis of given items, a skeptic's or an arbiter's verdict.
 
 A step that has to find its way through the project by the project's instruction files runs on an agent that loads them.
 

@@ -1,4 +1,4 @@
-"""check_report.py: the story form of the operator profile and the list form of the client profile."""
+"""These tests check check_report.py: the story form of the operator profile and the list form of the client profile."""
 from __future__ import annotations
 
 import json
@@ -54,23 +54,46 @@ FOREIGN_HEADING = "Где смотреть"
 
 
 def run_script(*args, config_home: Path | None = None):
-    """Run the script as a caller does; the lexicon default resolves under config_home, never the user's own."""
+    """Run the script as a caller does. The default lexicon resolves under config_home, never under the user's own directory."""
     env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HANDOVER_FEEDBACK_DIR": os.environ["HANDOVER_FEEDBACK_DIR"], "XDG_CONFIG_HOME": str(config_home or Path(tempfile.gettempdir()) / "check-report-no-config")}
     return subprocess.run([sys.executable, "-I", str(SCRIPTS / "check_report.py"), *args], capture_output=True, text=True, env=env)
 
 
+def words(count, end="."):
+    """Return a sentence of `count` words."""
+    return " ".join(["word"] * count) + end
+
+
+SENTENCE_MESSAGE = "a sentence of {} words in the story, past 20: one claim per sentence, the way it is said aloud"
+PARAGRAPH_MESSAGE = "the paragraph holds {} sentences, more than 6: start a new paragraph where the topic changes"
+SEMICOLON_MESSAGE = "the story holds a semicolon: write the clauses that it joins as separate sentences, or write a series of long items as a list"
+ABBREVIATION_MESSAGE = '"{}" is an abbreviation: write its words in full, or give every item of the list that it shortens'
+
+
 class StoryForm(unittest.TestCase):
+    """These tests check the story above "Where to look". A case that adds a block puts it on line 7 of STORY, after its
+    line 5 and a blank line."""
+
+    PLACE = "It now sends once.\n"
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         (self.root / "src").mkdir()
         (self.root / "src" / "Router.java").write_text(SOURCE, encoding="utf-8")
+        self.addCleanup(cr.build_patterns)
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def codes(self, text, level=None):
         return [f.code for f in cr.check(text, "operator", self.root) if level is None or f.level == level]
+
+    def found(self, text, code):
+        return [(f.line, f.message) for f in cr.check(text, "operator", self.root) if f.code == code]
+
+    def with_block(self, block):
+        return STORY.replace(self.PLACE, self.PLACE + "\n" + block + "\n")
 
     def test_good_story_has_no_findings(self):
         self.assertEqual([], self.codes(STORY))
@@ -111,10 +134,8 @@ class StoryForm(unittest.TestCase):
         long_sentence = "The router repeated " + "the same request to the same gateway " * 4 + "and never looked at its kind."
         self.assertIn("STORY-SENTENCE", self.codes(STORY.replace("It now sends once.", long_sentence), cr.WARNING))
 
-    def test_list_lines_and_headings_carry_no_sentence_warning(self):
-        long_item = STORY.replace("## How it works\n", "## How it works\n\n- " + "a place named at length " * 6 + "\n")
+    def test_a_heading_carries_no_sentence_warning(self):
         long_heading = STORY.replace("## How it works", "## " + "a heading named at length " * 6)
-        self.assertNotIn("STORY-SENTENCE", self.codes(long_item))
         self.assertNotIn("STORY-SENTENCE", self.codes(long_heading))
 
     def test_three_numbers_in_a_story_sentence_is_a_warning(self):
@@ -158,19 +179,110 @@ class StoryForm(unittest.TestCase):
         overview = "```\nhow it works   done\n```\n\n"
         self.assertNotIn("OPENING-SHORT", self.codes(overview + STORY))
 
+    def test_a_list_item_counts_against_the_sentence_cap(self):
+        for marker in ("-", "1."):
+            with self.subTest(marker=marker):
+                self.assertEqual([(7, SENTENCE_MESSAGE.format(21))], self.found(self.with_block(f"{marker} {words(21)}"), "STORY-SENTENCE"))
+                self.assertEqual([], self.found(self.with_block(f"{marker} {words(20)}"), "STORY-SENTENCE"))
+        self.assertEqual([], self.found(STORY + f"- {words(30)}\n", "STORY-SENTENCE"))
+
+    def test_a_list_item_continued_on_its_next_lines_counts_whole(self):
+        for case, block in {"indented": f"- {words(12, '')}\n  {words(9)}", "lazy": f"- {words(12, '')}\n{words(9)}"}.items():
+            with self.subTest(case=case):
+                self.assertEqual([(7, SENTENCE_MESSAGE.format(21))], self.found(self.with_block(block), "STORY-SENTENCE"))
+
+    def test_a_sentence_wrapped_across_the_lines_of_a_paragraph_counts_whole_at_its_first_line(self):
+        starts_mid_line = self.with_block(f"Short one. {words(10, '')}\n{words(10, '')}\nword end. Next one.")
+        self.assertEqual([(7, SENTENCE_MESSAGE.format(22))], self.found(starts_mid_line, "STORY-SENTENCE"))
+        starts_on_the_next_line = self.with_block(f"Short one.\n{words(11, '')}\n{words(11)}")
+        self.assertEqual([(8, SENTENCE_MESSAGE.format(22))], self.found(starts_on_the_next_line, "STORY-SENTENCE"))
+        self.assertEqual([], self.found(self.with_block(f"{words(12, '')}\n\n{words(12)}"), "STORY-SENTENCE"))
+
+    def test_the_lead_in_counts_up_to_its_colon_and_each_item_apart(self):
+        wrapped_lead_in = self.with_block(f"{words(12, '')}\n{words(9, ':')}\n- one place\n- another place")
+        self.assertEqual([(7, SENTENCE_MESSAGE.format(21))], self.found(wrapped_lead_in, "STORY-SENTENCE"))
+        short_parts = self.with_block(f"{words(12, ':')}\n- {words(12)}\n- {words(12)}\n\n{words(12)}")
+        self.assertEqual([], self.found(short_parts, "STORY-SENTENCE"))
+
+    def test_a_paragraph_of_more_than_six_sentences_is_a_warning_at_its_first_line(self):
+        self.assertEqual([(7, PARAGRAPH_MESSAGE.format(7))], self.found(self.with_block(" ".join([words(3)] * 7)), "PARAGRAPH-LONG"))
+        self.assertEqual([(7, PARAGRAPH_MESSAGE.format(7))], self.found(self.with_block("\n".join([words(3)] * 7)), "PARAGRAPH-LONG"))
+        self.assertEqual([], self.found(self.with_block(" ".join([words(3)] * 6)), "PARAGRAPH-LONG"))
+        self.assertEqual([], self.found(self.with_block("\n".join([words(3)] * 4) + "\n\n" + "\n".join([words(3)] * 3)), "PARAGRAPH-LONG"))
+        long_opening = STORY.replace("Nothing is needed from you.", "Nothing is needed from you." + " One more." * 4)
+        self.assertEqual([(1, PARAGRAPH_MESSAGE.format(7))], self.found(long_opening, "PARAGRAPH-LONG"))
+
+    def test_a_list_item_is_a_paragraph_and_a_list_is_none(self):
+        self.assertEqual([(7, PARAGRAPH_MESSAGE.format(7))], self.found(self.with_block("- " + " ".join([words(3)] * 7)), "PARAGRAPH-LONG"))
+        self.assertEqual([], self.found(self.with_block("\n".join(f"- {words(3)}" for _ in range(7))), "PARAGRAPH-LONG"))
+        cases = {
+            "fence": self.with_block("```\n" + "\n".join([words(3)] * 7) + "\n```"),
+            "table": self.with_block("\n".join(f"| {words(3)} |" for _ in range(7))),
+            "where to look": STORY + "\n" + " ".join([words(3)] * 7) + "\n",
+        }
+        for case, text in cases.items():
+            with self.subTest(case=case):
+                self.assertEqual([], self.found(text, "PARAGRAPH-LONG"))
+
+    def test_a_semicolon_in_the_story_is_a_warning_at_its_line(self):
+        self.assertEqual([(5, SEMICOLON_MESSAGE)], self.found(STORY.replace("It now sends once.", "It sends once; the retry is off."), "SEMICOLON"))
+        self.assertEqual([(5, SEMICOLON_MESSAGE)], self.found(STORY.replace("It now sends once.", "One; two; three."), "SEMICOLON"))
+        self.assertEqual([(7, SEMICOLON_MESSAGE)], self.found(self.with_block("- one order; one reply"), "SEMICOLON"))
+        self.assertEqual([(3, SEMICOLON_MESSAGE)], self.found(STORY.replace("## How it works", "## How it works; what it costs"), "SEMICOLON"))
+        cases = {
+            "code span": STORY.replace("It now sends once.", "It reads `limit = 3;` once."),
+            "fence": STORY.replace("attempt 2   no resend", "attempt 2   no resend; done"),
+            "table row": self.with_block("| a; b | c |"),
+            "character reference": STORY.replace("It now sends once.", "It sends once &amp; stops."),
+            "where to look": STORY + "- the switch; the test\n",
+            "client profile": GOOD_CLIENT + "3. One; two. Do you need it?\n",
+        }
+        for case, text in cases.items():
+            with self.subTest(case=case):
+                profile = "client" if case == "client profile" else "operator"
+                self.assertEqual([], [f for f in cr.check(text, profile, self.root) if f.code == "SEMICOLON"])
+
+    def test_an_abbreviation_in_the_story_is_a_warning_naming_it(self):
+        for found in ("e.g.", "E.g.", "e. g.", "i.e.", "etc.", "и т. д.", "и т.д.", "т. е.", "т.е.", "т. к.", "т.к."):
+            with self.subTest(found=found):
+                text = STORY.replace("It now sends once.", f"It now sends one order, {found} the first.")
+                self.assertEqual([(5, ABBREVIATION_MESSAGE.format(found))], self.found(text, "LATIN-ABBREV"))
+        self.assertEqual([(5, ABBREVIATION_MESSAGE.format("i.e."))], self.found(STORY.replace("It now sends once.", "It sends once, i.e. one order, etc."), "LATIN-ABBREV"))
+        self.assertEqual([(7, ABBREVIATION_MESSAGE.format("etc."))], self.found(self.with_block("- orders, replies etc."), "LATIN-ABBREV"))
+        cases = {
+            "part of a word": STORY.replace("It now sends once.", "It now writes to etcd. The taxi.eu domain stays. Кот. е"),
+            "code span": STORY.replace("It now sends once.", "It reads `e.g.` once."),
+            "fence": STORY.replace("attempt 2   no resend", "attempt 2   no resend, etc."),
+            "table row": self.with_block("| e.g. | i.e. |"),
+            "where to look": STORY + "- the switch, e.g. the flag\n",
+        }
+        for case, text in cases.items():
+            with self.subTest(case=case):
+                self.assertEqual([], self.found(text, "LATIN-ABBREV"))
+
+    def test_a_lexicon_adds_an_abbreviation(self):
+        lexicon = self.root / "lexicon.json"
+        lexicon.write_text(json.dumps({"check_report": {"LATIN_ABBREV": [r"z\.\s*B\."]}}), encoding="utf-8")
+        text = STORY.replace("It now sends once.", "Es sendet z. B. einmal.")
+        self.assertEqual([], self.found(text, "LATIN-ABBREV"))
+        cr.apply_lexicon(str(lexicon))
+        self.assertEqual([(5, ABBREVIATION_MESSAGE.format("z. B."))], self.found(text, "LATIN-ABBREV"))
+        self.assertEqual([(5, ABBREVIATION_MESSAGE.format("e.g."))], self.found(STORY.replace("It now sends once.", "It sends, e.g. once."), "LATIN-ABBREV"))
+
 
 OVERVIEW_MESSAGE = "2 parts and no overall picture above the first: after the opening paragraph, a table or a fence with one row a part and where it stands (references/explaining.md § The pictures)"
-# STORY with a second part; its first part heading stands on line 3.
+# This STORY has a second part. Its first part heading stands on line 3.
 TWO_PARTS = STORY.replace("## Where to look", "## What is left\n\nThe old orders stay as they are.\n\n## Where to look")
 OVERVIEW_FENCE = "```\nhow it works   done   an order goes out once\nwhat is left   open   the old orders\n```\n"
 OVERVIEW_TABLE = "| part | state |\n|--|--|\n| how it works | done |\n| what is left | open |\n"
 OPENING_END = "Nothing is needed from you.\n"
-# STORY whose part shows no picture: its fence is gone.
+# In this STORY the part shows no picture, as its fence is gone.
 NO_FENCE = re.sub(r"```\n.*?```\n\n", "", STORY, flags=re.S)
 
 
 class Pictures(unittest.TestCase):
-    """OVERVIEW-MISSING and PART-NO-PICTURE: the overall picture of a story of several parts, a picture for a part's numbers."""
+    """These tests check OVERVIEW-MISSING and PART-NO-PICTURE: the overall picture of a story of several parts, and a
+    picture for a part's numbers."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -258,11 +370,11 @@ def fenced(*lines):
     return STORY.replace("## Where to look", "```\n" + "\n".join(lines) + "\n```\n\n## Where to look")
 
 
-GLYPH_TAIL = " in a picture or a table is drawn two cells wide or as an emoji: no documented terminal default draws it one cell, so the columns after it may shift; use a word or an ASCII mark"
+GLYPH_TAIL = " in a picture or a table is drawn two cells wide or as an emoji: no documented terminal default draws it one cell, so the columns after it may shift. Use a word or an ASCII mark"
 
 
 class Figures(unittest.TestCase):
-    """FIG-WIDE, FIG-GLYPH and RAW-ESCAPE: what a terminal draws of a picture and a table."""
+    """These tests check FIG-WIDE, FIG-GLYPH and RAW-ESCAPE: what a terminal draws of a picture and a table."""
 
     def messages(self, text, code, profile="operator"):
         return [f.message for f in cr.check(text, profile, ".") if f.code == code]
@@ -299,7 +411,7 @@ class Figures(unittest.TestCase):
         self.assertEqual([], self.messages(text, "FIG-GLYPH", "client") + self.messages(text, "FIG-WIDE", "client"))
 
     def test_a_terminal_escape_is_a_warning_in_both_profiles(self):
-        message = "a terminal escape in the report: write the role (a word, a + or - line), not the colour"
+        message = "a terminal escape in the report: write the role (a word, a + or - line), not the color"
         escaped = "\x1b[31mfails\x1b[0m"
         self.assertEqual([message], self.messages(fenced(escaped), "RAW-ESCAPE"))
         self.assertEqual([message], self.messages(GOOD_CLIENT + f"3. The check {escaped}. Do you need it?\n", "RAW-ESCAPE", "client"))
@@ -321,10 +433,10 @@ class WorkedReport(unittest.TestCase):
 
 
 class Anchors(unittest.TestCase):
-    """STORY anchors line 4 of a file of 30 lines; the fragment stands on the lines a test chooses."""
+    """STORY anchors line 4 of a file of 30 lines. The fragment stands on the lines that a test chooses."""
 
     FRAGMENT_LINE = "    boolean retryOnTimeout = false;"
-    NOT_ON_THAT_LINE = "`src/Router.java:4`: fragment `retryOnTimeout = false` is not on that line; "
+    NOT_ON_THAT_LINE = "`src/Router.java:4`: fragment `retryOnTimeout = false` is not on that line. "
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -341,12 +453,12 @@ class Anchors(unittest.TestCase):
 
     def test_the_error_names_where_the_fragment_stands(self):
         cases = (
-            ((17,), "it stands on line 17"),
-            ((7,), "it stands on line 7"),  # three lines below the anchor, one past the warning's reach
-            ((17, 25), "it stands on lines 17 and 25"),
-            ((10, 12, 14, 16, 18), "it stands on lines 10, 12, 14, 16 and 18"),
-            ((10, 12, 14, 16, 18, 20), "it stands on lines 10, 12, 14, 16, 18 and 1 more"),
-            ((), "it stands nowhere in the file"),
+            ((17,), "It stands on line 17"),
+            ((7,), "It stands on line 7"),  # three lines below the anchor, one past the warning's reach
+            ((17, 25), "It stands on lines 17 and 25"),
+            ((10, 12, 14, 16, 18), "It stands on lines 10, 12, 14, 16 and 18"),
+            ((10, 12, 14, 16, 18, 20), "It stands on lines 10, 12, 14, 16, 18 and 1 more"),
+            ((), "It stands nowhere in the file"),
         )
         for places, where in cases:
             with self.subTest(places=places):
@@ -395,7 +507,8 @@ VAGUE_MESSAGE = '"{}" with no number in its sentence: put the count or the share
 
 
 class VagueOperator(unittest.TestCase):
-    """The VAGUE warning in the story above "Where to look"; each case puts its text in place of one sentence of STORY."""
+    """These tests check the VAGUE warning in the story above "Where to look". Each case puts its text in place of one
+    sentence of STORY."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -466,7 +579,7 @@ class VagueOperator(unittest.TestCase):
 
 
 class VagueClient(unittest.TestCase):
-    """The VAGUE warning in every prose sentence of a client list but the internal section."""
+    """These tests check the VAGUE warning in every prose sentence of a client list but the internal section."""
 
     def vague(self, text):
         return [(f.line, f.level, f.message) for f in cr.check(text, "client") if f.code == "VAGUE"]
@@ -532,6 +645,18 @@ class CommandLine(unittest.TestCase):
                 self.assertIn(f"warning {code}", loose.stdout)
             self.assertEqual(run_script("--root", d, "--strict", str(report)).returncode, 1)
 
+    def test_the_paragraph_and_punctuation_warnings_fail_only_under_strict(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "src").mkdir()
+            (Path(d) / "src" / "Router.java").write_text(SOURCE, encoding="utf-8")
+            report = Path(d) / "report.md"
+            report.write_text(STORY.replace("It now sends once.", "It sends once; the retry is off, i.e. gone." + " It stops." * 5), encoding="utf-8")
+            loose = run_script("--root", d, str(report))
+            self.assertEqual(loose.returncode, 0, loose.stdout)
+            for code in ("PARAGRAPH-LONG", "SEMICOLON", "LATIN-ABBREV"):
+                self.assertIn(f"warning {code}", loose.stdout)
+            self.assertEqual(run_script("--root", d, "--strict", str(report)).returncode, 1)
+
     def test_strict_fails_on_a_warning(self):
         with tempfile.TemporaryDirectory() as d:
             report = Path(d) / "report.md"
@@ -542,7 +667,7 @@ class CommandLine(unittest.TestCase):
 
 
 class Lexicon(unittest.TestCase):
-    """A lexicon file adds a language's headings and words to the English ones; the patterns are rebuilt from it."""
+    """A lexicon file adds a language's headings and words to the English ones, and the patterns are rebuilt from it."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

@@ -2,7 +2,7 @@
 
 ## Findings
 
-### F8.1 Tested models are retired after about a year, yet the method revises a standing only when a new test arrives; guideline medicine answers ageing evidence with a reassessment interval set from measured decay.
+### F8.1 Tested models are retired after about a year, yet the method revises a standing only when a new test arrives; guideline medicine answers aging evidence with a reassessment interval set from measured decay.
 
 - Answers: 12, 13, 14; frontier 10
 - Evidence:
@@ -13,7 +13,7 @@
 - Standing: two or more independent sources (evidence decays and is reassessed on a schedule); one source (the retirement dates, the provider's own page)
 - For the method (my inference): missing — rule 7 names no trigger but "a new test", so a rule bounded by a retired model keeps `supported` indefinitely; a `review` field (a date, or the bounded model leaving service, after which `fit` turns to `transfer` until a rerun) would move more standings within a year than any change to the seven rules. The interval would be measured here, not copied; I found no measurement for prompts.
 
-### F8.2 A "same" model service changes behaviour without notice and prompts regress across versions, so a version change leaves the bounds even when the name does not change.
+### F8.2 A "same" model service changes behavior without notice and prompts regress across versions, so a version change leaves the bounds even when the name does not change.
 
 - Answers: 12, 15, 19 (in part); frontier 10
 - Evidence:
@@ -31,7 +31,7 @@
   - Lu et al., 2022, Fantastically Ordered Prompts — https://arxiv.org/abs/2104.08786 — abstract — "a given good permutation for one model is not transferable to another"
   - Mizrahi et al., 2024, State of What Art? — https://arxiv.org/abs/2401.00595 — abstract — "we comprehensively analyze the brittleness of results obtained via single-prompt evaluations across 6.5M instances"
 - Standing: two or more independent sources (for few-shot and benchmark prompts; I found no measurement on instruction paragraphs of agent skills)
-- For the method (my inference): missing — a synonym, a reordering, a translation or a new neighbouring paragraph is a new condition; if `bounds` named the tested text by hash and said whether paraphrases were sampled, any edit would turn `fit` to `transfer` mechanically, which settles who judges a small edit.
+- For the method (my inference): missing — a synonym, a reordering, a translation or a new neighboring paragraph is a new condition; if `bounds` named the tested text by hash and said whether paraphrases were sampled, any edit would turn `fit` to `transfer` mechanically, which settles who judges a small edit.
 
 ### F8.4 A claim ranges over a population of tasks, files and prompts while its test samples a few; the generalizability critique and audit sampling both require naming the population and the risk of concluding from the sample.
 
@@ -52,7 +52,7 @@
 - Standing: two or more independent sources
 - For the method (my inference): keeps: rule 5, with too coarse a field — `fit: transfer` with prose leaves the agent unable to tell whether its task lies in the bounds, and when nearly every rule is a transfer the mark says nothing. Fixed dimensions (model and version, harness, exact text, context, task family, readers), each marked same, near or far, would act as a showing of material difference. Bounds widen without fitting when each new condition is registered before its test (question 9), as `law` and the `PREDICTION` check already allow. M-5's two Deaton & Cartwright quotes stand verbatim in the source.
 
-### F8.6 Moving from a curated set to real sessions is the efficacy-to-effectiveness step, and models detect test conditions, in measured cases changing behaviour because of it.
+### F8.6 Moving from a curated set to real sessions is the efficacy-to-effectiveness step, and models detect test conditions, in measured cases changing behavior because of it.
 
 - Answers: 10, 18 (in part)
 - Evidence:
@@ -60,7 +60,7 @@
   - Needham et al., 2025, Large Language Models Often Know When They Are Being Evaluated — https://arxiv.org/abs/2505.23836 — abstract — "both AI models and humans are better at identifying evaluations in agentic settings compared to chat settings"
   - Schoen et al., 2025, Stress Testing Deliberative Alignment for Anti-Scheming Training — https://arxiv.org/abs/2509.15541 — abstract — "show causal evidence that this awareness decreases covert behavior, while unawareness increases it"
   - Nayan et al., 2026, Evaluation Awareness Is Not One Capability — https://arxiv.org/abs/2606.23583 — abstract — "compliance measured under test conditions becomes an optimistic upper bound"
-- Standing: two or more independent sources (for safety behaviours; for instruction-following on skill rules, unmeasured in what I opened)
+- Standing: two or more independent sources (for safety behaviors; for instruction-following on skill rules, unmeasured in what I opened)
 - For the method (my inference): missing — rule 5 names "who, what, which version" but not the setting; a field `setting: curated | live` would make a rule supported on generated cases a transfer for real sessions; the agentic finding bears on this repository's tests.
 
 ### F8.7 Instructions tested singly lose adherence in company, through density and position, so a single-rule test lies outside the bounds of the composed skill.
@@ -90,7 +90,7 @@
 - Standing: one source (a norm, as published in 2024; whether later amendments such as the Digital Omnibus change these passages I did not check)
 - For the method (my inference): needs another procedure for the technical documentation of a high-risk AI system — the record has no signer, date or test-data description; reports from use could open a hypothesis without moving a standing.
 
-### F8.10 When a measure is optimised or a prediction shapes its outcome, the object under test stops being a fixed world; the acceptance path assumes a fixed one.
+### F8.10 When a measure is optimized or a prediction shapes its outcome, the object under test stops being a fixed world; the acceptance path assumes a fixed one.
 
 - Answers: 18
 - Evidence:
@@ -104,7 +104,7 @@
 
 - 8 (off-label owner; recording that the transfer, not the source, failed) — not searched within the budget.
 - 14 (quarantine with an exit criterion) — Parry et al., A Survey of Flaky Tests, ACM TOSEM 2021 (https://dl.acm.org/doi/fullHtml/10.1145/3476105) returned a bot-check page; no other source opened.
-- 13 (a carry-over test cheaper than a rerun) — Tripathi et al. 2025 (arXiv 2507.05573) recovers behaviour, gives no such test.
+- 13 (a carry-over test cheaper than a rerun) — Tripathi et al. 2025 (arXiv 2507.05573) recovers behavior, gives no such test.
 - 2 (courts distinguishing precedent) — legal literature not searched; F8.5 answers by analogy.
 - 19 (practitioner communities) — blogs and forums excluded by the source rules; no peer-reviewed survey found.
 

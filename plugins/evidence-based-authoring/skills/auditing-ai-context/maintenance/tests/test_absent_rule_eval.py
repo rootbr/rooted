@@ -170,7 +170,7 @@ class Validate(TempDir):
         cases = {"repeated": (repeated, "id p01 is repeated"), "outside": (outside, "class 'control'"),
                  "no-form": (no_form, "a trace needs form named or quiet, not None"),
                  "other-form": (other_form, "a trace needs form named or quiet, not 'loud'"),
-                 "no-licence": (no_licence, "needs a licence"),
+                 "no-licence": (no_licence, "a licensed sentence needs a"),
                  "no-topic": (no_topic, "`topic`"), "not-json": ("{not json", "not JSON")}
         for name, (label, message) in cases.items():
             with self.subTest(name):

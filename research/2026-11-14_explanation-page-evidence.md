@@ -13,7 +13,7 @@ The skill takes eight things from it:
 - a voice cache, a silent build, warnings on text a voice misreads and a check of the built page in a browser;
 - a question after a part with a hidden answer and no count.
 
-[Sources](#sources) holds six entries: two opened in full text through a summarising fetch, three by their abstract, one by the abstract on the first page of the scanned article.
+[Sources](#sources) holds six entries: two opened in full text through a summarizing fetch, three by their abstract, one by the abstract on the first page of the scanned article.
 
 ## What was investigated and why
 
@@ -25,7 +25,7 @@ The report form of the skill was read on small fixture tasks, and the longest te
 
 **The proposals.** The same agent wrote 20 proposals, each as what the skill says now, what to change, what happened on the page, and what was not verified. The session checked every "now" against the skill's files and scripts, ran the scripts where a proposal named a failure, and opened a source where a proposal named a research finding from memory.
 
-**Limits.** One page and one reader's judgement of the whole of it. The team's words come from one review meeting as the agent recorded them. No reader's behaviour on the page was counted. The page's text and voice were Russian, with an English version read by the agent in four paragraphs.
+**Limits.** One page and one reader's judgment of the whole of it. The team's words come from one review meeting as the agent recorded them. No reader's behavior on the page was counted. The page's text and voice were Russian, with an English version read by the agent in four paragraphs.
 
 ## The reading
 
@@ -54,18 +54,18 @@ The report form of the skill was read on small fixture tasks, and the longest te
 The session ran these on the skill at version 6.0.1, with the skill's own example body and fixtures.
 
 - **A stale sentence number lights the wrong element.** A sentence was inserted before sentence 2.5 of the example's story and the text paragraph's list of numbers was extended, as an author would do; the table cell marked "the old thumbnail" kept `data-lit="2.5"`. `build_page.py` built the page with exit 0 (24 sentences, no violation), and the cell now lit on the inserted sentence. The builder checks that a named number exists, and a shifted number still exists.
-- **A module synthesiser without word timings yields cues of zero length.** A module that returned audio and an empty list of word timings made `voice_cues.py` write five sentences whose start equals their end, with exit 0.
+- **A module synthesizer without word timings yields cues of zero length.** A module that returned audio and an empty list of word timings made `voice_cues.py` write five sentences whose start equals their end, with exit 0.
 - **A dangling internal link passes the build.** A link to an id the page does not have built with exit 0.
 - **A page cannot be built without a voice run.** `build_page.py` requires the cues, which only a synthesis produces, so a body could not be looked at before paying for the voice.
 - **The anchor check does not say where a moved fragment stands.** When the fragment is neither on its line nor within two lines, `check_report.py` reports only that it is not on that line.
 
 ## What the literature adds
 
-**A text that names a misconception and refutes it.** Refutation texts, which state a common misconception, refute it and explain the correct conception, taught more than texts with the same content that only explain: g = 0.41, 95 % CI [0.30, 0.51], over 44 independent comparisons with 3,869 participants (Schroeder & Kucera 2022 [1], full text through a summarising fetch). Most comparisons used post-secondary samples and scientific concepts; the studies were "primarily one-time interventions with relatively short text passages", and learners' prior misconceptions were not analysed as a moderator. It reaches a part of an explanation for engineers as a transfer.
+**A text that names a misconception and refutes it.** Refutation texts, which state a common misconception, refute it and explain the correct conception, taught more than texts with the same content that only explain: g = 0.41, 95 % CI [0.30, 0.51], over 44 independent comparisons with 3,869 participants (Schroeder & Kucera 2022 [1], full text through a summarizing fetch). Most comparisons used post-secondary samples and scientific concepts; the studies were "primarily one-time interventions with relatively short text passages", and learners' prior misconceptions were not analyzed as a moderator. It reaches a part of an explanation for engineers as a transfer.
 
 **Questions that ask to apply.** Retrieval practice raised delayed test performance over rereading or no quizzes, and "higher order and mixed quizzes improved higher order test performance, but fact quizzes did not" (Agarwal 2019 [2], abstract; middle school and college students).
 
-**A prediction.** Predicting — a response given with some confidence and followed by immediate feedback — is argued to be a learning strategy in its own right, working through surprise at an incorrect prediction; the review covers simple declarative material and reports no pooled effect (Brod 2021 [3], full text through a summarising fetch). It bounds the question "what happens when one input changes": the answer has to follow at once, and a mechanism is beyond what was studied.
+**A prediction.** Predicting — a response given with some confidence and followed by immediate feedback — is argued to be a learning strategy in its own right, working through surprise at an incorrect prediction; the review covers simple declarative material and reports no pooled effect (Brod 2021 [3], full text through a summarizing fetch). It bounds the question "what happens when one input changes": the answer has to follow at once, and a mechanism is beyond what was studied.
 
 **A comparison.** Comparing cases led to more learning than studying them one by one or than traditional instruction, d = 0.50, 95 % CI [0.44, 0.56], over 57 experiments and 336 tests, more with prompts to find similarities, with the principle given after the comparison and with an immediate test (Alfieri, Nokes-Malach & Schunn 2013 [4], abstract).
 
@@ -79,15 +79,15 @@ The session ran these on the skill at version 6.0.1, with the skill's own exampl
 
 | Clause or tool | Behind it | Research beside it | Fit and caveat |
 |--|--|--|--|
-| The name is the reader's: the trade's term as said aloud, then the code's name, a coined word last | the operator's words on RTT; the team said RTT and replaced two coined words; 52 against 2 | Metzing & Brennan 2003 (`README.md` no. 85) for one name per thing | `practice` with a transfer; where a native word is alive stays the author's judgement |
+| The name is the reader's: the trade's term as said aloud, then the code's name, a coined word last | the operator's words on RTT; the team said RTT and replaced two coined words; 52 against 2 | Metzing & Brennan 2003 (`README.md` no. 85) for one name per thing | `practice` with a transfer; where a native word is alive stays the author's judgment |
 | A computed quantity is said by its purpose before its formula | the team's remark on one quantity | none opened | `practice`: one remark; an instance of "introduce a thing before using it" |
 | A wrong model is named before it is corrected | the page's part on one such question, answered in full by the cold reader | Schroeder & Kucera [1]: g = 0.41 | `research` transfer: students, short science texts, one reading |
 | A meeting's record is a source of questions; its digest only points | the postponed work item taken from a digest; the question whose model only the remarks showed | none opened | `practice`: one meeting |
 | Three kinds of picture: stages of a run, causes against signs, where a decision comes from; a run's values are read from the run | the operator asked for the stages; four of six scenarios; five of 14 questions closed with the calculator among the four kinds; values typed twice and reconciled by eye | Guo et al. 2020 and Cromley & Chen 2025 (`README.md` nos. 126, 130) for a picture beside its text | `practice`: one page; the calculator is held out, since its formula was written a second time and the build did not compare it with the code |
-| The explanation for several readers: its signs, the table of questions, routes, a part per named questions, tables without voice, the list in story order | the page as a whole and the operator's judgement of it | Käfer et al. 2017 and MacLeod et al. 2017 (`README.md` nos. 123, 124) for text that is looked things up in | `practice`: one page, one reader; no reader's use of any element was counted |
+| The explanation for several readers: its signs, the table of questions, routes, a part per named questions, tables without voice, the list in story order | the page as a whole and the operator's judgment of it | Käfer et al. 2017 and MacLeod et al. 2017 (`README.md` nos. 123, 124) for text that is looked things up in | `practice`: one page, one reader; no reader's use of any element was counted |
 | A question after a part: hidden answer that explains, questions that ask to use the mechanism, no count | 22 questions on the page, none answered yet; the page's own count line, which the reading methodology forbids for a dialogue | Agarwal [2]; Van der Kleij et al. [5]; Kluger & DeNisi [6]; Brod [3] and Alfieri et al. [4] for two of the kinds | `research` transfer for the three properties; the block itself is untested |
 | One body with names for sentences | the stale-number check above; the agent's extraction of the story from the body | none | `hands-on`: one reproduction on the skill's example |
-| A silent build; a refusal on missing word timings; a voice cache; warnings on spoken text | the checks above; 25 minutes voiced again per edit; the abbreviation and ordinal run already recorded for the page rules | none | `hands-on`; the four warnings come from one synthesiser's reading of Russian text |
+| A silent build; a refusal on missing word timings; a voice cache; warnings on spoken text | the checks above; 25 minutes voiced again per edit; the abbreviation and ordinal run already recorded for the page rules | none | `hands-on`; the four warnings come from one synthesizer's reading of Russian text |
 | A check of the built page in a browser; an internal-link check | the script error and the two captions seen only in a browser; the dangling-link check above | none | `hands-on`: one page; the dark theme was not captured there |
 | The part buttons behind one control past six parts | 20 buttons filled the top of the page | none | `practice`: one page; six is a house default |
 
@@ -103,9 +103,9 @@ Held out, each for its stated reason: page scripts of the author's own (the oper
 
 ## Sources
 
-1. Schroeder & Kucera — Refutation Text Facilitates Learning: a Meta-Analysis of Between-Subjects Experiments — Educational Psychology Review 34(2), 2022 · doi:10.1007/s10648-021-09656-z · full text at https://pmc.ncbi.nlm.nih.gov/articles/PMC8784251/ through a summarising fetch that read the first 100,000 characters — g = 0.41 [0.30, 0.51], 44 comparisons, n = 3,869; mostly post-secondary samples and science; short passages read once.
+1. Schroeder & Kucera — Refutation Text Facilitates Learning: a Meta-Analysis of Between-Subjects Experiments — Educational Psychology Review 34(2), 2022 · doi:10.1007/s10648-021-09656-z · full text at https://pmc.ncbi.nlm.nih.gov/articles/PMC8784251/ through a summarizing fetch that read the first 100,000 characters — g = 0.41 [0.30, 0.51], 44 comparisons, n = 3,869; mostly post-secondary samples and science; short passages read once.
 2. Agarwal — Retrieval Practice & Bloom's Taxonomy: Do Students Need Fact Knowledge Before Higher Order Learning? — Journal of Educational Psychology 111(2), 2019 · doi:10.1037/edu0000282 · abstract (ERIC EJ1205208) — higher order and mixed quizzes raised higher order test performance, fact quizzes did not; no effect size in the abstract.
-3. Brod — Predicting as a learning strategy — Psychonomic Bulletin & Review 28(6), 2021 · doi:10.3758/s13423-021-01904-1 · full text at https://pmc.ncbi.nlm.nih.gov/articles/PMC8642250/ through a summarising fetch — a theoretical review of simple declarative learning; the benefit runs through surprise at an incorrect prediction; no pooled effect.
+3. Brod — Predicting as a learning strategy — Psychonomic Bulletin & Review 28(6), 2021 · doi:10.3758/s13423-021-01904-1 · full text at https://pmc.ncbi.nlm.nih.gov/articles/PMC8642250/ through a summarizing fetch — a theoretical review of simple declarative learning; the benefit runs through surprise at an incorrect prediction; no pooled effect.
 4. Alfieri, Nokes-Malach & Schunn — Learning Through Case Comparisons: A Meta-Analytic Review — Educational Psychologist 48(2), 2013 · doi:10.1080/00461520.2013.775712 · abstract (ERIC EJ1000186) — d = 0.50 [0.44, 0.56], 57 experiments, 336 tests.
 5. Van der Kleij, Feskens & Eggen — Effects of Feedback in a Computer-Based Learning Environment on Students' Learning Outcomes: A Meta-Analysis — Review of Educational Research 85(4), 2015 · doi:10.3102/0034654314564881 · abstract (ERIC EJ1081708) — elaborated feedback 0.49, knowledge of correct response 0.32, knowledge of results 0.05; 70 effect sizes, 40 studies.
 6. Kluger & DeNisi — The Effects of Feedback Interventions on Performance: A Historical Review, a Meta-Analysis, and a Preliminary Feedback Intervention Theory — Psychological Bulletin 119(2), 1996 · doi:10.1037/0033-2909.119.2.254 · the abstract on the first page of the scanned article — 607 effect sizes, 23,663 observations, d = .41, over a third of interventions decreased performance.

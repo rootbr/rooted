@@ -9,7 +9,7 @@
 - Findings of the record check
 - The reader's verdict
 
-A record says what a rule rests on, in fields a script can check. It closes the rule's line: labelled fields separated by ` · `, the first of them `kind`. `scripts/check_record.py` checks records, and `scripts/check_verdict.py` checks the reader's answers about one record.
+A record says what a rule rests on, in fields a script can check. It closes the rule's line: labeled fields separated by ` · `, the first of them `kind`. `scripts/check_record.py` checks records, and `scripts/check_verdict.py` checks the reader's answers about one record.
 
 ```
 - **R-12** · <free text of the line> · kind: norm · issuer: IEEE · version: 1003.1-2024 · locator: §2.8.2 Exit Status for Commands
@@ -31,7 +31,7 @@ A record says what a rule rests on, in fields a script can check. It closes the 
 | `norm` | `issuer`, `version`, `locator` | |
 | `claim` | `standing`, `measure`, `against`, `refuter`, one of `scope` and `event`, and the fields its standing adds | `threshold`, `runs`, `test`, `transfer`, `validity`, `review`, `beside`, `beside-result`, `beside-bounds` |
 
-A rule line takes the kind of what its rule rests on. A line that names a test of the rule's claim is a `claim`, also when it names a document beside the test. A line whose ground is a document that prescribes or describes the practice — a standard, a specification, official documentation, a style guide, a rule of a static analyser — is a `norm`. A line whose ground is the project's own choice is a `decision`, and a line that fixes a term is a `definition`. A run that left nothing to open or to rerun is no test here: its line takes the kind of the ground that remains, or its claim is recorded as a hypothesis.
+A rule line takes the kind of what its rule rests on. A line that names a test of the rule's claim is a `claim`, also when it names a document beside the test. A line whose ground is a document that prescribes or describes the practice — a standard, a specification, official documentation, a style guide, a rule of a static analyzer — is a `norm`. A line whose ground is the project's own choice is a `decision`, and a line that fixes a term is a `definition`. A run that left nothing to open or to rerun is no test here: its line takes the kind of the ground that remains, or its claim is recorded as a hypothesis.
 
 - a line that cites a paper's measurement and a style guide: `claim`.
 - a line that cites a style guide and a local run of which nothing was kept: `norm`.
@@ -64,9 +64,9 @@ A claim about one event — what caused one failure, what one change did, what o
 | `bounds` | the conditions the tests of the claim ran under |
 | `fit` | `direct` when the scope lies within the bounds, `transfer` when the rule is applied beyond them |
 | `transfer` | under `fit: transfer`, what differs between the scope and the bounds |
-| `review` | for a claim about a model's behaviour, the term at which its record is read again, in one of the two forms below; `none` on a claim of another measure whose `scope` names a listed version |
+| `review` | for a claim about a model's behavior, the term at which its record is read again, in one of the two forms below; `none` on a claim of another measure whose `scope` names a listed version |
 | `beside` | the published sources that bear on the claim without testing it, joined by `; ` (section Tests) |
-| `beside-result` | what each source in `beside` showed and how it bears on the claim: in its direction, against it, both ways, a neighbouring question, or the claim's origin; and how its conditions differ from the claim's |
+| `beside-result` | what each source in `beside` showed and how it bears on the claim: in its direction, against it, both ways, a neighboring question, or the claim's origin; and how its conditions differ from the claim's |
 | `beside-bounds` | the conditions the sources in `beside` ran under |
 
 `validity` takes one of four forms:
@@ -83,14 +83,14 @@ A claim about one event — what caused one failure, what one change did, what o
 - `retirement of <version>` — the record is read again once that model version is retired. The version is the one the test or the bounds name, written as its line in `references/model-versions.md` names it, by name or by `id`; a version the list lacks gets a line there.
 - `<YYYY-MM-DD>` — the record is read again from that date on. A record whose test and bounds name no model version takes a date, set as rule 7 of `references/method.md` says.
 
-A claim about a model's behaviour — its measure is what a language model, or an agent running on one, does — carries `review` at the standing `supported` or `law`, and any claim may carry it. A claim whose measure is what people do with a model's output, or how a program or tool behaves, carries no term. The record check holds to the field a `supported` or `law` claim whose `scope` names a version of `references/model-versions.md`, where `REVIEW` of § Findings of the record check says; such a claim that is not about a model's behaviour writes `review: none`, as the row `review` of the table above says. The reader judges each claim's term, or its `none`, against its measure.
+A claim about a model's behavior — its measure is what a language model, or an agent running on one, does — carries `review` at the standing `supported` or `law`, and any claim may carry it. A claim whose measure is what people do with a model's output, or how a program or tool behaves, carries no term. The record check holds to the field a `supported` or `law` claim whose `scope` names a version of `references/model-versions.md`, where `REVIEW` of § Findings of the record check says; such a claim that is not about a model's behavior writes `review: none`, as the row `review` of the table above says. The reader judges each claim's term, or its `none`, against its measure.
 
 ## Fields a standing adds
 
 | Standing | Added required fields |
 |--|--|
 | `hypothesis` | with a test of our own named in `test`: `threshold` and `runs`, except on a claim about one event; otherwise none |
-| `supported` | `test`, `result`, `bounds`, `fit`; with a test of our own also `threshold`, `runs` and a `validity` other than `unchecked`; for a claim about a model's behaviour also `review` |
+| `supported` | `test`, `result`, `bounds`, `fit`; with a test of our own also `threshold`, `runs` and a `validity` other than `unchecked`; for a claim about a model's behavior also `review` |
 | `law` | the fields of `supported`, with two tests or more |
 | `leading` | `event`, `test`, `result`, `bounds` |
 | `contested` | `test` with two tests or more, `result` |
@@ -107,7 +107,7 @@ A test is written in one of four forms.
 
 A `supported` or `law` standing rests on one test at least that is `own`, `first-hand` or `abstract`; a `leading` standing on one that is `own` or `first-hand`.
 
-`test`, `result`, `bounds` and `fit` keep to tests of the claim: a test of our own, or someone else's test whose comparison and measure are the claim's. A source that bears on the claim without testing it stands in `beside`, in one of the three `external` forms: a test of a neighbouring question, with another comparison or another measure than the claim names; a test whose conditions lie so far from the claim's that it is not taken as a transfer; a source the claim was drawn from, its origin; a lead not yet opened. A test of our own is never a `beside` entry. `beside` counts for nothing in the standing: the record check reads `TEST`, `SUPPORT`, `VALIDITY` and `FIT` from `test` alone.
+`test`, `result`, `bounds` and `fit` keep to tests of the claim: a test of our own, or someone else's test whose comparison and measure are the claim's. A source that bears on the claim without testing it stands in `beside`, in one of the three `external` forms: a test of a neighboring question, with another comparison or another measure than the claim names; a test whose conditions lie so far from the claim's that it is not taken as a transfer; a source the claim was drawn from, its origin; a lead not yet opened. A test of our own is never a `beside` entry. `beside` counts for nothing in the standing: the record check reads `TEST`, `SUPPORT`, `VALIDITY` and `FIT` from `test` alone.
 
 A hypothesis awaits its test, so its `test` holds only a planned test of our own, and every published source found so far stands in `beside`. Had one of them tested the claim, the standing would follow it.
 
@@ -140,7 +140,7 @@ Every finding is one line, `<path>:<line>: <CODE>: <message>`. The exit status i
 
 Beside its findings the script prints `<path>:<line>: DUE: <message>` for each record whose term has come: its `review` date is the day of the check or earlier, or the list gives its version a `retired` date that is. A `DUE` line is no finding: it changes neither the count of errors nor the exit status, so a term that has come fails no commit. `--today <YYYY-MM-DD>` sets the day of the check, and `--versions <file>` reads another list in place of `references/model-versions.md`.
 
-`NORECORD`, `REVIEW` and `BESIDE` on changed lines, `PREDICTION` and `ERASED` compare two states of the files, so they run in the two comparing modes. `--changed` sets the working tree against a base revision, `HEAD` unless `--base` names another; `--staged` sets the index against `HEAD`. With no file named, both modes check the files that match the two name patterns in either state, so a deleted map still answers for its records. A map that git reports as renamed is compared with its text under the earlier name, and a map whose text changed too much for git to pair it is paired through the directory its neighbours moved from, so a directory that moves keeps the history of its records. `PREDICTION` is what puts a prediction into history before its result: the hypothesis is committed first, and the commit that adds the result finds it at the base revision unchanged.
+`NORECORD`, `REVIEW` and `BESIDE` on changed lines, `PREDICTION` and `ERASED` compare two states of the files, so they run in the two comparing modes. `--changed` sets the working tree against a base revision, `HEAD` unless `--base` names another; `--staged` sets the index against `HEAD`. With no file named, both modes check the files that match the two name patterns in either state, so a deleted map still answers for its records. A map that git reports as renamed is compared with its text under the earlier name, and a map whose text changed too much for git to pair it is paired through the directory its neighbors moved from, so a directory that moves keeps the history of its records. `PREDICTION` is what puts a prediction into history before its result: the hypothesis is committed first, and the commit that adds the result finds it at the base revision unchanged. A line that differs from its base line only by British spellings in their American form is no changed line, and a prediction that differs only so is unchanged. The list of those spellings is the `WORD_FAMILIES` of the repository's `check-spelling.py`, read at the base revision, so a commit cannot add a pair and use it in the same commit.
 
 `REASON` compares two states as well: it reads the decision lines a comparing mode finds added or changed, so `--require` on a whole file reports none.
 

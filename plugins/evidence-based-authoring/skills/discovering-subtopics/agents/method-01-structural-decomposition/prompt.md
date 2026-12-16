@@ -40,7 +40,7 @@ Seven transformations. Produce 1–3 questions per transformation. Each transfor
 - `[SCAMPER:Adapt]` — what from a related field could be adapted here?
 - `[SCAMPER:Modify]` — what if some parameter is magnified or shrunk by 10×? What changes qualitatively?
 - `[SCAMPER:PutToOther]` — what other domain could use the same concept? What would the transfer look like?
-- `[SCAMPER:Eliminate]` — what could be removed without losing the essential behaviour? (Removing something exposes what it was silently doing — **highest-yield transformation**; do not skip.)
+- `[SCAMPER:Eliminate]` — what could be removed without losing the essential behavior? (Removing something exposes what it was silently doing — **highest-yield transformation**; do not skip.)
 - `[SCAMPER:Reverse]` — what if the flow / sequence / hierarchy is inverted?
 
 ## Output shape

@@ -16,7 +16,7 @@ severity_default: minor
 Each test method sets up what it needs and can run alone, in any order, and repeatedly: state that one test writes is not a `static` field another test reads, a `PER_CLASS` instance or a `@BeforeAll` fixture is not mutated by the tests that follow, and `@TestMethodOrder`/`@Order` are not used to make one test rely on what an earlier one left behind.
 
 ## Rationale
-JUnit creates a new instance of the test class before each test method by default, so that test methods run in isolation without side effects from mutable instance state; a `static` field or a per-class instance puts the leak back, and the default method order is deterministic but intentionally non-obvious, so a test that happens to pass after its neighbour fails when run alone, when filtered, or when run in parallel. Ordering annotations turn the accident into a dependency: the later test now fails for the earlier test's reasons, and neither can be understood or fixed on its own.
+JUnit creates a new instance of the test class before each test method by default, so that test methods run in isolation without side effects from mutable instance state; a `static` field or a per-class instance puts the leak back, and the default method order is deterministic but intentionally non-obvious, so a test that happens to pass after its neighbor fails when run alone, when filtered, or when run in parallel. Ordering annotations turn the accident into a dependency: the later test now fails for the earlier test's reasons, and neither can be understood or fixed on its own.
 
 ## Example
 ```java

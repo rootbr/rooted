@@ -29,7 +29,7 @@ own: a result would have moved its standing. `beside` takes the place of `test` 
 entry stays, and follows `test` when one does. `validity` stays where it stands: on a hypothesis
 whose sources stand in `beside` it says what a source reports of its measure. Every other byte of a file stays as it was, line
 endings included. A claim at any other standing is not read: which of its tests answers a
-neighbouring question is a judgement, and the script makes none.
+neighboring question is a judgment, and the script makes none.
 
 Output on stdout: one line per candidate, `<path>:<line>: MOVED <id>: <n> to beside[, <k> own
 kept in test]` or `<path>:<line>: LEFT <id>: <reason>`; per file with a candidate the line
@@ -56,7 +56,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[2]
-# Under python3 -I no script directory is on the path, so both neighbours are put there by name.
+# Under python3 -I no script directory is on the path, so both neighbors are put there by name.
 sys.path[:0] = [str(SKILL / "scripts"), str(Path(__file__).resolve().parent)]
 import check_record as cr  # noqa: E402
 from apply_records import write_atomic  # noqa: E402

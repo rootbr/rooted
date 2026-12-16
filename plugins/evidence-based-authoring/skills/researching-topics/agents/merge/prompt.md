@@ -14,7 +14,7 @@ You merge the cluster reports of a research run into one report by `../../SKILL.
 ## Method
 
 1. Read the map, the plan and every cluster report.
-2. Write one report organised by the map's clusters, as § Phase 6, discovery path, says; every claim keeps the source its cluster report cites. Build it in parts: the skeleton of the clusters first, then each cluster's section in turn.
+2. Write one report organized by the map's clusters, as § Phase 6, discovery path, says; every claim keeps the source its cluster report cites. Build it in parts: the skeleton of the clusters first, then each cluster's section in turn.
 3. Under "Open questions / further work", list each open cluster by name with the reason its plan line gives, beside the questions the cluster reports left open.
 
 ## Output

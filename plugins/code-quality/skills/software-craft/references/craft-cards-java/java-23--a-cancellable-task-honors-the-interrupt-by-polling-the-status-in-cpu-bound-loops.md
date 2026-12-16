@@ -28,7 +28,7 @@ good: Future<?> f = pool.submit(() -> { for (Item i : items) {
 ```
 
 ## Limits
-Applies to a task whose caller cancels it or whose executor is shut down with `shutdownNow`. A short task that completes in bounded time, a loop whose every iteration makes an interruptible blocking call (`take`, `sleep`, `await`) and lets the exception end it, and a task cancelled through its own documented flag that every blocking call in it also observes are correct. A task that must finish its current unit before stopping checks the status between units, which is the form; a task the project context documents as non-cancellable is a tolerance.
+Applies to a task whose caller cancels it or whose executor is shut down with `shutdownNow`. A short task that completes in bounded time, a loop whose every iteration makes an interruptible blocking call (`take`, `sleep`, `await`) and lets the exception end it, and a task canceled through its own documented flag that every blocking call in it also observes are correct. A task that must finish its current unit before stopping checks the status between units, which is the form; a task the project context documents as non-cancellable is a tolerance.
 
 ## Validator
 On the triggered hunk find each `cancel(true)` and `shutdownNow()`, and each long-running loop inside a task body. Open the file: for each cancellable task, trace its loop and confirm either an `isInterrupted()` or `interrupted()` check that exits, or an interruptible blocking call per iteration whose `InterruptedException` ends the task. Validator question: **can this task keep running after the interrupt because no iteration reads the status or blocks interruptibly?** Yes → flag.

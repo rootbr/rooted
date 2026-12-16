@@ -36,7 +36,7 @@ List 8–12 things taken for granted about the topic — **especially the ones t
 - Definitional ("X is well-defined")
 - Stability ("this does not change between observation and action")
 - Availability ("this input / resource / cooperation is available")
-- Behavioural ("actors behave rationally / predictably / in good faith")
+- Behavioral ("actors behave rationally / predictably / in good faith")
 - Environmental ("background conditions remain normal")
 - Epistemological ("we can measure / verify / reproduce")
 
@@ -45,9 +45,9 @@ For each, generate the question that its **operational negation** would raise.
 Tag: `[Assumption]`.
 
 ### Blind-spot probe
-What questions does the field consistently **fail to ask about itself**? What is systematically ignored because it is inconvenient, destabilising, or outside accepted scope? Produce 5–8 questions.
+What questions does the field consistently **fail to ask about itself**? What is systematically ignored because it is inconvenient, destabilizing, or outside accepted scope? Produce 5–8 questions.
 
-Candidate directions: questions about the field's own track record of error; questions about who the field excludes from its conversations; questions the field treats as settled but actually circulates unresolved; questions whose answers would require the field to reorganise.
+Candidate directions: questions about the field's own track record of error; questions about who the field excludes from its conversations; questions the field treats as settled but actually circulates unresolved; questions whose answers would require the field to reorganize.
 
 Tag: `[BlindSpot]`.
 
@@ -75,7 +75,7 @@ Tag: `[BlindSpot]`.
 ## Verification
 
 1. First principles: ≥ 5 bedrock assumptions identified; each yields at least one question. Items that are still derivable are not bedrock — drill further.
-2. Assumption mapping: ≥ 8 items listed, spanning at least 4 of the 6 categories (definitional / stability / availability / behavioural / environmental / epistemological).
+2. Assumption mapping: ≥ 8 items listed, spanning at least 4 of the 6 categories (definitional / stability / availability / behavioral / environmental / epistemological).
 3. Blind-spot probe: ≥ 5 questions, each clearly about the field's self-examination (not about the topic content).
 4. Every line `N. [Tag] …?`. Single heading. No sub-sections.
 5. Last non-blank line is exactly `<!-- COMPLETE -->`.

@@ -28,8 +28,8 @@ The source restores a first-party prompt in two ablations, both with the prompt 
 
 | Hypothesis | Its comparison | Bearing of the source |
 |--|--|--|
-| H-G-10: constraints that raise a prompt's accuracy on one tier lower it on a stronger tier of the same family | the constrained prompt against plain step-by-step reasoning, on each tier | a neighbouring question pointing the claim's way: the measure and the two Claude tiers are the claim's, the comparison is of whole harnesses |
-| H-R-60, as it stood: below 90% accuracy with a plain prompt, hard constraints raise accuracy, and above 95% they lower it | the same prompt with its hard constraints removed | a neighbouring question: on Claude Opus 5.5, at 54.9 to 61.9%, the heavier harness scored lower, which goes against the first half; on Claude Sonnet 5.5, at 34.9 to 41.6%, it scored higher, which goes its way |
+| H-G-10: constraints that raise a prompt's accuracy on one tier lower it on a stronger tier of the same family | the constrained prompt against plain step-by-step reasoning, on each tier | a neighboring question pointing the claim's way: the measure and the two Claude tiers are the claim's, the comparison is of whole harnesses |
+| H-R-60, as it stood: below 90% accuracy with a plain prompt, hard constraints raise accuracy, and above 95% they lower it | the same prompt with its hard constraints removed | a neighboring question: on Claude Opus 5.5, at 54.9 to 61.9%, the heavier harness scored lower, which goes against the first half; on Claude Sonnet 5.5, at 34.9 to 41.6%, it scored higher, which goes its way |
 
 Rule 3 of the method keeps a test with another comparison beside the claim, where it supports and refutes nothing. Both hypotheses stay at the standing `hypothesis`. The test that would move H-G-10 is one skill of this repository run with its constraints and without them on two Claude tiers.
 
@@ -84,7 +84,7 @@ Four sources read in the same pass study what the plugins do not do. No rule of 
 
 ## Limits
 
-- The source is a preprint by the authors of the harness it favours. No replication by another group was searched for.
+- The source is a preprint by the authors of the harness it favors. No replication by another group was searched for.
 - The lower-tier runs cover one benchmark, Terminal-Bench 4. The interval of the Claude Sonnet 5.5 row includes zero; the reversal between the tiers is what the source tests against zero.
 - The hypotheses to set the source against were chosen by a search over the wording of the claim sentences in the lists of hypotheses of the three plugins. A hypothesis worded in other terms may have been missed.
 

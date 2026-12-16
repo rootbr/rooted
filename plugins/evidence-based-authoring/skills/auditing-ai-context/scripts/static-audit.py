@@ -142,7 +142,7 @@ TEMPORAL_MARKER = re.compile(word_alt(TEMPORAL_WORDS)
                              + r"|\bnow\b[^.!?\n]{0,120}\bbefore\b"
                              + r"|\bdoesn[’']t\s+suit\s+us\b", re.I)
 # "options:" keeps its colon and the requirement verbs stay bound to their noun.
-# Each bare word names a live thing as often as a catalogue, so the punctuation
+# Each bare word names a live thing as often as a catalog, so the punctuation
 # and the noun are what make the hit a candidate rather than a dictionary lookup.
 DELIBERATION_MARKER = re.compile(word_alt(DELIBERATION_WORDS)
                                  + r"|\boptions:"

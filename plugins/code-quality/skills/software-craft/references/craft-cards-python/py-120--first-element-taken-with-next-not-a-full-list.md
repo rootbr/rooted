@@ -16,7 +16,7 @@ severity_default: minor
 Python code that needs only the first element of an iterable takes it with next(iter(x)), or with next() directly on a generator or other iterator, rather than with list(x)[0], tuple(x)[0], list(i for i in x)[0], [i for i in x][0] or list(x).pop(0), and accounts for an empty x, where next raises StopIteration unless it is given a default.
 
 ## Rationale
-Calling list() creates a new list of the entire collection, and the same is true of tuple() and of a list comprehension, which can be very expensive for large collections when only the first element is needed. next() retrieves the next item from an iterator by calling its __next__() method, so it fetches the first element lazily. The rewrite changes behaviour in two ways. The eager forms evaluate the entire collection while next(iter(x)) evaluates only the first element, so any side effects that occur during iteration are delayed. Indexing with [0] or calling pop() raises IndexError if the collection is empty, while next(iter(x)) raises StopIteration; if a default is given as next's second argument, it is returned when the iterator is exhausted.
+Calling list() creates a new list of the entire collection, and the same is true of tuple() and of a list comprehension, which can be very expensive for large collections when only the first element is needed. next() retrieves the next item from an iterator by calling its __next__() method, so it fetches the first element lazily. The rewrite changes behavior in two ways. The eager forms evaluate the entire collection while next(iter(x)) evaluates only the first element, so any side effects that occur during iteration are delayed. Indexing with [0] or calling pop() raises IndexError if the collection is empty, while next(iter(x)) raises StopIteration; if a default is given as next's second argument, it is returned when the iterator is exhausted.
 
 ## Example
 ```python
@@ -25,7 +25,7 @@ good: first = next(iter(mapping.values()), None)
 ```
 
 ## Limits
-Code that relies on IndexError for an empty collection changes behaviour under the rewrite, so the fix passes next a default, tests for emptiness first, or moves the handler to StopIteration. Code that needs the side effects of iterating the whole collection builds the collection deliberately, since next(iter(x)) delays them. The rule reaches the five constructs above with the index or pop() position 0; a later position or a slice is out of reach.
+Code that relies on IndexError for an empty collection changes behavior under the rewrite, so the fix passes next a default, tests for emptiness first, or moves the handler to StopIteration. Code that needs the side effects of iterating the whole collection builds the collection deliberately, since next(iter(x)) delays them. The rule reaches the five constructs above with the index or pop() position 0; a later position or a slice is out of reach.
 
 ## Validator
 Grep the hunk for `list(...)[0]`, `tuple(...)[0]`, `[... for ... in ...][0]` and `list(...).pop(0)`. Check that the built list or tuple is used only for that one element and not kept elsewhere in the hunk. Read how the surrounding code meets an empty iterable — an IndexError handler, an emptiness check, or a guarantee that it is non-empty — and name it in the fix. Validator question: **Does the hunk build a list or tuple of a whole iterable only to read or pop its element at position 0?** Yes → flag.

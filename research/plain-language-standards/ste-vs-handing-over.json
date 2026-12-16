@@ -1,0 +1,660 @@
+[
+  {
+    "ste_id": "1.1",
+    "ste_gist": "Use only words from the STE dictionary, plus the technical nouns and technical verbs of your field.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:34", "fragment": "a term that grates on him is replaced by his familiar, short word."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:59", "fragment": "chat slang, jokes, irony, idioms, or metaphors"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:57", "fragment": "a term of the reader's trade is one of his plain words"}
+    ],
+    "difference": "STE closes general vocabulary to a dictionary of approved words. Ours asks for the reader's familiar, plain words and bars slang and idioms, with no closed list.",
+    "proposal": "Keep a standing list of general English words a B2 reader misreads ('leverage', 'robust', 'surface' as a verb), each with its plain replacement, checked by script as the list of terms is."
+  },
+  {
+    "ste_id": "1.2",
+    "ste_gist": "Use an approved word only as the part of speech the dictionary gives it.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Bound to the part-of-speech entries of the STE dictionary (Part 2); our rules hold no dictionary, so no word has a fixed part of speech. Noun-verb conversion as such is judged at 1.7 and 1.13.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.3",
+    "ste_gist": "Use an approved word only in its one approved meaning, not in its other senses.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:56", "fragment": "A word the text uses for a thing names that thing alone."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:59", "fragment": "chat slang, jokes, irony, idioms, or metaphors"}
+    ],
+    "difference": "Ours fixes one meaning per word within one text, for the things it names, and bars metaphors. STE fixes one meaning per word across all texts, general words included, by its dictionary.",
+    "proposal": "Add to the sentence rules: use a general word in its first, literal sense and keep that sense through the text ('address' not for 'fix', 'run' not for 'manage')."
+  },
+  {
+    "ste_id": "1.4",
+    "ste_gist": "Use only the verb and adjective forms that the dictionary lists, such as its approved comparative forms.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Bound to the forms listed in the STE dictionary; our rules hold no dictionary. The restriction of tenses that could serve us is judged at 3.2.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.5",
+    "ste_gist": "A word that falls into a technical-noun category, such as the name of a part, tool or process, may be used though the dictionary lacks it.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:57", "fragment": "a term of the reader's trade is one of his plain words"},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:51", "fragment": "name a thing by the term its reader holds"}
+    ],
+    "difference": "STE admits a technical noun by its category. Ours admits a term by the reader's trade and his own words, and glosses one he lacks at first use.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.6",
+    "ste_gist": "A word missing from the dictionary is allowed only as a technical noun or as part of one.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:57", "fragment": "a term of the reader's trade is one of his plain words"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:34", "fragment": "a term that grates on him is replaced by his familiar, short word."}
+    ],
+    "difference": "STE admits outside words only as technical nouns. Ours admits any general word the reader knows and finds plain, with no closed core vocabulary.",
+    "proposal": "Bound general words by the standing barred list proposed at 1.1 rather than a closed dictionary: a word outside the trade that a B2 reader may not know is replaced."
+  },
+  {
+    "ste_id": "1.7",
+    "ste_gist": "Do not use a technical noun as a verb; keep the noun and add an approved verb.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on noun-to-verb conversion. Agent English uses converted verbs ('surface', 'gate', 'action', 'bucket') that a B2 reader may misread.",
+    "proposal": "In English text, do not use a noun as a verb ('gate the release', 'action it'); write a verb with the noun. A verb the trade says ('cache', 'commit') stays."
+  },
+  {
+    "ste_id": "1.8",
+    "ste_gist": "Use the technical nouns that your company, industry or subject field has approved.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:17", "fragment": "The term is the readers' own."},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:22", "fragment": "the noun the company or the field has approved, and no second noun"},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:51", "fragment": "name a thing by the term its reader holds"}
+    ],
+    "difference": "Ours takes the term from the readers' own records and words first and from the field after them. STE takes the noun approved by the company or the field.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.9",
+    "ste_gist": "When you must choose a technical noun, choose one that is short and easy to understand.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:34", "fragment": "a term that grates on him is replaced by his familiar, short word."},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:55", "fragment": "a coined word stays only where no source has one"}
+    ],
+    "difference": "Ours asks for the reader's familiar short word. STE asks for a short, easy noun without reference to one reader.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.10",
+    "ste_gist": "Do not use regional words, slang or jargon as technical nouns.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:59", "fragment": "chat slang, jokes, irony, idioms, or metaphors"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:18", "fragment": "the textbook word where the team has its own"}
+    ],
+    "difference": "Ours bars slang but bars the textbook word where the team has its own, so a team term stands where STE would call it jargon. That fits one known reader, not outside readers.",
+    "proposal": "In a text whose readers include anyone outside the team (a README, a client list, an explanation for several readers), use the field's standard term and gloss the team's word once beside it."
+  },
+  {
+    "ste_id": "1.11",
+    "ste_gist": "Do not call one item by two or more different technical nouns.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:38", "fragment": "One new thing per sentence, one name per thing for the whole text."},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:22", "fragment": "the noun the company or the field has approved, and no second noun"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:16", "fragment": "the words the text must not use for it"}
+    ],
+    "difference": "Ours also lists the synonyms an author reaches for as barred words, and the page builder refuses a text that holds one. STE states the rule without a check.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.12",
+    "ste_gist": "A verb that falls into a technical-verb category, such as a manufacturing or computer process, may be used though the dictionary lacks it.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:55", "fragment": "A term of the trade is written the way an engineer of that trade"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:57", "fragment": "a term of the reader's trade is one of his plain words"}
+    ],
+    "difference": "STE admits a technical verb by its category. Ours admits any term of the reader's trade, verbs included ('commit', 'deploy'), as an engineer says it aloud.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "1.13",
+    "ste_gist": "Do not use a technical verb as a noun.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on verb-to-noun conversion. Agent English uses 'the ask', 'a learning', 'the spend', which a B2 reader may misread; trade nouns such as 'a commit' or 'a build' are established.",
+    "proposal": "In English text, do not use a verb as a noun ('the ask', 'learnings'); write the noun the dictionary gives ('the request', 'what we learned'). A trade noun ('a commit', 'a build') stays."
+  },
+  {
+    "ste_id": "1.14",
+    "ste_gist": "Spell in American English unless an official directive says otherwise.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours names no spelling variant, and the files mix them: global.md writes 'emphasized' and 'colour', the skill 'neighbouring', 'behaviour' and 'Colour'.",
+    "proposal": "Fix one English spelling variant for repository text, with a script that flags the other, so one word has one spelling for search and for the scripts that match barred words."
+  },
+  {
+    "ste_id": "2.1",
+    "ste_gist": "Write a multi-word noun of three words at most.",
+    "verdict": "absent-applicable",
+    "applies_to": "russian-by-analogy",
+    "ours": [],
+    "difference": "Ours sets no bound on noun clusters. An English stack ('reader record exchange count') and a Russian genitive chain of four nouns load the reader the same way.",
+    "proposal": "Keep a noun cluster to three words in English and a genitive chain to three nouns in Russian; break a longer one with a preposition or a clause."
+  },
+  {
+    "ste_id": "2.2",
+    "ste_gist": "When a technical name has more than three words, write it in full first, then use a shorter form or join its words with hyphens.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:33", "fragment": "A code, an abbreviation or an internal term is spelled out at its first mention"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:55", "fragment": "gets its expansion and one sentence of meaning at its first mention"}
+    ],
+    "difference": "Ours spells out an abbreviation or internal term at its first mention, as STE does before a short form. It sets no three-word threshold and says nothing on hyphens.",
+    "proposal": "With the 2.1 bound: write a name of four words or more in full once, then shorten it to one term that the list of terms carries."
+  },
+  {
+    "ste_id": "3.1",
+    "ste_gist": "Use only the verb forms that the dictionary gives for each verb.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Bound to the verb forms of the STE dictionary; our rules hold no dictionary. The restriction of tenses that could serve us is judged at 3.2.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "3.2",
+    "ste_gist": "Use only the infinitive, the imperative, the simple present, past and future tenses, and the past participle as an adjective.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours sets no limit on tenses. Agent English uses perfect, progressive and conditional forms ('would have been run') that a B2 reader decodes more slowly.",
+    "proposal": "In English text, prefer the simple tenses ('I ran the tests', 'the check fails'); use a perfect or progressive form only where its time relation is the claim."
+  },
+  {
+    "ste_id": "3.3",
+    "ste_gist": "Use the past participle as an adjective, as in 'the damaged part'.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on participles. STE keeps the past participle for adjectives and the passive, not for perfect tenses.",
+    "proposal": "Follows from the 3.2 proposal: with the simple tenses preferred, a past participle stands as an adjective or in a passive and seldom in a perfect form."
+  },
+  {
+    "ste_id": "3.4",
+    "ste_gist": "Do not build complex verb phrases from auxiliary verbs, such as 'should have been tested'.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on verb phrases. A chain of auxiliaries hides the time and the certainty of a claim from a B2 reader.",
+    "proposal": "In English text, write at most one auxiliary before a main verb ('can fail', 'is read'); split 'should have been checked' into the fact and a statement of what was missed."
+  },
+  {
+    "ste_id": "3.5",
+    "ste_gist": "Use the '-ing' form of a verb only as a technical noun or inside one, not to build a clause.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on '-ing' forms. Agent English often trails a participle clause ('..., ensuring that X') whose subject and claim stay implicit.",
+    "proposal": "In English text, do not end a sentence with an '-ing' clause ('..., making it faster'); write its claim as a sentence with its own subject and verb."
+  },
+  {
+    "ste_id": "3.6",
+    "ste_gist": "Write in the active voice; in descriptive text, use the passive only when the actor is unknown.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:50", "fragment": "A nominalization or agentless passive must not hide that actor."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:50", "fragment": "Leave the actor out when it is unknown or irrelevant."}
+    ],
+    "difference": "Ours allows the passive when the actor is unknown or irrelevant; STE only when unknown, and never in a procedure. Our instruction files use agentless passives that leave a step unassigned.",
+    "proposal": "In an instruction file, name who acts in each step (the agent, a script, a hook) as its subject; keep the license for an irrelevant actor in descriptions only."
+  },
+  {
+    "ste_id": "3.7",
+    "ste_gist": "Describe an action with a verb, not with a noun or another part of speech.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:50", "fragment": "make it the subject and its action a verb"}
+    ],
+    "difference": "Ours asks for the verb where the actor is known and material to the reader's decision. STE asks for the verb for every action.",
+    "proposal": "Drop the condition for the verb: write an action as a verb ('check', not 'perform a check') wherever one exists, in Russian as in English."
+  },
+  {
+    "ste_id": "4.1",
+    "ste_gist": "Write sentences that are short and clear in structure.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:35", "fragment": "One claim per sentence, no clause nested inside another, under about twenty words."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:49", "fragment": "A clause past that cap becomes a sentence of its own."},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:32", "fragment": "One claim per sentence, without nested clauses."}
+    ],
+    "difference": "Ours also bars a nested clause and gives the measure: under about twenty words in a report, and STE's 20 and 25 in other English text.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "4.2",
+    "ste_gist": "Do not leave out words such as articles or verbs, and do not use contractions, to make a sentence shorter.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours cuts fragments that add no meaning but says nothing on telegraphic style. Instruction files often drop articles and verbs ('no marker → silence').",
+    "proposal": "In English prose, keep the articles, verbs and 'that' a full sentence needs, and write no contractions; only a heading, a table cell or a list label may stay short."
+  },
+  {
+    "ste_id": "4.3",
+    "ste_gist": "Present complex text, such as several items or conditions, as a vertical list.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:59", "fragment": "A counted enumeration stands as a list."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:38", "fragment": "where it makes one inference cheaper than the sentences around it"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:47", "fragment": "one term a line when there are more than two"}
+    ],
+    "difference": "Ours bounds the list to co-orderable items, three or more of one kind, and keeps a causal chain in prose. STE asks for a list for complex text in general.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "4.4",
+    "ste_gist": "Join sentences on related topics with connecting words and connecting phrases.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:47", "fragment": "Name the relation between two adjacent statements and let a verb or conjunction carry it"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:37", "fragment": "The relation between neighbors is a word: because, so, but, otherwise."}
+    ],
+    "difference": "None of substance; ours adds that the connecting word names the relation: cause, contrast or condition.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "4.5",
+    "ste_gist": "Where English allows, put an article or a demonstrative such as 'this' or 'these' before a noun.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on articles. A writer or reader whose first language is Russian drops them, and a noun without an article can read as a verb or a label.",
+    "proposal": "With the 4.2 proposal: in English prose, keep the article before a noun; only a heading, a table cell or a list label may drop it."
+  },
+  {
+    "ste_id": "5.1",
+    "ste_gist": "In a procedure, keep each sentence to 20 words or fewer.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:49", "fragment": "STE caps a sentence at 20 words in a procedure and 25"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/scripts/check_report.py:184", "fragment": "STORY_SENTENCE_WORDS = 20"}
+    ],
+    "difference": "Ours takes the same cap of 20 for an English procedure, and the checker warns past 20 in a report's story in any language. No check in this set covers instruction files.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "5.2",
+    "ste_gist": "Give one instruction per sentence, unless two or more actions happen at the same time.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:46", "fragment": "One claim per sentence, a house default"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:32", "fragment": "One claim per sentence, without nested clauses."}
+    ],
+    "difference": "Ours states one claim per sentence for all text. STE states one instruction per sentence in a procedure and allows two simultaneous actions in one.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "5.3",
+    "ste_gist": "Write an instruction in the imperative (command) form.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours says nothing on the mood of an instruction. The skill writes its own rules in the declarative present ('A finding is fixed in the text'), which leaves open who must act.",
+    "proposal": "In an instruction file or a brief, write each step the agent must take in the imperative ('Run the check'); keep the present tense for what a script, a hook or a file does."
+  },
+  {
+    "ste_id": "5.4",
+    "ste_gist": "When the reader must know a condition first, open the instruction with it and separate it from the command by a comma.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours opens a sentence on what the reader already holds but sets no place for a condition in an instruction.",
+    "proposal": "In an instruction, put the condition before the action: 'When the checker exits 1, fix the text.'"
+  },
+  {
+    "ste_id": "5.5",
+    "ste_gist": "Use a note in a procedure only to give information, never to give an instruction.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours says nothing on notes. Instruction files mix what scripts do with what the agent must do in one paragraph, so an instruction can sit inside a parenthesis or a description.",
+    "proposal": "In an instruction file, keep information and instruction apart: a note, a parenthesis or a description informs only, and an action the agent must take stands as its own imperative sentence."
+  },
+  {
+    "ste_id": "6.1",
+    "ste_gist": "In a description, give information a little at a time, with one subject in each sentence.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:38", "fragment": "One new thing per sentence, one name per thing for the whole text."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:33", "fragment": "Build the rest in layers by descending importance"}
+    ],
+    "difference": "Ours also orders the information by need: the answer first, and a thing introduced before its use.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.2",
+    "ste_gist": "Use key words and key phrases, kept unchanged, to link sentences and give the text a logical structure.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:37", "fragment": "Each sentence opens on something the earlier ones gave and ends on the new thing."},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:48", "fragment": "Open on what the reader already holds and end on the new or emphasized point."}
+    ],
+    "difference": "None of substance: ours links sentences by the order of given before new and by connecting words, and keeps one name per thing.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.3",
+    "ste_gist": "In descriptive text, keep each sentence to 25 words or fewer.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:49", "fragment": "STE caps a sentence at 20 words in a procedure and 25"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/scripts/check_report.py:184", "fragment": "STORY_SENTENCE_WORDS = 20"}
+    ],
+    "difference": "Ours takes 25 for an English description and sets a stricter 20 for a report's story, which is read aloud, in any language.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.4",
+    "ste_gist": "Use paragraphs to group information that belongs together.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:59", "fragment": "stay in a paragraph, where the connecting words carry the relation"},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:39", "fragment": "Keep prose for a connected causal or conditional chain"}
+    ],
+    "difference": "None of substance; ours also groups a report into parts under headings.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "6.5",
+    "ste_gist": "Make sure that each paragraph has one topic only.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:41", "fragment": "Keep a section to one reader's question"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:26", "fragment": "One topic lives in one item"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explainer.md:29", "fragment": "A part answers named questions."}
+    ],
+    "difference": "Ours bounds a section, a part or a question item to one topic or question. It sets no bound on a paragraph inside them.",
+    "proposal": "Extend the form rules: a paragraph holds one topic, and a new topic starts a new paragraph inside the section."
+  },
+  {
+    "ste_id": "6.6",
+    "ste_gist": "Make sure that no paragraph has more than six sentences.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:28", "fragment": "The first paragraph says, in three to five sentences"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:68", "fragment": "A small change takes twenty to thirty short sentences"}
+    ],
+    "difference": "Ours caps only the opening paragraph, at three to five sentences, and a whole report or part at twenty to thirty. STE caps every paragraph at six.",
+    "proposal": "Cap a paragraph of a report, a document or an instruction file at six sentences, and let check_report warn past it; a longer run splits where its topic turns."
+  },
+  {
+    "ste_id": "7.1",
+    "ste_gist": "Label a safety instruction with a word, such as 'warning' or 'caution', that names its level of risk.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:59", "fragment": "bold only a warning"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:60", "fragment": "The sign of a warning stays with a risk."}
+    ],
+    "difference": "Ours keeps bold and the sign of a warning for a risk but names no signal word and no levels. Our risks are data loss and irreversible actions, never injury.",
+    "proposal": "Mark a risk of data loss or an irreversible action with one fixed signal word in bold ('Caution:'), the same in every report and instruction file."
+  },
+  {
+    "ste_id": "7.2",
+    "ste_gist": "Open a safety instruction with a clear and exact command or condition.",
+    "verdict": "absent-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Ours says nothing on how a warning opens. A caution about a destructive command in an instruction file can bury the command inside its explanation.",
+    "proposal": "Open a warning with its command or condition ('Do not force-push to main.') and put the explanation in the next sentence."
+  },
+  {
+    "ste_id": "7.3",
+    "ste_gist": "Explain the risk, or what can happen, if the reader does not obey the safety instruction.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/SKILL.md:227", "fragment": "description carries the consequence and the cost of being wrong"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:39", "fragment": "the agent repeats the chosen consequence before acting"},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:40", "fragment": "the cost of an error"}
+    ],
+    "difference": "Ours gives the consequence and the cost of error for each option of a decision and beside a block. It does not require them for a warning.",
+    "proposal": "Give every warning its consequence and whether it can be undone, in the sentence after its command, as an option of a decision already carries its cost."
+  },
+  {
+    "ste_id": "8.1",
+    "ste_gist": "Use the standard English punctuation marks, except the semicolon.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:46", "fragment": "One claim per sentence, a house default"}
+    ],
+    "difference": "Ours bars a second claim in a sentence, which excludes a semicolon between clauses only by implication. The skill's own files hold semicolons on about 200 lines.",
+    "proposal": "Bar the semicolon in prose and have check_report warn on it: two clauses become two sentences, and a series of long items becomes a list."
+  },
+  {
+    "ste_id": "8.2",
+    "ste_gist": "Join words that are directly related, such as a compound modifier, with a hyphen.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on hyphens. A compound modifier without one ('read only agent') can be parsed by a B2 reader as separate words.",
+    "proposal": "In English text, hyphenate a compound modifier before its noun ('read-only agent', 'two-part report'), so the cluster reads as one unit."
+  },
+  {
+    "ste_id": "8.3",
+    "ste_gist": "Use parentheses only for references, item identifiers, step numbers, abbreviations, singular-plural forms, short explanations and alternatives.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:46", "fragment": "cross-references between items stand in brackets"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:35", "fragment": "no clause nested inside another"}
+    ],
+    "difference": "Ours puts cross-references in brackets and bars a nested clause in the story. It does not list the uses of parentheses, and instruction files carry whole clauses inside them.",
+    "proposal": "Limit parentheses to a reference, an identifier, an expansion or a gloss of a few words; a clause in parentheses becomes a sentence of its own."
+  },
+  {
+    "ste_id": "8.4",
+    "ste_gist": "For the word count, a colon that introduces a vertical list ends a sentence as a period does.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/scripts/check_report.py:377", "fragment": "if not LIST_ITEM.match(line):"}
+    ],
+    "difference": "Our checker exempts every list item from the 20-word warning. STE counts the lead-in up to the colon, and each item, as sentences under the cap.",
+    "proposal": "Count each list item, and the lead-in up to its colon, against the 20-word cap in check_report instead of exempting list items."
+  },
+  {
+    "ste_id": "8.5",
+    "ste_gist": "Text inside parentheses counts as one word of its sentence.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "any-language",
+    "ours": [],
+    "difference": "Our cap measures a story the voice speaks, and the listener hears every word inside a parenthesis; counting it as one word would hide that load. Our checker counts every word.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "8.6",
+    "ste_gist": "Count as one word each number, number with its unit, abbreviation, identifier, quoted text, title or label, and proper name.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/scripts/check_report.py:378", "fragment": "len(sentence.split())"}
+    ],
+    "difference": "Our checker counts words split at spaces, so a number, an abbreviation or an identifier already counts as one. A number with its unit, a quoted title or a proper name of several words counts as several.",
+    "proposal": "Count a number with its unit as one word in check_report; keep quoted text and titles counted in full, since the voice speaks every word of them."
+  },
+  {
+    "ste_id": "8.7",
+    "ste_gist": "A hyphenated word counts as one word.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/scripts/check_report.py:378", "fragment": "len(sentence.split())"}
+    ],
+    "difference": "Our checker does the same by counting words split at spaces; no rule text states it.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.1",
+    "ste_gist": "When no single approved word can replace an unapproved one, rewrite the sentence with another construction.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "A method for words outside the STE dictionary; our rules hold no dictionary, and the list of terms gives each barred word the term to write in its place.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.2",
+    "ste_gist": "Use each approved word correctly, in its approved meaning and part of speech.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Bound to the usage notes of the STE dictionary; our rules hold no dictionary. The one-meaning principle that serves us is judged at 1.3.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "9.3",
+    "ste_gist": "Do not join a verb and a particle into a phrasal verb, such as 'set up' or 'carry out'.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:59", "fragment": "chat slang, jokes, irony, idioms, or metaphors"},
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:58", "fragment": "choose a native word over a calque except for established domain terms"}
+    ],
+    "difference": "Ours bars idioms and, in Russian, calques. It says nothing on English phrasal verbs, whose meaning a B2 reader cannot build from their parts.",
+    "proposal": "In English text, write a one-word verb for a phrasal verb ('find' for 'figure out', 'start' for 'kick off'); a phrasal verb the trade uses as a term ('roll back', 'check out') stays."
+  },
+  {
+    "ste_id": "9.4",
+    "ste_gist": "Keep terminology and wording consistent: the same item and the same recurring step always get the same words.",
+    "verdict": "partial",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:38", "fragment": "One new thing per sentence, one name per thing for the whole text."},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:55", "fragment": "Terms of one series are written alike"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:59", "fragment": "says the same kinds of thing about it in the same order"}
+    ],
+    "difference": "Ours fixes one name per thing and parallel list items. STE also fixes one sentence pattern for each recurring step, which ours does not state.",
+    "proposal": "Add: a step or a fact that recurs is written in the same words each time; in an instruction file, one sentence pattern serves each recurring action, such as running a check."
+  },
+  {
+    "ste_id": "GR-1",
+    "ste_gist": "Keep the conjunction 'that' after verbs such as 'make sure' or 'show', so the reader sees where the clause starts.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on 'that'. Dropping it after a verb ('the log shows the test fails') blurs the clause boundary for a B2 reader and a translator.",
+    "proposal": "With the 4.2 proposal: keep 'that' after a verb of saying, showing or checking ('the log shows that the test fails')."
+  },
+  {
+    "ste_id": "GR-2",
+    "ste_gist": "Check each 'with' for ambiguity, since it can mean having, together with, or by means of.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on 'with'. 'Restart the service with the new config' can mean 'using' or 'that has', and the reader must guess.",
+    "proposal": "Reread each 'with' in English text; where it can mean 'having', 'together with' or 'by means of', write the relation as a verb ('using', 'that has')."
+  },
+  {
+    "ste_id": "GR-3",
+    "ste_gist": "Use a pronoun only where it clearly refers to one noun; otherwise repeat the noun.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:51", "fragment": "Resolve every pronoun"}
+    ],
+    "difference": "None of substance; STE also limits pronouns to those in its dictionary.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "GR-4",
+    "ste_gist": "Make sure that the reader knows what 'this' refers to; if it can refer to several things, give the context again.",
+    "verdict": "covered",
+    "applies_to": "any-language",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:51", "fragment": "Resolve every pronoun"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/explaining.md:38", "fragment": "is said again in a clause at its return"}
+    ],
+    "difference": "None of substance; ours also restates a term that returns a part or more after its definition.",
+    "proposal": ""
+  },
+  {
+    "ste_id": "GR-5",
+    "ste_gist": "A writer who is not a native speaker checks that a word means in English what its look-alike means in the writer's own language.",
+    "verdict": "partial",
+    "applies_to": "russian-by-analogy",
+    "ours": [
+      {"anchor": "$XDG_CONFIG_HOME/agents/global.md:58", "fragment": "choose a native word over a calque except for established domain terms"}
+    ],
+    "difference": "Ours bars calques in Russian. It says nothing on false friends: Russian words that look like English ones but mean something else, such as 'aktualny' (current) for 'actual'.",
+    "proposal": "In Russian text, check each word that looks English for a shifted meaning ('aktualny' means current, 'kontrolirovat' means monitor) and write the native word for the meaning intended."
+  },
+  {
+    "ste_id": "GR-6",
+    "ste_gist": "Do not use Latin abbreviations such as 'e.g.', 'i.e.' and 'etc.'; write the English words.",
+    "verdict": "partial",
+    "applies_to": "english",
+    "ours": [
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/page.md:9", "fragment": "a spoken sentence writes out an abbreviation and an ordinal that carry one"},
+      {"anchor": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md:33", "fragment": "A code, an abbreviation or an internal term is spelled out at its first mention"}
+    ],
+    "difference": "Ours writes out an abbreviation that carries a period only in text for the voice, and expands an abbreviation at its first mention. It does not bar Latin abbreviations in written text.",
+    "proposal": "Write 'for example', 'that is' and 'and so on' in all English text and bar 'e.g.', 'i.e.' and 'etc.', as the page builder already needs for the voice."
+  },
+  {
+    "ste_id": "GR-7",
+    "ste_gist": "Use gender-neutral language: no 'he' or 'she' for a person in general, and no 'man' or 'woman' without need.",
+    "verdict": "absent-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "Ours says nothing on inclusive language. The skill calls any reader 'he' ('he understands what happened'), a client or a member of a team included.",
+    "proposal": "In an instruction file, call a reader in general 'the reader' or 'they'; keep 'he' for the named operator."
+  },
+  {
+    "ste_id": "GR-8",
+    "ste_gist": "Use the possessive 's only where you are sure that it is correct; otherwise rephrase.",
+    "verdict": "absent-not-applicable",
+    "applies_to": "english",
+    "ours": [],
+    "difference": "A caution for writers unsure of the English possessive; an agent forms it correctly, and a B2 reader parses it. STE itself permits the form.",
+    "proposal": ""
+  }
+]

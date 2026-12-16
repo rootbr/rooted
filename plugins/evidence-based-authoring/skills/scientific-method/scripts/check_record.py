@@ -63,7 +63,7 @@ directories passed over), so a deleted map is still checked. A path absent from 
 state (the working tree under --changed, the index under --staged) or from the base counts as
 empty there; a FILE named on the command line must exist in the working tree. A rule line is
 changed when its id stands on no rule line of its directory's base state or its text differs
-from every base line of that id there. A changed line without a record is NORECORD, a changed
+from every base line of that id there, once both texts are respelled (below). A changed line without a record is NORECORD, a changed
 line that lacks the `review` its scope calls for is REVIEW, a changed hypothesis whose `test`
 holds an `external` entry and a changed claim at another standing whose `test` holds a `relay`
 entry are BESIDE, a changed decision whose `reason` is absent or holds no calendar date YYYY-MM-DD
@@ -79,12 +79,23 @@ the current state. The base state of PREDICTION and
 ERASED is the union of the records of the checked files of one directory at the base, so an id
 may move from that directory's list of hypotheses to its provenance map:
   PREDICTION  compares measure, against, scope, event, refuter and threshold after collapsing
-              runs of white space; a field absent on both sides is equal; one equal base record
+              runs of white space and respelling; a field absent on both sides is equal; one equal base record
               of the id in the same directory suffices
   ERASED      a base record with the standing refuted or contested, or with a `result` whatever
               its standing, whose id stands on no rule line of its directory's current state;
               reported at the base path and base line, and for a renamed map at its current path
               and base line
+
+Respelling. The repository's check-spelling.py names in WORD_FAMILIES each British spelling the
+repository replaces with its American form: a British stem, its American stem and the suffixes
+that make whole words of both, `-` standing for the stem alone. In a comparing mode the script
+reads that literal from the base revision by parsing the file, and never runs it, so a commit
+cannot add a pair and use it in the same commit. Before a current text is compared with a base
+text, every whole word of three letters or more that is a British form takes its American form in
+the same case, on both sides; a word in a mix of cases stays as it is. A line that differs from a
+base line only by such forms is therefore no changed line, and a prediction that differs only so
+is equal. A missing file, or a WORD_FAMILIES that is absent or not a literal sequence of three
+strings each, gives no respelling, and the comparison stays as it was.
 
 A claim's term has come when its `review` date is --today or earlier (the local date by default),
 or when the list gives its version a `retired` date that is. Every mode reports such a record of
@@ -104,13 +115,14 @@ versions, wrong usage, a root that is not a directory, or a failed git command (
 repository, an unknown REV), with the message on stderr. --stats and DUE change no exit status.
 
 Privileges: reads the checked files and the list of model versions and, in the comparing modes
-only, runs `git show`,
+only, check-spelling.py at the base and runs `git show`,
 `git ls-tree`, `git diff` and `git rev-parse` in the root; writes nothing, opens no network
 connection, uses the standard library alone.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import os
 import posixpath
 import re
@@ -123,6 +135,10 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 RULE_LINE = re.compile(r"^- \*\*(?P<id>[^*]+)\*\*")
+SPELLING_SCRIPT = "check-spelling.py"
+WORD_FAMILIES = "WORD_FAMILIES"
+# A whole word as check-spelling.py finds a British form: letters alone, three or more.
+LETTER_WORD = re.compile(r"\b[A-Za-z]{3,}\b")
 SEPARATOR = " · "
 KEY = re.compile(r"[a-z-]+")
 MAP_PATTERNS = ("*provenance*.md", "pending-evidence*.md")
@@ -557,11 +573,54 @@ def duplicates(rules: list[RuleLine]) -> list[Finding]:
     return found
 
 
-def prediction(fields: dict[str, str]) -> tuple[str | None, ...]:
-    return tuple(" ".join(fields[key].split()) if key in fields else None for key in PREDICTION_FIELDS)
+def respelling_of(source: str | None) -> dict[str, str]:
+    """Each British form in lower case with its American form, expanded from WORD_FAMILIES; empty when unreadable."""
+    if source is None:
+        return {}
+    try:
+        value = None
+        for node in ast.parse(source).body:
+            if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == WORD_FAMILIES for t in node.targets):
+                value = ast.literal_eval(node.value)
+    except (SyntaxError, ValueError, TypeError, RecursionError):
+        # Respelling only narrows what counts as changed, so a list the script cannot read leaves the check as it was.
+        return {}
+    if not isinstance(value, (tuple, list)) or not all(
+            isinstance(family, (tuple, list)) and len(family) == 3 and all(isinstance(part, str) for part in family)
+            for family in value):
+        return {}
+    forms = {}
+    for british, american, suffixes in value:
+        for suffix in suffixes.split():
+            suffix = "" if suffix == "-" else suffix
+            forms[(british + suffix).lower()] = (american + suffix).lower()
+    return forms
 
 
-def predictions(current: list[RuleLine], base: list[RuleLine], base_name: str) -> list[Finding]:
+def respelled(text: str, respelling: dict[str, str]) -> str:
+    """The text with every British form in its American form, in the case of the British form."""
+    def american(match: re.Match) -> str:
+        word = match.group()
+        form = respelling.get(word.lower())
+        if form is None:
+            return word
+        if word.islower():
+            return form
+        if word.isupper():
+            return form.upper()
+        if word[0].isupper() and word[1:].islower():
+            return form[0].upper() + form[1:]
+        return word
+    return LETTER_WORD.sub(american, text) if respelling else text
+
+
+def prediction(fields: dict[str, str], respelling: dict[str, str] | None = None) -> tuple[str | None, ...]:
+    return tuple(" ".join(respelled(fields[key], respelling or {}).split()) if key in fields else None
+                 for key in PREDICTION_FIELDS)
+
+
+def predictions(current: list[RuleLine], base: list[RuleLine], base_name: str,
+                respelling: dict[str, str] | None = None) -> list[Finding]:
     """PREDICTION for each claim with an own test and a standing past hypothesis whose prediction the base lacks."""
     base_records: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
     for rule in base:
@@ -578,13 +637,13 @@ def predictions(current: list[RuleLine], base: list[RuleLine], base_name: str) -
         if not any(form == OWN for form, _ in parse_tests(fields.get("test", ""))):
             continue
         earlier = base_records.get(rule.key, [])
-        if any(prediction(b) == prediction(fields) for b in earlier):
+        if any(prediction(b, respelling) == prediction(fields, respelling) for b in earlier):
             continue
         if not earlier:
             message = (f"{rule.id} has no record in {posixpath.dirname(rule.path) or '.'} at {base_name}; "
                        "the hypothesis with its prediction is committed first")
         else:
-            now, then = prediction(fields), prediction(earlier[0])
+            now, then = prediction(fields, respelling), prediction(earlier[0], respelling)
             changed = [key for key, a, b in zip(PREDICTION_FIELDS, now, then) if a != b]
             message = f"{rule.id} differs from its record at {base_name} in {', '.join(changed)}"
         found.append(Finding(rule.path, rule.line, "PREDICTION", message))
@@ -609,22 +668,25 @@ def erasures(current: list[RuleLine], base: list[RuleLine], base_name: str) -> l
     return found
 
 
-def changed_lines(current: list[RuleLine], base: list[RuleLine]) -> list[RuleLine]:
+def changed_lines(current: list[RuleLine], base: list[RuleLine],
+                  respelling: dict[str, str] | None = None) -> list[RuleLine]:
+    respelling = respelling or {}
     base_texts: dict[tuple[str, str], set[str]] = defaultdict(set)
     for rule in base:
-        base_texts[rule.key].add(rule.text)
-    return [rule for rule in current if rule.text not in base_texts.get(rule.key, ())]
+        base_texts[rule.key].add(respelled(rule.text, respelling))
+    return [rule for rule in current if respelled(rule.text, respelling) not in base_texts.get(rule.key, ())]
 
 
 def check(current: list[RuleLine], root: Path, versions: Versions, require: bool = False,
-          base: list[RuleLine] | None = None, base_name: str = "HEAD") -> list[Finding]:
+          base: list[RuleLine] | None = None, base_name: str = "HEAD",
+          respelling: dict[str, str] | None = None) -> list[Finding]:
     """Every finding over the rule lines of the checked files; base is None in plain mode."""
     found: list[Finding] = []
     for rule in current:
         if rule.record:
             found += check_record(rule, root, versions)
     found += duplicates(current)
-    changed_rules = changed_lines(current, base) if base is not None else []
+    changed_rules = changed_lines(current, base, respelling) if base is not None else []
     changed = {(rule.path, rule.line) for rule in changed_rules}
     held = [rule for rule in current if require or (rule.path, rule.line) in changed]
     found += [Finding(r.path, r.line, "NORECORD",
@@ -634,7 +696,7 @@ def check(current: list[RuleLine], root: Path, versions: Versions, require: bool
     found += [finding for rule in held if (finding := misplaced_in_test(rule))]
     if base is not None:
         found += [finding for rule in changed_rules if (finding := unreasoned(rule))]
-        found += predictions(current, base, base_name)
+        found += predictions(current, base, base_name, respelling)
         found += erasures(current, base, base_name)
     return sorted(found)
 
@@ -763,6 +825,12 @@ def git_text(root: Path, spec: str) -> str:
         raise InputError(f"{spec} is not UTF-8: {e}") from e
 
 
+def respelling_at(root: Path, base_name: str) -> dict[str, str]:
+    """The respelling of check-spelling.py at the base revision, empty where the file is absent there."""
+    spec = f"{base_name}:./{SPELLING_SCRIPT}"
+    return respelling_of(git_text(root, spec) if git_has(root, spec) else None)
+
+
 def load(root: Path, paths: list[Path], mode: str, base_name: str,
          discovered: bool = False) -> tuple[list[RuleLine], list[RuleLine] | None]:
     """The rule lines of the current state and, in a comparing mode, of the base state.
@@ -856,10 +924,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         versions = parse_versions(relative(root, versions_path), read_file(versions_path))
         current, base = load(root, paths, mode_name, base_name, discovered=not args.files)
+        respelling = respelling_at(root, base_name) if base is not None else {}
     except InputError as e:
         print(e, file=sys.stderr)
         return 2
-    findings = check(current, root, versions, require=args.require, base=base, base_name=base_name)
+    findings = check(current, root, versions, require=args.require, base=base, base_name=base_name,
+                     respelling=respelling)
     for finding in findings:
         print(finding)
     for notice in due(current, versions, args.today or date.today()):

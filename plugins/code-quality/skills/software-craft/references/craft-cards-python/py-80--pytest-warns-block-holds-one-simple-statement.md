@@ -29,7 +29,7 @@ good: client = make_client()
 ```
 
 ## Limits
-The rule reaches `pytest.warns` used as a context manager. The block may hold a single `for` loop whose body is only `pass` or `...`, to test iterator behaviour. A single statement that chains several calls, such as `get_item().process()`, passes the statement count while still leaving it ambiguous which call is expected to emit the warning.
+The rule reaches `pytest.warns` used as a context manager. The block may hold a single `for` loop whose body is only `pass` or `...`, to test iterator behavior. A single statement that chains several calls, such as `get_item().process()`, passes the statement count while still leaving it ambiguous which call is expected to emit the warning.
 
 ## Validator
 Grep the hunk for `with pytest.warns(`, whether it is the only context manager of the `with` statement or one of several. Open the block and list the statements of its body. Set aside a body that is one simple statement or one `for` loop whose body is only `pass` or `...`. For any other body, name the statements that are setup or further calls rather than the call expected to warn. Validator question: **Does the body of a `with pytest.warns(...)` block hold more than one statement, or one compound statement other than a `for` loop with an empty body?** Yes → flag.

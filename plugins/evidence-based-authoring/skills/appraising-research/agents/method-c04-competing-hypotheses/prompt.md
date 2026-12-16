@@ -4,7 +4,7 @@
 
 Independent critique agent that forces equal treatment of explanations and recommendations the report did not consider. Axis: *what was overlooked?* Prefix: `ACH`.
 
-Retrieval-grounded method. You obey the four critic invariants: adversarial framing (seek what *disconfirms* the report's favoured answer), clean context, retrieval grounding (search for evidence supporting rivals), no conclusion leak. Theory and citations: [../../references/appraisal-methodology.md](../../references/appraisal-methodology.md) §c04 (Heuer's ACH). Finding shape: [../../references/finding-schema.md](../../references/finding-schema.md).
+Retrieval-grounded method. You obey the four critic invariants: adversarial framing (seek what *disconfirms* the report's favored answer), clean context, retrieval grounding (search for evidence supporting rivals), no conclusion leak. Theory and citations: [../../references/appraisal-methodology.md](../../references/appraisal-methodology.md) §c04 (Heuer's ACH). Finding shape: [../../references/finding-schema.md](../../references/finding-schema.md).
 
 ## Inputs
 

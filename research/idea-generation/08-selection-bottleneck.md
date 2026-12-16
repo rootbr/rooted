@@ -27,7 +27,7 @@ The evidence supports the map's suspicion that the weight of the topic lies in j
 
 The per-question sections give the test behind each point, or "no test found".
 
-## 2. How the evidence is labelled
+## 2. How the evidence is labeled
 
 - **[people]** marks a test on human participants. **[LLM]** marks a test on language models or their outputs.
 - **"Indexed abstract"** means I saw the abstract's wording only as quoted in a search-engine listing, because the page itself refused the fetch. Such claims carry no numbers and count as lower confidence.
@@ -36,9 +36,9 @@ The per-question sections give the test behind each point, or "no test found".
 
 ## 3. Findings per question
 
-### Q1. When people or LLMs select from their own ideas, do they favour the feasible and familiar? Does an LLM judge raise accuracy or only speed?
+### Q1. When people or LLMs select from their own ideas, do they favor the feasible and familiar? Does an LLM judge raise accuracy or only speed?
 
-**Finding.** In people, yes. Selectors favour feasible and familiar ideas, discern quality poorly, and in one experiment selection shrank a generation gain until it was no longer significant. An off-the-shelf LLM judge adds consistency, but no evidence shows it adds accuracy. The one system that beat human experts was fine-tuned on outcomes.
+**Finding.** In people, yes. Selectors favor feasible and familiar ideas, discern quality poorly, and in one experiment selection shrank a generation gain until it was no longer significant. An off-the-shelf LLM judge adds consistency, but no evidence shows it adds accuracy. The one system that beat human experts was fine-tuned on outcomes.
 
 [people]
 - **Rietzschel, Nijstad & Stroebe (2006)**, *J. Exp. Soc. Psych.* 42:244–251.
@@ -63,7 +63,7 @@ The per-question sections give the test behind each point, or "no test found".
   - Bounds: novelty itself was not randomly assigned.
 - **Licuanan, Dailey & Mumford (2007)**, *J. Creative Behavior* 41:1–27.
   - Design: 181 undergraduates rated the originality of marketing campaigns from six teams whose originality was varied.
-  - Result: raters underestimated the originality of highly original ideas. Manipulations that made them actively analyse the products' originality and the teams' process reduced the error.
+  - Result: raters underestimated the originality of highly original ideas. Manipulations that made them actively analyze the products' originality and the teams' process reduced the error.
   - Effect sizes not retrieved.
 - **Mueller, Melwani & Goncalo (2012)**, *Psych. Science* 23:13–17.
   - Design: two studies that measured and manipulated uncertainty.
@@ -97,7 +97,7 @@ On speed: none of these studies measured time saved as an outcome. Kranzle & Sha
 
 ### Q2. What goes wrong when the generator also judges its ideas, and which independent check stops it?
 
-**Finding.** Self-judging fails in people and in models. LLM reviewers share blind spots with LLM authors because both favour fluent, familiar text. Three checks have a test behind them: a judge who did not generate the ideas, trace logs and code in place of the write-up, and execution. Prior-art search run by the generator itself failed in the one independent evaluation found.
+**Finding.** Self-judging fails in people and in models. LLM reviewers share blind spots with LLM authors because both favor fluent, familiar text. Three checks have a test behind them: a judge who did not generate the ideas, trace logs and code in place of the write-up, and execution. Prior-art search run by the generator itself failed in the one independent evaluation found.
 
 [people]
 - **Berg (2016)**, Study 1:
@@ -108,7 +108,7 @@ On speed: none of these studies measured time saved as an outcome. Kranzle & Sha
 
 [LLM]
 - **Beel, Kan & Baumgart (2025)**, SIGIR Forum. An independent evaluation of Sakana's AI Scientist on a recommender-systems template.
-  - Novelty check: the system's Semantic Scholar-based check labelled established concepts, such as micro-batching for stochastic gradient descent, as novel (abstract). The paper's text, as indexed, says it rated all ten generated ideas and both seed ideas novel.
+  - Novelty check: the system's Semantic Scholar-based check labeled established concepts, such as micro-batching for stochastic gradient descent, as novel (abstract). The paper's text, as indexed, says it rated all ten generated ideas and both seed ideas novel.
   - Experiments: 42 % failed on coding errors (5 of 12, per the indexed text).
   - Cost: USD 6–15 per paper, with about 3.5 hours of human involvement.
   - Bounds: one domain, 12 ideas.
@@ -118,7 +118,7 @@ On speed: none of these studies measured time saved as an outcome. Kranzle & Sha
   - Reading: the bias tracks familiarity, not authorship. A different LLM judge may therefore share it; that consequence is untested.
 - **arXiv 2604.20569.**
   - Design: 4,813 Alternate Uses Task responses from more and less creative humans and from ChatGPT-4o, rated by two trained students, two fine-tuned scorers (OCSAI, CLAUS) and ChatGPT-4o.
-  - Result: the LLM raters favoured AI-generated responses, but the bias disappeared once idea elaboration was controlled.
+  - Result: the LLM raters favored AI-generated responses, but the bias disappeared once idea elaboration was controlled.
 - **Jiang et al., BadScientist** (arXiv 2510.18003; ACL 2026).
   - Design: GPT-5 wrote fabricated papers on 25 seed topics. LLM reviewers (o3, o4-mini, GPT-4.1) calibrated on ICLR 2025 reviewed them.
   - Acceptance: up to 82.0 % with the "TooGoodGains" strategy, and 52.0–69.0 % with all strategies combined.
@@ -128,7 +128,7 @@ On speed: none of these studies measured time saved as an outcome. Kranzle & Sha
   - Design: of 315 submissions, 253 complete papers were reviewed by three LLM reviewers: GPT-5, Gemini 2.5 Pro and Claude Sonnet 4.
   - Agreement and leniency: the reviewers' scores correlated at r = 0.48 on average. Mean scores on a 1–6 scale were 2.30 (GPT-5), 4.23 (Gemini) and 3.0 (Claude).
   - Against a human: on the 79 papers a human also reviewed, mean absolute differences from the human were 0.91 (GPT-5), 1.09 (Claude) and 2.73 (Gemini).
-  - Reported problems: authors said the models "would state the significance of findings when such evidence was weak". The organisers found sycophancy in the reviews, especially Gemini's. About 44 % of submissions had no reference flagged as hallucinated.
+  - Reported problems: authors said the models "would state the significance of findings when such evidence was weak". The organizers found sycophancy in the reviews, especially Gemini's. About 44 % of submissions had no reference flagged as hallucinated.
   - Outcome: 48 papers were accepted.
 - **Luo, Kasirzadeh & Shah** (arXiv 2509.08713; NeurIPS 2025; PNAS 2026). An LLM classifier looked for methodological pitfalls in balanced sets of 20 projects. It reached 55.0 % accuracy from the paper alone and 82.0 % with trace logs and code (F1 from 0.51 to 0.81).
 - **Execution as a check:** Si et al. (2025); see Q9.
@@ -142,13 +142,13 @@ A different model family as judge: no test found showing that it catches errors 
 
 ### Q3. Do feasibility filters and LLM judges pull each selected set back toward the mode?
 
-**Finding.** Each link of the proposed loop has some support. Human selectors prefer feasible ideas, expert reviewers penalise novelty, LLM judges prefer familiar text, and optimizing against a proxy degrades true quality. But no study measured the diversity of a selected set before and after an LLM or feasibility filter: no test found for the loop as a whole. Two results point the other way.
+**Finding.** Each link of the proposed loop has some support. Human selectors prefer feasible ideas, expert reviewers penalize novelty, LLM judges prefer familiar text, and optimizing against a proxy degrades true quality. But no study measured the diversity of a selected set before and after an LLM or feasibility filter: no test found for the loop as a whole. Two results point the other way.
 
 - **For the loop:**
-  - Rietzschel et al. (2010) and Berg (2016): selectors and managers favour feasible or conventional ideas.
+  - Rietzschel et al. (2010) and Berg (2016): selectors and managers favor feasible or conventional ideas.
   - Boudreau et al. (2016): about −2.67 points for novelty.
   - Wataoka et al. (2024): LLM judges prefer low-perplexity text.
-  - [LLM] Gao, Schulman & Hilton (ICML 2023). A fixed "gold" reward model stood in for human labellers and trained a proxy. Optimizing the proxy by best-of-n sampling or reinforcement learning eventually lowered the gold score: "optimizing its value too much can hinder ground truth performance".
+  - [LLM] Gao, Schulman & Hilton (ICML 2023). A fixed "gold" reward model stood in for human labelers and trained a proxy. Optimizing the proxy by best-of-n sampling or reinforcement learning eventually lowered the gold score: "optimizing its value too much can hinder ground truth performance".
 - **Against the loop:**
   - [LLM] GPT-4 rated contest ideas as more creative than experts did, and rated their novelty 0.93 points higher than their usefulness (Kranzle & Sharratt). A judge that inflates novelty is not plainly pulling toward the mode.
   - Si et al. (2025): blind human experts rated LLM ideas more novel than human ideas (5.64 against 4.84).
@@ -195,7 +195,7 @@ A different model family as judge: no test found showing that it catches errors 
   - Data: five data sets with 1,368 opportunities.
   - Result: redundancy across parallel idea generators was "quite small in absolute terms". The extrapolated total of unique ideas was about one thousand for the narrowest domain and above two thousand for broader ones.
   - Bounds: classroom product ideas.
-- **[LLM] Si, Yang & Hashimoto (2025).** Of 4,000 seed ideas per topic, ideas counted as duplicates at cosine similarity above 0.8 (all-MiniLM-L6-v2 embeddings). The running count of non-duplicates levelled off at about 200.
+- **[LLM] Si, Yang & Hashimoto (2025).** Of 4,000 seed ideas per topic, ideas counted as duplicates at cosine similarity above 0.8 (all-MiniLM-L6-v2 embeddings). The running count of non-duplicates leveled off at about 200.
 - **[people] Girotra et al. (2010).** The hybrid process (alone, then together) produced about three times as many ideas per unit of time as the team process (significant at the 0.01 % level), and its best ideas were better.
 - **[LLM] Summers-Stay, Voss & Lukin (2023)**, AAAI-23 workshop (indexed abstract). GPT-3 scored higher on the Alternate Uses Task when its prompts had a brainstorming phase and a selection phase than with brainstorming alone. Numbers not retrieved.
 - **[people] Berg (2016)**, Study 2, order effect. The share ranking the best idea first was:
@@ -276,7 +276,7 @@ Whether to aim for ideas cheaper to test or for ideas more different from one an
 
 ### Q9. What makes a research question interesting or important? Can that be judged before execution?
 
-**Finding.** Ratings of excitement made before execution did not survive execution, and no test judges importance before execution against later impact. OMNI's foundation-model judgement of interestingness was tested only on choosing tasks in a reinforcement-learning game.
+**Finding.** Ratings of excitement made before execution did not survive execution, and no test judges importance before execution against later impact. OMNI's foundation-model judgment of interestingness was tested only on choosing tasks in a reinforcement-learning game.
 
 - **Agents4Science (2025):** human reviewers perceived outputs that were technically correct as lacking creativity. Risa Wechsler, one of the human reviewers, judged the papers she saw "neither interesting nor important" (Smore Science report).
 - **[LLM ideas] Si et al.**
@@ -391,7 +391,7 @@ Each entry gives five fields: the technique; its test and result on people; its 
    - **People:** Licuanan, Dailey & Mumford 2007, 181 undergraduates. Active analysis of product originality and team process reduced the underestimation of highly original ideas. Effect sizes not retrieved.
    - **LLM:** none found. A long 27-item rubric made GPT-4 align worse with experts (ρ 0.13–0.16; Kranzle & Sharratt).
    - **Instruction:** "Before rating an idea, state in two sentences what is new in it relative to the closest known approach and how it would work; then rate it."
-   - **Refuted if:** ratings made after the analysis track blind expert judgement or execution outcomes no better than ratings made without it.
+   - **Refuted if:** ratings made after the analysis track blind expert judgment or execution outcomes no better than ratings made without it.
 3. **Generate on the problem before judging others' ideas, and list criteria first, not last**
    - **People:** Berg 2016, Study 2 (n = 206). After generating ideas, participants ranked the best idea first 77.5 % of the time, against 51.2 % after listing evaluation criteria and 56.1 % for controls. Listing criteria after generating cut the share to 41.0 %. Study 1 (339 professionals) agrees.
    - **LLM:** none found.
@@ -402,7 +402,7 @@ Each entry gives five fields: the technique; its test and result on people; its 
    - **LLM:**
      - The AI Scientist reviewer agreed with human reviewers 43.3 % of the time (Si et al.).
      - The AI Scientist's own novelty check called established ideas novel (Beel et al.).
-     - LLM judges favour low-perplexity text regardless of who wrote it (Wataoka et al.), so another model may share the bias. No test found that a different model family catches more.
+     - LLM judges favor low-perplexity text regardless of who wrote it (Wataoka et al.), so another model may share the bias. No test found that a different model family catches more.
    - **Instruction:** "Never rate ideas in the context that produced them; pass them, stripped of their rationale, to a separate judge: a fresh context, another model, a person, or a test."
    - **Refuted if:** separate-context or other-model judging agrees with execution outcomes no better than self-rating in the same context.
 5. **Collect ratings independently before pooling**
@@ -450,7 +450,7 @@ Each entry gives five fields: the technique; its test and result on people; its 
     - **Instruction:** "Before ranking ideas, run the cheapest test each one allows (a pilot, a derivation, a check against data) and rank by that result; use rated novelty only to break ties."
     - **Refuted if:** rankings by cheap-test outcome agree with full execution no better than rankings by rated novelty.
 13. **Split effort between refining and sampling by difficulty, refining more as the budget runs out (left open for ideation)**
-    - **People:** Wilson et al. 2014, replicated with n = 22. People explore more when more choices remain. This describes behaviour; it does not test the yield of a schedule.
+    - **People:** Wilson et al. 2014, replicated with n = 22. People explore more when more choices remain. This describes behavior; it does not test the yield of a schedule.
     - **LLM:** Snell et al. A difficulty-dependent split between revision and parallel search was more than 4 times as efficient as best-of-N, on reasoning problems.
     - **Instruction:** "On easy problems refine the current best idea; on hard ones divide effort between refining and drawing new candidates, and move toward refining as the budget runs out."
     - **Refuted if:** on ideation tasks at equal compute, this split yields no better tested ideas than a fixed best-of-N.

@@ -16,7 +16,7 @@ severity_default: minor
 A `String` decoded from bytes, a `byte[]` encoded from a `String`, and a `Reader`, `Writer`, `Scanner` or `PrintStream` wrapped around a byte stream passes an explicit `Charset` — normally `StandardCharsets.UTF_8` — rather than the no-argument overload that uses `Charset.defaultCharset()`.
 
 ## Rationale
-The no-argument forms decode and encode with the virtual machine's default charset. Since Java 18 that default is UTF-8 "unless changed in an implementation specific manner": the launcher option `-Dfile.encoding=COMPAT` derives it from the operating system's locale, and an older runtime uses the locale directly. Text written on one machine and read on another, or by a process started with a different locale, is then decoded with a different mapping, and every non-ASCII character is corrupted with no exception — behaviour that "will cause the application behavior to vary between platforms". Naming the charset makes the bytes the same everywhere and documents the wire or file format.
+The no-argument forms decode and encode with the virtual machine's default charset. Since Java 18 that default is UTF-8 "unless changed in an implementation specific manner": the launcher option `-Dfile.encoding=COMPAT` derives it from the operating system's locale, and an older runtime uses the locale directly. Text written on one machine and read on another, or by a process started with a different locale, is then decoded with a different mapping, and every non-ASCII character is corrupted with no exception — behavior that "will cause the application behavior to vary between platforms". Naming the charset makes the bytes the same everywhere and documents the wire or file format.
 
 ## Example
 ```java

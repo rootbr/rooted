@@ -13,10 +13,10 @@ severity_default: major
 # An override keeps the supertype's contract and neither throws UnsupportedOperationException for an inherited operation nor rejects arguments the supertype accepts
 
 ## Thesis
-A method that overrides or implements a supertype method honours what the supertype promises: it does not throw `UnsupportedOperationException` (or silently do nothing) for an operation the supertype declares as always available, and it does not add preconditions — reject an argument range, a `null`, a state — that the supertype's callers are allowed to use; where a subtype cannot support the operation, the hierarchy is wrong, and composition or a narrower interface replaces it.
+A method that overrides or implements a supertype method honors what the supertype promises: it does not throw `UnsupportedOperationException` (or silently do nothing) for an operation the supertype declares as always available, and it does not add preconditions — reject an argument range, a `null`, a state — that the supertype's callers are allowed to use; where a subtype cannot support the operation, the hierarchy is wrong, and composition or a narrower interface replaces it.
 
 ## Rationale
-Code written against the supertype is correct only if every subtype behaves as the supertype's contract says; a subtype that strengthens a precondition or refuses an operation breaks that code at runtime, at a call site that looks correct, with an exception the supertype never documented. Behavioural subtyping — preconditions may not be strengthened, postconditions and invariants may not be weakened — is the condition under which substitution is safe. An interface with methods that some implementors must stub is telling you the interface is too wide for those implementors.
+Code written against the supertype is correct only if every subtype behaves as the supertype's contract says; a subtype that strengthens a precondition or refuses an operation breaks that code at runtime, at a call site that looks correct, with an exception the supertype never documented. Behavioral subtyping — preconditions may not be strengthened, postconditions and invariants may not be weakened — is the condition under which substitution is safe. An interface with methods that some implementors must stub is telling you the interface is too wide for those implementors.
 
 ## Example
 ```java
