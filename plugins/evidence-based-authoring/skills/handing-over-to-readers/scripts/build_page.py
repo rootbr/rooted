@@ -5,7 +5,7 @@
                   [--cues CUES.json] [--voice URL] [--report REPORT.md | --look LOOK.json] [--root DIR]
                   [--terms TERMS.json] [--refs REFS.json] [--editor-url URL]
                   [--title TITLE] [--id ID] [--strings FILE] [--template FILE] [--standalone]
-                  [--explanation]
+                  [--lang LANG] [--explanation]
 
 At least one of --out, --story-out and --text-out is given.
 
@@ -126,6 +126,10 @@ holds a value that is neither kind of entry as written here is unreadable input.
 each code entry on the page then carries the link with its file's absolute path, percent-encoded,
 and its line. It needs --standalone, --refs and --root, as the link carries a path of this machine.
 
+--lang LANG is the language of the page's text, a language tag such as ru or en-GB: letters, then
+groups of letters and digits after "-". It needs --standalone, whose document then opens with
+<html lang="LANG">. The page dictates in that language (see below).
+
 The page's parts: one per part of the story, starting at its sentence P.1, titled by the text of
 its data-part heading, the opening by the string "opening". A heading without text gives "part"
 and the part's number.
@@ -146,6 +150,20 @@ leaves the voice as it is. A page without --voice says that it has no audio.
 Picking an option leaves the page where it is. Enter in a words field moves the cursor to the next
 one and brings the heading of its decision or part to the top of the window. In the last field it
 copies the answer.
+
+On an http or https address the page asks its own server once, by GET /transcribe, whether it
+recognizes speech. Where the answer is 200 and its JSON lists one language or more in "langs", a
+button stands under every words field and under the field of the comment window. Its first press
+records the reader's voice and its second sends the recording to POST /transcribe?lang=LANG, LANG
+being the page's language when "langs" holds it (the primary subtag of <html lang>, "ru" for
+"ru-RU"), else the first of "langs", which a page without <html lang> always asks for. The recognized text goes into the field at the
+cursor, or in place of the selected text, one space keeping it apart from a neighboring word, and
+the field's input event follows. Esc while the page records drops the recording. While the page
+records, the voice pauses and does not start. The button shows the string "micStart", "micStop"
+while it records and "micBusy" while the text is awaited. Beside it the page shows "micInsecure"
+when the browser gives the page no microphone, "micDenied" when the reader refused it, and
+"micFailed" when the recording or the recognition failed. Any other answer, and a page opened
+from a file, add no button. references/page.md § Dictation states the exchange with the server.
 
 Selecting text does nothing by itself: beside a selection in the article the page shows two
 buttons, one copying the selected text and one opening a comment window on it, and a click on a
@@ -289,6 +307,12 @@ STRINGS = {
     "refClose": "Close",
     "refEditor": "Open in the editor",
     "refSource": "Open the source",
+    "micStart": "Dictate",
+    "micStop": "Stop and insert",
+    "micBusy": "Recognizing…",
+    "micFailed": "Dictation failed: try again or type the words.",
+    "micInsecure": "The browser gives the microphone only to a page on an https address.",
+    "micDenied": "The browser does not let this page use the microphone: allow it in the site settings.",
 }
 # Retired keys: words the page does not show that a user's strings file may hold. Each is dropped with a warning, and
 # the file builds. Any other key outside STRINGS makes the file unreadable input.
@@ -299,6 +323,9 @@ LEXICON_FILE = Path("handing-over-to-readers") / "lexicon.json"
 TEMPLATE = HERE.parent / "assets" / "page-template.html"
 MARKERS = ("<!--TITLE-->", "<!--BODY-->", "/*DATA*/")
 PAGE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+# A language tag of --lang: a primary language of two or three letters, then subtags of letters and digits (BCP 47 in its
+# common forms). It stands inside an attribute, so it holds no quote or angle bracket.
+LANG_TAG = re.compile(r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*")
 VOID_TAGS = frozenset("area base br col embed hr img input link meta source track wbr".split())
 
 # The body contract
@@ -1565,12 +1592,14 @@ def fill(template: str, title: str, body: str, data: dict) -> str:
     return re.sub("|".join(re.escape(marker) for marker in MARKERS), lambda match: values[match.group()], template)
 
 
-def standalone(page: str) -> str:
-    """Return the page as a complete document: what precedes the first </style> goes into head."""
+def standalone(page: str, lang: str | None = None) -> str:
+    """Return the page as a complete document: what precedes the first </style> goes into head. `lang`, a tag that
+    LANG_TAG matches, is declared on the root element."""
     head, mark, rest = page.partition("</style>")
     if not mark:
         head, rest = "", page
-    return ('<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n'
+    root = f'<html lang="{lang}">' if lang else "<html>"
+    return (f'<!doctype html>\n{root}\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"{head}{mark}\n</head>\n<body>\n{rest.strip()}\n</body>\n</html>\n")
 
@@ -1615,6 +1644,8 @@ def parse_args(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--strings", type=Path)
     parser.add_argument("--template", type=Path, default=TEMPLATE)
     parser.add_argument("--standalone", action="store_true", help="write a complete HTML document")
+    parser.add_argument("--lang", help="the language of the page's text, such as ru: the complete document of --standalone declares it, "
+                                       "and the page dictates in it")
     parser.add_argument("--explanation", action="store_true",
                         help="check the body as an explanation, which a figure of class pseudo, questions or quiz also makes "
                              "it: its first part must hold the rule as pseudocode in <figure class=\"pseudo\">, a table of "
@@ -1639,6 +1670,11 @@ def check_options(args: argparse.Namespace) -> None:
             raise InputError("--editor-url needs --standalone, --refs and --root: the link carries a path of this machine")
         if "{path}" not in args.editor_url:
             raise InputError(f"--editor-url {args.editor_url!r} holds no {{path}}")
+    if args.lang is not None:
+        if not args.standalone:
+            raise InputError("--lang needs --standalone: the language is declared on the root of the complete document")
+        if not LANG_TAG.fullmatch(args.lang):
+            raise InputError(f"--lang {args.lang!r}: use a language tag such as ru or en-GB")
 
 
 def read_look_section(args: argparse.Namespace, config: Path, strings: Mapping[str, str]) -> Look | None:
@@ -1693,7 +1729,7 @@ def render(args: argparse.Namespace, inputs: Inputs, scan: BodyScan, story: Stor
         data = {"cues": cues, "parts": derive_parts(story, cues, inputs.strings), "strings": inputs.strings, "voice": args.voice, "id": args.id,
                 "map": scan.is_explanation, "refs": refs}
         page = fill(inputs.template, args.title or scan.h1 or args.id, article + (look_section(inputs.look) if inputs.look else ""), data)
-        outputs.append((args.out, standalone(page) if args.standalone else page))
+        outputs.append((args.out, standalone(page, args.lang) if args.standalone else page))
     return outputs
 
 

@@ -65,7 +65,9 @@ network connection. The page it builds requests its audio from the address of `-
 requests that address once more where the audio does not load from it or cannot be moved to a
 part there: at load and without a press in a browser that loads media by itself, after the
 reader's first press in one that loads media only at the reader's action. The page keeps that
-copy in memory while it is open.
+copy in memory while it is open. On an `http` or `https` address the page also asks its own server
+once for `/transcribe`. Where that server recognizes speech, the page records the reader's voice at
+the press of a microphone button and sends the recording there (`references/page.md` § Dictation).
 
 `scripts/check_page.py` runs the Chrome or Chromium binary it finds on the machine, without a
 window and with no host name it could reach, on a temporary copy of the built page. It writes

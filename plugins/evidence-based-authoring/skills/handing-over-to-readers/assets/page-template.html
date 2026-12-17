@@ -170,6 +170,19 @@ textarea {
 .part-words { display: flex; flex-direction: column; gap: 6px; max-width: var(--col); }
 .part-words label { font-size: 14px; color: var(--muted); }
 .part-words textarea { min-height: 0; resize: none; overflow: hidden; }
+/* dictation: a microphone button under each field for the reader's words, added only where the page's own server
+   recognizes speech; the words of its states and of its failures come from DATA.strings */
+.mic-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; max-width: var(--col); }
+.mic {
+  display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--accent);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 10px; cursor: pointer;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.mic svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mic.is-recording { color: var(--bg); background: var(--drop); border-color: var(--drop); }
+.mic:disabled { opacity: 0.5; cursor: default; }
+.mic-said { font-size: 13.5px; color: var(--drop); }
+.mic-said:empty { display: none; }
 .answer-bar { display: flex; flex-direction: column; gap: 8px; max-width: var(--col); }
 .answer-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .primary { font: inherit; font-weight: 600; color: var(--bg); background: var(--accent); border: 0; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
@@ -483,9 +496,10 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
       b.classList.toggle("is-next", n === waiting);
     });
   }
-  /* The one caller of voice.play(): every start passes here, and the voice starts on a READY source alone. */
+  /* The one caller of voice.play(): every start passes here, and the voice starts on a READY source alone, never while
+     the page records the reader. */
   function playVoice() {
-    if (source !== READY) { return; }
+    if (source !== READY || isRecording()) { return; }
     var started = voice.play();
     if (started && started.catch) { started.catch(function () { /* a refused start leaves the voice paused: the reader presses again */ }); }
   }
@@ -529,10 +543,11 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
     var place = placeOf(CUES[to].id), box = place.getBoundingClientRect();
     if (box.top < 0 || box.bottom > window.innerHeight) { scrollTo(place); }
   }
-  /* True while a comment window is open or the focus stands in a field: the reader writes or dictates there. */
+  /* True while a comment window is open, the focus stands in a field or the page records or recognizes the reader's
+     words: the reader writes or dictates. */
   function readerIsWriting() {
     var focused = document.activeElement;
-    return !!draft || (!!focused && focused.matches("textarea, input, select, [contenteditable]"));
+    return !!draft || !!dictation || (!!focused && focused.matches("textarea, input, select, [contenteditable]"));
   }
   /* The source section calls this once when the source becomes READY and once if it becomes FAILED. READY starts the
      asked part; that start happens outside a press, so it is dropped while the reader writes, and the button offers its
@@ -973,6 +988,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   /* Closes the window; a voice the comment interrupted goes on from the start of its sentence, a paused one stays paused. */
   function closePop() {
     var d = draft;
+    dropDictation(popArea);
     draft = null;
     popArea.blur();
     pop.hidden = true;
@@ -1029,7 +1045,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
      or open the comment window on it ---------- */
   var TOUCH_SETTLE = 300;  /* ms: a touch selection is read after its handles settle */
   var TOOLS_GAP = 6;       /* px between the toolbar and the selected text */
-  var CONTROLS = "button, textarea, input, select, label, .part-words, .answer-bar, .notes, .return-to, .marks, .part-line";
+  var CONTROLS = "button, textarea, input, select, label, .part-words, .answer-bar, .notes, .return-to, .marks, .part-line, .mic-row";
   var tools = el("div", "sel-tools"), toolsCopy = el("button", "", S.copySelection), toolsNote = el("button", "", S.comment);
   var toolsSaid = el("span", "sel-said"), toolsRange = null;
   tools.setAttribute("role", "toolbar");
@@ -1098,6 +1114,224 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
       toolsSaid.textContent = copied ? S.copiedSelection : S.copySelectionFailed;
     });
   });
+
+  /* ---------- dictation: where the page's own server recognizes speech, a button under each field for the reader's words
+     records the reader's voice and puts the recognized text into that field ---------- */
+  /* The exchange with the server is stated once, in references/page.md § Dictation: the page asks GET /transcribe once,
+     on an http or https address alone, and adds the buttons only to an answer of 200 whose JSON lists languages in
+     "langs"; any other answer leaves the page as a page served anywhere else is. A recording goes to POST
+     /transcribe?lang=... as a WAV of exactly the type audio/wav, and the "text" of the answer goes into the field.
+     dictation: the one recording under way, or null. Its stage is "asking" while the browser asks for the microphone,
+     "recording" while the page keeps what the microphone hears, and "sending" while the recognized text is awaited. While
+     dictation is not null every other button is disabled; while it is not "sending" the voice stays paused (playVoice),
+     so a phone's speaker never reaches the recording. */
+  var RATE = 16000;     /* Hz: the rate of the WAV the page sends */
+  var FRAMES = 4096;    /* frames the page takes from the microphone at a time */
+  var MIC_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  var dictation = null, dictationLang = "", mics = [];
+  function isRecording() { return !!dictation && dictation.stage !== "sending"; }
+  /* The mean of an audio buffer's channels. */
+  function downmix(buffer) {
+    var count = buffer.numberOfChannels, mono = new Float32Array(buffer.length);
+    for (var c = 0; c < count; c++) {
+      var channel = buffer.getChannelData(c);
+      for (var i = 0; i < mono.length; i++) { mono[i] += channel[i] / count; }
+    }
+    return mono;
+  }
+  function joined(chunks) {
+    var length = 0, at = 0;
+    chunks.forEach(function (chunk) { length += chunk.length; });
+    var whole = new Float32Array(length);
+    chunks.forEach(function (chunk) { whole.set(chunk, at); at += chunk.length; });
+    return whole;
+  }
+  /* The samples, taken at `from` Hz, at RATE Hz: each new sample is the mean of the samples its span covers, a filter
+     that also takes out most of the sound above half of RATE. The count is the input's at the new rate, rounded down. */
+  function resample(samples, from) {
+    var count = Math.floor(samples.length * RATE / from), out = new Float32Array(count);
+    for (var j = 0; j < count; j++) {
+      var start = Math.floor(j * from / RATE), end = Math.min(samples.length, Math.max(start + 1, Math.floor((j + 1) * from / RATE)));
+      var sum = 0;
+      for (var i = start; i < end; i++) { sum += samples[i]; }
+      out[j] = sum / (end - start);
+    }
+    return out;
+  }
+  /* A WAV file of the samples: RIFF/WAVE, PCM, 16-bit signed little-endian, one channel, RATE Hz, behind a header of 44
+     bytes. A sample outside [-1, 1] is clipped. */
+  function wavOf(samples) {
+    var bytes = samples.length * 2, file = new ArrayBuffer(44 + bytes), view = new DataView(file);
+    function ascii(at, text) { for (var i = 0; i < text.length; i++) { view.setUint8(at + i, text.charCodeAt(i)); } }
+    ascii(0, "RIFF"); view.setUint32(4, 36 + bytes, true); ascii(8, "WAVE");
+    /* the fmt chunk: 16 bytes long, format 1 (PCM), one channel, RATE frames and RATE * 2 bytes a second, two bytes a
+       frame, 16 bits a sample */
+    ascii(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, RATE, true); view.setUint32(28, RATE * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    ascii(36, "data"); view.setUint32(40, bytes, true);
+    for (var i = 0; i < samples.length; i++) {
+      var s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(44 + 2 * i, Math.round(s < 0 ? s * 32768 : s * 32767), true);
+    }
+    return file;
+  }
+  /* The field's value with `text` in place of its characters from `start` to `end`, one space keeping the text apart from
+     a neighboring character that is not white space, and the caret's place right after the text. */
+  function joinAt(value, start, end, text) {
+    var before = value.slice(0, start), after = value.slice(end), put = (/\S$/.test(before) ? " " : "") + text;
+    return { value: before + put + (/^\S/.test(after) ? " " : "") + after, caret: before.length + put.length };
+  }
+  /* Puts the recognized text into the field at its caret, or in place of its selection, with the cursor after it, and
+     fires the field's input event, on which the page keeps the answer and fits the field to its text. An empty text
+     changes nothing. */
+  function insertText(area, text) {
+    var said = text.trim();
+    if (!said) { return; }
+    var put = joinAt(area.value, area.selectionStart, area.selectionEnd, said);
+    area.value = put.value;
+    area.focus({ preventScroll: true });
+    area.setSelectionRange(put.caret, put.caret);
+    area.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  function paintMics() {
+    mics.forEach(function (m) {
+      var mine = !!dictation && dictation.mic === m, sending = mine && dictation.stage === "sending";
+      var label = sending ? S.micBusy : mine ? S.micStop : S.micStart;
+      m.label.textContent = label;
+      m.button.setAttribute("aria-label", label + ": " + m.name);
+      m.button.setAttribute("aria-pressed", mine && !sending ? "true" : "false");
+      m.button.classList.toggle("is-recording", mine && !sending);
+      m.button.disabled = !!dictation && (!mine || sending);
+    });
+  }
+  /* Lets go of a recording's microphone and audio context, so the browser's mark of a microphone in use goes. A second
+     call changes nothing. */
+  function release(d) {
+    if (d.stream) { d.stream.getTracks().forEach(function (track) { track.stop(); }); }
+    d.nodes.forEach(function (node) { node.disconnect(); });
+    d.nodes = [];
+    if (d.context.close && d.context.state !== "closed") { d.context.close().then(null, function () { /* already closing */ }); }
+  }
+  function fail(d, words) {
+    release(d);
+    if (dictation !== d) { return; }
+    dictation = null;
+    paintMics();
+    d.mic.said.textContent = words;
+  }
+  /* Starts a recording for the field of `m`. The audio context is made inside the press, as a browser that starts audio
+     only at a reader's action requires. */
+  function startDictation(m) {
+    var devices = navigator.mediaDevices, Context = window.AudioContext || window.webkitAudioContext;
+    m.said.textContent = "";
+    if (!devices || !devices.getUserMedia) { m.said.textContent = S.micInsecure; return; }
+    if (!Context) { m.said.textContent = S.micFailed; return; }
+    var d = { mic: m, stage: "asking", context: new Context(), stream: null, nodes: [], chunks: [] };
+    dictation = d;
+    if (!voice.paused) { voice.pause(); }
+    paintMics();
+    if (d.context.resume) { d.context.resume().then(null, function () { /* a context that does not run records nothing, and nothing is sent */ }); }
+    devices.getUserMedia({ audio: true }).then(function (stream) {
+      d.stream = stream;
+      if (dictation !== d) { release(d); return; }
+      try {
+        var input = d.context.createMediaStreamSource(stream), taker = d.context.createScriptProcessor(FRAMES, 1, 1), mute = d.context.createGain();
+        mute.gain.value = 0;  /* the taker reaches the destination, or the browser does not run it; the destination hears silence */
+        taker.onaudioprocess = function (e) { if (d.stage === "recording") { d.chunks.push(downmix(e.inputBuffer)); } };
+        input.connect(taker);
+        taker.connect(mute);
+        mute.connect(d.context.destination);
+        d.nodes = [input, taker, mute];
+        d.stage = "recording";
+      } catch (error) {
+        fail(d, S.micFailed);
+        throw error;
+      }
+    }, function (error) {
+      fail(d, error && /^(NotAllowed|Security|PermissionDenied)/.test(error.name) ? S.micDenied : S.micFailed);
+    });
+  }
+  /* Ends the recording under way; with `send` it sends what the recording holds and puts the answer into its field. A
+     recording that holds no sound is not sent. */
+  function stopDictation(send) {
+    var d = dictation, rate = d.context.sampleRate, samples = joined(d.chunks);
+    d.chunks = [];
+    release(d);
+    if (!send || !samples.length) { dictation = null; paintMics(); return; }
+    d.stage = "sending";
+    paintMics();
+    /* The request expects one error, `refused`: no answer, an answer other than 200, or one without a text. Any other
+       error is a defect of the page and is thrown on, so the browser reports it with its stack. */
+    var refused = new Error("the speech was not recognized");
+    function refuse() { throw refused; }
+    function settled() { var mine = dictation === d; if (mine) { dictation = null; paintMics(); } return mine; }
+    fetch("/transcribe?lang=" + encodeURIComponent(dictationLang),
+      { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wavOf(resample(samples, rate)) })
+      .then(null, refuse)
+      .then(function (response) {
+        if (response.status !== 200) { refuse(); }
+        return response.json().then(null, refuse);
+      })
+      .then(function (answer) {
+        if (!answer || typeof answer.text !== "string") { refuse(); }
+        if (settled()) { insertText(d.mic.area, answer.text); }
+      })
+      .catch(function (error) {
+        if (settled()) { d.mic.said.textContent = S.micFailed; }
+        if (error !== refused) { throw error; }
+      });
+  }
+  function pressMic(m) {
+    if (!dictation) { startDictation(m); } else if (dictation.mic === m && isRecording()) { stopDictation(true); }
+  }
+  /* Ends a recording into `area` unsent, or drops the text it awaits, so the field takes nothing more from it. The
+     comment window calls this as it closes, since its field takes the next comment. */
+  function dropDictation(area) {
+    if (!dictation || dictation.mic.area !== area) { return; }
+    if (isRecording()) { stopDictation(false); } else { dictation = null; paintMics(); }
+  }
+  /* The button and the line for its words under `area`; `name` says whose field it is to a screen reader. A press keeps
+     the focus where it stands, in the field when the reader was writing there. */
+  function addMic(area, name) {
+    var row = el("div", "mic-row"), button = el("button", "mic"), label = el("span"), said = el("span", "mic-said");
+    var m = { area: area, name: name, button: button, label: label, said: said };
+    button.type = "button";
+    button.innerHTML = MIC_ICON;
+    button.appendChild(label);
+    said.setAttribute("role", "status");
+    row.appendChild(button);
+    row.appendChild(said);
+    area.insertAdjacentElement("afterend", row);
+    button.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    button.addEventListener("click", function () { pressMic(m); });
+    mics.push(m);
+  }
+  /* Asks the page's own server once whether it recognizes speech and, where it does, adds a button under every field for
+     the reader's words. The page dictates in its own language where the server offers it, else in the first language the
+     server offers. */
+  function offerDictation() {
+    if (!/^https?:$/.test(location.protocol) || !window.fetch) { return; }
+    fetch("/transcribe", { cache: "no-store" })
+      .then(function (response) { return response.status === 200 ? response.json() : null; })
+      .then(null, function () { return null; /* no answer, or no JSON in it: no service */ })
+      .then(function (offer) {
+        var langs = offer && Array.isArray(offer.langs) ? offer.langs.filter(function (lang) { return typeof lang === "string" && lang; }) : [];
+        if (!langs.length) { return; }
+        var own = (document.documentElement.lang || "").split("-")[0].toLowerCase();
+        dictationLang = langs.indexOf(own) >= 0 ? own : langs[0];
+        DECISIONS.forEach(function (d) { addMic(d.words, d.title); });
+        REMARKS.forEach(function (p) { addMic(p.area, p.title); });
+        addMic(popArea, S.noteField);
+        paintMics();
+      });
+  }
+  /* Esc while the page records drops the recording and does nothing else: a comment window around the field stays open. */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !isRecording()) { return; }
+    e.preventDefault();
+    e.stopPropagation();
+    stopDictation(false);
+  }, true);
 
   /* ---------- a question after a part: the answer opens at the reader's click, he marks for himself whether he had it ---------- */
   /* The marks are the reader's notes to himself: they stay in this browser, under a key of their own, and reach neither the
@@ -1507,7 +1741,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
 
   /* ---------- the reader's hand on the story: a click on a commented piece reopens its comment, Space pauses and resumes,
      the left and the right arrow move by a sentence ---------- */
-  var NOT_STORY = "a, button, textarea, input, select, summary, label, audio, [role=button], .decision, .look, .part-words, .answer-bar, .notes, .return-to";
+  var NOT_STORY = "a, button, textarea, input, select, summary, label, audio, [role=button], .decision, .look, .part-words, .answer-bar, .notes, .return-to, .mic-row";
   article.addEventListener("click", function (e) {
     if (draft || !e.target.closest || e.target.closest(NOT_STORY) || selecting()) { return; }
     var hit = noteAt(e.clientX, e.clientY);
@@ -1548,6 +1782,7 @@ html:not(.ref-beside) .ref-panel { box-shadow: 0 10px 30px -12px var(--ink); }
   });
 
   restore(answer);
+  offerDictation();
   try {
     var use = window.claude && window.claude.use ? window.claude.use("db") : null;
     Promise.resolve(use).then(function (store) {

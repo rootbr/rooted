@@ -1162,6 +1162,29 @@ class Strings(Build):
         strings = self.strings(page)
         self.assertEqual(self.MAP_AND_REFERENCES, {key: strings[key] for key in self.MAP_AND_REFERENCES})
 
+    DICTATION = {
+        "micStart": "Dictate",
+        "micStop": "Stop and insert",
+        "micBusy": "Recognizing…",
+        "micFailed": "Dictation failed: try again or type the words.",
+        "micInsecure": "The browser gives the microphone only to a page on an https address.",
+        "micDenied": "The browser does not let this page use the microphone: allow it in the site settings.",
+    }
+
+    def test_the_dictation_strings_have_english_defaults(self):
+        code, err, page = self.build()
+        self.assertEqual(0, code, err)
+        strings = self.strings(page)
+        self.assertEqual(self.DICTATION, {key: strings[key] for key in self.DICTATION})
+
+    def test_the_dictation_strings_are_overridden_from_a_file(self):
+        overrides = {"micStart": "Надиктовать", "micStop": "Остановить и вставить", "micDenied": "Браузер не дал странице микрофон."}
+        (self.dir / "strings.json").write_text(json.dumps(overrides), encoding="utf-8")
+        code, err, page = self.build(args=["--strings", str(self.dir / "strings.json")])
+        self.assertEqual(0, code, err)
+        self.assertEqual(overrides, {key: self.strings(page)[key] for key in overrides})
+        self.assertEqual(self.DICTATION["micBusy"], self.strings(page)["micBusy"])
+
     def test_a_retired_key_warns_and_is_dropped_and_the_page_builds(self):
         path = self.dir / "strings.json"
         path.write_text(json.dumps({"now": "now:", "parts": "Parts", "copy": "Copy all"}), encoding="utf-8")
@@ -1242,6 +1265,24 @@ class Output(Build):
         self.assertIn("<body>", body)
         self.assertIn('id="page-data"', body)
         self.assertTrue(page.rstrip().endswith("</body>\n</html>"))
+
+    def test_lang_declares_the_language_of_the_standalone_document(self):
+        code, err, page = self.build(args=["--standalone", "--lang", "ru"])
+        self.assertEqual(0, code, err)
+        self.assertTrue(page.startswith('<!doctype html>\n<html lang="ru">\n<head>\n'), page[:80])
+        code, err, page = self.build(args=["--standalone", "--lang", "en-GB"])
+        self.assertEqual(0, code, err)
+        self.assertTrue(page.startswith('<!doctype html>\n<html lang="en-GB">\n'), page[:80])
+
+    def test_lang_needs_standalone_and_a_language_tag(self):
+        code, err, _ = self.build(args=["--lang", "ru"])
+        self.assertEqual(2, code)
+        self.assertIn("--lang needs --standalone", err)
+        for tag in ("r", "ru_RU", 'ru" onload="x', "ru-", "русский"):
+            with self.subTest(tag=tag):
+                code, err, _ = self.build(args=["--standalone", "--lang", tag])
+                self.assertEqual(2, code)
+                self.assertIn("use a language tag such as ru or en-GB", err)
 
     def test_the_data_holds_cues_parts_strings_voice_id_map_and_refs(self):
         code, err, page = self.build(args=["--voice", "story.wav", "--id", "thumbs"])

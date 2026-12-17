@@ -32863,5 +32863,45 @@
   "id": "Explaining: colour by role, the page's roles once per scheme, and roles in the text/3",
   "source": "https://www.w3.org/TR/2025/NOTE-wcag2ict-22-20251211/",
   "quote": "informative guidance (guidance that is not normative and does not set requirements)"
+ },
+ {
+  "id": "Page: the browser gives the microphone only to a page in a secure context/1",
+  "source": "https://www.w3.org/TR/mediacapture-streams/",
+  "quote": "W3C Candidate Recommendation Draft 10 December 2026"
+ },
+ {
+  "id": "Page: the browser gives the microphone only to a page in a secure context/2",
+  "source": "https://www.w3.org/TR/mediacapture-streams/",
+  "quote": "[SameObject, SecureContext] readonly attribute MediaDevices mediaDevices;"
+ },
+ {
+  "id": "Page: the browser gives the microphone only to a page in a secure context/3",
+  "source": "https://www.w3.org/TR/mediacapture-streams/",
+  "quote": "a new DOMException object whose name attribute has the value \"NotAllowedError\""
+ },
+ {
+  "id": "Page: the browser gives the microphone only to a page in a secure context/4",
+  "source": "https://www.w3.org/TR/secure-contexts/",
+  "quote": "W3C Candidate Recommendation Draft, 10 November 2023"
+ },
+ {
+  "id": "Page: the browser gives the microphone only to a page in a secure context/5",
+  "source": "https://www.w3.org/TR/secure-contexts/",
+  "quote": "If origin’s scheme is either \"https\" or \"wss\", return \"Potentially Trustworthy\"."
+ },
+ {
+  "id": "Page: the browser gives the microphone only to a page in a secure context/6",
+  "source": "https://www.w3.org/TR/secure-contexts/",
+  "quote": "If origin’s host matches one of the CIDR notations 127.0.0.0/8 or ::1/128 [RFC4632], return \"Potentially Trustworthy\"."
+ },
+ {
+  "id": "Page: a standalone page declares the language of its text/1",
+  "source": "https://www.w3.org/TR/WCAG22/",
+  "quote": "W3C Recommendation 12 December 2024"
+ },
+ {
+  "id": "Page: a standalone page declares the language of its text/2",
+  "source": "https://www.w3.org/TR/WCAG22/",
+  "quote": "The default human language of each web page can be programmatically determined."
  }
 ]
