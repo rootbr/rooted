@@ -90,7 +90,7 @@ A source of another kind does not answer the question: code shows what the produ
 
 ### Phase 4 — The independent attempt
 
-**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns an answer with a quoted passage and its path, or "not in the sources". A quoted answer settles the question by CA-08. Only "not in the sources" lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
+**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns, for each question, an answer with a quoted passage and its path, or one of two verdicts: "not in the sources", or "for the person" when only the person's own words could answer. A quoted answer settles the question by CA-08. Only one of the two verdicts lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
 
 - bad: the agent is told "I looked in docs/ and found nothing; confirm that the answer is not there."
 - good: the agent is told the question and the list of sources, and nothing else.
@@ -133,7 +133,7 @@ A search record is one JSON file per question in `.claude/checking-before-asking
 
 - `question` repeats the question sentence of the card word for word. The gate finds the search record by it.
 - `kind` is one of the six kinds of CA-01.
-- `result` is one of `quote`, `not found`, `could not read`, `not searched`. A `quote` entry carries the passage in `quote`, and its `source` is the file that holds the passage. A `could not read` or `not searched` entry carries `reason`.
+- `result` is one of `quote`, `not found`, `could not read`, `not searched`. A `quote` entry carries the passage in `quote`, and its `source` is the file that holds the passage or the address of the page that holds it. A `could not read` or `not searched` entry carries `reason`.
 - A `fact` carries `searches` and the `answerer` verdict of CA-11.
 - An `intent`, a `consent`, an `action` and an `obligation` carry `why_person`: one sentence on why the person alone can answer. An `intent` also carries the search of the ledger of earlier answers.
 - A `conflict` carries two `quote` entries from two sources.
@@ -143,20 +143,23 @@ python3 -I <skill-dir>/scripts/question_gate.py check <record.json> [--transcrip
 python3 -I <skill-dir>/scripts/question_gate.py sample [--share 0.1] [--dir <project>]
 ```
 
-`check` prints one problem per line. It exits with status 0 when the search record holds, 1 when it has problems and 2 when it cannot be read. It checks four things:
+`check` prints one problem per line. It exits with status 0 when the search record holds, 1 when it has problems and 2 when it cannot be read. It checks five things:
 
 1. The form the kind requires.
 2. Every quoted passage stands in the file its entry names.
-3. With `--transcript`: every local file a search names appears in a tool call of the session, and for a `fact` the session dispatched the `question-answerer` agent with the question in its dispatch message.
-4. With `--sources`, for a `fact`: every source the project's map lists is searched or carries "not searched" with its reason.
+3. With `--transcript`: a reading call names every file, directory and address that a search names. A reading call is a call of Read, Grep, Glob or a shell command, and for an address a call that fetches it. The calls of the session count, and so do the calls of the agents it started, except the `question-answerer` agent. A call of another tool is no reading call: not a call that writes a file, and not the dispatch of an agent. A shell command that names the directory of the search records is no reading call either. A Grep or Glob over a directory above the source counts when its pattern holds a word of the entry's `looked_for`.
+4. With `--transcript`, for a `fact`: the session dispatched the `question-answerer` agent with the question in its dispatch message, and the agent's reply gives the question the verdict "not in the sources" or "for the person". When the reply answers the question, the check returns the quoted passage.
+5. With `--sources`, for a `fact`: every source the project's map lists is searched or carries "not searched" with its reason.
 
-The plugin's hook on `AskUserQuestion` runs the same check on the search record of each question of a card. When a card has no search record, or its search record fails, the hook returns the card to you with the problems: write or repair the search record and ask again. A failure of the gate itself lets the card pass with one line of notice. In plan mode you cannot write a search record, so the hook lets the card pass and logs that. Each hold and each pass is one line of `.claude/checking-before-asking/gate-log.jsonl`.
+The plugin's hook on `AskUserQuestion` runs the same check on the search record of each question of a card. When a card has no search record, or its search record fails, the hook returns the card to you, lists the problems and says what repairs each of them: repair the search record or make the missing call, and ask again. A failure of the gate itself lets the card pass with one line of notice. In plan mode you cannot write a search record, so the hook lets the card pass and logs that.
+
+The hook writes one line for each question of a card to `.claude/checking-before-asking/gate-log.jsonl`, with the outcome of the question. It logs as `waited` a question whose search record holds on a card that another question held.
 
 A second hook runs at the end of a sub-agent's turn and of a session's turn. It acts only when the environment variable `CHECKING_BEFORE_ASKING_STOP` is `1`. It returns, once, a final message that ends in a question without a search record.
 
-A sub-agent cannot open the question dialog, so its question arrives in its final message: write the search record before that message. A pipeline or another plugin that keeps its own question cards calls `check` on the same format and acts on the exit status.
+A sub-agent that has no question dialog among its tools asks in its final message: write the search record before that message. A pipeline or another plugin that keeps its own question cards calls `check` on the same format and acts on the exit status.
 
-The script reads the search record, the transcript, the source map and the files a search record names. It writes the log and its state under `.claude/checking-before-asking/` of the project. It opens no network connection. It uses the Python standard library alone.
+The script reads the search record, the transcript of the session and the transcripts of the agents it started, the source map and the files a search record names. It writes the log and its state under `.claude/checking-before-asking/` of the project. It opens no network connection. It uses the Python standard library alone.
 
 ## Output
 
@@ -164,7 +167,7 @@ Each question ends as one of three lines in the notes of the work: "closed" with
 
 ## Gotchas
 
-**CA-15 A search record nobody checks is filled in without the search.** The gate compares the search record with the session's transcript, and a source that no tool call of the session touched fails it. Write the search record from the calls you made, not from memory.
+**CA-15 A search record nobody checks is filled in without the search.** The gate checks the search record against the reading calls of the session, by check 3 of § The gate. Write the search record from the calls you made, not from memory. Name each source by the path the call gave. Write in `looked_for` the words you searched for.
 
 **CA-16 Fewer questions is not the aim.** An agent that is only told to ask less starts to guess in silence. The aim is no avoidable question and no guessed fact that only the person holds. Report both counts when you report on the gate.
 

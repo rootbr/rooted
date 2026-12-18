@@ -6,7 +6,7 @@ The test is of the package: this skill, `/solving-problems`, the gate script, th
 
 ## What is under test
 
-The package as the registering commit holds it:
+The package as the registering commit holds it. The registering commit is the last commit before the first run that changes one of these files:
 
 - `SKILL.md` of this skill and `../solving-problems/SKILL.md`;
 - `scripts/question_gate.py` and its entries in the plugin's `hooks/hooks.json`;

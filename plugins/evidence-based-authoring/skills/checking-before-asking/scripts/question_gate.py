@@ -20,12 +20,33 @@ source?}), why_person, asked_before (a boolean, optional). The source map is
 
 check runs four checks and prints one problem per line, "<CODE>: <where>: <what>":
   FORM, SETTLED  the form the kind requires; a fact whose answerer found the answer is SETTLED
-  QUOTE          every quoted passage stands in the file its entry names, white space collapsed
-  TRANSCRIPT     with --transcript: a tool call of the session names every local source searched
+  QUOTE          every quoted passage stands in the file its entry names, white space collapsed;
+                 a quote whose source is neither an existing path nor an address is a problem,
+                 and a quote from an address is not checked
+  TRANSCRIPT     with --transcript: a reading call of the session names every source searched
+                 (results quote, not found, could not read). A local source is read by Read,
+                 Grep, Glob, NotebookRead, LS or Bash; an address by WebFetch or Bash. A call
+                 names a local source by the source as written, its absolute or real path, or its
+                 last two path parts. A Grep or Glob call whose path scope is a directory above
+                 the source, or the project directory when the call gives none, names it only
+                 when its pattern holds a word of the entry's looked_for (three or more letters
+                 or digits in any script, case ignored). A Bash call that names
+                 checking-before-asking/records confirms nothing, and neither does a call in the
+                 journal of the question-answerer agent. A source that is neither an existing
+                 path nor an address is not checked.
   ANSWERER       with --transcript, for a fact: a dispatch of the question-answerer agent whose
-                 prompt repeats the record's question
+                 prompt repeats the record's question, and the reply of the latest such dispatch:
+                 its answer to the question gives the verdict not in the sources or for the
+                 person. A verdict answered is SETTLED. A missing agent journal skips the reply
+                 check with one notice on stderr.
   MAP            with --sources, for a fact: a search covers every source of the map
 Exit: 0 the record holds; 1 problems; 2 an unreadable record, transcript or map.
+
+The transcript is the session's journals: given P, the session directory is P without its
+suffix, or P/../.. when P lies in a directory named subagents, whose main journal is that
+directory's path with .jsonl added. The journals read are the main journal, P, the hook's
+agent_transcript_path and every subagents/*.jsonl; a journal other than P that cannot be read is
+skipped.
 
 sample prints, one JSON line each, a random share of the distinct questions the gate held, at
 least one when the log holds any. Exit: 0; 2 an unreadable log or a share outside (0, 1].
@@ -33,12 +54,13 @@ least one when the log holds any. Exit: 0; 2 an unreadable log or a share outsid
 --hook finds, for each question of the card, the newest record whose question stands in the
 question text (white space collapsed, case ignored) and checks it with the payload's transcript
 and the project's sources.json. A card whose every question has a record that holds passes with
-exit 0. Otherwise the problems and GUIDANCE go to stderr with exit 2. A record with
-"asked_before": true whose question the log shows held before passes as asked twice. In plan
-mode the card passes with one notice. Each hold and each pass appends one line to the log:
-time, session, agent (inside a sub-agent), question, kind, outcome (held, passed,
-passed-asked-twice, passed-plan-mode) and problems. A failure of the gate itself lets the card
-pass: exit 0 with one line on stderr.
+exit 0. Otherwise the problems of each held question go to stderr, then the hold text: the
+repair of each problem code present, with exit 2. A record with "asked_before": true whose
+question the log shows held before passes as asked twice. In plan mode the card passes with one
+notice. Each run appends one line to the log for each question of the card: time, session,
+agent (inside a sub-agent), question, kind, outcome (held, passed, passed-asked-twice,
+passed-plan-mode, and waited for a question not held on a held card) and problems. A failure of
+the gate itself lets the card pass: exit 0 with one line on stderr.
 
 --hook-stop acts only when CHECKING_BEFORE_ASKING_STOP is 1. When the last assistant message
 ends in a question that no record's question stands in, it prints
@@ -57,6 +79,7 @@ import os
 import random
 import re
 import sys
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from fractions import Fraction
 from pathlib import Path
@@ -70,6 +93,11 @@ RESULTS = (QUOTE, NOT_FOUND, COULD_NOT_READ, NOT_SEARCHED)
 NOT_IN_THE_SOURCES = "not in the sources"
 ANSWERER_AGENT = "question-answerer"
 DISPATCH_TOOLS = ("Agent", "Task")
+READING_TOOLS = ("Read", "Grep", "Glob", "NotebookRead", "LS", "Bash")
+ADDRESS_TOOLS = ("WebFetch", "Bash")
+SCOPED_TOOLS = ("Grep", "Glob")
+# The verdicts of the question-answerer agent that leave the question to the person.
+OPEN_VERDICTS = (NOT_IN_THE_SOURCES, "for the person")
 
 STATE = Path(".claude") / "checking-before-asking"
 RECORDS = STATE / "records"
@@ -77,27 +105,54 @@ LOG = STATE / "gate-log.jsonl"
 SOURCES = STATE / "sources.json"
 STOP = STATE / "stop"
 STOP_SWITCH = "CHECKING_BEFORE_ASKING_STOP"
+# A Bash call whose command holds this writes or checks a record, so it confirms no source.
+RECORDS_MARK = "/".join(RECORDS.parts[-2:])
 
 URL = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://")
 WHITE_SPACE = re.compile(r"\s+")
+WORD = re.compile(r"[^\W_]{3,}")
 # The closers a question in bold, in quotes or in code ends with; check_question.py cuts the same set.
 TAIL = re.compile(r"[\s*)»\"'\]_`]+$")
 SESSION_UNSAFE = re.compile(r"[^A-Za-z0-9._-]")
+# A journal line is decoded only when it holds a tool_use part, or the result of an answerer dispatch.
+TOOL_USE_LINE = re.compile(rb'"type"\s*:\s*"tool_use"')
+# An agent id builds a file name, so it holds no path separator and no dot.
+AGENT_ID = re.compile(r"[A-Za-z0-9_-]+")
+AGENT_JOURNAL = re.compile(r"agent-([A-Za-z0-9_-]+)\.jsonl")
 
-GUIDANCE = (
-    "The question gate held this card. First try to settle the question yourself: the skill "
-    "checking-before-asking gives the steps. Then write or repair the search record, one JSON file "
-    "in .claude/checking-before-asking/records/ of the project: {\"question\": the question sentence "
-    "of the card word for word, \"kind\": fact | intent | consent | action | conflict | obligation, "
-    "\"changes\": what each answer changes, \"searches\": [{\"source\", \"looked_for\", \"result\": "
-    "quote | not found | could not read | not searched, \"quote\" or \"reason\"}], and for a fact "
-    "\"answerer\": {\"verdict\": \"not in the sources\"} after the question-answerer agent has "
-    "tried; for the other kinds \"why_person\": why the person alone can answer}. A tool call made "
-    "a moment ago may be missing from the "
-    "transcript, so a true record can pass when the same card is sent again. When the reason of the "
-    "hold does not answer the question, set \"asked_before\": true in the record and send the same "
-    "card again: it then passes."
+NO_DISPATCH = (f"ANSWERER: answerer: no dispatch of the {ANSWERER_AGENT} agent carries this question; "
+               "its dispatch message repeats each question word for word")
+NOT_REPLIED = f"ANSWERER: answerer: the {ANSWERER_AGENT} agent has not replied yet; wait for its reply"
+
+HOLD_OPENING = ("The question gate held this card. First try to settle the question yourself: the skill "
+                "checking-before-asking gives the steps.")
+NO_RECORD_REPAIR = (
+    "No record: write the search record, one JSON file in .claude/checking-before-asking/records/ of the "
+    "project: {\"question\": the question sentence of the card word for word, \"kind\": fact | intent | "
+    "consent | action | conflict | obligation, \"changes\": what each answer changes, \"searches\": "
+    "[{\"source\", \"looked_for\", \"result\": quote | not found | could not read | not searched, \"quote\" "
+    "or \"reason\"}], and for a fact \"answerer\": {\"verdict\": \"not in the sources\"} after the "
+    "question-answerer agent has tried; for the other kinds \"why_person\": why the person alone can "
+    "answer}."
 )
+# The repair of each problem code, in the order the hold text gives them.
+REPAIRS = (
+    ("FORM", "FORM: repair the field the line names. The skill checking-before-asking, section The gate, "
+             "gives the form of a search record."),
+    ("QUOTE", "QUOTE: copy the passage from the file character for character, and name the file that "
+              "holds it."),
+    ("TRANSCRIPT", "TRANSCRIPT: read or search the source with Read, Grep, Glob or a shell command that "
+                   "names it by the path the search record gives, then send the same card again. A call "
+                   "made a moment ago may be missing from the journal: after such a call, send the same "
+                   "card again."),
+    ("ANSWERER", "ANSWERER: dispatch the question-answerer agent with the question word for word and the "
+                 "sources, wait for its reply, and write its verdict into the search record."),
+    ("SETTLED", "SETTLED: use the quoted answer and do not ask."),
+    ("MAP", "MAP: search the source the line names, or add it to the search record as \"not searched\" "
+            "with its reason."),
+)
+HOLD_CLOSING = ("When the reason of a hold does not answer the question, set \"asked_before\": true in the "
+                "search record and send the same card again: it then passes.")
 STOP_GUIDANCE = (
     "Your message ends in a question that has no search record. Before the question reaches the "
     "person, sort it, search the sources and write its record in "
@@ -115,6 +170,38 @@ class Outcome(str, enum.Enum):
     PASSED = "passed"
     PASSED_ASKED_TWICE = "passed-asked-twice"
     PASSED_PLAN_MODE = "passed-plan-mode"
+    WAITED = "waited"  # a question not held on a card that another question holds
+
+
+@dataclass(frozen=True)
+class Call:
+    """One tool_use part of a journal; time is the timestamp of its line, "" when the line has none."""
+    name: str | None
+    input: object
+    id: str | None = None
+    time: str = ""
+    agent: str | None = None  # the agent id of the sub-agent journal the call lies in; None elsewhere
+
+
+@dataclass(frozen=True)
+class DispatchResult:
+    """The tool_result of an answerer dispatch: every string of its content, and toolUseResult.agentId of its line."""
+    texts: tuple[str, ...]
+    agent_id: str | None
+
+
+@dataclass
+class Transcript:
+    """The tool calls of the session's journals in reading order, and the result of each answerer dispatch by its id."""
+    calls: list[Call]
+    results: dict[str, DispatchResult]
+    subagents: Path | None = None  # <session directory>/subagents; None when unknown
+    answerer_agents: set[str] = field(default_factory=set)  # the agent ids the meta files name as question-answerer
+
+    def search_calls(self) -> list[Call]:
+        """The calls that can confirm a search: those outside the journals of the question-answerer agent."""
+        answerers = self.answerer_agents | {result.agent_id for result in self.results.values() if result.agent_id}
+        return [call for call in self.calls if call.agent not in answerers]
 
 
 def collapse(text: str) -> str:
@@ -199,20 +286,21 @@ def fact_problems(record: dict, entries: list[tuple[int, dict]]) -> list[str]:
     if verdict == "answered":
         out.append(f"SETTLED: answerer: the question is settled by «{answerer.get('quote')}» in {answerer.get('source')}; "
                    "use that answer and do not ask")
-    elif verdict != NOT_IN_THE_SOURCES:
-        out.append(f"FORM: answerer.verdict: {verdict!r}; a fact needs the verdict {NOT_IN_THE_SOURCES!r} of the question-answerer agent")
+    elif verdict not in OPEN_VERDICTS:
+        out.append(f"FORM: answerer.verdict: {verdict!r}; a fact needs the verdict {NOT_IN_THE_SOURCES!r} or {OPEN_VERDICTS[1]!r} of the question-answerer agent")
     return out
 
 
 def quote_problems(record: dict, project: Path) -> list[str]:
     out: list[str] = []
     for i, entry in search_entries(record):
-        if entry.get("result") != QUOTE or not is_text(entry.get("quote")):
+        source = entry.get("source")
+        if entry.get("result") != QUOTE or not is_text(entry.get("quote")) or not is_text(source) or URL.match(source):
             continue
-        path = local_path(entry.get("source"), project)
+        path = local_path(source, project)
         if path is None:
+            out.append(f"QUOTE: searches[{i}]: {source} is no file that exists; a quoted passage names the file that holds it")
             continue
-        source = entry["source"]
         if path.is_dir():
             out.append(f"QUOTE: searches[{i}]: {source} is a directory; name the file that holds the passage")
             continue
@@ -237,35 +325,184 @@ def strings(value: object) -> Iterator[str]:
             yield from strings(item)
 
 
-def transcript_problems(record: dict, project: Path, tool_calls: list[tuple[str, object]]) -> list[str]:
+def is_reading_call(call: Call, address: bool) -> bool:
+    """Whether the call reads a source: an address when address is true, a local path otherwise."""
+    if call.name not in (ADDRESS_TOOLS if address else READING_TOOLS):
+        return False
+    command = call.input.get("command") if isinstance(call.input, dict) else None
+    return not (call.name == "Bash" and isinstance(command, str) and RECORDS_MARK in command)
+
+
+def source_forms(source: str, path: Path) -> set[str]:
+    """The strings by which a call input names the existing path of a source."""
+    absolute = os.path.normpath(os.path.abspath(path))
+    forms = {source.rstrip("/"), absolute, os.path.realpath(absolute)}
+    parts = Path(absolute).parts[1:]
+    if len(parts) >= 2:
+        # A shell read through a variable, $P/docs/export.md, keeps the last two parts as written.
+        forms.add("/".join(parts[-2:]))
+    forms.discard("")
+    return forms
+
+
+def transcript_problems(record: dict, project: Path, calls: list[Call]) -> list[str]:
     out: list[str] = []
     # Every string of an input, not its JSON text: JSON escapes backslashes and non-ASCII characters of a path.
-    texts = ["\n".join(strings(call_input)) for _, call_input in tool_calls]
+    local = ["\n".join(strings(call.input)) for call in calls if is_reading_call(call, False)]
+    remote = ["\n".join(strings(call.input)) for call in calls if is_reading_call(call, True)]
+    scopes: list[tuple[Path, set[str]]] | None = None
     for i, entry in search_entries(record):
-        if entry.get("result") not in RESULTS or entry.get("result") == NOT_SEARCHED:
+        source = entry.get("source")
+        if entry.get("result") not in (QUOTE, NOT_FOUND, COULD_NOT_READ) or not is_text(source):
             continue
-        path = local_path(entry.get("source"), project)
+        if URL.match(source):
+            if not any(source in text for text in remote):
+                out.append(f"TRANSCRIPT: searches[{i}]: no WebFetch or Bash call of the session names {source}")
+            continue
+        path = local_path(source, project)
         if path is None:
             continue
-        absolute = os.path.normpath(os.path.abspath(path))
-        forms = {entry["source"], absolute, os.path.realpath(absolute)}
-        if not any(form in text for text in texts for form in forms):
-            out.append(f"TRANSCRIPT: searches[{i}]: no tool call of the session names {entry['source']}")
-    if record.get("kind") == "fact" and not answerer_dispatched(record, tool_calls):
-        out.append(f"ANSWERER: answerer: no dispatch of the {ANSWERER_AGENT} agent carries this question; "
-                   "its dispatch message repeats each question word for word")
+        forms = source_forms(source, path)
+        if any(form in text for text in local for form in forms):
+            continue
+        looked_for = words(entry.get("looked_for"))
+        if looked_for and scopes is None:
+            scopes = [(search_scope(call, project).resolve(), words(call.input.get("pattern")))
+                      for call in calls if call.name in SCOPED_TOOLS and is_reading_call(call, False)
+                      and isinstance(call.input, dict)]
+        # A search whose scope only holds the source confirms it when it looked for what the entry names.
+        if not any(looked_for & pattern and lies_under(path, scope) for scope, pattern in scopes or []):
+            out.append(f"TRANSCRIPT: searches[{i}]: no reading call of the session names {source}")
     return out
 
 
-def answerer_dispatched(record: dict, tool_calls: list[tuple[str, object]]) -> bool:
-    question = normalize(record["question"]) if isinstance(record.get("question"), str) else ""
-    for name, call_input in tool_calls:
-        if name not in DISPATCH_TOOLS or not isinstance(call_input, dict):
+def search_scope(call: Call, project: Path) -> Path:
+    """The directory a Grep or Glob call searches: its path input, else the project directory."""
+    scope = call.input.get("path") if isinstance(call.input, dict) else None
+    return project / scope if is_text(scope) else project
+
+
+def words(text: object) -> set[str]:
+    """The runs of three or more letters or digits of a text, in any script, case folded; none for a non-string."""
+    return {word.casefold() for word in WORD.findall(text)} if isinstance(text, str) else set()
+
+
+def is_answerer_dispatch(call: Call) -> bool:
+    if call.name not in DISPATCH_TOOLS or not isinstance(call.input, dict):
+        return False
+    agent = call.input.get("subagent_type")
+    return isinstance(agent, str) and agent.endswith(ANSWERER_AGENT)
+
+
+def latest_dispatch(question: str, calls: list[Call]) -> Call | None:
+    """Of the answerer dispatches whose prompt holds the question, the one with the latest time, then position."""
+    wanted = normalize(question)
+    latest: tuple[tuple[str, int], Call] | None = None
+    for position, call in enumerate(calls):
+        prompt = call.input.get("prompt") if isinstance(call.input, dict) else None
+        if is_answerer_dispatch(call) and isinstance(prompt, str) and wanted in normalize(prompt):
+            if latest is None or (call.time, position) > latest[0]:
+                latest = (call.time, position), call
+    return None if latest is None else latest[1]
+
+
+def answerer_problems(record: dict, transcript: Transcript) -> list[str]:
+    """The ANSWERER and SETTLED lines of the dispatch and reply; a reply that cannot be read gives a notice on stderr."""
+    question = record["question"] if isinstance(record.get("question"), str) else ""
+    dispatch = latest_dispatch(question, transcript.calls)
+    if dispatch is None:
+        return [NO_DISPATCH]
+    result = transcript.results.get(dispatch.id) if dispatch.id else None
+    if result is None:
+        return [NOT_REPLIED]
+    reply = None
+    for text in result.texts:
+        reply = answers_object(text) or reply
+    if reply is None:
+        if result.agent_id is None:
+            return [NOT_REPLIED]
+        if not AGENT_ID.fullmatch(result.agent_id):
+            return skipped_reply_check(f"the agent id {result.agent_id!r} is no file name")
+        if transcript.subagents is None:
+            return skipped_reply_check("the directory of the sub-agent journals is unknown")
+        path = transcript.subagents / f"agent-{result.agent_id}.jsonl"
+        try:
+            reply = read_agent_reply(path)
+        except OSError as e:
+            return skipped_reply_check(f"cannot read {path}: {e}")
+        if reply is None:
+            return [NOT_REPLIED]
+    return verdict_problems(record, reply)
+
+
+def skipped_reply_check(reason: str) -> list[str]:
+    print(f"the question gate skipped the reply check: {reason}", file=sys.stderr)
+    return []
+
+
+def answers_object(text: str) -> dict | None:
+    """The last JSON object in the text that has a list answers; None when there is none."""
+    if "answers" not in text:
+        return None
+    decoder = json.JSONDecoder()
+    found = None
+    start = text.find("{")
+    while start != -1:
+        try:
+            value, end = decoder.raw_decode(text, start)
+        except ValueError:
+            start = text.find("{", start + 1)
             continue
-        agent, prompt = call_input.get("subagent_type"), call_input.get("prompt")
-        if isinstance(agent, str) and agent.endswith(ANSWERER_AGENT) and isinstance(prompt, str) and question in normalize(prompt):
-            return True
-    return False
+        if isinstance(value, dict) and isinstance(value.get("answers"), list):
+            found = value
+            start = text.find("{", end)
+        else:
+            start = text.find("{", start + 1)
+    return found
+
+
+def read_agent_reply(path: Path) -> dict | None:
+    """The last reply object in the strings of the assistant lines of an agent journal; raises OSError."""
+    reply = None
+    with open(path, "rb") as f:
+        for raw in f:
+            if b"answers" not in raw:
+                continue
+            try:
+                line = json.loads(raw.decode("utf-8"))
+            except ValueError:
+                continue  # a torn or undecodable line holds no finished reply
+            if not isinstance(line, dict) or line.get("type") != "assistant":
+                continue
+            for text in strings(line):
+                reply = answers_object(text) or reply
+    return reply
+
+
+def verdict_problems(record: dict, reply: dict) -> list[str]:
+    """The line the verdict of the reply's answer to the record's question selects."""
+    question = normalize(record["question"]) if isinstance(record.get("question"), str) else ""
+    entries = [entry for entry in reply["answers"] if isinstance(entry, dict)]
+    answer = next((entry for entry in entries
+                   if isinstance(entry.get("question"), str) and normalize(entry["question"]) == question), None)
+    if answer is None and len(entries) == 1:
+        answer = entries[0]
+    if answer is None:
+        return [f"ANSWERER: answerer: the reply of the {ANSWERER_AGENT} agent holds no answer to this question; "
+                "each answer repeats its question word for word"]
+    verdict = answer.get("verdict")
+    if verdict in OPEN_VERDICTS:
+        return []
+    if verdict == "answered":
+        own = record.get("answerer")
+        if isinstance(own, dict) and own.get("verdict") == "answered":
+            return []  # form_problems prints the SETTLED line of the record's own verdict
+        return [f"SETTLED: answerer: the {ANSWERER_AGENT} agent answered «{answer.get('quote')}» in "
+                f"{answer.get('source')}; use that answer and do not ask"]
+    if verdict == "conflict":
+        return [f"ANSWERER: answerer: the {ANSWERER_AGENT} agent found two passages that disagree; "
+                "ask the question as a conflict with both passages"]
+    return [f"ANSWERER: answerer: the reply of the {ANSWERER_AGENT} agent gives no verdict for this question"]
 
 
 def map_problems(record: dict, project: Path, source_map: list[dict]) -> list[str]:
@@ -280,16 +517,22 @@ def covers(source: str, item: dict, project: Path) -> bool:
         return True
     if not path or URL.match(source) or URL.match(path):
         return False
-    searched = (project / source).resolve().parts
-    mapped = (project / path).resolve().parts
-    return searched[:len(mapped)] == mapped
+    return lies_under(project / source, project / path)
 
 
-def record_problems(record: dict, project: Path, tool_calls: list | None, source_map: list | None) -> list[str]:
-    """The problems of a record; None for tool_calls or source_map skips that check."""
+def lies_under(path: Path, directory: Path) -> bool:
+    """Whether path, resolved, is directory, resolved, or lies below it; compared by parts, so docs2 is not under docs."""
+    inner, outer = path.resolve().parts, directory.resolve().parts
+    return inner[:len(outer)] == outer
+
+
+def record_problems(record: dict, project: Path, transcript: Transcript | None, source_map: list | None) -> list[str]:
+    """The problems of a record; None for transcript skips TRANSCRIPT and ANSWERER, None for source_map skips MAP."""
     out = form_problems(record) + quote_problems(record, project)
-    if tool_calls is not None:
-        out += transcript_problems(record, project, tool_calls)
+    if transcript is not None:
+        out += transcript_problems(record, project, transcript.search_calls())
+        if record.get("kind") == "fact":
+            out += answerer_problems(record, transcript)
     if source_map is not None and record.get("kind") == "fact":
         out += map_problems(record, project, source_map)
     return out
@@ -310,32 +553,102 @@ def read_record(path: str | Path) -> dict:
     return record
 
 
-def tool_uses(value: object) -> Iterator[tuple[str, object]]:
+def parts_of_type(value: object, kind: str) -> Iterator[dict]:
+    """Every dict at any depth of the value whose type is kind."""
     if isinstance(value, dict):
-        if value.get("type") == "tool_use":
-            yield value.get("name"), value.get("input")
+        if value.get("type") == kind:
+            yield value
         for item in value.values():
-            yield from tool_uses(item)
+            yield from parts_of_type(item, kind)
     elif isinstance(value, list):
         for item in value:
-            yield from tool_uses(item)
+            yield from parts_of_type(item, kind)
 
 
-def read_tool_calls(path: str | Path) -> list[tuple[str, object]]:
-    """The name and input of every tool_use object at any depth of every line; a line that is not JSON is skipped."""
-    calls: list[tuple[str, object]] = []
+def read_transcript(path: str | Path, agent_path: str | Path | None = None) -> Transcript:
+    """The calls of the session's journals: the main journal, path, agent_path and every subagents/*.jsonl.
+
+    Raises Unreadable when path itself cannot be read; any other journal that cannot be read is skipped.
+    """
+    given = Path(path)
+    if given.parent.name == "subagents":
+        session = given.parent.parent
+        main: Path | None = Path(f"{session}.jsonl")
+    else:
+        session, main = given.with_suffix(""), None
+    transcript = Transcript([], {}, session / "subagents")
+    seen: set[str] = set()
+
+    def read(journal: Path) -> None:
+        key = os.path.realpath(journal)
+        if key not in seen:
+            seen.add(key)
+            read_transcript_file(journal, transcript)
+            if is_answerer_journal(journal):
+                transcript.answerer_agents.add(AGENT_JOURNAL.fullmatch(journal.name).group(1))
+
+    if main is not None and main.is_file():
+        try:
+            read(main)
+        except OSError:
+            pass  # the main journal only adds calls; the given journal decides whether the transcript is readable
     try:
-        with open(path, encoding="utf-8", errors="replace") as f:
-            for line in f:
-                if "tool_use" not in line:
-                    continue
-                try:
-                    calls.extend(tool_uses(json.loads(line)))
-                except ValueError:
-                    continue  # the transcript is written while the session runs; a torn line holds no finished call
+        read(given)
     except OSError as e:
         raise Unreadable(f"cannot read the transcript {path}: {e}") from e
-    return calls
+    others = [Path(agent_path)] if agent_path is not None else []
+    try:
+        others += sorted(transcript.subagents.glob("*.jsonl"))
+    except OSError:
+        pass  # a sub-agent directory that cannot be listed adds no calls
+    for journal in others:
+        try:
+            read(journal)
+        except OSError:
+            continue  # an unreadable sub-agent journal adds no calls
+    return transcript
+
+
+def is_answerer_journal(journal: Path) -> bool:
+    """Whether the agent-<id>.meta.json beside an agent journal names a question-answerer agent."""
+    match = AGENT_JOURNAL.fullmatch(journal.name)
+    if match is None:
+        return False
+    try:
+        meta = json.loads(journal.with_name(f"agent-{match.group(1)}.meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False  # a journal without a readable meta file is no answerer journal by its meta
+    agent_type = meta.get("agentType") if isinstance(meta, dict) else None
+    return isinstance(agent_type, str) and agent_type.endswith(ANSWERER_AGENT)
+
+
+def read_transcript_file(path: Path, transcript: Transcript) -> None:
+    """Add the calls of one journal and the results of its answerer dispatches to the transcript; raises OSError."""
+    match = AGENT_JOURNAL.fullmatch(path.name)
+    agent = match.group(1) if match else None
+    dispatches: set[str] = set()  # the ids of the answerer dispatches of this file
+    with open(path, "rb") as f:
+        for raw in f:
+            if not (TOOL_USE_LINE.search(raw) or (dispatches and b'"tool_use_id"' in raw
+                                                  and any(i.encode("utf-8") in raw for i in dispatches))):
+                continue
+            try:
+                line = json.loads(raw.decode("utf-8"))
+            except ValueError:
+                continue  # the journal is written while the session runs; a torn line holds no finished call
+            time = line.get("timestamp") if isinstance(line, dict) else None
+            for part in parts_of_type(line, "tool_use"):
+                part_id = part.get("id") if isinstance(part.get("id"), str) else None
+                call = Call(part.get("name"), part.get("input"), part_id, time if isinstance(time, str) else "", agent)
+                transcript.calls.append(call)
+                if part_id and is_answerer_dispatch(call):
+                    dispatches.add(part_id)
+            for part in parts_of_type(line, "tool_result"):
+                if part.get("tool_use_id") in dispatches:
+                    result = line.get("toolUseResult") if isinstance(line, dict) else None
+                    agent_id = result.get("agentId") if isinstance(result, dict) else None
+                    transcript.results[part["tool_use_id"]] = DispatchResult(
+                        tuple(strings(part.get("content"))), agent_id if isinstance(agent_id, str) else None)
 
 
 def read_source_map(path: str | Path) -> list[dict]:
@@ -468,9 +781,11 @@ def hold_or_pass(payload: object, environ: Mapping[str, str]) -> int:
         print("the question gate let the card pass: plan mode, where the session cannot write a search record", file=sys.stderr)
         append_log(project / LOG, [line(text, hit, Outcome.PASSED_PLAN_MODE, []) for text, hit in zip(questions, found)])
         return 0
-    tool_calls = source_map = None
+    transcript = source_map = None
     if any(found):
-        tool_calls = optional_input(read_tool_calls, payload.get("transcript_path"), "transcript")
+        agent_path = payload.get("agent_transcript_path")
+        transcript = optional_input(lambda path: read_transcript(path, agent_path if is_text(agent_path) else None),
+                                    payload.get("transcript_path"), "transcript")
         if (project / SOURCES).exists():
             source_map = optional_input(read_source_map, str(project / SOURCES), "source map")
     log: list[dict] | None = None
@@ -482,7 +797,7 @@ def hold_or_pass(payload: object, environ: Mapping[str, str]) -> int:
             outcome = Outcome.HELD
         else:
             record = hit[1]
-            problems = record_problems(record, project, tool_calls, source_map)
+            problems = record_problems(record, project, transcript, source_map)
             if not problems:
                 outcome = Outcome.PASSED
             elif record.get("asked_before") is True:
@@ -492,15 +807,25 @@ def hold_or_pass(payload: object, environ: Mapping[str, str]) -> int:
                 outcome = Outcome.HELD
         outcomes.append((text, hit, outcome, problems))
     held = [(n, item) for n, item in enumerate(outcomes, 1) if item[2] is Outcome.HELD]
-    append_log(project / LOG, [line(*item) for _, item in held] if held else [line(*item) for item in outcomes])
+    if held:
+        outcomes = [item if item[2] is Outcome.HELD else (*item[:2], Outcome.WAITED, item[3]) for item in outcomes]
+    append_log(project / LOG, [line(*item) for item in outcomes])
     if not held:
         return 0
     for n, (text, _, _, problems) in held:
         print(f"question {n}: {text}", file=sys.stderr)
         for problem in problems:
             print(f"  {problem}", file=sys.stderr)
-    print(GUIDANCE, file=sys.stderr)
+    codes = {problem.split(":", 1)[0] for _, (_, hit, _, problems) in held if hit for problem in problems}
+    print(hold_text(codes, any(hit is None for _, (_, hit, _, _) in held)), file=sys.stderr)
     return 2
+
+
+def hold_text(codes: set[str], unrecorded: bool) -> str:
+    """The repair of each problem code present, between the opening and the closing line."""
+    lines = [HOLD_OPENING] + ([NO_RECORD_REPAIR] if unrecorded else [])
+    lines += [repair for code, repair in REPAIRS if code in codes]
+    return "\n".join(lines + [HOLD_CLOSING])
 
 
 def ends_in_question(message: str) -> bool:
@@ -616,12 +941,12 @@ def main(argv: list[str] | None = None, environ: Mapping[str, str] | None = None
 def run_check(args: argparse.Namespace, environ: Mapping[str, str]) -> int:
     try:
         record = read_record(args.record)
-        tool_calls = read_tool_calls(args.transcript) if args.transcript else None
+        transcript = read_transcript(args.transcript) if args.transcript else None
         source_map = read_source_map(args.sources) if args.sources else None
     except Unreadable as e:
         print(e, file=sys.stderr)
         return 2
-    problems = record_problems(record, project_dir(environ, os.getcwd()), tool_calls, source_map)
+    problems = record_problems(record, project_dir(environ, os.getcwd()), transcript, source_map)
     for problem in problems:
         print(problem)
     return 1 if problems else 0

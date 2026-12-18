@@ -42,6 +42,7 @@ Return one JSON object and nothing else:
   "answers": [
     {
       "id": "q1",
+      "question": "What does the requirement say the export does with empty rows?",
       "verdict": "answered",
       "answer": "The export skips empty rows.",
       "quote": "Rows without a value in any column are not written.",
@@ -53,6 +54,7 @@ Return one JSON object and nothing else:
 }
 ```
 
+- `question` repeats the question word for word, as the dispatch message gives it.
 - `verdict` is one of `answered`, `not in the sources`, `for the person`, `conflict`.
 - `answer` is one sentence that says only what the passage says. It is empty unless the verdict is `answered`.
 - `quote` is the passage, copied character for character.
