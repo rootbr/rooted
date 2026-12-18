@@ -90,7 +90,7 @@ A source of another kind does not answer the question: code shows what the produ
 
 ### Phase 4 — The independent attempt
 
-**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns, for each question, an answer with a quoted passage and its path, or one of two verdicts: "not in the sources", or "for the person" when only the person's own words could answer. A quoted answer settles the question by CA-08. Only one of the two verdicts lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
+**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns, for each question, an answer with a quoted passage and its path, or one of two verdicts: "not in the sources", or "for the person" when only the person's own words could answer. A quoted answer settles the question by CA-08. Each of the two verdicts lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
 
 - bad: the agent is told "I looked in docs/ and found nothing; confirm that the answer is not there."
 - good: the agent is told the question and the list of sources, and nothing else.
@@ -156,6 +156,8 @@ The plugin's hook on `AskUserQuestion` runs the same check on the search record 
 The hook writes one line for each question of a card to `.claude/checking-before-asking/gate-log.jsonl`, with the outcome of the question. It logs as `waited` a question whose search record holds on a card that another question held.
 
 A second hook runs at the end of a sub-agent's turn and of a session's turn. It acts only when the environment variable `CHECKING_BEFORE_ASKING_STOP` is `1`. It returns, once, a final message that ends in a question without a search record.
+
+A project that settles its questions by a mechanism of its own turns both hooks off. It sets the environment variable `CHECKING_BEFORE_ASKING_GATE` to `0`: each hook then lets everything pass and writes no log line. The command `check` works as before.
 
 A sub-agent that has no question dialog among its tools asks in its final message: write the search record before that message. A pipeline or another plugin that keeps its own question cards calls `check` on the same format and acts on the exit status.
 

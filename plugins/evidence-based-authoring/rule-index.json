@@ -1,0 +1,1250 @@
+{
+  "moved": {},
+  "rules": {
+    "appraising-research/G-01": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 135,
+      "title": "The `<!-- COMPLETE -->` sentinel is the **only** truth signal for stage"
+    },
+    "appraising-research/G-02": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 137,
+      "title": "Retrieval-grounded methods (c02 source-integrity, c06 beneficiary-funding) and"
+    },
+    "appraising-research/G-03": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 139,
+      "title": "Overlap between methods is a **feature** — the same weakness from c03 and c05 is"
+    },
+    "appraising-research/G-04": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 141,
+      "title": "A method returning `## No findings` is often correct, not a failure"
+    },
+    "appraising-research/G-05": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 143,
+      "title": "Ranking is the product"
+    },
+    "appraising-research/G-06": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 145,
+      "title": "The critic tests the conclusion, whoever wrote it, and reports a claim that"
+    },
+    "appraising-research/G-07": {
+      "file": "skills/appraising-research/SKILL.md",
+      "line": 147,
+      "title": "Evidence-grading vocabulary (GRADE / risk-of-bias) is medical"
+    },
+    "auditing-ai-context/C-A1": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-a1--title-is-one-declarative-thesis.md",
+      "line": 3,
+      "title": "A card title is one complete declarative thesis, never a question or a bare"
+    },
+    "auditing-ai-context/C-A2": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-a2--slug-matches-the-title-thesis.md",
+      "line": 3,
+      "title": "A card slug must match the title's thesis, and rewriting the thesis requires"
+    },
+    "auditing-ai-context/C-A3": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-a3--facets-filled-from-the-taxonomy.md",
+      "line": 3,
+      "title": "Every facet is filled from the store's taxonomy, and a plane-1 folder must equal"
+    },
+    "auditing-ai-context/C-A4": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-a4--grep-terms-in-consumer-and-symptom-vocabulary.md",
+      "line": 3,
+      "title": "Grep terms must carry the consumer's vocabulary and symptom phrasing, not only"
+    },
+    "auditing-ai-context/C-A5": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-a5--frontmatter-holds-consumer-fields-only.md",
+      "line": 3,
+      "title": "Frontmatter holds consumer fields only; provenance and dates belong in the"
+    },
+    "auditing-ai-context/C-B1": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-b1--one-thesis-per-card.md",
+      "line": 3,
+      "title": "One thesis per card; a second idea must be split into a linked pair"
+    },
+    "auditing-ai-context/C-B2": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-b2--atomic-does-not-mean-short.md",
+      "line": 3,
+      "title": "Atomic does not mean short; keep the precondition, trade-off, and"
+    },
+    "auditing-ai-context/C-B3": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-b3--thesis-is-a-single-checkable-claim.md",
+      "line": 3,
+      "title": "The thesis must be a single checkable claim"
+    },
+    "auditing-ai-context/C-C1": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-c1--no-source-deixis.md",
+      "line": 3,
+      "title": "A card carries no source-deixis such as \"this chapter\", \"the source\", or \"as"
+    },
+    "auditing-ai-context/C-C2": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-c2--links-enrich-never-complete.md",
+      "line": 3,
+      "title": "Links enrich a card but never complete it; the card must make sense with no link"
+    },
+    "auditing-ai-context/C-C3": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-c3--card-self-situates-its-scope.md",
+      "line": 3,
+      "title": "A card self-situates its scope through its applicability facet and a limits"
+    },
+    "auditing-ai-context/C-D1": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-d1--write-in-the-consumer-task-vocabulary.md",
+      "line": 3,
+      "title": "A card is written in the consumer's task vocabulary, shaped to its sub-task, not"
+    },
+    "auditing-ai-context/C-D2": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-d2--end-with-one-consumer-block-naming-three-things.md",
+      "line": 3,
+      "title": "A card ends with exactly one consumer block naming the sub-task, the consumer,"
+    },
+    "auditing-ai-context/C-D3": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-d3--give-a-heuristic-plus-its-reason.md",
+      "line": 3,
+      "title": "A card gives a heuristic plus its reason, avoiding both rigid step-lists and"
+    },
+    "auditing-ai-context/C-E1": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-e1--thesis-must-follow-from-the-source.md",
+      "line": 3,
+      "title": "The thesis must follow from its source, with no inversion, stripped"
+    },
+    "auditing-ai-context/C-E2": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-e2--no-author-attribution-in-the-body.md",
+      "line": 3,
+      "title": "A card names an idea by what it is, never by the author or publication it came"
+    },
+    "auditing-ai-context/C-E3": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-e3--keep-the-number-on-a-quantified-claim.md",
+      "line": 3,
+      "title": "A quantified claim must keep its number"
+    },
+    "auditing-ai-context/C-F1": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-f1--body-blocks-present-and-in-order.md",
+      "line": 3,
+      "title": "A card's body blocks must be present and in the corpus's fixed order"
+    },
+    "auditing-ai-context/C-F2": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-f2--exactly-one-consumer-block-with-the-corpus-name.md",
+      "line": 3,
+      "title": "A card carries exactly one consumer block, under the corpus's single chosen name"
+    },
+    "auditing-ai-context/C-F3": {
+      "file": "skills/auditing-ai-context/references/rule-cards/c-f3--example-is-a-short-fenced-contrast-pair-in-an-everyday-domain.md",
+      "line": 3,
+      "title": "The example is a fenced contrast pair of at most about three lines in an"
+    },
+    "auditing-ai-context/D-01": {
+      "file": "skills/auditing-ai-context/references/rule-cards/d-01--working-file-states-the-present-design.md",
+      "line": 3,
+      "title": "A working file states the present design; a sentence that only parses as a"
+    },
+    "auditing-ai-context/D-02": {
+      "file": "skills/auditing-ai-context/references/rule-cards/d-02--rewrite-only-when-a-present-fact-survives-the-strip.md",
+      "line": 3,
+      "title": "A history sentence is rewritten only when a self-standing present fact survives"
+    },
+    "auditing-ai-context/D-03": {
+      "file": "skills/auditing-ai-context/references/rule-cards/d-03--identifier-encoding-a-superseded-design-is-renamed.md",
+      "line": 3,
+      "title": "An identifier encoding a superseded design is renamed to state present intent"
+    },
+    "auditing-ai-context/D-04": {
+      "file": "skills/auditing-ai-context/references/rule-cards/d-04--commented-out-code-is-deleted.md",
+      "line": 3,
+      "title": "Commented-out code is deleted; version control holds it"
+    },
+    "auditing-ai-context/D-05": {
+      "file": "skills/auditing-ai-context/references/rule-cards/d-05--living-document-keeps-the-decision-not-the-search.md",
+      "line": 3,
+      "title": "A living document keeps the decision and its determining reason; candidate"
+    },
+    "auditing-ai-context/D-06": {
+      "file": "skills/auditing-ai-context/references/rule-cards/d-06--alternative-appears-only-as-a-blocking-fact.md",
+      "line": 3,
+      "title": "An alternative appears only as the subject of a present-tense blocking fact,"
+    },
+    "auditing-ai-context/R-01": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-01--name-the-function.md",
+      "line": 3,
+      "title": "Name the skill by the function it performs, not its topic or asset type"
+    },
+    "auditing-ai-context/R-02": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-02--description-third-person-triggers.md",
+      "line": 3,
+      "title": "A skill description is third-person, within 1024 characters, XML-free, and names"
+    },
+    "auditing-ai-context/R-03": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-03--body-routing-vocabulary.md",
+      "line": 3,
+      "title": "The skill body carries concrete routing-signal vocabulary, not abstract phrasing"
+    },
+    "auditing-ai-context/R-04": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-04--description-self-contained.md",
+      "line": 3,
+      "title": "The description is self-contained — no cross-file references, deixis, or"
+    },
+    "auditing-ai-context/R-05": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-05--lock-description-numerics.md",
+      "line": 3,
+      "title": "Numeric thresholds in the description are locked or pushed into the body"
+    },
+    "auditing-ai-context/R-06": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-06--body-scope-within-description.md",
+      "line": 3,
+      "title": "The body claims no capability the description does not advertise"
+    },
+    "auditing-ai-context/R-10": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-10--identify-the-tier-budget-caps-differ.md",
+      "line": 3,
+      "title": "Identify the tier before applying any size rule; budget caps differ by tier"
+    },
+    "auditing-ai-context/R-11": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-11--compress-format-never-meaning.md",
+      "line": 3,
+      "title": "Compress format, never meaning"
+    },
+    "auditing-ai-context/R-13": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-13--hot-tier-must-cover-the-qualifying-triple.md",
+      "line": 3,
+      "title": "A hot-tier file must cover the qualifying triple of conventions, architecture,"
+    },
+    "auditing-ai-context/R-14": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-14--warm-tier-must-keep-load-bearing-rules-near-the-top.md",
+      "line": 3,
+      "title": "A warm-tier file must keep load-bearing rules near the top"
+    },
+    "auditing-ai-context/R-15": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-15--decompose-single-shot-artifact-outputs-over-232-tokens.md",
+      "line": 3,
+      "title": "Decompose single-shot artifact outputs when the target exceeds 232 tokens"
+    },
+    "auditing-ai-context/R-16": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-16--bound-history-growth-past-about-20-turns.md",
+      "line": 3,
+      "title": "Bound history growth by summarizing or truncating past about 20 turns"
+    },
+    "auditing-ai-context/R-17": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-17--prefer-masking-and-pointer-ids-over-llm-summarization.md",
+      "line": 3,
+      "title": "For large tool outputs, prefer masking and pointer-IDs over LLM summarization"
+    },
+    "auditing-ai-context/R-18": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-18--inclusion-beats-retrieval-for-in-session-reuse.md",
+      "line": 3,
+      "title": "Prefer hot/warm inclusion over retrieval for content reused within a session"
+    },
+    "auditing-ai-context/R-20": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-20--header-hierarchy-stays-flat.md",
+      "line": 3,
+      "title": "Header hierarchy stays flat, with two to three levels typical and H4 rare"
+    },
+    "auditing-ai-context/R-21": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-21--match-form-to-function.md",
+      "line": 3,
+      "title": "Lists carry instructions, tables carry lookup data, prose carries argument, and"
+    },
+    "auditing-ai-context/R-22": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-22--mix-five-instruction-styles.md",
+      "line": 3,
+      "title": "A skill body mixes the five instruction styles, and each sentence takes the form"
+    },
+    "auditing-ai-context/R-23": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-23--topology-as-text-not-diagram.md",
+      "line": 3,
+      "title": "Topology is rendered as arrow-notation text, not Mermaid or ASCII art"
+    },
+    "auditing-ai-context/R-25": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-25--trim-section-intros-and-meta-commentary.md",
+      "line": 3,
+      "title": "Section intros and meta-commentary are trimmed so a section opens on its rule"
+    },
+    "auditing-ai-context/R-26": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-26--horizontal-rules-only-for-major-breaks.md",
+      "line": 3,
+      "title": "Horizontal rules separate top-level sections only, not every paragraph"
+    },
+    "auditing-ai-context/R-27": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-27--bold-italic-sparingly.md",
+      "line": 3,
+      "title": "Bold and italic are reserved for critical warnings, first-term introductions and"
+    },
+    "auditing-ai-context/R-28": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-28--bad-good-contrast-pairs.md",
+      "line": 3,
+      "title": "Normative rules are paired with a bad/good contrast example"
+    },
+    "auditing-ai-context/R-40": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-40--illustrative-code-uses-generic-placeholders.md",
+      "line": 3,
+      "title": "Illustrative code references must use generic placeholders, not real identifiers"
+    },
+    "auditing-ai-context/R-41": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-41--citations-use-stable-structural-anchors.md",
+      "line": 3,
+      "title": "Source citations must use stable structural anchors, not page numbers, line"
+    },
+    "auditing-ai-context/R-42": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-42--cross-file-paths-must-be-repo-relative.md",
+      "line": 3,
+      "title": "Cross-file path references must be repo-relative with forward slashes; absolute"
+    },
+    "auditing-ai-context/R-43": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-43--state-each-fact-once.md",
+      "line": 3,
+      "title": "State each fact once; downstream sections must reference, not restate"
+    },
+    "auditing-ai-context/R-44": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-44--no-cross-skill-body-references.md",
+      "line": 3,
+      "title": "Cross-skill body references must not appear; descriptions must be self-contained"
+    },
+    "auditing-ai-context/R-45": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-45--discovery-commands-replace-static-inventories.md",
+      "line": 3,
+      "title": "Static inventories of project state must be replaced by discovery commands"
+    },
+    "auditing-ai-context/R-46": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-46--re-check-cited-code-against-source.md",
+      "line": 3,
+      "title": "Cited code or text must be re-checked against the current source before emitting"
+    },
+    "auditing-ai-context/R-47": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-47--reference-files-read-in-isolation.md",
+      "line": 3,
+      "title": "Reference files must read in isolation — no unnamed-document deixis, no"
+    },
+    "auditing-ai-context/R-48": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-48--existing-code-takes-precedence-over-the-file.md",
+      "line": 3,
+      "title": "A context file that states the project's conventions gives the existing code"
+    },
+    "auditing-ai-context/R-50": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-50--every-rule-names-what-it-rests-on.md",
+      "line": 3,
+      "title": "Every rule names what it rests on"
+    },
+    "auditing-ai-context/R-52": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-52--audit-llm-self-authored-context.md",
+      "line": 3,
+      "title": "LLM-self-authored context must be audited, not assumed"
+    },
+    "auditing-ai-context/R-54": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-54--quantified-claims-carry-their-numbers.md",
+      "line": 3,
+      "title": "Quantified claims must carry their numbers"
+    },
+    "auditing-ai-context/R-55": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-55--cite-once-then-short-form.md",
+      "line": 3,
+      "title": "Cite a paper once with its full ID, then use short-form"
+    },
+    "auditing-ai-context/R-56": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-56--cited-claims-entailed-by-their-source.md",
+      "line": 3,
+      "title": "Cited claims must be entailed by their source"
+    },
+    "auditing-ai-context/R-57": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-57--provenance-out-of-runtime.md",
+      "line": 3,
+      "title": "Provenance stays out of runtime context — cite the finding, not the bookkeeping"
+    },
+    "auditing-ai-context/R-60": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-60--match-constraint-density-to-target-model-tier.md",
+      "line": 3,
+      "title": "Match constraint density to target-model tier"
+    },
+    "auditing-ai-context/R-61": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-61--positive-framing-in-prose-a-person-reads.md",
+      "line": 3,
+      "title": "Positive framing in prose a person reads"
+    },
+    "auditing-ai-context/R-62": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-62--all-caps-prohibitions-capped-at-three.md",
+      "line": 3,
+      "title": "ALL-CAPS prohibitions capped at three per file, each tied to safety or data"
+    },
+    "auditing-ai-context/R-63": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-63--priority-markers-used-per-rfc-2119.md",
+      "line": 3,
+      "title": "Priority markers used per RFC 2119"
+    },
+    "auditing-ai-context/R-64": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-64--numeric-thresholds-locked.md",
+      "line": 3,
+      "title": "Numeric thresholds locked; constraint reconfiguration degrades more than"
+    },
+    "auditing-ai-context/R-65": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-65--examples-consistent-best-last.md",
+      "line": 3,
+      "title": "Examples consistent in label and format; three excellent beats ten mediocre;"
+    },
+    "auditing-ai-context/R-66": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-66--cousin-prompt-examples-over-generic.md",
+      "line": 3,
+      "title": "Cousin-prompt examples beat generic Alpaca-style examples"
+    },
+    "auditing-ai-context/R-67": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-67--spell-out-conditionals.md",
+      "line": 3,
+      "title": "Spell out conditionals; underspecified branches recover only 22.9%"
+    },
+    "auditing-ai-context/R-70": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-70--resolve-cross-section-contradictions.md",
+      "line": 3,
+      "title": "Contradictions across sections must be resolved into one rule with explicit"
+    },
+    "auditing-ai-context/R-71": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-71--write-once-in-agents-md-reference-from-siblings.md",
+      "line": 3,
+      "title": "Cross-file duplication must be consolidated once in AGENTS.md and referenced"
+    },
+    "auditing-ai-context/R-72": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-72--edge-case-list-to-canonical-examples-plus-heuristic.md",
+      "line": 3,
+      "title": "Long flat lists of if-then edge cases must become 3 to 5 canonical examples plus"
+    },
+    "auditing-ai-context/R-73": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-73--verify-pointers-against-current-repo-state.md",
+      "line": 3,
+      "title": "Every pointer to an in-repo entity must be verified against the current repo"
+    },
+    "auditing-ai-context/R-74": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-74--pasted-project-code-replaced-with-pointers.md",
+      "line": 3,
+      "title": "Pasted snippets of project code must be replaced with pointers"
+    },
+    "auditing-ai-context/R-75": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-75--review-grow-only-files-over-budget.md",
+      "line": 3,
+      "title": "A file recorded as over its tier budget must get a refactor review, not"
+    },
+    "auditing-ai-context/R-76": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-76--separate-near-duplicate-sibling-skills.md",
+      "line": 3,
+      "title": "Near-duplicate sibling skills must be consolidated or sharpened to restore"
+    },
+    "auditing-ai-context/R-77": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-77--keep-body-and-description-scope-synchronized.md",
+      "line": 3,
+      "title": "Body scope and description scope must stay synchronized across commits"
+    },
+    "auditing-ai-context/R-80": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-80--wrap-user-input-in-delimited-template.md",
+      "line": 3,
+      "title": "User-supplied payloads must be wrapped in a delimited template"
+    },
+    "auditing-ai-context/R-81": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-81--safety-instructions-in-system-prompt-tier.md",
+      "line": 3,
+      "title": "Safety instructions live in the system-prompt tier, not next to the payload"
+    },
+    "auditing-ai-context/R-82": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-82--audit-bundled-scripts-on-every-change.md",
+      "line": 3,
+      "title": "Bundled scripts and binaries must be audited each time the skill changes"
+    },
+    "auditing-ai-context/R-83": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-83--sub-skills-get-attenuated-privileges.md",
+      "line": 3,
+      "title": "Sub-skills must receive attenuated privileges, not full inheritance"
+    },
+    "auditing-ai-context/R-84": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-84--diff-third-party-skills-against-consent.md",
+      "line": 3,
+      "title": "Third-party skills must be diffed against the last-consented version before"
+    },
+    "auditing-ai-context/R-85": {
+      "file": "skills/auditing-ai-context/references/rule-cards/r-85--prompt-injection-is-best-effort.md",
+      "line": 3,
+      "title": "Direct prompt injection is treated as best-effort defense, not solved"
+    },
+    "auditing-ai-context/S-01": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-01--shape-applied-after-reasoning-finishes.md",
+      "line": 3,
+      "title": "The output's shape is applied after reasoning finishes, never as a constraint on"
+    },
+    "auditing-ai-context/S-02": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-02--resident-constraint-block-small-and-hard-to-easy.md",
+      "line": 3,
+      "title": "A resident constraint block stays small and ordered hard-to-easy, with the long"
+    },
+    "auditing-ai-context/S-03": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-03--state-the-merged-rule-execute-any-precedence.md",
+      "line": 3,
+      "title": "A working file states the merged rule, and a precedence that must hold is"
+    },
+    "auditing-ai-context/S-04": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-04--sentence-opens-on-the-antecedent-ends-on-the-new.md",
+      "line": 3,
+      "title": "A sentence opens on the antecedent the reader already holds and ends on the new"
+    },
+    "auditing-ai-context/S-05": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-05--no-clause-between-a-subject-and-its-verb.md",
+      "line": 3,
+      "title": "No clause sits between a subject and its verb; an embedded clause is reordered"
+    },
+    "auditing-ai-context/S-06": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-06--cut-what-the-rest-still-says-never-to-a-length-target.md",
+      "line": 3,
+      "title": "A fragment is cut when the rest still says the same thing and kept when cutting"
+    },
+    "auditing-ai-context/S-07": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-07--load-bearing-uncertainty-in-the-first-person.md",
+      "line": 3,
+      "title": "A load-bearing uncertainty is stated in the first person; an empty softener is"
+    },
+    "auditing-ai-context/S-08": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-08--colour-meaning-also-carried-by-a-word-or-prefix.md",
+      "line": 3,
+      "title": "Meaning that color carries is also carried by a word or a prefix"
+    },
+    "auditing-ai-context/S-09": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-09--aligned-block-uses-context-independent-glyph-widths.md",
+      "line": 3,
+      "title": "Inside an aligned block every glyph is one cell wide under the documented"
+    },
+    "auditing-ai-context/S-10": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-10--register-the-mispronounced-term-in-the-lexicon.md",
+      "line": 3,
+      "title": "A term the voice mispronounces is registered in the pronunciation lexicon rather"
+    },
+    "auditing-ai-context/S-11": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-11--restate-a-foreign-language-request-as-one-prompt-line.md",
+      "line": 3,
+      "title": "A foreign-language request is restated as one explicit English prompt line"
+    },
+    "auditing-ai-context/S-12": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-12--scope-sits-inside-the-claim-that-carries-the-result.md",
+      "line": 3,
+      "title": "A result's scope sits inside the claim that carries it, never in a trailing"
+    },
+    "auditing-ai-context/S-13": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-13--open-the-file-or-keep-the-tentative-register-of-its-source.md",
+      "line": 3,
+      "title": "A file is opened before its contents are stated, and a statement taken from"
+    },
+    "auditing-ai-context/S-20": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-20--structure-lowers-inference-cost.md",
+      "line": 3,
+      "title": "Structure earns its place by lowering the reader's inference cost, not by"
+    },
+    "auditing-ai-context/S-21": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-21--magnitude-row-carries-its-printed-number.md",
+      "line": 3,
+      "title": "A magnitude row carries its printed number"
+    },
+    "auditing-ai-context/S-22": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-22--span-carries-the-whole-conclusion.md",
+      "line": 3,
+      "title": "The span carries the whole conclusion; the screen keeps what cannot be heard —"
+    },
+    "auditing-ai-context/S-23": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-23--one-claim-per-sentence-no-nesting.md",
+      "line": 3,
+      "title": "A spoken span carries one claim per sentence and no nesting"
+    },
+    "auditing-ai-context/S-24": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-24--open-with-the-answer-and-its-decisive-reason.md",
+      "line": 3,
+      "title": "An answer opens with the answer and its decisive reason, switching to"
+    },
+    "auditing-ai-context/S-25": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-25--actor-as-subject-action-as-verb.md",
+      "line": 3,
+      "title": "An action is named by its verb, and an actor that is known and material is the"
+    },
+    "auditing-ai-context/S-26": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-26--a-picture-is-never-dropped-for-restating-the-text.md",
+      "line": 3,
+      "title": "An instruction file never makes a picture in its agent's output depend on the"
+    },
+    "auditing-ai-context/S-27": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-27--prose-is-calibrated-on-what-its-reader-already-holds.md",
+      "line": 3,
+      "title": "Prose is written for its target reader, omitting what that reader decodes"
+    },
+    "auditing-ai-context/S-28": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-28--an-answer-ends-at-its-delivered-result.md",
+      "line": 3,
+      "title": "An answer ends at its delivered result, with no suggested next step, no offer of"
+    },
+    "auditing-ai-context/S-29": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-29--a-figure-that-ages-is-a-magnitude-a-figure-that-argues-is-exact.md",
+      "line": 3,
+      "title": "A figure that ages is given as a magnitude, and an exact number is kept where it"
+    },
+    "auditing-ai-context/S-30": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-30--prose-beside-a-block-states-what-the-block-cannot-show.md",
+      "line": 3,
+      "title": "The prose beside a code block, diagram or table states only what the block"
+    },
+    "auditing-ai-context/S-31": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-31--a-section-answers-one-readers-question.md",
+      "line": 3,
+      "title": "A section answers one reader's question, and a special case stands inside it as"
+    },
+    "auditing-ai-context/S-32": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-32--the-shape-of-a-text-fits-its-genre.md",
+      "line": 3,
+      "title": "The shape of a text fits its genre — decision first for architecture, location"
+    },
+    "auditing-ai-context/S-33": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-33--a-verb-or-conjunction-carries-the-relation.md",
+      "line": 3,
+      "title": "The relation between two adjacent statements is named, and a verb or conjunction"
+    },
+    "auditing-ai-context/S-34": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-34--pronouns-resolve-terms-are-the-readers-and-glossed-once.md",
+      "line": 3,
+      "title": "Every pronoun resolves, a person in general is \"they\", a thing is named by the"
+    },
+    "auditing-ai-context/S-35": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-35--prose-keeps-a-written-register-and-a-plain-surface.md",
+      "line": 3,
+      "title": "Prose keeps a written register in full sentences and a plain surface, with no"
+    },
+    "auditing-ai-context/S-36": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-36--an-urgent-or-debugging-answer-leads-with-location-and-cause.md",
+      "line": 3,
+      "title": "An urgent or debugging answer puts decoding speed first, leading with the"
+    },
+    "auditing-ai-context/S-37": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-37--russian-prose-uses-word-order-aspect-and-native-words.md",
+      "line": 3,
+      "title": "Russian prose carries emphasis by word order, completion by verb aspect, and"
+    },
+    "auditing-ai-context/S-38": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-38--each-kind-of-content-prints-in-its-fixed-form.md",
+      "line": 3,
+      "title": "Each kind of content an answer or document shows is printed in the form fixed"
+    },
+    "auditing-ai-context/S-39": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-39--the-value-that-decides-a-fork-stands-on-its-edge.md",
+      "line": 3,
+      "title": "The value that decides a fork in a diagram stands on the fork's edge, not in the"
+    },
+    "auditing-ai-context/S-40": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-40--an-aligned-block-stays-within-100-columns.md",
+      "line": 3,
+      "title": "An aligned block stays within 100 columns"
+    },
+    "auditing-ai-context/S-41": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-41--a-fence-of-code-or-configuration-names-its-language.md",
+      "line": 3,
+      "title": "A fenced block of code or configuration names its language on its opening fence"
+    },
+    "auditing-ai-context/S-42": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-42--a-reference-anchors-by-name-a-line-only-in-an-answer.md",
+      "line": 3,
+      "title": "A reference is anchored by name, and a position in the form path:line appears"
+    },
+    "auditing-ai-context/S-43": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-43--a-written-sentence-carries-one-claim.md",
+      "line": 3,
+      "title": "A sentence carries one claim or one instruction, and a second one starts a new"
+    },
+    "auditing-ai-context/S-44": {
+      "file": "skills/auditing-ai-context/references/rule-cards/s-44--english-prose-uses-simple-verb-forms-plain-verbs-and-short-noun-phrases.md",
+      "line": 3,
+      "title": "English prose uses simple verb forms, plain verbs and short noun phrases, so"
+    },
+    "checking-before-asking/CA-01": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 23,
+      "title": "Name the kind of the question"
+    },
+    "checking-before-asking/CA-02": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 37,
+      "title": "Name what the answer changes"
+    },
+    "checking-before-asking/CA-03": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 42,
+      "title": "Ask early what only the person holds"
+    },
+    "checking-before-asking/CA-04": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 49,
+      "title": "Read each fact in the source of its kind"
+    },
+    "checking-before-asking/CA-05": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 61,
+      "title": "Search before asking"
+    },
+    "checking-before-asking/CA-06": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 63,
+      "title": "Fix the budget of the search and stop by what an outcome would change"
+    },
+    "checking-before-asking/CA-07": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 68,
+      "title": "Write the search record"
+    },
+    "checking-before-asking/CA-08": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 75,
+      "title": "Settle by a quotation"
+    },
+    "checking-before-asking/CA-09": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 80,
+      "title": "Decide what is yours"
+    },
+    "checking-before-asking/CA-10": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 85,
+      "title": "What goes to the person"
+    },
+    "checking-before-asking/CA-11": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 93,
+      "title": "Let an independent agent try first"
+    },
+    "checking-before-asking/CA-12": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 98,
+      "title": "A held question returns with its reason"
+    },
+    "checking-before-asking/CA-13": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 102,
+      "title": "Ask with what you found and a recommendation"
+    },
+    "checking-before-asking/CA-14": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 113,
+      "title": "Keep the answer where the next search finds it"
+    },
+    "checking-before-asking/CA-15": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 172,
+      "title": "A search record nobody checks is filled in without the search"
+    },
+    "checking-before-asking/CA-16": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 174,
+      "title": "Fewer questions is not the aim"
+    },
+    "checking-before-asking/CA-17": {
+      "file": "skills/checking-before-asking/SKILL.md",
+      "line": 176,
+      "title": "The gate measures itself"
+    },
+    "developing-ideas/DI-01": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 25,
+      "title": "Criteria before the ideas"
+    },
+    "developing-ideas/DI-02": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 31,
+      "title": "A judge apart from the author"
+    },
+    "developing-ideas/DI-03": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 32,
+      "title": "Analysis before rating"
+    },
+    "developing-ideas/DI-04": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 40,
+      "title": "Test before ranking"
+    },
+    "developing-ideas/DI-05": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 48,
+      "title": "Diagnose before rejecting"
+    },
+    "developing-ideas/DI-06": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 51,
+      "title": "A critique names a fix"
+    },
+    "developing-ideas/DI-07": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 60,
+      "title": "Revise against the opposite standard"
+    },
+    "developing-ideas/DI-08": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 61,
+      "title": "Repair on an outside signal"
+    },
+    "developing-ideas/DI-09": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 64,
+      "title": "No verdict changes on doubt alone"
+    },
+    "developing-ideas/DI-10": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 57,
+      "title": "The stop is set in advance"
+    },
+    "developing-ideas/DI-11": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 70,
+      "title": "Rejected ideas are kept"
+    },
+    "developing-ideas/DI-12": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 88,
+      "title": "A model judge is lenient"
+    },
+    "developing-ideas/DI-13": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 89,
+      "title": "The winner's score overstates it"
+    },
+    "developing-ideas/DI-14": {
+      "file": "skills/developing-ideas/SKILL.md",
+      "line": 90,
+      "title": "Rated novelty can reverse"
+    },
+    "discovering-subtopics/G-01": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 131,
+      "title": "The `<!-- COMPLETE -->` sentinel is the **only** source of truth for stage"
+    },
+    "discovering-subtopics/G-02": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 133,
+      "title": "Retrieval-heavy agents (method 07 Field Intelligence) and cross-domain agent"
+    },
+    "discovering-subtopics/G-03": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 135,
+      "title": "Overlap between methods is a **feature**"
+    },
+    "discovering-subtopics/G-04": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 137,
+      "title": "Agent 10 must see **only** the nine outputs from 01–09"
+    },
+    "discovering-subtopics/G-05": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 139,
+      "title": "Synthesis must see **all ten** outputs (01–10)"
+    },
+    "discovering-subtopics/G-06": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 141,
+      "title": "When re-dispatching a partial agent, the dispatcher MUST truncate or remove the"
+    },
+    "discovering-subtopics/G-07": {
+      "file": "skills/discovering-subtopics/SKILL.md",
+      "line": 143,
+      "title": "`reference_sources` (if provided) are for **validation only**"
+    },
+    "generating-ideas/GI-01": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 23,
+      "title": "Frame before generating"
+    },
+    "generating-ideas/GI-02": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 28,
+      "title": "First pass before examples"
+    },
+    "generating-ideas/GI-03": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 32,
+      "title": "Independent passes"
+    },
+    "generating-ideas/GI-04": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 34,
+      "title": "A seed of its own for each pass"
+    },
+    "generating-ideas/GI-05": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 36,
+      "title": "Inside a pass"
+    },
+    "generating-ideas/GI-06": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 47,
+      "title": "Variety from seeds and pooling"
+    },
+    "generating-ideas/GI-07": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 51,
+      "title": "Pool"
+    },
+    "generating-ideas/GI-08": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 55,
+      "title": "Another round or stop"
+    },
+    "generating-ideas/GI-09": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 59,
+      "title": "Closest known work"
+    },
+    "generating-ideas/GI-10": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 66,
+      "title": "Untested is said"
+    },
+    "generating-ideas/GI-11": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 99,
+      "title": "An example idea in a pass's brief narrows the variety of what the pass writes,"
+    },
+    "generating-ideas/GI-12": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 100,
+      "title": "Passes that read one another's ideas while they generate converge on those ideas"
+    },
+    "generating-ideas/GI-13": {
+      "file": "skills/generating-ideas/SKILL.md",
+      "line": 103,
+      "title": "A pass's own verdict that its idea is new is unverified"
+    },
+    "handing-over-to-readers/rule 1": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 18,
+      "title": "A candidate for the list is any place where the work runs into someone else's"
+    },
+    "handing-over-to-readers/rule 10": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 27,
+      "title": "The filters are independent tests: an item that passes one may fall on another"
+    },
+    "handing-over-to-readers/rule 11": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 31,
+      "title": "Each sentence holds one claim, without nested clauses"
+    },
+    "handing-over-to-readers/rule 12": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 32,
+      "title": "A fact the addressee does not know is explained in one sentence before it is"
+    },
+    "handing-over-to-readers/rule 13": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 33,
+      "title": "The item uses the addressee's words: a term that grates on them is replaced by"
+    },
+    "handing-over-to-readers/rule 14": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 34,
+      "title": "The item names the fact itself in the addressee's words"
+    },
+    "handing-over-to-readers/rule 15": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 35,
+      "title": "A dependency is named in words — \"we send it once the rules are agreed\" — and"
+    },
+    "handing-over-to-readers/rule 16": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 36,
+      "title": "A request reads \"we will send it, and it will need checking\" or \"please send us"
+    },
+    "handing-over-to-readers/rule 17": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 37,
+      "title": "Each claim carries one number"
+    },
+    "handing-over-to-readers/rule 18": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 38,
+      "title": "Options we offer are keyed by the addressee's condition (\"if the result is"
+    },
+    "handing-over-to-readers/rule 19": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 39,
+      "title": "An item has one question, and it stands at its end"
+    },
+    "handing-over-to-readers/rule 2": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 19,
+      "title": "Each candidate is written first as the pair \"the fact we know\" and \"what the"
+    },
+    "handing-over-to-readers/rule 20": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 40,
+      "title": "Options left over from a canceled scheme leave with it: the `D-01` card of"
+    },
+    "handing-over-to-readers/rule 21": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 41,
+      "title": "The procedure we propose is the simplest one compatible with the contract"
+    },
+    "handing-over-to-readers/rule 22": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 45,
+      "title": "Items stand in the order of their dependencies: an explanation before its use,"
+    },
+    "handing-over-to-readers/rule 23": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 46,
+      "title": "A date line and a signature stay out, since provenance belongs to git: a house"
+    },
+    "handing-over-to-readers/rule 24": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 47,
+      "title": "The addressee receives a file in their usual format, generated from the source"
+    },
+    "handing-over-to-readers/rule 25": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 51,
+      "title": "Every closure and every default decision is a registry line: the decision, its"
+    },
+    "handing-over-to-readers/rule 3": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 23,
+      "title": "A candidate goes through `/checking-before-asking` before the checks of rules 8"
+    },
+    "handing-over-to-readers/rule 4": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 23,
+      "title": "A candidate goes through `/checking-before-asking` before the checks of rules 8"
+    },
+    "handing-over-to-readers/rule 5": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 23,
+      "title": "A candidate goes through `/checking-before-asking` before the checks of rules 8"
+    },
+    "handing-over-to-readers/rule 6": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 23,
+      "title": "A candidate goes through `/checking-before-asking` before the checks of rules 8"
+    },
+    "handing-over-to-readers/rule 7": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 23,
+      "title": "A candidate goes through `/checking-before-asking` before the checks of rules 8"
+    },
+    "handing-over-to-readers/rule 8": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 25,
+      "title": "Is it already asked elsewhere?"
+    },
+    "handing-over-to-readers/rule 9": {
+      "file": "skills/handing-over-to-readers/references/rules.md",
+      "line": 26,
+      "title": "Is it internal?"
+    },
+    "investigating-by-experiment/IE-01": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 26,
+      "title": "Choose the way of investigating"
+    },
+    "investigating-by-experiment/IE-02": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 31,
+      "title": "Ask the person for a fact only they hold"
+    },
+    "investigating-by-experiment/IE-03": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 38,
+      "title": "Write the prediction before the run"
+    },
+    "investigating-by-experiment/IE-04": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 43,
+      "title": "One factor against a control"
+    },
+    "investigating-by-experiment/IE-05": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 48,
+      "title": "Check the premise and the derivation"
+    },
+    "investigating-by-experiment/IE-06": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 50,
+      "title": "Test a simulation on cases it was not built from"
+    },
+    "investigating-by-experiment/IE-07": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 54,
+      "title": "Choose the next run by what its outcome would change"
+    },
+    "investigating-by-experiment/IE-08": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 59,
+      "title": "Count every run"
+    },
+    "investigating-by-experiment/IE-09": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 61,
+      "title": "Check that the run measured what it was meant to"
+    },
+    "investigating-by-experiment/IE-10": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 68,
+      "title": "Label each claim by its kind of evidence"
+    },
+    "investigating-by-experiment/IE-11": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 70,
+      "title": "Give the trace"
+    },
+    "investigating-by-experiment/IE-12": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 14,
+      "title": "Stay inside the working directory"
+    },
+    "investigating-by-experiment/IE-13": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 80,
+      "title": "A diagnosis among rival causes goes to `/scientific-method`"
+    },
+    "investigating-by-experiment/IE-14": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 82,
+      "title": "A recalled value is no measurement"
+    },
+    "investigating-by-experiment/IE-15": {
+      "file": "skills/investigating-by-experiment/SKILL.md",
+      "line": 84,
+      "title": "An own check can pass for the wrong reason"
+    },
+    "researching-topics/G-01": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 146,
+      "title": "AI-generated articles look authoritative but lack primary sources"
+    },
+    "researching-topics/G-02": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 147,
+      "title": "Freshness matters for regulations, product prices, software APIs, and current"
+    },
+    "researching-topics/G-03": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 148,
+      "title": "Cross-language sources sometimes contradict English sources because each"
+    },
+    "researching-topics/G-04": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 149,
+      "title": "Affiliate-driven listicles are sales content, not reviews"
+    },
+    "researching-topics/G-05": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 150,
+      "title": "\"Common knowledge\" often isn't"
+    },
+    "researching-topics/G-06": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 151,
+      "title": "A user asking about their own premise is no license to agree: leaving out the"
+    },
+    "researching-topics/G-07": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 152,
+      "title": "Search engines retrieve on lexical similarity, so phrasing biases results; §"
+    },
+    "researching-topics/G-08": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 153,
+      "title": "Large fetched pages flood working context"
+    },
+    "researching-topics/G-09": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 154,
+      "title": "Discovery is not free"
+    },
+    "researching-topics/G-10": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 155,
+      "title": "A discovery question map is a work list, not a finding"
+    },
+    "researching-topics/G-11": {
+      "file": "skills/researching-topics/SKILL.md",
+      "line": 156,
+      "title": "A reader of a finished answer cannot see which tool failed or which way of"
+    },
+    "solving-problems/SP-01": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 24,
+      "title": "State the problem before any candidate"
+    },
+    "solving-problems/SP-02": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 31,
+      "title": "List the open questions and the assumptions"
+    },
+    "solving-problems/SP-03": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 36,
+      "title": "Cut the list"
+    },
+    "solving-problems/SP-04": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 41,
+      "title": "Split a question only for a check"
+    },
+    "solving-problems/SP-05": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 46,
+      "title": "Settle each open question before it reaches a person"
+    },
+    "solving-problems/SP-06": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 50,
+      "title": "Candidate answers before the evidence"
+    },
+    "solving-problems/SP-07": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 55,
+      "title": "Gather the evidence that tells the candidates apart"
+    },
+    "solving-problems/SP-08": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 62,
+      "title": "Criteria before comparing"
+    },
+    "solving-problems/SP-09": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 67,
+      "title": "The fact that decides and the fact that blocks"
+    },
+    "solving-problems/SP-10": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 72,
+      "title": "Check the choice from outside"
+    },
+    "solving-problems/SP-11": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 79,
+      "title": "Consent before a step that cannot be undone"
+    },
+    "solving-problems/SP-12": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 81,
+      "title": "A short plan, revised"
+    },
+    "solving-problems/SP-13": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 83,
+      "title": "Monitor and abandon"
+    },
+    "solving-problems/SP-14": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 88,
+      "title": "Record the choice"
+    },
+    "solving-problems/SP-15": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 108,
+      "title": "A named method is no evidence"
+    },
+    "solving-problems/SP-16": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 110,
+      "title": "A tree hides what it leaves out"
+    },
+    "solving-problems/SP-17": {
+      "file": "skills/solving-problems/SKILL.md",
+      "line": 112,
+      "title": "A wrong plan costs more than no plan"
+    }
+  }
+}

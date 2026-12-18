@@ -62,6 +62,7 @@ agent (inside a sub-agent), question, kind, outcome (held, passed, passed-asked-
 passed-plan-mode, and waited for a question not held on a held card) and problems. A failure of
 the gate itself lets the card pass: exit 0 with one line on stderr.
 
+With CHECKING_BEFORE_ASKING_GATE set to 0 both hooks let everything pass and write no log line.
 --hook-stop acts only when CHECKING_BEFORE_ASKING_STOP is 1. When the last assistant message
 ends in a question that no record's question stands in, it prints
 {"decision": "block", "reason": STOP_GUIDANCE} once per session and message. It always exits 0.
@@ -105,6 +106,8 @@ LOG = STATE / "gate-log.jsonl"
 SOURCES = STATE / "sources.json"
 STOP = STATE / "stop"
 STOP_SWITCH = "CHECKING_BEFORE_ASKING_STOP"
+GATE_SWITCH = "CHECKING_BEFORE_ASKING_GATE"
+GATE_OFF = "0"
 # A Bash call whose command holds this writes or checks a record, so it confirms no source.
 RECORDS_MARK = "/".join(RECORDS.parts[-2:])
 
@@ -752,7 +755,10 @@ def optional_input(read, path: object, what: str) -> object:
 
 
 def hook(payload_text: str, environ: Mapping[str, str]) -> int:
-    """The PreToolUse hook: 2 holds the card, 0 passes it."""
+    """The PreToolUse hook: 2 holds the card, 0 passes it; with GATE_SWITCH at GATE_OFF every card passes."""
+    if environ.get(GATE_SWITCH) == GATE_OFF:
+        print(f"the question gate is switched off: {GATE_SWITCH} is {GATE_OFF}", file=sys.stderr)
+        return 0
     # The isolation point: a fault of the gate itself lets the card pass, because a hook that
     # blocked on its own failure would stop every question the agent asks.
     try:
@@ -835,7 +841,7 @@ def ends_in_question(message: str) -> bool:
 
 def hook_stop(payload_text: str, environ: Mapping[str, str]) -> int:
     """The Stop and SubagentStop hook: prints a block once per session and message; always 0."""
-    if environ.get(STOP_SWITCH) != "1":
+    if environ.get(STOP_SWITCH) != "1" or environ.get(GATE_SWITCH) == GATE_OFF:
         return 0
     # The isolation point: a fault of the gate itself lets the stop through.
     try:

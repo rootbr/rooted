@@ -41,7 +41,7 @@ CONFLICT = {"question": "Which timeout is right?", "kind": "conflict", "changes"
                          {"source": "https://b.example/spec", "looked_for": "timeout", "result": "quote", "quote": "400 ms"}]}
 ANSWERER_CALL = ("Agent", {"subagent_type": "evidence-based-authoring:question-answerer",
                            "prompt": "Answer from the sources.\n1. WHAT does the requirement say the export\n does with empty rows?"})
-CHILD_ENV = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_PROJECT_DIR", qg.STOP_SWITCH)}
+CHILD_ENV = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_PROJECT_DIR", qg.STOP_SWITCH, qg.GATE_SWITCH)}
 
 # The hold text of the design, word for word.
 OPENING = ("The question gate held this card. First try to settle the question yourself: the skill checking-before-asking "
@@ -693,6 +693,15 @@ class Hook(HookCase):
         result = self.hook(PERSON["consent"]["question"], workdir=other, env={"CLAUDE_PROJECT_DIR": str(self.root)}, cwd=str(other))
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_the_gate_switch_at_zero_lets_a_card_without_a_record_pass(self):
+        off = self.hook("May I push now?", env={qg.GATE_SWITCH: "0"})
+        self.assertEqual(off.returncode, 0)
+        self.assertIn("switched off", off.stderr)
+        self.assertEqual(self.log(), [])
+        for value in ("1", ""):
+            with self.subTest(value=value):
+                self.assertEqual(self.hook("May I push now?", env={qg.GATE_SWITCH: value}).returncode, 2)
+
     def test_plan_mode_lets_the_card_pass_with_a_notice_and_logs_it(self):
         result = self.hook("Shall I delete the old exports?", permission_mode="plan")
         self.assertEqual(result.returncode, 0)
@@ -704,10 +713,12 @@ class Hook(HookCase):
 class HookStop(HookCase):
     QUESTION = "The exports are ready.\nShall I push the branch?"
 
-    def stop(self, message: str, session: str = "s1", switch: str | None = "1", **fields) -> subprocess.CompletedProcess:
+    def stop(self, message: str, session: str = "s1", switch: str | None = "1", gate: str | None = None, **fields) -> subprocess.CompletedProcess:
         payload = {"session_id": session, "cwd": str(self.root), "hook_event_name": "Stop", "stop_hook_active": False,
                    "last_assistant_message": message, **fields}
         env = {} if switch is None else {qg.STOP_SWITCH: switch}
+        if gate is not None:
+            env[qg.GATE_SWITCH] = gate
         return run_script("--hook-stop", stdin=json.dumps(payload), cwd=self.root, **env)
 
     def assertBlocks(self, result: subprocess.CompletedProcess):
@@ -716,6 +727,10 @@ class HookStop(HookCase):
 
     def assertPasses(self, result: subprocess.CompletedProcess):
         self.assertEqual((result.returncode, result.stdout), (0, ""))
+
+    def test_the_gate_switch_at_zero_turns_the_stop_hook_off(self):
+        self.assertPasses(self.stop(self.QUESTION, session="gate-off", gate="0"))
+        self.assertBlocks(self.stop(self.QUESTION, session="gate-on", gate="1"))
 
     def test_a_final_question_without_a_record_is_blocked_once_per_session_and_message(self):
         self.assertBlocks(self.stop(self.QUESTION))

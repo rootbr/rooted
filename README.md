@@ -164,7 +164,7 @@ Install plugins:
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). Every new rule says what it rests on, as [Methodology](#methodology) requires. Maintainers return a PR whose rule names no ground. The commit hooks run [`check-private-words.py`](check-private-words.py), which keeps the entries of a contributor's private word list out of a commit and of its message; the list itself stays outside the repository. They also run [`check-spelling.py`](check-spelling.py), which refuses a British form that the commit brings in.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Every new rule says what it rests on, as [Methodology](#methodology) requires. Maintainers return a PR whose rule names no ground. The commit hooks run [`check-private-words.py`](check-private-words.py), which keeps the entries of a contributor's private word list out of a commit and of its message; the list itself stays outside the repository. They also run [`check-spelling.py`](check-spelling.py), which refuses a British form that the commit brings in, and [`check-rule-index.py`](check-rule-index.py), which keeps each plugin's `rule-index.json` current: every rule id with its file and line, for a reader that cites a rule by its id. A rule that leaves its file or changes its id gets a line in the `moved` block of that index.
 
 ## References
 

@@ -20,7 +20,7 @@ The rules shape the delivered text. The reasoning that produces it runs first, u
 
 ## Checks in order, until the candidate drops out
 
-3–7. A candidate goes through `/checking-before-asking` before the checks of rules 8 to 10. That skill owns the filters that decide whether a question is asked at all, and it closes, drops or decides every question it can. A question that reaches the addressee says why it was not decided by default. The plugin's hook on `AskUserQuestion` (`hooks/hooks.json`, running `scripts/check_question.py --hook`) rejects a question without it.
+3–7. A candidate goes through `/checking-before-asking` before the checks of rules 8 to 10. That skill owns the filters that decide whether a question is asked at all, and it closes, drops or decides every question it can. Those filters are its rules CA-01, CA-02, CA-05, CA-08 and CA-09, in `<skill-dir>/../checking-before-asking/SKILL.md`. A reader whose tools cannot run a skill opens that file and applies its rules CA-01 to CA-10. A question that reaches the addressee says why it was not decided by default. The plugin's hook on `AskUserQuestion` (`hooks/hooks.json`, running `scripts/check_question.py --hook`) rejects a question without it.
 
 8. Is it already asked elsewhere? One topic lives in one item. Duplicates merge, and an overlap becomes a cross-reference.
 9. Is it internal? Inconsistencies of our own documents that we can resolve ourselves, our licenses, fallbacks, estimates for our own team go to a separate internal block that is not delivered to the addressee.

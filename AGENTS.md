@@ -13,6 +13,8 @@ MUST run `/auditing-ai-context` on every SKILL.md or agent prompt change before 
 
 `python3 check-skill-layout.py` passes before a commit that touches `plugins/`.
 
+`python3 check-rule-index.py` passes before a commit that touches `plugins/`. Each plugin's `rule-index.json` gives every rule id its file and line. Run `python3 check-rule-index.py --write` to renew it. When you move a rule or change its id, add a line for it to the `moved` block of that index and name the rule in the commit's release line.
+
 `python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_record.py --root . --staged` passes before a commit that touches a provenance map or a list of hypotheses.
 
 `python3 -I plugins/evidence-based-authoring/skills/scientific-method/scripts/check_coverage.py --root . --staged` passes before a commit that touches a skill's run-set file (`SKILL.md`, `references/`, `agents/`, a plugin's `agents/`), and a sentence the commit adds there counts as covered when a line of its skill's provenance map or list of hypotheses quotes five consecutive words of it.

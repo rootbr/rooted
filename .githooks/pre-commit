@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Runs before a commit is made, on the content that commit will hold: the skill layout when the
-# commit touches plugins/, the record of every rule line it adds or changes, the basis of every
+# Runs before a commit is made, on the content that commit will hold: the skill layout and the
+# rule index of each plugin (check-rule-index.py) when the commit touches plugins/, the record of every rule line it adds or changes, the basis of every
 # sentence it adds to a skill's run-set file (check_coverage.py), every British form it brings in
 # (check-spelling.py), and every line it adds against the private word list that git config
 # rooted.privateWords names outside the repository (check-private-words.py; a clone that names no
@@ -16,6 +16,11 @@ status=0
 if git diff --cached --name-only | grep -q '^plugins/'; then
     if ! layout=$(python3 check-skill-layout.py 2>&1); then
         printf 'pre-commit: the skill layout check fails\n%s\n' "$layout" >&2
+        status=1
+    fi
+    # The rule index is read from the working tree, since it is one generated file for each plugin.
+    if ! index=$(python3 check-rule-index.py 2>&1); then
+        printf 'pre-commit: the rule index check fails: run python3 check-rule-index.py --write, and give a rule that left a line in the moved block of its plugin rule-index.json\n%s\n' "$index" >&2
         status=1
     fi
 fi
