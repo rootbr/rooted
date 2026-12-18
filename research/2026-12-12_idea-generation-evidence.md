@@ -405,8 +405,8 @@ Standing codes: **people + models** — supported on people and on models; **mod
 - Bounds: research ideas. Rehabilitated if: its picks match execution as often as experts'.
 
 **S4. Select by originality after preparing** · 02 03a 08 13 · *people only*
-- "List criteria and try the problem yourself, then score originality and feasibility apart and keep the most original idea."
-- People: "most creative" against "best", originality 2.78 against 1.96, effectiveness 3.01 → 2.39, N = 85 (Rietzschel 2010). Models: none found.
+- "Try the problem yourself, then score originality and feasibility apart and keep the most original idea."
+- People: "most creative" against "best", originality 2.78 against 1.96, effectiveness 3.01 → 2.39, N = 85 (Rietzschel 2010). Generating ideas before ranking picked the best idea in 77.5 % of cases against 56.1 % for controls, and listing criteria gave 51.2 %, not significantly different from controls, n = 206 (Berg 2016). Models: none found.
 - Bounds: students. Refuted if: shortlists pass external tests no more often.
 
 **S5. Re-score the winner on held-out data** · 08 · *models only*

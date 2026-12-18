@@ -203,7 +203,7 @@ A different model family as judge: no test found showing that it catches errors 
   - creator task, then manager task: 41.0 %;
   - manager task, then creator task: 65.1 %.
 
-  The task done last drove accuracy.
+  The second order beat the first (χ²(3) = 10.19, p < .05) and did not differ significantly from the creator task alone (p = .38). The paper reads the two as a recency effect: the task that came second "seemed to drive participants' forecasting more than the one that came first".
 - **Stopping rule:** no test found.
   - A candidate rule is to stop when the share of non-duplicates in the latest batch drops, as in Si et al.'s curve; that evidence is descriptive only.
   - The "fewer than 10" result (Stroebl et al.) concerns retries against a checker, not ideation.
@@ -392,10 +392,10 @@ Each entry gives five fields: the technique; its test and result on people; its 
    - **LLM:** none found. A long 27-item rubric made GPT-4 align worse with experts (ρ 0.13–0.16; Kranzle & Sharratt).
    - **Instruction:** "Before rating an idea, state in two sentences what is new in it relative to the closest known approach and how it would work; then rate it."
    - **Refuted if:** ratings made after the analysis track blind expert judgment or execution outcomes no better than ratings made without it.
-3. **Generate on the problem before judging others' ideas, and list criteria first, not last**
-   - **People:** Berg 2016, Study 2 (n = 206). After generating ideas, participants ranked the best idea first 77.5 % of the time, against 51.2 % after listing evaluation criteria and 56.1 % for controls. Listing criteria after generating cut the share to 41.0 %. Study 1 (339 professionals) agrees.
+3. **Generate on the problem right before judging others' ideas**
+   - **People:** Berg 2016, Study 2 (n = 206, five conditions). After generating ideas, participants ranked the best idea first 77.5 % of the time (31/40), against 51.2 % after listing evaluation criteria (22/43) and 56.1 % for controls (23/41); the last two did not differ significantly. Listing criteria between generating and ranking gave 41.0 % (16/39), below generating alone (χ²(3) = 20.56, p < .001). Listing criteria and then generating gave 65.1 % (28/43): above the reverse order (p < .05), and not significantly different from generating alone (p = .38), from listing criteria alone (p = .45) or from controls (p = .33). The paper reads the two orders as a recency effect (Q5). Study 1 (339 professionals) agrees on creators against managers and did not vary the order.
    - **LLM:** none found.
-   - **Instruction:** "Before judging a set of ideas, list your evaluation criteria, then generate three ideas of your own for the same problem, then judge the set."
+   - **Instruction:** "Before judging a set of ideas, generate three ideas of your own for the same problem, then judge the set. If you write evaluation criteria, write them before you generate, not between generating and judging."
    - **Refuted if:** a model judge that generated first picks the externally validated best idea no more often than one that did not.
 4. **Keep the judge separate from the generator**
    - **People:** Berg 2016, Study 1. Creators overrated their own ideas (placement d = 1.16, n = 119) but judged others' novel ideas better than managers did. Girotra et al. 2010: generators' self-evaluation correlated below 0.2 with independent judges.

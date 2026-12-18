@@ -181,10 +181,10 @@ On an explanation for several readers two of its fields form the table of questi
 ## 3. Collect candidates
 
 A candidate is a place where the work runs into the addressee's decision or data: an open
-question from a report, a discrepancy between documents, a missing input (rule 1). Write each
-candidate first as the pair "the fact we know" and "what the answer changes", only then as a
-question (rule 2). The agent's own decisions are not candidates: they are taken and recorded
-(§§ 4 and 7).
+question from a report, a discrepancy between documents that only the addressee can resolve, a
+missing input (rule 1). Write each candidate first as the pair "the fact we know" and "what the
+answer changes", only then as a question (rule 2). The agent's own decisions are not candidates:
+they are taken and recorded (§§ 4 and 7).
 
 ## 4. Run the filters
 
@@ -206,8 +206,9 @@ one may fall on another (rule 10). This skill adds two things to that pass:
   it is costly, or the addressee alone knows the answer. In the operator's card the hook checks
   for that reason.
 
-Internal matters (our own inconsistencies, our licenses, fallbacks, estimates for our team) go to
-a separate internal block that stays in our source and reaches no addressee (rule 9).
+Internal matters (the inconsistencies of our own documents that we can resolve ourselves, our
+licenses, fallbacks, estimates for our team) go to a separate internal block that stays in our
+source and reaches no addressee (rule 9).
 
 ## 5. Write the story, then where to look
 

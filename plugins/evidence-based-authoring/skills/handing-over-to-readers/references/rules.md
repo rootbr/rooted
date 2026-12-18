@@ -1,6 +1,6 @@
 # Rules of the reading contract
 
-A question reaches the addressee only after it has passed `/checking-before-asking` and the checks of rules 8 and 9, and every delivered item is written to the addressee's two parameters: what they can open themselves and the format in which they receive the text. The addressee is whoever reads and decides: a client, a neighboring team, a product owner, or the operator of this session. Our documents are everything we already hold: the contract, the specification, the decisions taken, reports, measurements, source files, the session transcript, the decision registry.
+A question reaches the addressee only after it has passed `/checking-before-asking` and the checks of rules 8 to 10, and every delivered item is written to the addressee's two parameters: what they can open themselves and the format in which they receive the text. The addressee is whoever reads and decides: a client, a neighboring team, a product owner, or the operator of this session. Our documents are everything we already hold: the contract, the specification, the decisions taken, reports, measurements, source files, the session transcript, the decision registry.
 
 The rules shape the delivered text. The reasoning that produces it runs first, unconstrained by them. The check scripts name rules by number, so a rule held back keeps its number as a gap. A rule states the limit of its evidence in its own words where that limit narrows its use.
 
@@ -15,7 +15,7 @@ The rules shape the delivered text. The reasoning that produces it runs first, u
 
 ## Where candidates come from
 
-1. A candidate for the list is any place where the work runs into someone else's decision or data: an open question from a report, a discrepancy between documents, a missing input. Our own decision is not a candidate. For the operator, "someone else's decision" is the operator's decision and "someone else's data" is what the operator alone knows. The agent's decision does not enter the list: the agent takes it and writes it to the registry (rules 3–7 and 25).
+1. A candidate for the list is any place where the work runs into someone else's decision or data: an open question from a report, a discrepancy between documents that only the addressee can resolve, a missing input. Our own decision is not a candidate. For the operator, "someone else's decision" is the operator's decision and "someone else's data" is what the operator alone knows. The agent's decision does not enter the list: the agent takes it and writes it to the registry (rules 3–7 and 25).
 2. Each candidate is written first as the pair "the fact we know" and "what the answer changes", and only then as a question.
 
 ## Checks in order, until the candidate drops out
@@ -23,7 +23,7 @@ The rules shape the delivered text. The reasoning that produces it runs first, u
 3–7. A candidate goes through `/checking-before-asking` before the checks of rules 8 to 10. That skill owns the filters that decide whether a question is asked at all, and it closes, drops or decides every question it can. A question that reaches the addressee says why it was not decided by default. The plugin's hook on `AskUserQuestion` (`hooks/hooks.json`, running `scripts/check_question.py --hook`) rejects a question without it.
 
 8. Is it already asked elsewhere? One topic lives in one item. Duplicates merge, and an overlap becomes a cross-reference.
-9. Is it internal? Inconsistencies of our own documents, our licenses, fallbacks, estimates for our own team go to a separate internal block that is not delivered to the addressee.
+9. Is it internal? Inconsistencies of our own documents that we can resolve ourselves, our licenses, fallbacks, estimates for our own team go to a separate internal block that is not delivered to the addressee.
 10. The filters are independent tests: an item that passes one may fall on another.
 
 ## How an item is written

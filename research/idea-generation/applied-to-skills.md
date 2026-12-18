@@ -31,7 +31,7 @@ Skill: `plugins/evidence-based-authoring/skills/generating-ideas/SKILL.md`.
 
 Skill: `plugins/evidence-based-authoring/skills/developing-ideas/SKILL.md`.
 
-- **DI-01** Criteria before the ideas, originality and value rated apart — 08-1, 08-3 (its criteria-first half), 13-1, 02-5, 03a-6, 02-1
+- **DI-01** Criteria before the ideas, originality and value rated apart — 08-1, 08-3 (the sentence of its instruction on when criteria are written), 13-1, 02-5, 03a-6, 02-1
 - **DI-02** A judge apart from the author — 08-4, 07-6, 11-11
 - **DI-03** Analysis before rating, ratings independent before pooling — 08-2, 08-5
 - **DI-04** Test before ranking — 01b-6, 01a-9, 07-5, 08-11, 08-12, 10-2, 11-2, 02-7

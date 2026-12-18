@@ -160,20 +160,108 @@ PROVENANCE_TAG = re.compile(r"\b[Ss]ince\s+[A-Z][A-Z0-9]*-\d+\b"
 STATEMENT_SYNTAX = re.compile(r";\s*$|[{}]|=|\b[A-Za-z_]\w*\(")
 
 
-def frontmatter(text):
+BLOCK_SCALAR_HEADER = re.compile(r"([>|])([+-]?\d?|\d?[+-]?)(?:\s+#.*)?")
+DOUBLE_QUOTED_ESCAPES = {"n": "\n", "t": "\t", "r": "\r", "0": "\0"}
+
+
+def frontmatter_raw(text):
+    """The name, description and title fields of a file's frontmatter, each as the file writes it."""
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not m:
         return {}
-    fm = m.group(1)
     out = {}
     for key in ("name", "description", "title"):
-        km = re.search(rf"^{key}: (.+?)(?=\n[a-zA-Z_-]+:|\Z)", fm, re.M | re.S)
+        km = re.search(rf"^{key}:[ \t]*(.*?)(?=\n[a-zA-Z_-]+:|\Z)", m.group(1), re.M | re.S)
         if km:
-            val = km.group(1).strip()
-            if val.startswith('"') and val.endswith('"'):
-                val = val[1:-1]
-            out[key] = val
+            out[key] = km.group(1)
     return out
+
+
+def fold(lines, block):
+    """Join the lines of a scalar as YAML folds them.
+
+    One line break between two lines of text reads as a space, and each empty
+    line between them reads as a line break. A block scalar also keeps the empty
+    lines above its first line of text, and the breaks around a line indented
+    deeper than its neighbors. Returns the value and the count of empty lines
+    after the last line of text.
+    """
+    out = []
+    empty = 0
+    previous = None
+    for line in lines:
+        if not line.strip():
+            empty += 1
+            continue
+        if previous is None:
+            out.append("\n" * empty if block else "")
+        else:
+            kept = block and (previous[0] in " \t" or line[0] in " \t")
+            if kept:
+                out.append("\n" * (empty + 1))
+            else:
+                out.append("\n" * empty if empty else " ")
+        out.append(line)
+        previous = line
+        empty = 0
+    return "".join(out), empty
+
+
+def block_scalar(header, lines):
+    """The value of a `>` or `|` block scalar: its indentation removed, its lines folded or kept, its end chomped."""
+    style, flags = header.group(1), header.group(2)
+    digit = next((c for c in flags if c.isdigit()), "")
+    chomp = next((c for c in flags if c in "+-"), "")
+    first = next((line for line in lines if line.strip()), "")
+    indent = int(digit) if digit else len(first) - len(first.lstrip(" "))
+    body = [line[indent:] if line.strip() else "" for line in lines]
+    if style == ">":
+        value, trailing = fold(body, block=True)
+    else:
+        trailing = 0
+        while body and not body[-1]:
+            body.pop()
+            trailing += 1
+        value = "\n".join(body)
+    if not value or chomp == "-":
+        return value
+    return value + "\n" * (1 + trailing if chomp == "+" else 1)
+
+
+def scalar_value(raw):
+    """Return the value a YAML parser reads from one frontmatter scalar.
+
+    The platform limits of R-01 and R-02 count this value. A block scalar is
+    read without its header and indentation, a scalar that runs over several
+    lines with its line breaks folded, and a quoted scalar without its quotes
+    and with its escapes resolved. A `#` comment after a plain scalar is read
+    as part of the value.
+    """
+    lines = raw.split("\n")
+    header = BLOCK_SCALAR_HEADER.fullmatch(lines[0].strip())
+    if header:
+        return block_scalar(header, lines[1:])
+    value, _ = fold([line.strip() for line in lines], block=False)
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        return re.sub(r"\\(.)", lambda m: DOUBLE_QUOTED_ESCAPES.get(m.group(1), m.group(1)),
+                      value[1:-1], flags=re.S)
+    if len(value) >= 2 and value[0] == value[-1] == "'":
+        return value[1:-1].replace("''", "'")
+    return value
+
+
+def verbatim_head(raw, limit=80):
+    """The opening of a scalar's text as the file writes it, which a patch's `current` has to match."""
+    lines = [line.strip() for line in raw.split("\n")]
+    if BLOCK_SCALAR_HEADER.fullmatch(lines[0]):
+        lines = lines[1:]
+    first = next((line for line in lines if line), "")
+    return first.lstrip("\"'")[:limit]
+
+
+def frontmatter(text):
+    """The name, description and title of a file's frontmatter, each as the value a YAML parser reads."""
+    return {key: scalar_value(raw) for key, raw in frontmatter_raw(text).items()}
 
 
 def patch(rule, section, line, current, justification, severity, needs_human):
@@ -434,7 +522,8 @@ def scan_markdown(text, target_type="context-file"):
         if XML_TAG.search(desc):
             bad.append(f"XML tag {XML_TAG.search(desc).group(0)!r}")
         if bad:
-            patches.append(patch("R-02", "frontmatter", 3, desc[:80],
+            patches.append(patch("R-02", "frontmatter", 3,
+                                 verbatim_head(frontmatter_raw(text)["description"]),
                                  f"description violates platform spec: {'; '.join(bad)}", "high", True))
 
     if len(lines) > 500:
