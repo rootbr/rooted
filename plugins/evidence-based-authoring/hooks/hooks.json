@@ -6,6 +6,12 @@
         "hooks": [
           { "type": "command", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/skills/handing-over-to-readers/scripts/check_question.py --hook", "timeout": 15 }
         ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/skills/checking-before-asking/scripts/question_gate.py --hook", "timeout": 15 }
+        ]
       }
     ],
     "PostToolUse": [
@@ -13,6 +19,20 @@
         "matcher": "AskUserQuestion",
         "hooks": [
           { "type": "command", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/skills/handing-over-to-readers/scripts/records.py ledger capture --hook", "timeout": 15 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/skills/checking-before-asking/scripts/question_gate.py --hook-stop", "timeout": 15 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}\"/skills/checking-before-asking/scripts/question_gate.py --hook-stop", "timeout": 15 }
         ]
       }
     ]

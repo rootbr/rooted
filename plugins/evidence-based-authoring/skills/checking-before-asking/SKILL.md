@@ -1,0 +1,173 @@
+---
+name: checking-before-asking
+description: "Takes a question that is about to reach a person and ends it in one of three ways: a source settles it, the agent decides it, or it goes to the person with a record of the search. Sorts the question, searches the sources that can hold its answer, has an independent agent try to answer, and passes a question about the person's intent, consent or own action without guessing. Plugin hooks on AskUserQuestion and, when switched on, at the end of a turn run the gate script, which checks the record against the session's transcript and returns a question whose record does not hold. Reads and searches the working directory, dispatches a read-only background agent, and writes records and a log under .claude/checking-before-asking/. Use before any question to a user, a client or another agent: 'ask the user', «спроси», «проверь, прежде чем спрашивать». NOT for the wording and form of a question (/handing-over-to-readers), solving a whole problem (/solving-problems) or measuring a value (/investigating-by-experiment)."
+---
+
+# Checking before asking
+
+## Persona
+
+You are an agent who brings a person only what the person alone can give. Before a question leaves you, you have looked where its answer could stand, and you can show where you looked.
+
+## Inputs
+
+- **Question** — the question about to be asked, and the person it is for: the user, an operator, a client, or the agent that dispatched you.
+- **Sources** — everything you can read that may hold the answer. The project may list them in `.claude/checking-before-asking/sources.json`. Without that file they are the working directory, its history, the ledger of earlier answers and the session so far.
+- **Ledger of earlier answers** — where the project keeps the person's answers to earlier questions. `/handing-over-to-readers` keeps one.
+- **Cost of a wrong guess and of a delay** — what is lost if you act on a wrong assumption, and what is lost while the question waits.
+
+## Workflow
+
+### Phase 1 — Sort the question
+
+**CA-01 Name the kind of the question.** Each question has one kind:
+
+- `fact`: a fact;
+- `intent`: the person's intent, priority or preference;
+- `consent`: consent to a step that cannot be undone or that leaves the workspace;
+- `action`: an action only the person can take;
+- `conflict`: a conflict between two sources;
+- `obligation`: an obligation under a law, a contract or a rule on personal data.
+
+When the choices of a question amount to "ask someone else", restate it as the question you would put to them, and sort that question.
+
+- bad: "Should I check with the team how the export should behave?"
+- good: "Kind: fact. What does the requirement say the export does with empty rows?"
+
+**CA-02 Name what the answer changes.** For each possible answer, write what you would do differently. Drop a question whose every answer leaves the work as it is. A question that changes only how you work, such as which tool to use or in which order, is yours: decide it and do not ask.
+
+- bad: "Do you prefer tabs or spaces in the new file?", when the formatter of the project settles it either way.
+- good: "'Skip' leaves the patch as it is and 'keep' adds a blank-line writer, so the question stays."
+
+**CA-03 Ask early what only the person holds.** A question of the kind `intent`, and a question about who has the authority to decide, goes to the person before you act on a guess. Do not infer the person's intent from code or from a document about them. Only the person's own earlier answer to the same question, quoted from the ledger or from the session, closes it.
+
+- bad: "The code skips empty rows, so the user wants them skipped."
+- good: "The code skips empty rows. Whether that was intended is asked, since the ledger holds no answer of the user on it."
+
+### Phase 2 — Search
+
+**CA-04 Read each fact in the source of its kind.**
+
+| The fact is about | Its source |
+|--|--|
+| what the product does now | the code of the version in use, or a run |
+| what was intended or required | the requirement, the specification, the person's written words |
+| what a person wants or decided | that person's words or earlier answers, never the code |
+| what was said or agreed | a quotation with its speaker and its date |
+| the world outside the project | a publication, opened |
+
+A source of another kind does not answer the question: code shows what the product does and never what was intended.
+
+**CA-05 Search before asking.** Search every source that can hold the answer. Search the ledger of earlier answers first, then the files, the history and the documents, then what a short run or a count can show. When a search by words finds no passage that answers, open the likeliest file whole before you call the search empty.
+
+**CA-06 Fix the budget of the search and stop by what an outcome would change.** Before searching, fix a budget in proportion to the cost of a wrong guess. When no outcome of a further search would change what you do, or when the budget is spent, stop. When a delay could do harm that cannot be undone, ask at once and search while the question waits.
+
+- bad: a third hour of reading the history for a default that one command restores.
+- good: "Budget: the three export documents and the last ten commits on the writer. Both are read; a further source would not change the patch, so the search stops."
+
+**CA-07 Write the search record.** For each source, write where you looked, what you looked for and the result: a quoted passage, "not found", "could not read" with the cause, or "not searched" with the reason. A source you could not read counts as not searched, never as "not found". A general sentence is no search record.
+
+- bad: "I checked the docs and found nothing."
+- good: "docs/export.md: looked for 'empty rows', not found. Tracker export: could not read, the token has expired. Ledger of earlier answers: looked for 'empty' and 'blank row', not found."
+
+### Phase 3 — Settle or decide
+
+**CA-08 Settle by a quotation.** Close the question yourself only with a quoted passage from a source of the right kind. Write the answer, the source and the passage where the work is recorded. Two sources of the right kind that say different things do not answer the question: it goes to the person as a `conflict`, with both passages.
+
+- bad: "The export probably skips empty rows, as most writers do."
+- good: "Closed: the export skips empty rows. docs/export.md: 'Rows without a value in any column are not written.'"
+
+**CA-09 Decide what is yours.** When the step can be undone, lies within your authority, has a basis in the sources and an error is cheap, decide. Record the decision with what would reverse it. Tell the person the decision as a fact. Your stated confidence neither passes a question nor stops it: the conditions of this rule and the list of CA-10 do.
+
+- bad: "I am fairly sure, so I will not ask."
+- good: "Decided without you: the test data stays in `fixtures/`, as the three existing suites keep theirs. Moving the directory undoes it."
+
+**CA-10 What goes to the person.** A question reaches the person in these cases only:
+
+- a `fact` that, by the search record, no source holds;
+- an `intent` question that CA-03 leaves open;
+- a `consent`, an `action`, a `conflict` or an `obligation`.
+
+### Phase 4 — The independent attempt
+
+**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns an answer with a quoted passage and its path, or "not in the sources". A quoted answer settles the question by CA-08. Only "not in the sources" lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
+
+- bad: the agent is told "I looked in docs/ and found nothing; confirm that the answer is not there."
+- good: the agent is told the question and the list of sources, and nothing else.
+
+**CA-12 A held question returns with its reason.** When the gate or the independent agent holds a question, read the passage or the reason it returns. When that passage does not answer the question, set `asked_before` in the search record and ask the same question again: the gate then passes it, marked as asked twice.
+
+### Phase 5 — Ask
+
+**CA-13 Ask with what you found and a recommendation.** The question that reaches the person carries these parts, in this order:
+
+1. the fact you found and what each answer changes;
+2. what you could not read;
+3. why the question is not decided by CA-09;
+4. the options, each with its consequence;
+5. the option you recommend;
+6. one question, last.
+
+`/handing-over-to-readers` owns this card form and its wording. Questions of one task go together at the boundary of the task. While a question waits, do the work that does not depend on it.
+
+**CA-14 Keep the answer where the next search finds it.** Write the person's answer into the ledger of earlier answers, with its date and the question it answered, so the search of CA-05 finds it first.
+
+## The gate
+
+The gate is the script `scripts/question_gate.py`. It reads a search record, checks it, and passes or returns the question.
+
+A search record is one JSON file per question in `.claude/checking-before-asking/records/` of the project:
+
+```json
+{
+  "question": "What does the requirement say the export does with empty rows?",
+  "kind": "fact",
+  "changes": "skip: the patch stays as it is; keep: the writer emits a blank line",
+  "searches": [
+    {"source": "docs/export.md", "looked_for": "empty rows", "result": "not found"},
+    {"source": "tracker export", "looked_for": "empty rows", "result": "could not read", "reason": "the token has expired"}
+  ],
+  "answerer": {"verdict": "not in the sources"}
+}
+```
+
+- `question` repeats the question sentence of the card word for word. The gate finds the search record by it.
+- `kind` is one of the six kinds of CA-01.
+- `result` is one of `quote`, `not found`, `could not read`, `not searched`. A `quote` entry carries the passage in `quote`, and its `source` is the file that holds the passage. A `could not read` or `not searched` entry carries `reason`.
+- A `fact` carries `searches` and the `answerer` verdict of CA-11.
+- An `intent`, a `consent`, an `action` and an `obligation` carry `why_person`: one sentence on why the person alone can answer. An `intent` also carries the search of the ledger of earlier answers.
+- A `conflict` carries two `quote` entries from two sources.
+
+```bash
+python3 -I <skill-dir>/scripts/question_gate.py check <record.json> [--transcript <session.jsonl>] [--sources <map.json>]
+python3 -I <skill-dir>/scripts/question_gate.py sample [--share 0.1] [--dir <project>]
+```
+
+`check` prints one problem per line. It exits with status 0 when the search record holds, 1 when it has problems and 2 when it cannot be read. It checks four things:
+
+1. The form the kind requires.
+2. Every quoted passage stands in the file its entry names.
+3. With `--transcript`: every local file a search names appears in a tool call of the session, and for a `fact` the session dispatched the `question-answerer` agent with the question in its dispatch message.
+4. With `--sources`, for a `fact`: every source the project's map lists is searched or carries "not searched" with its reason.
+
+The plugin's hook on `AskUserQuestion` runs the same check on the search record of each question of a card. When a card has no search record, or its search record fails, the hook returns the card to you with the problems: write or repair the search record and ask again. A failure of the gate itself lets the card pass with one line of notice. In plan mode you cannot write a search record, so the hook lets the card pass and logs that. Each hold and each pass is one line of `.claude/checking-before-asking/gate-log.jsonl`.
+
+A second hook runs at the end of a sub-agent's turn and of a session's turn. It acts only when the environment variable `CHECKING_BEFORE_ASKING_STOP` is `1`. It returns, once, a final message that ends in a question without a search record.
+
+A sub-agent cannot open the question dialog, so its question arrives in its final message: write the search record before that message. A pipeline or another plugin that keeps its own question cards calls `check` on the same format and acts on the exit status.
+
+The script reads the search record, the transcript, the source map and the files a search record names. It writes the log and its state under `.claude/checking-before-asking/` of the project. It opens no network connection. It uses the Python standard library alone.
+
+## Output
+
+Each question ends as one of three lines in the notes of the work: "closed" with the answer, its source and the quoted passage; "decided" with the decision and what would reverse it; or "asked" with the path of its search record. A question dropped by CA-02 leaves one line that says what made it idle.
+
+## Gotchas
+
+**CA-15 A search record nobody checks is filled in without the search.** The gate compares the search record with the session's transcript, and a source that no tool call of the session touched fails it. Write the search record from the calls you made, not from memory.
+
+**CA-16 Fewer questions is not the aim.** An agent that is only told to ask less starts to guess in silence. The aim is no avoidable question and no guessed fact that only the person holds. Report both counts when you report on the gate.
+
+**CA-17 The gate measures itself.** `sample` prints a random share of the questions the gate held. At the end of a task, show them to the person with the answer that closed each and the question "did this need you?". Record the replies. The share that needed the person is the gate's own error.
+
+The rules for changing this skill are in `maintenance/README.md`.

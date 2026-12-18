@@ -6,14 +6,15 @@
                                                 "questions", or a whole hook payload
     check_question.py --hook < hook-input.json  the plugin hook on AskUserQuestion
 
-A question that reaches the operator is one that passed the filters of rules 3–7: it could not
-be answered from the files, it changes the work, and it was not decided by default. The card
-makes those three facts visible, and this check holds the card to its form. Per question:
+A question that reaches the operator is one that passed the skill checking-before-asking, which
+owns the filters that rules 3–7 of references/rules.md point to: it could not be answered from the
+files, it changes the work, and it was not decided by default. The card makes those three facts
+visible, and this check holds the card to its form. Per question:
 
   ONE       exactly one question mark, and it closes the text (rule 19)
   FACT      a statement stands before the question: the fact and what the answer changes (2, 11, 17)
   WHY-ASKED the text says why the decision was not taken by default: irreversible, costly, or
-            known only to the addressee (rule 6)
+            known only to the addressee (rules 3–7; CA-09 of checking-before-asking)
   OPTIONS   every option carries a description that states its consequence (rule 18)
   IDENT     no run, workflow or agent identifier in the card (rule 14)
 
@@ -166,7 +167,7 @@ def problems(questions: list[dict]) -> list[str]:
             out.append(f"{label} FACT: no statement before the question; open with the fact and what the answer changes (rules 2, 11, 17)")
         haystack = " ".join([text] + [str(o.get("description") or "") for o in options])
         if not WHY_ASKED.search(haystack):
-            out.append(f"{label} WHY-ASKED: say why this is not decided by default: irreversible, costly, or known only to the addressee (rule 6); "
+            out.append(f"{label} WHY-ASKED: say why this is not decided by default: irreversible, costly, or known only to the addressee (rules 3–7; CA-09 of checking-before-asking); "
                        f"the check reads the reason by one of: {', '.join(WHY_ASKED_WORDS)}")
         for o in options:
             desc = str(o.get("description") or "").strip()

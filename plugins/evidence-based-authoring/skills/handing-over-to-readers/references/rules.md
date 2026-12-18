@@ -1,6 +1,6 @@
 # Rules of the reading contract
 
-A question reaches the addressee only after it has passed the filters of rules 3–9, and every delivered item is written to the addressee's two parameters: what they can open themselves and the format in which they receive the text. The addressee is whoever reads and decides: a client, a neighboring team, a product owner, or the operator of this session. Our documents are everything we already hold: the contract, the specification, the decisions taken, reports, measurements, source files, the session transcript, the decision registry.
+A question reaches the addressee only after it has passed `/checking-before-asking` and the checks of rules 8 and 9, and every delivered item is written to the addressee's two parameters: what they can open themselves and the format in which they receive the text. The addressee is whoever reads and decides: a client, a neighboring team, a product owner, or the operator of this session. Our documents are everything we already hold: the contract, the specification, the decisions taken, reports, measurements, source files, the session transcript, the decision registry.
 
 The rules shape the delivered text. The reasoning that produces it runs first, unconstrained by them. The check scripts name rules by number, so a rule held back keeps its number as a gap. A rule states the limit of its evidence in its own words where that limit narrows its use.
 
@@ -15,16 +15,13 @@ The rules shape the delivered text. The reasoning that produces it runs first, u
 
 ## Where candidates come from
 
-1. A candidate for the list is any place where the work runs into someone else's decision or data: an open question from a report, a discrepancy between documents, a missing input. Our own decision is not a candidate. For the operator, "someone else's decision" is the operator's decision and "someone else's data" is what the operator alone knows. The agent's decision does not enter the list: the agent takes it and writes it to the registry (rule 6).
+1. A candidate for the list is any place where the work runs into someone else's decision or data: an open question from a report, a discrepancy between documents, a missing input. Our own decision is not a candidate. For the operator, "someone else's decision" is the operator's decision and "someone else's data" is what the operator alone knows. The agent's decision does not enter the list: the agent takes it and writes it to the registry (rules 3–7 and 25).
 2. Each candidate is written first as the pair "the fact we know" and "what the answer changes", and only then as a question.
 
 ## Checks in order, until the candidate drops out
 
-3. Is the answer already known? We search our documents, the data, the project's ledger of earlier answers (`scripts/records.py ledger find`), and what we can check ourselves in reasonable time: open the file, count, run it. Found or checked, the question closes with the registry line "closed, basis". The check closes only the questions it answers, and a question about what the addressee alone holds is still asked, since coding agents left without such a prompt almost never ask at all.
-4. Does the answer change our work? For each possible answer we name what we would do differently: the scope, the design, the verification protocol, the schedule. If no answer changes anything, the question is dropped, however interesting it is.
-5. Is the gap in our own knowledge? If the answer is recoverable from our own material by research we can do ourselves, the research comes first and the question about the decision after it. Research in place of a question costs exploration.
-6. Can it be decided by default? The decision is reversible, we have a basis, and an error is cheap: we decide ourselves, tell the addressee as a fact and write a registry line (rule 25). Only the irreversible, the costly and what the addressee alone knows is asked. A question that reaches the addressee says why it was not decided by default. The plugin's hook on `AskUserQuestion` (`hooks/hooks.json`, running `scripts/check_question.py --hook`) rejects a question without it.
-7. Is it their decision or ours? A question is asked when its answer changes our work. One that changes only their purchase, process or organization is dropped, except the one decision we need as an input (which option they choose). For the operator: a question that changes only how the agent works (which tool, in which order) is not asked.
+3–7. A candidate goes through `/checking-before-asking` before the checks of rules 8 to 10. That skill owns the filters that decide whether a question is asked at all, and it closes, drops or decides every question it can. A question that reaches the addressee says why it was not decided by default. The plugin's hook on `AskUserQuestion` (`hooks/hooks.json`, running `scripts/check_question.py --hook`) rejects a question without it.
+
 8. Is it already asked elsewhere? One topic lives in one item. Duplicates merge, and an overlap becomes a cross-reference.
 9. Is it internal? Inconsistencies of our own documents, our licenses, fallbacks, estimates for our own team go to a separate internal block that is not delivered to the addressee.
 10. The filters are independent tests: an item that passes one may fall on another.

@@ -23,7 +23,7 @@ A deliverable is long when it explains a mechanism, carries a decision among opt
   4. the records of the meetings and reviews where the reader spoke
   5. the documents the reader wrote.
 
-  A question whose answer stands there is not asked (rule 3 of `references/rules.md`).
+  A question whose answer stands there is not asked (CA-05 and CA-08 of `/checking-before-asking`).
 - **Taken from them: what the reader said and what they asked.** The records give the reader's own word for a thing, what they asked or corrected after an earlier deliverable, what they said they work with, and what they decided and on what basis. Each goes into the reader record with its basis: `records.py reader add --topic ... --lacks ... --words ... --basis "their question after the report on the cache"`. Writing students who had read records of readers thinking aloud over a text predicted more of the next readers' problems afterwards (5.25 a text against 3.25 before), while students taught by other methods, audience-analysis heuristics among them, predicted fewer than before (2.46 against 3.04).
 - **A level enters the record from the reader's own answer or question.** How a person writes, and what they have written, do not show what they lack: a baseline that read a user's earlier dialogue inferred the user's expertise correctly in 16 to 20 % of cases, and a model handed a researcher's own publications marked the terms the researcher did not know at F1 64.2 against 63.1 with nothing about the researcher, a difference inside the spread of the measure. So a level is written from the reader's answer to a probe (§ The intake dialogue) or from what they asked.
 
@@ -45,7 +45,7 @@ The dialogue takes at most three turns, each one question card in the card form 
 3. **The depth, only when turns 1 and 2 leave it open.** Ask whether the reader wants the whole mechanism step by step, or what changed and what is theirs to decide.
 
 - Stop as soon as the answers settle what to explain and how deep: one or two probing turns recovered a reader's level in most cases.
-- Every option says what the deliverable will then contain: "then I leave out how the cache is keyed", where a bare label such as "expert" says nothing of it. A question whose answer would not change the deliverable is not asked (rule 4 of `references/rules.md`).
+- Every option says what the deliverable will then contain: "then I leave out how the cache is keyed", where a bare label such as "expert" says nothing of it. A question whose answer would not change the deliverable is not asked (CA-02 of `/checking-before-asking`).
 - Record the answers before writing: `records.py reader add --topic ... --holds ... --lacks ... --use ... --depth ... --basis "intake dialogue" --turns <cards asked>`.
 
 ## After the deliverable
