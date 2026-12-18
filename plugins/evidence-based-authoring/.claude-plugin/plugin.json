@@ -1,6 +1,6 @@
 {
   "name": "evidence-based-authoring",
-  "version": "12.14.0",
+  "version": "12.15.0",
   "description": "Evidence-based authoring: web research with source verification, ideas generated, tested and repaired by techniques with tests behind them, questions answered by the agent's own experiment, AI context files whose rules name what they rest on, rules admitted by the scientific method with a record of the test each rests on, diagnoses weighed against their named rival explanations, and reports and explanations told as a story with pictures and a checkable list, sent as text or as a page with voice, with questions as decision cards, a problem led from its statement to a recorded choice, and a gate that lets a question reach a person only with a checked record of the search",
   "author": {
     "name": "Aleksei Sheifler",

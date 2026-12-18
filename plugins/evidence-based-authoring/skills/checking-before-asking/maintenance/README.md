@@ -14,6 +14,7 @@ A rule changes together with its line: a sentence that is added to or reworded i
 - The gate: `SKILL.md` § The gate, `scripts/question_gate.py`, whose docstring states the record format, the checks and the exit statuses, its tests in `maintenance/tests/`, the hook entries in `../../hooks/hooks.json`, and the lines of `skill-provenance.md` keyed `SKILL.md § The gate`. The record format and the exit statuses are the surface that other plugins and pipelines call, so a change to either is announced to them.
 - The independent attempt: CA-11, the agent `../../agents/question-answerer.md`, the third check of the gate, which looks for the dispatch of that agent with the question, and the lines keyed `Agent:`.
 - The planned test: `evals/planted-facts/protocol.md` and the line `H-CA-11`. The files of the package that the protocol names stay unchanged between the commit that registers the hypothesis and the last run.
+- The answerer check: `evals/answerer-check/protocol.md` and the line `H-CA-18`. The protocol and the line are committed before a run, and the results enter in the commit that moves a standing. A change of `../../agents/question-answerer.md` or of CA-01 to CA-10 after the protocol's commit is a change of what it tests: register the check again before a run.
 
 ## Checks before a commit
 

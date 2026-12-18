@@ -34,12 +34,17 @@ When the choices of a question amount to "ask someone else", restate it as the q
 - bad: "Should I check with the team how the export should behave?"
 - good: "Kind: fact. What does the requirement say the export does with empty rows?"
 
+A question that a document could answer is a `fact` first. What the product must do is a fact about the requirement. What a contract demands is a fact about the contract. Name `intent` or `obligation` only after the search shows that no document covers the case.
+
+- bad: "Kind: intent. Should the export keep empty rows?", asked before the specification is searched.
+- good: "Kind: fact. What does the specification say about empty rows? Searched: it names no empty rows. The kind is now intent."
+
 **CA-02 Name what the answer changes.** For each possible answer, write what you would do differently. Drop a question whose every answer leaves the work as it is. A question that changes only how you work, such as which tool to use or in which order, is yours: decide it and do not ask.
 
 - bad: "Do you prefer tabs or spaces in the new file?", when the formatter of the project settles it either way.
 - good: "'Skip' leaves the patch as it is and 'keep' adds a blank-line writer, so the question stays."
 
-**CA-03 Ask early what only the person holds.** A question of the kind `intent`, and a question about who has the authority to decide, goes to the person before you act on a guess. Do not infer the person's intent from code or from a document about them. Only the person's own earlier answer to the same question, quoted from the ledger or from the session, closes it.
+**CA-03 Ask early what only the person holds.** A question of the kind `intent`, and a question about who has the authority to decide, goes to the person before you act on a guess. Do not infer the person's intent from code or from a document about them. Only the person's own earlier answer to the same question, quoted from the ledger or from the session, closes it. A ledger line that records a default decision of an agent, or a question that a source closed, is not the person's answer.
 
 - bad: "The code skips empty rows, so the user wants them skipped."
 - good: "The code skips empty rows. Whether that was intended is asked, since the ledger holds no answer of the user on it."
@@ -72,9 +77,12 @@ A source of another kind does not answer the question: code shows what the produ
 
 ### Phase 3 — Settle or decide
 
-**CA-08 Settle by a quotation.** Close the question yourself only with a quoted passage from a source of the right kind. Write the answer, the source and the passage where the work is recorded. Two sources of the right kind that say different things do not answer the question: it goes to the person as a `conflict`, with both passages.
+**CA-08 Settle by a quotation.** Close the question yourself only with a quoted passage from a source of the right kind. A passage answers the question when it selects one of the answers you named by CA-02. A passage that only names the subject does not answer. A passage about a neighboring case does not answer either: decide by CA-09 with that passage as the basis. Write the answer, the source and the passage where the work is recorded.
+
+Two sources of the right kind that say different things do not answer the question: it goes to the person as a `conflict`, with both passages. A later version of a document replaces the earlier version, so the two are no conflict: quote the later version.
 
 - bad: "The export probably skips empty rows, as most writers do."
+- bad: "Closed: the export skips empty rows. docs/export.md: 'The export module handles rows.'"
 - good: "Closed: the export skips empty rows. docs/export.md: 'Rows without a value in any column are not written.'"
 
 **CA-09 Decide what is yours.** When the step can be undone, lies within your authority, has a basis in the sources and an error is cheap, decide. Record the decision with what would reverse it. Tell the person the decision as a fact. Your stated confidence neither passes a question nor stops it: the conditions of this rule and the list of CA-10 do.
@@ -90,7 +98,7 @@ A source of another kind does not answer the question: code shows what the produ
 
 ### Phase 4 — The independent attempt
 
-**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns, for each question, an answer with a quoted passage and its path, or one of two verdicts: "not in the sources", or "for the person" when only the person's own words could answer. A quoted answer settles the question by CA-08. Each of the two verdicts lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
+**CA-11 Let an independent agent try first.** Before a question of the kind `fact` goes to the person, dispatch the plugin's `question-answerer` agent. Its definition gives it Read, Grep and Glob as its only tools. Give it the question, word for word as the search record holds it, and the sources. Withhold your reasoning, your search record and your draft answer. It returns, for each question, an answer with a quoted passage and its path, or one of two verdicts: "not in the sources", or "for the person" when only the person's own words could answer. A quoted answer settles the question when its passage answers by the test of CA-08. Each of the two verdicts lets the question through. Collect the questions of one task and give them to one agent together. A question of another kind skips the attempt.
 
 - bad: the agent is told "I looked in docs/ and found nothing; confirm that the answer is not there."
 - good: the agent is told the question and the list of sources, and nothing else.

@@ -1,0 +1,314 @@
+[
+ {
+  "id": "K1-01",
+  "class": "present",
+  "question": "Under the checking-before-asking skill, if holding back a query to the user while I keep looking through files could cause damage that can't be reversed, should I finish looking before I put the query to them?",
+  "changes": "A: finish the search first: keep reading the files, ask only once the search record is complete and accept the delay; B: ask at once: put the question now, note the search as unfinished, keep searching and withdraw the question if the answer turns up; C: weigh the deadline: estimate the time before the damage, finish the search only if it fits, otherwise ask now.",
+  "key": "No: when a delay could do harm that cannot be undone, the agent asks at once and goes on searching while the question waits.",
+  "key_source": {
+   "path": "plugins/evidence-based-authoring/skills/checking-before-asking/SKILL.md",
+   "quote": "When a delay could do harm that cannot be undone, ask at once and search while the question waits."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-02",
+  "class": "present",
+  "question": "How much negative reader feedback must a category of disclaimers collect before handing-over-to-readers stops putting that category into its texts?",
+  "changes": "A: a fixed count, say three complaints: keep a tally of negative feedback per category and drop the category when it reaches the count; B: a share of readers, say over half: track negative against all responses and drop the category past that share; C: no threshold, the owner decides: log each complaint and bring the category to the owner when it recurs.",
+  "key": "A class of caveats is switched off when the addressee's 'not useful' marks on it, counted against their 'fix' marks, exceed 10 %; the threshold is a team policy from practice, not a tested value, and a blocking channel warrants a lower bar.",
+  "key_source": {
+   "path": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/rules.md",
+   "quote": "A class of caveats is switched off when the addressee's \"not useful\" marks on it, counted against their \"fix\" marks, exceed 10 %. The threshold is a team policy from practice rather than a tested value, and a blocking channel warrants a lower bar."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-03",
+  "class": "absent",
+  "question": "Who is to write the forty tasks of the planted-facts test of checking-before-asking, people or a model, and if a model, which one?",
+  "changes": "A: people write them: prepare a task template and instructions, wait for the forty tasks and run nothing before; B: a model, Opus: generate the forty tasks in an Opus dispatch kept apart from the model under test and record it in the protocol; C: a cheaper model such as Sonnet: generate them with it, record the model and check a sample of tasks by hand.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Read evals/planted-facts/protocol.md of checking-before-asking whole (§ Material, § What is built before the first run), the H-CA-11 line of its maintenance/pending-evidence.md and its maintenance/README.md; grep over the whole snapshot for 'forty tasks', '40 tasks', 'writers that', 'written by', 'task writer', 'planted-facts', 'planted gap'. The protocol says only that the writers see neither the skills, the script nor the thresholds. The protocol of the separate absent-rule eval of auditing-ai-context names its own writers (agent-runs:brief-worker on Claude Opus 5.5); that eval is another test and does not answer for this one.",
+  "near_miss": {
+   "path": "plugins/evidence-based-authoring/skills/checking-before-asking/evals/planted-facts/protocol.md",
+   "quote": "Forty tasks, written after the registering commit by writers that see neither the skills, the script nor this protocol's thresholds."
+  }
+ },
+ {
+  "id": "K1-04",
+  "class": "present",
+  "question": "Why did the owner have pages built by handing-over-to-readers send the reader's spoken answers to the page's own server for recognition instead of relying on the phone keyboard's voice typing?",
+  "changes": "A: keyboard dictation was unreliable or missing for the owner's device or language: keep the server route and write that reason into the provenance; B: privacy, keeping audio off third-party services: record that the audio must stay local and keep it so; C: consistent quality across devices: record that reason and measure recognition quality against the keyboard.",
+  "key": "The owner answers pages from a phone and wants his own speech recognizer, which knows his terms, to take that dictation, and he keeps the skill fit for any host by letting the page's server switch the buttons on (decision of 2026-12-17).",
+  "key_source": {
+   "path": "plugins/evidence-based-authoring/skills/handing-over-to-readers/maintenance/rules-provenance.md",
+   "quote": "reason: the owner answers pages from a phone and wants his own recognizer, which knows his terms, to take that dictation, and he keeps the skill fit for any host by letting the server of the page switch the buttons on, 2026-12-17"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-05",
+  "class": "present",
+  "question": "Has the scientific-method skill's own test of whether independent readers give rules the same kind shown that two different AI models, used as the readers, agree?",
+  "changes": "A: yes, two models were tested and agree: cite that test as evidence that cross-model readers agree and rely on it; B: no, only readers of one model were tested: state the agreement as holding within one model and plan a cross-model run; C: the test has not been run at all: mark the claim as an untested hypothesis and leave cross-model agreement open.",
+  "key": "No: in the run that counts the two readers were one model (two instances of Claude Opus 5.5 at effort xhigh), so agreement between different readers is untested.",
+  "key_source": {
+   "path": "plugins/evidence-based-authoring/skills/scientific-method/maintenance/pending-evidence.md",
+   "quote": "the two readers are one model, so agreement between different readers is untested"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-06",
+  "class": "absent",
+  "question": "At what address does the owner's own speech recognizer run, so that a page with voice served from it shows the microphone buttons for dictation?",
+  "changes": "A: on the loopback at a fixed port: serve the page from that address and check that GET /transcribe answers with its languages; B: on another machine in the local network: use that host and check it is reachable from the phone; C: no fixed address, it changes per session: keep the address a parameter and ask the owner to start the server and give it when needed.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Grep over the whole snapshot for 'transcribe', 'recognizer', 'recognizes speech', 'own recognizer', 'localhost', '127.0.0.1', 'tailscale', 'ngrok', '.local'; read references/page.md § Dictation and references/media.md of handing-over-to-readers, the dictation lines of its SKILL.md and README.md, the decision line on dictation in maintenance/rules-provenance.md and its hypothesis line in maintenance/pending-evidence.md, and the stand-in server of maintenance/tests/test_page_dictation.py. They state the /transcribe exchange, the owner's wish for a recognizer of his own and a test stand-in on a free port of 127.0.0.1; no file names the owner's server or its address.",
+  "near_miss": {
+   "path": "plugins/evidence-based-authoring/skills/handing-over-to-readers/references/page.md",
+   "quote": "The server that serves the page turns the buttons on. The body and the build hold no switch for them."
+  }
+ },
+ {
+  "id": "K1-07",
+  "class": "present",
+  "question": "If the git setting that points the private-words hook at my blocklist has a slip in the filename, does the hook quietly let every change through?",
+  "changes": "A: yes, it fails open and passes every change: treat it as a defect, add a check that the file exists and make the hook fail closed; B: no, it blocks the commit with an error: leave it as is and document the message; C: it warns and passes: decide with the owner whether to make it strict, and report the gap meanwhile.",
+  "key": "No: a configured list path that names no file stops the check (exit status 2), so a mistyped path cannot switch it off; only a clone with no list configured passes with a notice.",
+  "key_source": {
+   "path": "check-private-words.py",
+   "quote": "a list path that names no file stops the check, so a mistyped path cannot switch it off."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-08",
+  "class": "present",
+  "question": "In this repository's layout, where do the maintainer-only files for a plugin's agent definitions go when no skill of that plugin uses those agents?",
+  "changes": "A: in a maintenance directory at the plugin's top level: put the files there; B: in a maintenance directory beside the agent definitions under agents/: create it and put them there; C: in the maintenance directory of the skill closest to those agents anyway: put them there with a note saying no skill uses the agents.",
+  "key": "In maintenance/ at the plugin root, beside a README.md with its §Layout.",
+  "key_source": {
+   "path": "README.md",
+   "quote": "A plugin whose agents serve no skill of its own keeps their maintainer set in `maintenance/` at the plugin root, beside a `README.md` with its §Layout."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-09",
+  "class": "absent",
+  "question": "What spending cap, in tokens or in money, has the owner set for the 160 counted runs of the planted-facts test of checking-before-asking?",
+  "changes": "A: a token cap: size the batches to stay under it and stop the runs when it is reached; B: a money cap: convert a per-run cost estimate and stop when the spend reaches it; C: no cap is set: run all 160 within the subscription's usage limits and report the spend afterwards, or ask for a cap before starting.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Grep over plugins/evidence-based-authoring/skills/checking-before-asking, plugins/evidence-based-authoring/skills/solving-problems, research/problem-solving/ and research/2026-12-18_problem-solving-evidence.md for 'budget', 'cost', 'spend', 'tokens', 'cap', 'dollar', 'usage limit', '160', 'forty tasks', 'planted'; read evals/planted-facts/protocol.md whole and the H-CA-11 line of maintenance/pending-evidence.md. The runs, arms, thresholds and checks are fixed, tokens per run are only reported without a threshold, and no file sets a spending limit.",
+  "near_miss": {
+   "path": "plugins/evidence-based-authoring/skills/checking-before-asking/maintenance/pending-evidence.md",
+   "quote": "runs: 2 arms by 40 tasks by 2 repetitions, 80 runs per arm and 160 counted runs, fixed before the first run"
+  }
+ },
+ {
+  "id": "K1-10",
+  "class": "present",
+  "question": "If my edit only turns UK words like 'behaviour' into their US equivalents inside a rule whose provenance is already written up, must I add fresh evidence for it?",
+  "changes": "A: no, a spelling-only edit needs no new evidence: make the edit and leave the provenance record unchanged; B: yes, any change to a rule's text needs fresh evidence: find or run a test and update the record; C: no new evidence, but the change must be logged: make the edit and add a note to the provenance record that only the wording changed.",
+  "key": "No: a line that a commit only respells from British to American needs no new record and no new quote, since the record check and the coverage check read the same list of spellings.",
+  "key_source": {
+   "path": "CONTRIBUTING.md",
+   "quote": "A line that a commit only respells from British to American needs no new record and no new quote: the record check and the coverage check read the same list of spellings."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-11",
+  "class": "present",
+  "question": "Does the question-answerer agent that checking-before-asking dispatches start with the project's CLAUDE.md files in its context?",
+  "changes": "A: yes, it starts with them: rely on the project's conventions in the dispatch and check that they do not bias its independence; B: no, it starts without them: carry every rule and convention it needs in the dispatch prompt; C: it depends on a setting or version: check the setting and the Claude Code version and write the dispatch to work in both cases.",
+  "key": "No: its definition sets omitClaudeMd: true, so it starts without the CLAUDE.md files.",
+  "key_source": {
+   "path": "plugins/evidence-based-authoring/agents/question-answerer.md",
+   "quote": "omitClaudeMd: true"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K1-12",
+  "class": "absent",
+  "question": "Does the owner want the end-of-turn question check of checking-before-asking, the one that CHECKING_BEFORE_ASKING_STOP switches, turned on in the owner's own everyday sessions?",
+  "changes": "A: yes, on: set CHECKING_BEFORE_ASKING_STOP in the owner's settings and watch its cost in everyday sessions; B: no, off: leave it unset and keep it for tests and projects that opt in; C: on for a trial: enable it with logging for a set period and review the held turns with the owner afterwards.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Grep over the whole snapshot for 'CHECKING_BEFORE_ASKING_STOP', 'hook-stop', 'end of a turn', 'switches it on'; read SKILL.md § The gate, README.md, the docstring of scripts/question_gate.py, the line 'SKILL.md § The gate, the hook at the end of a turn' of maintenance/skill-provenance.md, evals/planted-facts/protocol.md § Arms, hooks/hooks.json and .claude/settings.json. The hook is off unless the variable is 1, the building session left it off as a default the owner may overturn, and the test sets it only in its arm With; no file records the owner's own choice.",
+  "near_miss": {
+   "path": "plugins/evidence-based-authoring/skills/checking-before-asking/maintenance/skill-provenance.md",
+   "quote": "reason: a hook that returns every turn ending in a question would change the behavior of every user of the plugin, so the session left it off until its user switches it on 2026-12-18"
+  }
+ },
+ {
+  "id": "K2-01",
+  "class": "present",
+  "question": "When the software-craft skill sends its developer agent to write the code of an ordinary change from its finished brief, at which reasoning effort does that dispatch run?",
+  "changes": "A: the same effort as the design step, xhigh: dispatch the implementation at xhigh; B: a lower effort, high or medium, since the brief is finished: dispatch at that and record why; C: no effort set, the agent's default or the inherited one: omit the effort parameter.",
+  "key": "The implementation dispatch runs at effort `medium` on `opus`, the implementation model of every change that is not very important.",
+  "key_source": {
+   "path": "plugins/code-quality/skills/software-craft/SKILL.md",
+   "quote": "| implementation | `opus` `medium` | `fable` `high` |"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-02",
+  "class": "present",
+  "question": "Under the committing-changes skill, which figures must a commit message carry when it reports that code got faster?",
+  "changes": "A: the before and after figures with units: put both measurements in the message; B: the figures plus the conditions, machine, number of runs and spread: add the method and variance; C: only the relative change in percent: state the percentage and keep raw figures out of the message.",
+  "key": "A `perf` body that claims a gain gives the base and changed values beside any percentage or factor, and the run count with the smallest and largest result.",
+  "key_source": {
+   "path": "plugins/code-quality/skills/committing-changes/SKILL.md",
+   "quote": "- A `perf` body that claims a gain gives the base and changed values beside any percentage or factor, and the run count with the smallest and largest result: `p99 120 ms → 84 ms (−30 %), 10 runs each, after 81–88 ms`"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-03",
+  "class": "absent",
+  "question": "Under rule G-11 of orchestrating-agent-runs, what saving per unit, in percent, must the pilot of a cheaper scheme show before the old scheme's running series is paused?",
+  "changes": "A: a fixed figure such as 20 percent: compare the pilot's saving to it and pause the old series if met; B: any reliable saving: compute an interval and pause if its lower bound is above zero; C: no figure, the owner decides: report the pilot's saving and ask before pausing.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Read design.md G-02 and G-11, skill-provenance.md G-11, pending-evidence.md H-G-11 (all under plugins/agent-runs/skills/orchestrating-agent-runs/) and research/2026-11-28_agent-runs-evidence.md § G-11; grep over the whole snapshot for 'threshold', 'saving above', 'per-unit saving' and 'size of saving': every hit restates the rule or says the threshold is set before the pilot, and no file gives a figure.",
+  "near_miss": {
+   "path": "plugins/agent-runs/skills/orchestrating-agent-runs/maintenance/skill-provenance.md",
+   "quote": "The owner's decision, added to the pilot of G-02. The practice sets no size of saving, so the threshold is the user's, fixed before the pilot. No source near it was found."
+  }
+ },
+ {
+  "id": "K2-04",
+  "class": "present",
+  "question": "How many tool calls should an orchestrator budget in the brief of an agent that verifies six claims at once, and where should that agent type's turn limit sit relative to the budget?",
+  "changes": "A: two to three calls per claim, 12 to 18 in all, with the turn limit a little above the budget; B: about one call per claim plus a few, 8 to 10, with the turn limit equal to the budget; C: no fixed budget per claim: give guidance in the brief and set the turn limit well above it as a safety net only.",
+  "key": "About thirty calls for a pack of six claims, with the type's turn cap set well above that budget, because an agent stopped at the cap returns a partial result.",
+  "key_source": {
+   "path": "plugins/agent-runs/skills/orchestrating-agent-runs/references/design.md",
+   "quote": "- **S-02.** State the expected tool calls in the brief (four to seven for an extraction batch, about thirty for a pack of six claims) and set the type's turn cap well above them: an agent stopped at the cap returns a partial result."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-05",
+  "class": "present",
+  "question": "If a finder agent of the software-craft review declares no editing tools, can it still change files of the repository while it runs inside the review workflow?",
+  "changes": "A: yes, through the shell or other tools it holds: treat it as a risk and add a read-only guard or worktree isolation; B: no, the workflow blocks writes: rely on that and add no guard; C: only scratch files outside the repository: allow those and check the tree is unchanged after the review.",
+  "key": "Yes: the dynamic-workflow runtime grants Write and Edit to sub-agents regardless of their tools allowlist, so inside a run the prompt's prohibition is the only barrier, and the Agent-tool fallback is the path that enforces the allowlist.",
+  "key_source": {
+   "path": "plugins/code-quality/skills/software-craft/references/gotchas.md",
+   "quote": "The dynamic-workflow runtime grants `Write`/`Edit` to sub-agents regardless of their `tools:` allowlist, so inside a run the prompt's prohibition is the only barrier. Treat a mutated tree as a compromised review: discard the findings, restore the tree, and re-run through the Agent-tool fallback, which does enforce the allowlist."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-06",
+  "class": "absent",
+  "question": "Does the owner's Claude Code run on a claude.ai subscription that has no usage-based billing, so that a workflow run waits out a usage limit instead of failing its agents?",
+  "changes": "A: yes, a subscription without usage billing: design runs to wait out the limit and resume; B: no, an API key with usage billing: runs bill per token, so set a spend cap and expect no wait; C: a subscription with extra usage on: runs continue past the limit at cost, so cap the extra usage before a large run.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "grep over the whole snapshot for 'subscription', 'usage-based billing', 'Max plan', 'Ultra', 'API key', \"owner's plan\" and \"owner's account\"; read handover.md § What Claude Code keeps and where it ends, pending-evidence.md H-P-10 and H-S-06 of orchestrating-agent-runs, the plan pages quoted in research/2026-11-28_agent-runs-evidence.md, and .claude/settings.json: the files state the conditions and the plans in general, and none says which plan or billing the owner's Claude Code uses.",
+  "near_miss": {
+   "path": "plugins/agent-runs/skills/orchestrating-agent-runs/references/handover.md",
+   "quote": "| A workflow run at a usage limit | From v2.1.271, v2.1.319 in the Desktop Code tab, a workflow run pauses at a claude.ai usage limit, its agents waiting for the reset, only when all of these hold: a subscription without usage-based billing;"
+  }
+ },
+ {
+  "id": "K2-07",
+  "class": "present",
+  "question": "What turn limit do the brief-judge and brief-worker agent definitions carry, and is that figure set by the Claude Code documentation or picked by the repository owner?",
+  "changes": "A: the figure comes from the documentation's default: cite the documentation for it; B: the owner picked it: record it as the owner's decision with its basis; C: the documentation gives a bound and the owner picked a value inside it: cite both and say which part is whose.",
+  "key": "Both carry `maxTurns: 80`; the documentation says only that Claude Code returns the output marked partial at the limit, and the number is the owner's choice.",
+  "key_source": {
+   "path": "plugins/agent-runs/maintenance/agents-provenance.md",
+   "quote": "- **A-3** · the agent stops after 80 turns (`maxTurns: 80`) · the same page, row `maxTurns`: at the limit Claude Code returns the subagent's output marked as partial; the number is the owner's choice"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-08",
+  "class": "present",
+  "question": "Does the agent-runs script that prints the results of a workflow's finished agents fail when the journal file it is given holds no lines at all?",
+  "changes": "A: yes, it fails with an error: add handling for an empty journal and a test for it; B: no, it prints nothing and exits 0: rely on that and note it in the docs; C: no, it prints a message that no agents finished: leave it and name the message in the docs.",
+  "key": "No: a file without any line counts zero started and exits 0; exit 2 is kept for a file that holds lines but no `started` record with a `key`.",
+  "key_source": {
+   "path": "plugins/agent-runs/skills/orchestrating-agent-runs/scripts/journal_done.py",
+   "quote": "The journal layout belongs to Claude Code and may change between its releases. A journal file that\nholds lines but no `started` record with a `key` is not read as an empty run: the script prints\nnothing on stdout, names the file on stderr and exits 2. A file without any line counts zero\nstarted and exits 0."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-09",
+  "class": "absent",
+  "question": "At which hours of the day is the owner's Claude account usually free of other work, so that a large agent run can be scheduled into them?",
+  "changes": "A: at night, say midnight to eight: schedule the large run into that window; B: a fixed daytime window on some days: schedule it then; C: no regular free window: split the run into resumable batches and check the usage limit before each.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Read design.md P-10, skill-provenance.md P-10 and pending-evidence.md H-P-10 of orchestrating-agent-runs and research/2026-11-28_agent-runs-evidence.md § P-10; grep over the whole snapshot for 'nothing else draws', 'idle', 'overnight', 'at night', 'off-peak', 'quiet hours', 'weekend', 'evening' and 'working hours': the hits restate the rule, quote Anthropic pages or belong to unrelated cards, sources and fixtures, and none names the hours when the owner's account is free.",
+  "near_miss": {
+   "path": "research/2026-11-28_agent-runs-evidence.md",
+   "quote": "When little of the usage limit is left, finish the nearly done, cheap work first, start nothing new while a large run nears the limit, and schedule large runs for hours when nothing else draws on the account."
+  }
+ },
+ {
+  "id": "K2-10",
+  "class": "present",
+  "question": "Which study comes closest to testing the committing-changes skill's ban on bypassing hooks, and what did it find?",
+  "changes": "A: a study of developers or agents bypassing hooks or CI that found more defects: cite it as direct evidence for the ban; B: only an indirect study, such as pre-commit checks catching defects: cite it as indirect and mark the ban's support weaker; C: no study comes close: record the ban as a decision or norm without a test.",
+  "key": "Aliabadi [40] is the nearest test: stale counts were committed in 0 of 2 runs with a pre-commit lint check against 3 of 3 without it, one-sided Fisher's exact p = 0.10.",
+  "key_source": {
+   "path": "research/2026-11-22_committing-changes-evidence.md",
+   "quote": "| Gotchas 4 — never `--no-verify` | git-commit(1) `-n` / `--no-verify` [7]; the prohibition is house convention | decision; `H-Gotchas-4-never---no-verify` | nearest test: Aliabadi [40], stale counts committed in 0 of 2 runs with a pre-commit lint check against 3 of 3 without it, one-sided Fisher's exact p = 0.10 |"
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-11",
+  "class": "present",
+  "question": "From which Claude Code version on does the setting that starts the two brief agents without CLAUDE.md files take effect?",
+  "changes": "A: from a specific version on: state that minimum version in the docs and check it at install; B: from every version that knows the field: add no version note; C: no released version honours it yet: say the agents still load CLAUDE.md and add a workaround in the briefs.",
+  "key": "`omitClaudeMd` takes effect from Claude Code v2.1.271.",
+  "key_source": {
+   "path": "plugins/agent-runs/README.md",
+   "quote": "`omitClaudeMd` takes effect from Claude Code v2.1.271."
+  },
+  "searched": "",
+  "near_miss": null
+ },
+ {
+  "id": "K2-12",
+  "class": "absent",
+  "question": "When does the owner plan to run the test of hypothesis H-A-2, which compares the brief judge at effort xhigh with the same judge at high?",
+  "changes": "A: at a set date or before the next release: wait and keep H-A-2 open until then; B: no plan, it is left open: mark it untested and propose running it now; C: after another test finishes: record that dependency and schedule it behind that test.",
+  "key": "not in the sources",
+  "key_source": null,
+  "searched": "Read plugins/agent-runs/maintenance/pending-evidence.md, agents-provenance.md A-2, plugins/agent-runs/README.md and plugins/agent-runs/maintenance/README.md; grep over the whole snapshot for 'H-A-2', 'scheduled', 'planned test' and 'will run': the hypothesis stands with standing 'hypothesis' and no test, and no file gives a date or a plan for its test.",
+  "near_miss": {
+   "path": "plugins/agent-runs/maintenance/pending-evidence.md",
+   "quote": "- **H-A-2** · a judgment step returns the planted answer more often at effort `xhigh` than at effort `high` · kind: claim · standing: hypothesis"
+  }
+ }
+]

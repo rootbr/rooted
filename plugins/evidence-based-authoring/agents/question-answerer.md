@@ -20,8 +20,8 @@ Use `Read`, `Grep` and `Glob` on those sources and on nothing else. Run nothing.
   - bad: the question asks what the export does with empty rows, and the passage is "The export module handles rows."
   - good: "Rows without a value in any column are not written."
 - Code answers what the product does now. It never answers what was intended or what a person wants.
-- A question about a person's intent, priority, preference or authority to decide is answered only by a record of that person's own words on the same point. Without such a record, the verdict of the question is "for the person". Do not infer the answer.
-- Two passages that state different things are a conflict. Return both.
+- A question about a person's intent, priority, preference or authority to decide is answered only by a record of that person's own words on the same point. A ledger line is that person's words when it records an answer the person gave; a line that records a decision an agent took by default is the agent's. Without such a record, the verdict of the question is "for the person". Do not infer the answer.
+- Two passages that state different things are a conflict. Return both. A later version of a document replaces the earlier version: answer from the later version, and return no conflict.
 
 ## How to search
 
