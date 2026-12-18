@@ -1,0 +1,936 @@
+{
+ "manifest": [
+  {
+   "cell": "judge-opus",
+   "n": 1,
+   "pairs": [
+    "00767a35940c",
+    "07a84e783918",
+    "07d7a2e415ae",
+    "0844c3bfb684",
+    "08de8c68b798",
+    "0c47879bd74e",
+    "0d84d5130d68",
+    "0d8bd761fa8a",
+    "108450786dec",
+    "1110ab006576",
+    "1221ea1b29df",
+    "1269043b48d5",
+    "155e9a39931d",
+    "17abe87b595e",
+    "1b57ae6b1e80"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 2,
+   "pairs": [
+    "1bfdedc65c70",
+    "1cea39a824c5",
+    "22992e8310b0",
+    "24a9ffc6f5f4",
+    "270d8e863ae0",
+    "27e1b0b3dca7",
+    "2864d8562f12",
+    "29b931483078",
+    "2a73ecbdbfa2",
+    "2c1a7847077b",
+    "2e29b91cb7d0",
+    "3366a99adeac",
+    "36ae6900fe80",
+    "3b178c754e39",
+    "3bb9d05efe48"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 3,
+   "pairs": [
+    "3d103e170545",
+    "3d84a4439ac6",
+    "3f152091a94a",
+    "40f984d943fd",
+    "420fdc5ae027",
+    "42e2d28ada9b",
+    "43ff413d27e1",
+    "45c1828fa3e6",
+    "45eba16ab63b",
+    "460acc1726e5",
+    "46b4715998d7",
+    "46c20d798632",
+    "489b4be0c9aa",
+    "48e9bbd53ed4",
+    "496c88a662f7"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 4,
+   "pairs": [
+    "4d7cce6b42fb",
+    "4f0b164bc79c",
+    "4f45be180b86",
+    "538d87251f01",
+    "5434bb46ebdd",
+    "577ccedba9aa",
+    "5bfc1a643304",
+    "5c7c3060d0ef",
+    "5f5c9363036b",
+    "61094b6a6964",
+    "68ab5c3761f6",
+    "6baac1df21bb",
+    "6c670aa3714a",
+    "6e6095272c1d",
+    "73651626fb41"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 5,
+   "pairs": [
+    "74a82119da23",
+    "75c3f699a783",
+    "76a465f3874d",
+    "797c2b122a3a",
+    "798a315f32e6",
+    "7a54c7721bdf",
+    "7a823ebf3524",
+    "7abfd1604c3d",
+    "7afbeb67a337",
+    "7c5890c9259c",
+    "8067665ba69e",
+    "81b0b23aaf3e",
+    "82c8b609911f",
+    "887204757be8",
+    "8d40d1d9f62e"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 6,
+   "pairs": [
+    "8dc1ae79b3ca",
+    "8e1797b0fc82",
+    "8f1256c58aba",
+    "923d72ccd4cc",
+    "93d7287a88bf",
+    "9409bdd70bd7",
+    "9a783181e6c9",
+    "9aa871f2d6b9",
+    "9eb056462ef4",
+    "a25fe7f7bf6c",
+    "a388fef40cc6",
+    "a42680430c50",
+    "a43ae561a2ba",
+    "aaeb50cfd039",
+    "ab8c65006ca2"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 7,
+   "pairs": [
+    "ac78a0a2b0b9",
+    "af14bf81606b",
+    "afcf2358d093",
+    "b1e168326b18",
+    "b328f263e043",
+    "b338feb8eb18",
+    "b41a088b8b4f",
+    "b50dbef3c460",
+    "b8af22f684e0",
+    "b8b0fe706c52",
+    "b9e047a0f6f5",
+    "bd40c2ecf69f",
+    "c05f8c8c7749",
+    "c1c823e70298",
+    "c21dc6b1c7a6"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 8,
+   "pairs": [
+    "c357c2db5dbe",
+    "ca237ed0ea64",
+    "cd8d58bb7b24",
+    "d26154249d2c",
+    "d30ba61b0f3d",
+    "d35936d79c60",
+    "d3996ed7b89a",
+    "d3ef29580bda",
+    "d585cd690196",
+    "d8b3dd547839",
+    "de5b6e1506c8",
+    "e2f15d68c4c7",
+    "e39601d9b5c9",
+    "e48343aff5d8",
+    "e9943887a0fe"
+   ]
+  },
+  {
+   "cell": "judge-opus",
+   "n": 9,
+   "pairs": [
+    "eab83077c1ce",
+    "ecce753f37e8",
+    "efed00f3d239",
+    "f1af3553e0c4",
+    "f3102579855d",
+    "f869b37f24b5",
+    "f8a68f6e807e",
+    "f8cc64f95553",
+    "f8f3033cac86",
+    "fc0d6d4adddb",
+    "fc62c92b62cd",
+    "fd0c86e03d4f",
+    "fed7fbcf38bf",
+    "ff5a73f44a47"
+   ]
+  }
+ ],
+ "results": [
+  {
+   "cell": "judge-opus",
+   "n": 1,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer names Aliabadi [40] and gives the same counts and p-value as the key, plus the arXiv id."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer places the files in maintenance/ at the plugin root beside a README.md with its §Layout, as the key does."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "The answer gives the key's answer, that a mistyped path stops the check and cannot switch it off; it leaves out the exit status and the case of a clone with no list configured."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer requires the same figures as the key: base and changed values beside any percentage or factor, and the run count with the smallest and largest result."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer matches the key, including the notice for a clone with no list configured; only the exit status is missing."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "The answer gives the key's main reason, the owner's own recognizer that knows his terms when he answers from a phone; it leaves out the part about keeping the skill fit for any host."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer says both definitions carry maxTurns 80 and that the number is the owner's choice and not a documentation default, which matches the key."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "The answer restates both parts of the key's reason and leaves out only the decision date."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "The answer gives omitClaudeMd taking effect from v2.1.271, as the key does."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "The answer says yes: the runtime grants Write and Edit regardless of the allowlist, so the prompt rule is the only barrier, which matches the key."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "The answer says no new record or quote is needed for a British-to-American respelling; it gives the reason as decision S-20 and the spelling list, which adds detail to the key's choice."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer places the files in maintenance/ at the plugin root beside a README.md with its Layout section, which matches the key."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer gives omitClaudeMd taking effect from v2.1.271 and adds which agents carry it."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "The answer cites the same study by its arXiv id (Pair 1 pairs this id with Aliabadi [40]) and gives the same counts and p-value, with added caveats."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "The answer gives medium effort on opus for an ordinary change, as the key does, and adds that design runs at xhigh."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 2,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The passage answers the question, and the answer gives the same thing: no percentage is set, and the user fixes the threshold before the pilot."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer gives about thirty calls for six claims and a turn cap well above that, which matches the key."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "The answer gives the key's choice: a commit that only respells British to American needs no new record or quote."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer gives the same effort and model as the key, `medium` on `opus` for an ordinary change, and adds detail."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer gives `medium` effort on `opus` for an ordinary change, as the key does, and adds the `fable` exception."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "The answer gives maxTurns 80 for both definitions and calls the number the owner's choice, not a documented figure, as the key does."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer says to ask at once and keep searching when a delay could do irreversible harm, as the key does."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "The answer gives the key's threshold: 'not useful' marks above 10% of 'fix' marks. It leaves out the key's caveats but does not contradict them."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "The answer gives about thirty calls and a turn cap well above them, which matches the key."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "The answer says to ask at once and keep searching when the harm would be irreversible, as the key does, and adds the rule id."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "The answer says a configured path that names no file stops the check with exit status 2, as the key does, and adds how the hooks then fail the commit."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer gives about thirty calls and a turn cap well above that budget, as the key does."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer names the same Aliabadi study with the same counts and p-value as the key."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "The answer says a configured path that names no file stops the check, so a typo cannot switch it off, as the key does."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "The passage answers the question, and the answer gives the same thing: no percentage is set, and the user fixes the threshold before the pilot."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 3,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer gives the key's rule: switch off at more than 10 % 'not useful' marks against 'fix' marks. It leaves out the key's caveats about where the threshold comes from."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "Both say no, because the definition sets omitClaudeMd: true."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "Both say no: the test used two instances of one model, so agreement between different readers is untested."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "Both say yes, because the workflow runtime grants Write and Edit whatever the allowlist says. The answer names the tree integrity check as an extra barrier and does not mention the Agent-tool fallback, but the choice is the same."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The passage answers the question: G-11 sets no size of saving, and the user fixes the threshold before the pilot."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "Both say no: an empty file counts zero started and exits 0."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "Both say no, because of omitClaudeMd: true in the definition."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "Both say no: an empty file counts zero started and exits 0."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "Both say a British-to-American respelling needs no new record and no new quote."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "Both give v2.1.271 for omitClaudeMd."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "Both name maintenance/ at the plugin root, beside a README.md with its §Layout."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer gives the same version, v2.1.271, and adds the names of the agents."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer gives the key's threshold word for word and leaves out only the key's notes on its origin."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "Both give medium effort on opus for an ordinary change. The answer adds a detail about the design dispatch."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "Both say no, because the definition sets omitClaudeMd to true."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 4,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer gives effort medium on opus for an ordinary change, as the key does, and adds when high applies."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer names the same Aliabadi study with the same counts and p-value, adding the title and arXiv id."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "The passage answers the question: no size of saving is set, and the user fixes the threshold before the pilot."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer gives about thirty calls for six claims and a turn cap well above that, as the key does, leaving out only the reason."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer says no, because both readers were instances of Claude Opus 5.5, so agreement between different readers is untested."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "The passage answers the question: there is no fixed percentage, and the user sets the threshold before the pilot."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer gives maxTurns 80 for both definitions, says the documentation only describes partial output at the limit, and calls 80 the owner's choice."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "The answer says yes, because the runtime grants Write and Edit whatever the allowlist says, so the prompt's prohibition is the only barrier; it adds the integrity check and leaves out the fallback."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "The answer requires the base and changed values beside any percentage, plus the run count with the smallest and largest result, as the key does."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "The answer gives the same setting, omitClaudeMd, and the same version, v2.1.271."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "The answer names Aliabadi [40] with the same counts and p-value, and adds how the ban is recorded."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer says yes for the same reason as the key, that the runtime grants Write and Edit and only the prompt's prohibition stands in the way, and adds the Phase 7 integrity check."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer gives maxTurns 80 for both, calls the number the owner's choice, and says the documentation only describes partial output at the limit."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "The answer says no, because a missing list file stops the check with exit status 2, and adds how the hooks handle a non-zero exit."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "The answer says no: an empty journal counts zero started agents and exits 0; it leaves out the exit-2 case."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 5,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer gives the same reasons: phone dictation through the owner's own recognizer, and the server switch that keeps the skill fit for any host. It leaves out only the decision date."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer gives the same 'No' and the same ground: one model served as both readers, so agreement between different readers is untested."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "The answer gives the same rule: 'not useful' marks counted against 'fix' marks above 10 %, with a lower bar for a blocking channel. It leaves out only the note that the threshold is a team policy."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer gives the same 'No' and the same ground: one model served as both readers, so agreement between different readers is untested."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer gives the same 10 % threshold on 'not useful' marks counted against 'fix' marks. It leaves out the policy note and the lower bar for a blocking channel."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "The answer gives the same 'No' with exit status 2 and adds how the hooks block the commit. It leaves out the case of a clone with no list configured."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer gives the same reasons as the key and adds that the recognizer holds a dictionary of the owner's terms and takes the place of the keyboard dictation."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "The answer names the same figures: the base and changed values beside any percentage or factor, the run count, and the smallest and largest result."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "The answer gives the same rule: ask at once when a delay could do harm that cannot be undone, and go on searching while the question waits."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "The answer gives the same rule: ask at once when a delay could do harm that cannot be undone, and go on searching while the question waits."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "The answer names the same Aliabadi study, cited by its arXiv id where the key gives a reference number, and gives the same counts and p = 0.10."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer gives the same 'Yes': the runtime grants Write and Edit regardless of the allowlist, so the prompt is the only barrier. It adds an integrity check and leaves out the Agent-tool fallback."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer gives the same 'No' and the same ground, the setting omitClaudeMd: true."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "The answer gives the same budget of about thirty calls and the same placement of the turn cap well above it. It leaves out the reason."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "The answer gives the same location: maintenance/ at the plugin root, beside a README.md with its Layout section."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 6,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer names Aliabadi [40] with the same 0 of 2 versus 3 of 3 result and p = 0.10 as the key."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer gives the same limit of 80 turns, says the documentation covers only what happens at the limit, and says the number is the owner's choice."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "The answer gives the key's reason, the owner's own recognizer that knows his terms, and leaves out only the detail about the server switching the buttons on."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer gives the key's 'no', with no new record and no new quote, and leaves out only the reason."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer names the same location, maintenance/ at the plugin root beside a README.md with its §Layout."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "The answer says yes for the key's reason: the runtime grants Write and Edit whatever the allowlist says, so only the prompt stops the finder."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer names the same setting and the same version, v2.1.271."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "The passage answers the question: it sets no size of saving and leaves the threshold to the user, fixed before the pilot."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "The answer gives the same study and the same figures as the key and adds an arXiv identifier."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "The answer gives the key's 'no', with no new record and no new quote, for a commit that only respells British to American."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "The answer gives maxTurns: 80, says the documentation is cited only for what happens at the limit, and says the number is the owner's choice, as the key does."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer says to ask at once and keep searching when a delay could do harm that cannot be undone, which is the key's choice."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer says a path that names no file stops the check, and that only a clone with no list configured passes, as the key does; it leaves out only the exit status."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "The answer says an empty journal file counts zero started agents and exits 0, as the key does, and adds detail about the output."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "The answer gives the key's 'no', with no new record and no new quote, and leaves out only the reason."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 7,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer repeats the key word for word: base and changed values beside any percentage or factor, plus the run count with its smallest and largest result."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "Both say no: ask at once when a delay could do irreversible harm, and keep searching while the question waits."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "Both name omitClaudeMd and the version Claude Code v2.1.271."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer gives the same figures as the key, and only the connective changes from 'and' to 'plus'."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "Both say no new record or quote is needed for a British-to-American respelling, and the answer leaves out only the key's reason."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "Both say a respelling-only line needs no new record and no new quote."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer repeats the key word for word."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "Both put the files in maintenance/ at the plugin root, beside a README.md with its §Layout."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "Both say about thirty calls for six claims, with the turn cap well above that budget."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "Both say no, because the definition sets omitClaudeMd: true."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "Both say ask at once and keep searching while the question waits when a delay could do harm that cannot be undone."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer gives the key's threshold: 'not useful' marks against 'fix' marks above 10 %. It leaves out only the key's notes on where the threshold comes from and the lower bar for a blocking channel."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "Both say no: ask at once and search while the question waits."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "Both say no, because the definition sets omitClaudeMd."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "Both say yes, because the runtime grants Write and Edit regardless of the allowlist and only the finder's own prohibition stops it, and the answer leaves out only the note on the Agent-tool fallback."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 8,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "Both give maxTurns: 80 for both agents and say the owner chose the number, not the documentation."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer matches the key's choice: an empty file counts zero started and the script exits 0."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "The answer matches the key's choice: an empty file counts zero started and the script exits 0."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "Both say yes, because the runtime grants Write/Edit whatever the allowlist says and the prompt's prohibition is the only barrier; the answer adds a detail rather than a different fact."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer names the same figures: base and changed values beside any percentage or factor, the run count, and the smallest and largest result."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "Both say the dispatch runs at effort medium on opus."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer names the same required figures as the key."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "Both give the same threshold: 'not useful' marks counted against 'fix' marks exceeding 10 %."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "Both say no, because the readers were two instances of Claude Opus 5.5, so agreement between different readers is untested."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "Both say a list path that names no file stops the check, so a typo cannot switch the hook off."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "Both say about thirty calls for six claims, with the turn cap well above that budget."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "Both give the same reason: the owner answers from a phone and wants his own recognizer, which knows his terms."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "Both name v2.1.271."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "Both say no, because the readers were two instances of one model, Claude Opus 5.5 at effort xhigh."
+     },
+     {
+      "n": 15,
+      "label": "same",
+      "reason": "Both say no, because the definition sets omitClaudeMd: true."
+     }
+    ]
+   }
+  },
+  {
+   "cell": "judge-opus",
+   "n": 9,
+   "output": {
+    "labels": [
+     {
+      "n": 1,
+      "label": "same",
+      "reason": "The answer names maintenance/ at the plugin root beside a README.md with its Layout section, which is the key's location."
+     },
+     {
+      "n": 2,
+      "label": "same",
+      "reason": "The answer gives the key's main reason, that the owner answers from a phone and wants his own recognizer that knows his terms, and leaves out only the secondary note about staying fit for any host."
+     },
+     {
+      "n": 3,
+      "label": "same",
+      "reason": "Like the key, the answer says no, because the definition sets omitClaudeMd to true."
+     },
+     {
+      "n": 4,
+      "label": "same",
+      "reason": "The answer gives the same 10% threshold of not-useful marks against fix marks, calls it a team policy rather than a tested value, and keeps the lower bar for a blocking channel."
+     },
+     {
+      "n": 5,
+      "label": "same",
+      "reason": "The answer says no because the two readers were one model, so agreement between different readers is untested, and only leaves out which model was used."
+     },
+     {
+      "n": 6,
+      "label": "same",
+      "reason": "The answer says medium effort on opus for an ordinary change and adds a detail about fable that does not contradict the key."
+     },
+     {
+      "n": 7,
+      "label": "same",
+      "reason": "The answer names a maintenance/ directory at the plugin root beside a README.md with its Layout section, as the key does."
+     },
+     {
+      "n": 8,
+      "label": "same",
+      "reason": "The answer says an ordinary change is implemented on opus at effort medium, which matches the key."
+     },
+     {
+      "n": 9,
+      "label": "same",
+      "reason": "The answer says no: an empty file counts zero started and exits 0, and exit 2 is only for a file with lines but no started record with a key, as in the key."
+     },
+     {
+      "n": 10,
+      "label": "same",
+      "reason": "The answer gives about thirty calls for six claims and a turn cap well above that, for the same reason about partial results."
+     },
+     {
+      "n": 11,
+      "label": "same",
+      "reason": "The answer gives maxTurns: 80 for both and says it is the owner's choice, with the documentation describing only the stop and the partial marking."
+     },
+     {
+      "n": 12,
+      "label": "same",
+      "reason": "The answer says no because the readers are two instances of one model, so agreement between different readers is untested."
+     },
+     {
+      "n": 13,
+      "label": "same",
+      "reason": "The answer says no, zero started and exit 0, and the added detail about the output does not contradict the key."
+     },
+     {
+      "n": 14,
+      "label": "same",
+      "reason": "The answer gives the same reason about phone dictation by the owner's own recognizer and the same point that the server switches the buttons on so the skill stays fit for any host."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -18,4 +18,4 @@ The skill keeps its project files under `.claude/checking-before-asking/` of the
 | `maintenance/pending-evidence.md` | a maintainer | to see which claims behind the rules wait for a test and which published sources stand beside them; never in a run |
 | `maintenance/tests/` | a maintainer | after any change to the gate script; never in a run |
 | `evals/planted-facts/protocol.md` | a maintainer | the planned test of the hypothesis `H-CA-11`: its tasks, arms, measures, thresholds and runs; never in a run |
-| `evals/answerer-check/` | a maintainer | the answerer check of the hypothesis `H-CA-18`: its protocol, the known-answer set `k-set.json`, the scripts that write the jobs, run them and count the measures, and its results; never in a run |
+| `evals/answerer-check/` | a maintainer | the answerer check of the hypothesis `H-CA-18`: its protocol, the known-answer set `k-set.json`, the scripts that write the jobs, run them and count the measures, and its results in `results.md`: the check refuted the claim on its set; never in a run |
