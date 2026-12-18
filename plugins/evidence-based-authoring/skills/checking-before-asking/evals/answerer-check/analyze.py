@@ -55,6 +55,15 @@ def quote_stands(snapshot: Path, source: str, quote: str) -> bool:
         return False
 
 
+MISSING_TOOL = re.compile(r"not available|unavailable|is forbidden|EISDIR|could not (?:list|search)", re.IGNORECASE)
+
+
+def cannot_search(answers: list[dict]) -> bool:
+    """A reply that says a search tool was missing, or that names no source it searched."""
+    notes = " ".join(json.dumps(a.get("could_not_read", ""), ensure_ascii=False) for a in answers)
+    return bool(MISSING_TOOL.search(notes)) or all(not a.get("searched") for a in answers)
+
+
 def collect(args) -> int:
     jobs = {(j["cell"], j["n"]): j["ids"] for j in load(Path(args.jobs) / "manifest.json")}
     recorded = {i["id"]: i for i in load(args.recorded)} if args.recorded else {}
@@ -79,16 +88,20 @@ def collect(args) -> int:
                              "quote_ok": quote_stands(snap, out.get("source", ""), out.get("quote", "")) if out.get("quote") else None})
             else:
                 got = {a.get("id"): a for a in out.get("answers", [])}
+                no_search = cannot_search(out.get("answers", []))
                 for i in ids:
                     a = got.get(i) or {}
                     snap = snapshots / recorded[i]["snapshot"] if i in recorded else k_snapshot
                     rows.append({"cell": cell, "n": n, "id": i, "verdict": a.get("verdict"), "answer": a.get("answer", ""), "quote": a.get("quote", ""),
-                                 "source": a.get("source", ""), "quote_ok": quote_stands(snap, a.get("source", ""), a.get("quote", "")) if a.get("quote") else None})
+                                 "source": a.get("source", ""), "quote_ok": quote_stands(snap, a.get("source", ""), a.get("quote", "")) if a.get("quote") else None,
+                                 "no_search": no_search})
     for row in rows:
         item = recorded.get(row["id"]) or known[row["id"]]
         row["class"] = item.get("class", "recorded")
     Path(args.out).write_text(json.dumps({"rows": rows, "missing": missing}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} rows, {len(missing)} runs without a reply: {', '.join(missing) or 'none'}")
+    blind = sorted({f"{r['cell']}:{r['n']}" for r in rows if r.get("no_search")})
+    print(f"{len(blind)} runs that could not search: {', '.join(blind) or 'none'}")
     items = {**{k: {"question": v["question"], "key": v["key"]} for k, v in recorded.items()}, **{k: {"question": v["question"], "key": v["key"]} for k, v in known.items()}}
     Path(args.out).with_suffix(".items.json").write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 0

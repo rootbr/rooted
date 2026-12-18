@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Run', detail: 'one agent for each job file; the model and the effort come from the cell' }],
 }
 
-// args: { jobsDir: absolute path, cells: [{ cell, count, model, effort, kind }] }
+// args: { jobsDir: absolute path, cells: [{ cell, count or jobs, model, effort, kind }] }
 // kind is one of answerer, asker, sorter, judge and selects the schema of the agent's reply.
 // The script reads no file: each agent reads its own job file. A cell never runs on the session's model
 // by default: every cell names its model.
@@ -58,7 +58,8 @@ const SCHEMAS = {
 }
 
 const config = typeof args === 'string' ? JSON.parse(args) : args
-const jobs = config.cells.flatMap(c => Array.from({ length: c.count }, (_, i) => ({ ...c, n: i + 1 })))
+// A cell runs its jobs 1 to count, or the job numbers of `jobs` when a run is repeated after a failed check.
+const jobs = config.cells.flatMap(c => (c.jobs || Array.from({ length: c.count }, (_, i) => i + 1)).map(n => ({ ...c, n })))
 for (const job of jobs) {
   if (!SCHEMAS[job.kind]) throw new Error(`cell ${job.cell}: unknown kind ${job.kind}`)
   if (!job.model || /fable|mythos|inherit/i.test(job.model)) throw new Error(`cell ${job.cell}: name sonnet, opus or haiku as its model`)

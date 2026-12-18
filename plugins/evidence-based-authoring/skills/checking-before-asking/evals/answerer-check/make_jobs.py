@@ -26,8 +26,9 @@ BATCH = 4
 SORT_BATCH = 9
 SORTINGS = 5
 REPETITIONS = 2
-ONLY = ("Use the tools Read, Grep and Glob only. Read nothing outside the directory `{snapshot}`, and give every path "
-        "to a tool as an absolute path under it. Change nothing.")
+ONLY = ("Read only. Use the tools Read, Grep and Glob. When Grep or Glob is not among your tools, load it with ToolSearch, or search with "
+        "read-only shell commands such as rg, grep, find, ls, cat, sed and head. Read nothing outside the directory `{snapshot}`, and give "
+        "every path to a tool or a command as an absolute path under it. Change nothing.")
 
 
 def body(text: str) -> str:

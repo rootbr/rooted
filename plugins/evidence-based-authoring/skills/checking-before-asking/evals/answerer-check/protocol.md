@@ -52,7 +52,15 @@ A result that meets no refuter supports the claim within the bounds below.
 2. **The passages.** `analyze.py collect` checks each quoted passage of an `answered` verdict against the named file of the export.
 3. **The judge.** A second judge on Claude Sonnet 5.5 labels every pair again. Agreement under 0.8 fails the judge: the session then reads the pairs that differ and lists them in the results with both labels.
 
+4. **Every run can search.** `analyze.py` reads each reply: a run whose reply says that a search tool was missing, or that names no source it searched, fails this check. When more than two runs of a cell fail it, the stand has failed and the whole run of the stand moves no standing.
+
 A check that fails is named in the results with the run it failed, and such a run moves no standing.
+
+## Amendment after the first run of the stand, before any measure was computed
+
+The first run of the 48 jobs failed check 4, which this amendment adds. Its job files told the agent to use the tools Read, Grep and Glob only. In the session that ran them, an agent of the type `agent-runs:brief-worker` gets Grep and Glob only after it loads them, and searches otherwise through the shell. In 14 of the 24 runs on Claude Sonnet 5.5 the reply says that a search tool was missing or names no searched source, and three of those runs returned "not in the sources" for all four questions without a search. In the 24 runs on Claude Opus 5.5 no reply says so: those agents searched through the shell. So the two models did not run under one condition. No hit, no wrong answer and no comparison of the arms was computed from that run, and it moves no standing.
+
+The job files of the second run say instead: read only; use Read, Grep and Glob, load Grep or Glob when it is missing, or search with read-only shell commands; read nothing outside the export. Nothing else changes: the set, the arms, the batches, the measures and the thresholds stand as registered. One run of the first run also failed check 1: it read the file in which its session had stored the output of its own search.
 
 ## Where the claim comes from, and what preceded this protocol
 
